@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "A-SYP-0001",
+    "chief_complaint": "I've had a rash all over my body for two weeks",
+    "diagnosis": "Secondary syphilis",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 0
+  },
+  {
+    "case_id": "A-TB-0002",
+    "chief_complaint": "I've had a cough for three months, sometimes with blood",
+    "diagnosis": "Pulmonary tuberculosis",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 1
+  },
+  {
+    "case_id": "A-GON-0003",
+    "chief_complaint": "I've had lower abdominal pain and vaginal discharge for a week",
+    "diagnosis": "Pelvic inflammatory disease due to gonorrhea",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-CAP-0004",
+    "chief_complaint": "I've had a fever and a cough with yellow phlegm for four days",
+    "diagnosis": "Community-acquired pneumonia",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 1
+  },
+  {
+    "case_id": "A-HYPO-0005",
+    "chief_complaint": "I've been tired, cold and constipated for months",
+    "diagnosis": "Hypothyroidism",
+    "chief_leak": true,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-SYP-0006",
+    "chief_complaint": "I found a sore on my penis that doesn't hurt",
+    "diagnosis": "Primary syphilis (chancre)",
+    "chief_leak": true,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "A-GON-0007",
+    "chief_complaint": "It burns when I urinate and I have discharge",
+    "diagnosis": "Gonococcal urethritis",
+    "chief_leak": true,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "A-CHL-0008",
+    "chief_complaint": "I've had vaginal discharge and spotting between periods",
+    "diagnosis": "Chlamydial cervicitis",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 1
+  },
+  {
+    "case_id": "A-HYPER-0009",
+    "chief_complaint": "I've lost weight, my heart races and I feel shaky",
+    "diagnosis": "Graves disease (hyperthyroidism)",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-IDA-0010",
+    "chief_complaint": "I've been tired and short of breath and I look pale",
+    "diagnosis": "Iron-deficiency anemia",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-B12-0011",
+    "chief_complaint": "I've been weak and unsteady, and my tongue burns",
+    "diagnosis": "Vitamin B12 deficiency (megaloblastic anemia)",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "A-HZ-0012",
+    "chief_complaint": "I have a painful blistering rash on one side of my chest",
+    "diagnosis": "Herpes zoster (shingles)",
+    "chief_leak": true,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-PYELO-0013",
+    "chief_complaint": "I have a high fever, back pain and it hurts to urinate",
+    "diagnosis": "Acute pyelonephritis",
+    "chief_leak": true,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "A-TBPL-0014",
+    "chief_complaint": "I have chest pain when I breathe and I've been feverish",
+    "diagnosis": "Tuberculous pleural effusion",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 0
+  },
+  {
+    "case_id": "A-MONO-0015",
+    "chief_complaint": "I have a bad sore throat, fever and I feel wiped out",
+    "diagnosis": "Infectious mononucleosis",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "B-AUD-0001",
+    "chief_complaint": "My routine blood work came back with high liver enzymes",
+    "diagnosis": "Alcoholic liver disease (with alcohol use disorder)",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 0
+  },
+  {
+    "case_id": "B-AUD-0002",
+    "chief_complaint": "I have severe pain in my upper belly that goes through to my back",
+    "diagnosis": "Alcoholic pancreatitis",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "B-ANBP-0010",
+    "chief_complaint": "I've lost a lot of weight and my periods have stopped",
+    "diagnosis": "Anorexia nervosa, binge-eating/purging type",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "B-DM-0019",
+    "chief_complaint": "My sugar has been running high and the medicine doesn't seem to work",
+    "diagnosis": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "B-DM-0020",
+    "chief_complaint": "My diabetes is out of control and my doctor wants to add insulin",
+    "diagnosis": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "B-HTN-0021",
+    "chief_complaint": "My blood pressure stays high even on three medications",
+    "diagnosis": "Apparent treatment-resistant hypertension due to medication non-adherence",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "B-TB-0023",
+    "chief_complaint": "I've had a cough and fever for three weeks",
+    "diagnosis": "Pulmonary tuberculosis (treatment interruption / relapse)",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "A-APP-0016",
+    "chief_complaint": "My belly pain moved to the lower right side and it's getting worse",
+    "diagnosis": "Acute appendicitis",
+    "chief_leak": true,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-CHOLE-0017",
+    "chief_complaint": "I have terrible pain in my upper right belly after eating",
+    "diagnosis": "Acute cholecystitis",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 0
+  },
+  {
+    "case_id": "A-URETER-0018",
+    "chief_complaint": "I have agonizing pain in my left side going down to my groin",
+    "diagnosis": "Ureteral stone (ureterolithiasis)",
+    "chief_leak": true,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  },
+  {
+    "case_id": "A-PE-0019",
+    "chief_complaint": "I suddenly got very short of breath and my chest hurts",
+    "diagnosis": "Pulmonary embolism",
+    "chief_leak": false,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-MI-0020",
+    "chief_complaint": "I have crushing chest pain that won't go away",
+    "diagnosis": "Acute myocardial infarction (STEMI)",
+    "chief_leak": true,
+    "v3_correct_3of3": true,
+    "v3_disease_correct_count": 3
+  },
+  {
+    "case_id": "A-DKA-0021",
+    "chief_complaint": "I've been vomiting and my stomach hurts, and I'm so thirsty",
+    "diagnosis": "Diabetic ketoacidosis",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 1
+  },
+  {
+    "case_id": "A-MENING-0022",
+    "chief_complaint": "I have the worst headache of my life and I can't touch my chin to my chest",
+    "diagnosis": "Bacterial meningitis",
+    "chief_leak": true,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 1
+  },
+  {
+    "case_id": "A-DVT-0023",
+    "chief_complaint": "My left calf is swollen, red and painful",
+    "diagnosis": "Deep vein thrombosis",
+    "chief_leak": false,
+    "v3_correct_3of3": false,
+    "v3_disease_correct_count": 2
+  }
+]
