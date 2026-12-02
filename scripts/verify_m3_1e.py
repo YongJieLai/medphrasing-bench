@@ -183,8 +183,17 @@ def main():
     # ---- 判据 2：A 类阴性对照 ----
     d2 = {g: paired_delta(by, A, "V1@all", "V0", g, models) for g in ("disease", "etiology")}
     ok2 = d2["disease"]["ci"][1] < GATE_A_CI_UB
-    out["criteria"]["2_A_control"] = {"value": d2,
-                                      "verdict": judge(ok2) if len(A) >= MIN_STRATUM else "未验证"}
+    # 可操纵子集：n_oral_key>0 的 A 例（n_oral_key=0 的例 V1@all 与 V0 完全同一，恒贡献 0）
+    A_manip = [c["case_id"] for c in cases
+               if cls(c) == "A" and (c.get("n_oral_key") or 0) > 0]
+    d2s = ({g: paired_delta(by, A_manip, "V1@all", "V0", g, models) for g in ("disease", "etiology")}
+           if len(A_manip) >= MIN_STRATUM else None)
+    out["criteria"]["2_A_control"] = {
+        "value": d2,
+        "manipulable_subset": {"n": len(A_manip), "value": d2s},
+        "verdict": judge(ok2) if len(A) >= MIN_STRATUM else "未验证",
+        "note": "n_oral_key=0 的 A 例 Δ 恒为 0，会把对照稀释向「通过」；子集值必须同报",
+    }
 
     # ---- 判据 3：V0 基线匹配 ----
     base = {g: (group_mean(by, A, "V0", g, models), group_mean(by, B, "V0", g, models))
@@ -256,6 +265,20 @@ def main():
     pct = len(floor) / max(1, len(B + A))
     out["criteria"]["9_floor"] = {"n": len(floor), "pct": pct, "ids": floor,
                                   "verdict": judge(pct <= GATE_FLOOR)}
+
+    # ---- 判据 10：V1' filler 充足（音量对照的前提，4g 已定、§7.20 漏写）----
+    lack = []
+    for c in cases:
+        cm_ids = {fid for it in c["gold"].get("criterion_map", []) for fid in it.get("facts", [])}
+        filler = [f["id"] for f in c.get("facts", [])
+                  if not f.get("is_key") and f.get("slot") not in OBJ_SLOTS
+                  and f.get("slot") != "chief_complaint" and f["id"] not in cm_ids]
+        if len(filler) < (c.get("n_oral_key") or 0):
+            lack.append({"case_id": c["case_id"], "n_oral_key": c.get("n_oral_key"),
+                         "filler": len(filler)})
+    out["criteria"]["10_filler"] = {"short": len(lack), "total": len(cases),
+                                    "bad_sample": lack[:15],
+                                    "verdict": judge(len(lack) == 0)}
 
     # ---- 卫生检查（D12）----
     out["hygiene_flags"] = {
