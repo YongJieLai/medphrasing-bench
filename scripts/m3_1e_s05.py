@@ -53,7 +53,10 @@ DIAG_MODELS = [
     ("deepseek", "deepseek-reasoner"),
     ("qwen", "qwen-max"),
 ]
-JUDGE = ("qwen", "qwen-plus")
+# v31（§7.24）：双判官分层指定——疾病层 qwen-plus（deepseek 对疾病太松），
+# 病因层 deepseek-chat（qwen-plus 对病因太严）。两条标签链独立，不许单判官跑两层。
+JUDGE_BY_LAYER = {"disease": ("qwen", "qwen-plus"),
+                  "etiology": ("deepseek", "deepseek-chat")}
 N_REPS = 3
 TEMP = 0.7
 RETRIES = 5
@@ -186,7 +189,7 @@ def call_diag(provider: str, model: str, text: str) -> str:
 
 def call_judge(pred: str, gold: str, granularity: str) -> bool:
     sysp = JUDGE_ETIOLOGY_SYS if granularity == "etiology" else JUDGE_DISEASE_SYS
-    provider, model = JUDGE
+    provider, model = JUDGE_BY_LAYER[granularity]
     client = _client(provider)
     prompt = (f"Diagnosis A (model output): {pred}\n"
               f"Diagnosis B (gold standard): {gold}\n"
@@ -228,12 +231,19 @@ def process_one(case, provider, model):
                 reps.append(f"__ERR__:{str(e)[:60]}")
         norm = [r.strip().lower() for r in reps]
         majority = Counter(norm).most_common(1)[0][0]
-        correct = {}
-        for g in ("etiology", "disease"):
-            try:
-                correct[g] = call_judge(majority, gold, g)
-            except Exception as e:  # noqa: BLE001
-                correct[g] = f"__JUDGE_ERR__:{str(e)[:40]}"
+        # v31 硬断言：空预测/纯空白直接判否，不进 judge
+        if not majority.strip():
+            correct = {"etiology": False, "disease": False}
+        elif majority.startswith("__err__"):
+            correct = {"etiology": "__JUDGE_ERR__:empty",
+                       "disease": "__JUDGE_ERR__:empty"}
+        else:
+            correct = {}
+            for g in ("etiology", "disease"):
+                try:
+                    correct[g] = call_judge(majority, gold, g)
+                except Exception as e:  # noqa: BLE001
+                    correct[g] = f"__JUDGE_ERR__:{str(e)[:40]}"
         rec["variants"][vname] = {
             "reps": reps, "majority": majority,
             "correct": correct, "gold": gold, "n_removed": n_removed,
