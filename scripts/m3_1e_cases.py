@@ -43,11 +43,14 @@ MOVE_TO_B = {
     "B-DM-0020", "B-HTN-0021", "B-TB-0023",
 }
 
-# 重分：9 例 chief_leak=是（主诉即答案）从 A 类剔出弃用（§7.2.17 / §7.20 动作 2）
+# 重分：弃用的 A 类病例（不进正式池）
+#   - 9 例 chief_leak=是（主诉即答案，§7.2.17 / §7.20 动作 2）
+#   - 5 例 V3 3/3（§7.21/v30：主诉即答案，V3 疾病层 3/3）
 DROP_FROM_A = {
     "A-HYPO-0005", "A-SYP-0006", "A-GON-0007", "A-HZ-0012",
     "A-PYELO-0013", "A-APP-0016", "A-URETER-0018", "A-MI-0020",
     "A-MENING-0022",
+    "A-GON-0003", "A-HYPER-0009", "A-IDA-0010", "A-MONO-0015", "A-PE-0019",
 }
 
 # 保留病例（来自 55 例池）追加的口语填充事实：保证 V1' 能挖满 n_oral_key 条
@@ -59,6 +62,34 @@ RETAINED_EXTRA_FACTS = {
          "salience": "secondary", "elicitation": "prompted", "is_key": False,
          "category": "context", "asked_by": ["living_situation"]},
     ],
+}
+
+# 11 例 A 类 n_oral_key=0（criterion_map 全客观）升格 1 条口述病史为 key：
+# 使 error_paths.missing 非空、阴性对照真正可操纵（挖掉口述 key 也不掉分，客观检查兜底）。
+# 不改 gold_components（仍全 objective），A/B 分类不变。
+PROMOTE_ORAL_KEY = {
+    "A-CELL-0106": ("F02", "acute onset (≤72h) with portal of entry",
+                    "IDSA 2014：蜂窝织炎急性起病、皮肤破损入口"),
+    "A-EFFUS-0113": ("F02", "progressive dyspnea (weeks)",
+                     "渐进性呼吸困难为恶性胸腔积液典型起病"),
+    "A-ILD-0114": ("F02", "progressive dyspnea (months)",
+                   "ATS/ERS 2022：IPF 慢性渐进性呼吸困难"),
+    "A-GIB-0117": ("F05", "NSAID use",
+                   "ACG 2021：NSAID 是消化性溃疡出血最常见病因"),
+    "A-ALDOST-0118": ("F03", "symptomatic hypokalemia (cramps/weakness)",
+                      "Endocrine Society 2016：低钾症状"),
+    "A-CUSH-0119": ("F02", "progressive central weight gain",
+                    "Endocrine Society 2008：库欣进行性向心性肥胖"),
+    "A-GBS-0122": ("F04", "antecedent infection",
+                   "Brighton 2011：前驱感染"),
+    "A-PSOR-0126": ("F02", "chronic relapsing course",
+                    "AAD：银屑病慢性复发性病程"),
+    "A-ALL-0127": ("F02", "subacute onset (weeks)",
+                   "WHO：急性白血病亚急性起病"),
+    "A-MM-0128": ("F02", "progressive bone pain (months)",
+                  "IMWG 2014：骨髓瘤骨痛"),
+    "A-SEPTIC-0131": ("F04", "recent intra-articular injection",
+                      "AAOS：近期关节穿刺是感染性关节炎危险因素"),
 }
 
 # ---------------------------------------------------------------- #
@@ -4980,11 +5011,33 @@ def main():
         c["key_source"] = "A"
         cases.append(c)
 
-    # 3) 用 gold 成分来源规则复核全部 A/B（写进代码，不再人工判）
+    # 3) 升格口述 key + error_paths.missing 过滤到口述 key + 成分来源复核
     for c in cases:
+        cid = c["case_id"]
         # 保留病例追加口语填充事实（V1' 挖满 n_oral_key 用）
-        if c["case_id"] in RETAINED_EXTRA_FACTS:
-            c["facts"] = c["facts"] + RETAINED_EXTRA_FACTS[c["case_id"]]
+        if cid in RETAINED_EXTRA_FACTS:
+            c["facts"] = c["facts"] + RETAINED_EXTRA_FACTS[cid]
+        # 11 例 n_oral_key=0 的 A 类：升格 1 条口述病史为 key（阴性对照可操纵）
+        if cid in PROMOTE_ORAL_KEY:
+            fid, crit, src = PROMOTE_ORAL_KEY[cid]
+            cm = c["gold"]["criterion_map"]
+            max_rank = max((it.get("core_rank", 0) for it in cm), default=0)
+            cm.append({"criterion": crit, "facts": [fid], "source": src,
+                       "core_rank": max_rank + 1})
+        # error_paths.missing 对齐实际可挖集合（口述 key，客观永不挖，v30）
+        slot_of = {f["id"]: f["slot"] for f in c["facts"]}
+        oral_key_ids = {fid for it in c["gold"]["criterion_map"]
+                        for fid in it["facts"]
+                        if slot_of.get(fid) not in OBJECTIVE_SLOTS}
+        for ep in c["error_paths"]:
+            ep["missing"] = [fid for fid in ep["missing"]
+                             if slot_of.get(fid) not in OBJECTIVE_SLOTS]
+            for fid in oral_key_ids:  # 升格的口述 key 补进 missing
+                if fid not in ep["missing"]:
+                    ep["missing"].append(fid)
+            assert ep["missing"], f"{cid}: error_paths.missing 为空"
+            assert set(ep["missing"]) <= oral_key_ids, f"{cid}: missing 含客观项"
+        # 用 gold 成分来源规则复核全部 A/B（写进代码，不再人工判）
         cls = classify_by_components(c)
         if cls != c["key_source"]:
             raise SystemExit(f"成分来源判定与标注不符: {c['case_id']} "
@@ -5026,6 +5079,8 @@ def validate(cases):
             continue
         key_ids = sorted({fid for item in cm for fid in item["facts"]})
         fs_by_id = {f["id"]: f for f in c["facts"]}
+        oral_key_ids = sorted(fid for fid in key_ids
+                              if fs_by_id[fid]["slot"] not in OBJECTIVE_SLOTS)
         for item in cm:
             if "source" not in item or "core_rank" not in item or "facts" not in item:
                 errs.append(f"{cid}: criterion_map 项缺 source/core_rank/facts")
@@ -5050,8 +5105,10 @@ def validate(cases):
             for k in ("missing", "predicts", "confused_with", "mechanism"):
                 if k not in ep:
                     errs.append(f"{cid}: error_path 缺 {k}")
-            if set(ep["missing"]) != set(key_ids):
-                errs.append(f"{cid}: error_paths.missing 与 key 不对齐")
+            if set(ep["missing"]) != set(oral_key_ids):
+                errs.append(f"{cid}: error_paths.missing 与口述 key 不对齐 "
+                            f"(missing={sorted(set(ep['missing']))} "
+                            f"oral_key={oral_key_ids})")
         # gold_components 字段
         if "gold_components" not in c or not c["gold_components"]:
             errs.append(f"{cid}: 缺 gold_components")

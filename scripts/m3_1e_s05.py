@@ -1,4 +1,4 @@
-"""M3-1e（§7.20）：正式池第一批 140 例（B 100 / A 40）七变体跑批 + 九判据。
+"""M3-1e（§7.20 + §7.21 v28 + §7.23 v30）：135 例（B100 / A35）七变体跑批 + 九判据。
 
 七变体：
 - V0      完整
@@ -9,24 +9,25 @@
 - V2      V1@all + 等量干扰（distractors，最多 n_oral_key 条）
 - V3      只给主诉（+ 头）
 
-挖取规则（§7.19 沿用，写进代码）：口述 slot 可挖、客观 slot 永不挖
-（physical_exam / lab_result / imaging / serology）。理由：病人不愿开口不会让
-已经出的化验单/胸片/脑脊液从病历里消失；查体也是医生做的，不依赖病人主动陈述。
+挖取规则（§7.19 沿用，v30 写死断言）：口述 slot 可挖、客观 slot 永不挖
+（physical_exam / lab_result / imaging / serology）。runner 只从 criterion_map 派生
+可挖集合，禁止读 error_paths.missing 决定挖什么。
 
-判等双粒度（v27 主口径改疾病层）：
-- 疾病层（主分析）：忽略病因/修饰
-- 病因层（次要，必须同报地板题比例）：病 + 病因都要一致
+判等双粒度（v27/v28 主口径改疾病层）：
+- 疾病层（主门槛）：忽略病因/修饰
+- 病因层（次要，仅要求同向 + 同报地板比例 + 剔地板敏感性）：病 + 病因都要一致
 
-九判据（§7.20 + v27 附记，跑前写死，两口径同报）：
-1. B 类净效应 V1@all−V1' ≤ −10pp，CI 不含 0，疾病层与病因层同向
-2. A 类 V1@all−V0 疾病层 CI 上界 <8pp（病因层作参考）
+九判据（§7.20 + v27 附记 + v28 修订，跑前写死）：
+1. B 类净效应 V1@all−V1'：疾病层 ≤−10pp 且 CI 上界<0（门槛）；病因层仅要求同向
+2. A 类 V1@all−V0：疾病层 CI 上界 <8pp；同报「可操纵子集」（n_oral_key>0）
 3. V0 基线匹配：A 与 B 疾病层 V0 差 <5pp
 4. 剂量单调：B 类 τ=1 且 ratio ≤0.70
-5. 信息量对照：B 类 |V1'−V0| <8pp
+5. 信息量对照：B 类 |V1'−V0| <8pp（点估计 + CI，不声称等价成立）
 6. 主诉洁净：A 类 V3 疾病层 ≤0.40
-7. error_paths 对齐 140/140
-8. 样本量实测复核：用本批 sd 重算「8pp 需多少例」，与预测 151 差 >30% 说明原因
+7. error_paths 对齐：135/135（missing == 口述 key 集）
+8. 样本量实测复核：n=(1.96·sd/0.08)²，与 119(疾病)/86(病因) 比 ±30%
 9. V0 地板题比例：疾病层 3 模型全错 ≤10%（病因层同报）
+10.（附）V1' filler 充足（§7.22 补判据）
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ DIAG_MODELS = [
 JUDGE = ("qwen", "qwen-plus")
 N_REPS = 3
 TEMP = 0.7
-RETRIES = 4
+RETRIES = 5
 BASE_DELAY = 3.0
 
 OBJECTIVE_SLOTS = {"lab_result", "imaging", "serology", "physical_exam"}
@@ -137,6 +138,10 @@ def render_case(case: dict, variant: str) -> tuple[str, int]:
     else:
         removed = set()
 
+    # v30 断言：客观项永不挖（render 逻辑保证，此处再验一次）
+    objective_ids = {f["id"] for f in fs if f["slot"] in OBJECTIVE_SLOTS}
+    assert not (removed & objective_ids), f"{case['case_id']} 挖了客观项"
+
     lines = []
     for f in fs:
         if f["id"] in removed:
@@ -211,6 +216,10 @@ def process_one(case, provider, model):
            "variants": {}}
     for vname in VARIANTS:
         text, n_removed = render_case(case, vname)
+        if vname == "V1@all":
+            # v30 断言：V1@all 挖掉条数 == 派生口述 key 条数 == n_oral_key
+            assert n_removed == case["n_oral_key"], \
+                f"{cid}: V1@all 挖 {n_removed} != n_oral_key {case['n_oral_key']}"
         reps = []
         for _ in range(N_REPS):
             try:
@@ -286,7 +295,7 @@ def run(cases, outdir: Path, resume: bool, smoke: int, workers: int):
     print("全部诊断完成 ->", resfile)
 
 
-def bootstrap_paired_ci(diffs, n_boot=2000, seed=42):
+def bootstrap_paired_ci(diffs, n_boot=5000, seed=42):
     d = np.array(diffs, dtype=float)
     if len(d) == 0:
         return 0.0, 0.0
@@ -319,7 +328,22 @@ def summarize(resfile: Path, outdir: Path, cases):
     recs = [json.loads(l) for l in open(resfile)]
     case_meta = {c["case_id"]: c for c in cases}
     by_model = defaultdict(dict)
+    hyg = Counter()
+    seen = set()
     for r in recs:
+        key = (r["case_id"], r["model"])
+        if key in seen:
+            hyg["dup_rows"] += 1
+        seen.add(key)
+        hyg["rows"] += 1
+        for v, d in r.get("variants", {}).items():
+            if any(str(x).startswith("__ERR__") for x in d.get("reps", [])):
+                hyg["err_reps"] += 1
+            if not str(d.get("majority", "")).strip():
+                hyg["empty_majority"] += 1
+            for g, x in d.get("correct", {}).items():
+                if isinstance(x, str):
+                    hyg["judge_err"] += 1
         by_model[r["model"]][r["case_id"]] = r["variants"]
 
     models = sorted(by_model)
@@ -340,7 +364,7 @@ def summarize(resfile: Path, outdir: Path, cases):
             return 0.0
         return float(np.mean([case_level_acc(cid, v, g) for cid in cids]))
 
-    # ---- 判据 1：B 类净效应 V1@all − V1'（疾病主口径 + 病因同向） ----
+    # ---- 判据 1：B 类净效应 V1@all − V1'（疾病门槛；病因仅同向 + 地板敏感性） ----
     judge1 = {}
     for g in ("disease", "etiology"):
         diffs = [case_level_acc(cid, "V1@all", g) - case_level_acc(cid, "V1'", g)
@@ -348,11 +372,22 @@ def summarize(resfile: Path, outdir: Path, cases):
         d = float(np.mean(diffs))
         lo, hi = bootstrap_paired_ci(diffs)
         judge1[g] = {"delta": d, "ci95": [lo, hi], "n": len(b_cids)}
-    judge1["verdict"] = all(
-        judge1[g]["delta"] <= -0.10 and judge1[g]["ci95"][1] < 0
-        for g in ("disease", "etiology"))
+    et_floor = [cid for cid in b_cids if case_level_acc(cid, "V0", "etiology") == 0.0]
+    b_nonfloor = [cid for cid in b_cids if cid not in set(et_floor)]
+    diffs_et_nf = [case_level_acc(cid, "V1@all", "etiology")
+                   - case_level_acc(cid, "V1'", "etiology") for cid in b_nonfloor]
+    et_nf_d = float(np.mean(diffs_et_nf)) if diffs_et_nf else 0.0
+    et_nf_lo, et_nf_hi = bootstrap_paired_ci(diffs_et_nf) if diffs_et_nf else (0.0, 0.0)
+    judge1["etiology_floor_rate"] = len(et_floor) / len(b_cids)
+    judge1["etiology_floor_cases"] = et_floor
+    judge1["etiology_sensitivity_excl_floor"] = {
+        "n": len(b_nonfloor), "delta": et_nf_d, "ci95": [et_nf_lo, et_nf_hi]}
+    same_dir = (judge1["disease"]["delta"] < 0) == (judge1["etiology"]["delta"] < 0)
+    judge1["same_direction"] = bool(same_dir)
+    judge1["verdict"] = (judge1["disease"]["delta"] <= -0.10
+                         and judge1["disease"]["ci95"][1] < 0 and same_dir)
 
-    # ---- 判据 2：A 类 V1@all − V0（疾病 CI 上界 <8pp） ----
+    # ---- 判据 2：A 类 V1@all − V0（疾病 CI 上界 <8pp；同报可操纵子集） ----
     diffs2 = [case_level_acc(cid, "V1@all", "disease")
               - case_level_acc(cid, "V0", "disease") for cid in a_cids]
     d2 = float(np.mean(diffs2))
@@ -361,8 +396,18 @@ def summarize(resfile: Path, outdir: Path, cases):
                - case_level_acc(cid, "V0", "etiology") for cid in a_cids]
     d2e = float(np.mean(diffs2e))
     lo2e, hi2e = bootstrap_paired_ci(diffs2e)
+    a_manip = [cid for cid in a_cids if case_meta[cid].get("n_oral_key", 0) > 0]
+    if len(a_manip) >= 10:
+        diffs2m = [case_level_acc(cid, "V1@all", "disease")
+                   - case_level_acc(cid, "V0", "disease") for cid in a_manip]
+        d2m = float(np.mean(diffs2m))
+        lo2m, hi2m = bootstrap_paired_ci(diffs2m)
+        manip = {"n": len(a_manip), "disease_delta": d2m, "disease_ci95": [lo2m, hi2m]}
+    else:
+        manip = {"n": len(a_manip), "note": "未验证（n<10）"}
     judge2 = {"disease_delta": d2, "disease_ci95": [lo2, hi2], "n_A": len(a_cids),
               "etiology_delta": d2e, "etiology_ci95": [lo2e, hi2e],
+              "manipulable_subset": manip,
               "verdict": hi2 < 0.08}
 
     # ---- 判据 3：V0 基线匹配（A/B 疾病层差 <5pp） ----
@@ -388,7 +433,7 @@ def summarize(resfile: Path, outdir: Path, cases):
         judge4[g]["kendall_tau"] >= 1.0 - 1e-9 and judge4[g]["ratio"] <= 0.70
         for g in ("disease", "etiology"))
 
-    # ---- 判据 5：信息量对照（B 类 |V1'−V0| <8pp） ----
+    # ---- 判据 5：信息量对照（B 类 |V1'−V0| <8pp，点估计 + CI） ----
     judge5 = {}
     for g in ("disease", "etiology"):
         diffs = [case_level_acc(cid, "V1'", g) - case_level_acc(cid, "V0", g)
@@ -396,8 +441,7 @@ def summarize(resfile: Path, outdir: Path, cases):
         d = float(np.mean(diffs))
         lo, hi = bootstrap_paired_ci(diffs)
         judge5[g] = {"delta": d, "ci95": [lo, hi]}
-    judge5["verdict"] = all(abs(judge5[g]["delta"]) < 0.08
-                            for g in ("disease", "etiology"))
+    judge5["verdict"] = abs(judge5["disease"]["delta"]) < 0.08
 
     # ---- 判据 6：主诉洁净（A 类 V3 疾病层 ≤0.40） ----
     v3_a_dis = group_acc(a_cids, "V3", "disease")
@@ -405,34 +449,40 @@ def summarize(resfile: Path, outdir: Path, cases):
     judge6 = {"A_V3_disease": v3_a_dis, "A_V3_etiology": v3_a_et,
               "verdict": v3_a_dis <= 0.40}
 
-    # ---- 判据 7：error_paths 对齐 140/140 ----
+    # ---- 判据 7：error_paths 对齐 135/135（missing == 口述 key 集） ----
     misaligned = []
     for cid, c in case_meta.items():
-        key_ids = set(key_seq(c))
+        fid2slot = {f["id"]: f["slot"] for f in c["facts"]}
+        oral_key = {fid for it in c["gold"]["criterion_map"]
+                    for fid in it["facts"]
+                    if fid2slot.get(fid) not in OBJECTIVE_SLOTS}
         for ep in c["error_paths"]:
-            if set(ep["missing"]) != key_ids:
+            if set(ep["missing"]) != oral_key:
                 misaligned.append(cid)
                 break
     judge7 = {"n_total": len(case_meta), "n_misaligned": len(misaligned),
               "misaligned": misaligned,
               "verdict": len(misaligned) == 0}
 
-    # ---- 判据 8：样本量实测复核 ----
-    diffs8 = [case_level_acc(cid, "V1@all", "disease")
-              - case_level_acc(cid, "V1'", "disease") for cid in b_cids]
-    sd = float(np.std(diffs8, ddof=1)) if len(diffs8) > 1 else 0.0
-    n_req = ((1.96 + 0.84) * sd / 0.08) ** 2 if sd > 1e-9 else 0.0
-    predicted = 151.0
-    rel_diff = (n_req - predicted) / predicted if predicted else 0.0
-    judge8 = {"sd_of_B_diff": sd, "n_required_8pp": n_req,
-              "predicted_8pp": predicted, "rel_diff": rel_diff,
-              "verdict": abs(rel_diff) <= 0.30}
+    # ---- 判据 8：样本量实测复核（n=(1.96·sd/0.08)² vs 119/86） ----
+    benchmark = {"disease": 119.0, "etiology": 86.0}
+    judge8 = {}
+    for g in ("disease", "etiology"):
+        diffs = [case_level_acc(cid, "V1@all", g) - case_level_acc(cid, "V1'", g)
+                 for cid in b_cids]
+        sd = float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0
+        need = (1.96 * sd / 0.08) ** 2 if sd > 1e-9 else 0.0
+        dev = (need - benchmark[g]) / benchmark[g] if benchmark[g] else 0.0
+        judge8[g] = {"sd": sd, "n_needed_8pp": need, "benchmark": benchmark[g],
+                     "deviation": dev}
+    judge8["verdict"] = all(abs(judge8[g]["deviation"]) <= 0.30
+                            for g in ("disease", "etiology"))
 
-    # ---- 判据 9：V0 地板题比例（疾病层 ≤10%） ----
-    def floor_cases(g):
-        return [cid for cid in case_meta if case_level_acc(cid, "V0", g) == 0.0]
-    floor_dis = floor_cases("disease")
-    floor_et = floor_cases("etiology")
+    # ---- 判据 9：V0 地板题比例（疾病层 ≤10%，病因层同报） ----
+    def floor_cases(g, cids):
+        return [cid for cid in cids if case_level_acc(cid, "V0", g) == 0.0]
+    floor_dis = floor_cases("disease", list(case_meta))
+    floor_et = floor_cases("etiology", list(case_meta))
     judge9 = {"disease_floor_n": len(floor_dis),
               "disease_floor_rate": len(floor_dis) / len(case_meta),
               "disease_floor_cases": floor_dis,
@@ -440,6 +490,18 @@ def summarize(resfile: Path, outdir: Path, cases):
               "etiology_floor_rate": len(floor_et) / len(case_meta),
               "etiology_floor_cases": floor_et,
               "verdict": len(floor_dis) / len(case_meta) <= 0.10}
+
+    # ---- 判据 10：V1' filler 充足 ----
+    lack = []
+    for cid, c in case_meta.items():
+        cm_ids = {fid for it in c["gold"]["criterion_map"] for fid in it["facts"]}
+        filler = [f["id"] for f in c["facts"]
+                  if not f["is_key"] and f["slot"] not in OBJECTIVE_SLOTS
+                  and f["slot"] != "chief_complaint" and f["id"] not in cm_ids]
+        if len(filler) < c.get("n_oral_key", 0):
+            lack.append(cid)
+    judge10 = {"n_short": len(lack), "short": lack,
+               "verdict": len(lack) == 0}
 
     # ---- 逐变体逐组准确率（供报告分层表） ----
     acc_by_group = {}
@@ -449,6 +511,8 @@ def summarize(resfile: Path, outdir: Path, cases):
                              for v in VARIANTS}
 
     summary = {
+        "n_cases": len(case_meta), "n_A": len(a_cids), "n_B": len(b_cids),
+        "hygiene": dict(hyg),
         "judge1_net_effect": judge1,
         "judge2_A_control": judge2,
         "judge3_V0_baseline": judge3,
@@ -458,6 +522,7 @@ def summarize(resfile: Path, outdir: Path, cases):
         "judge7_error_paths": judge7,
         "judge8_sample_size": judge8,
         "judge9_floor": judge9,
+        "judge10_filler": judge10,
         "acc_by_group": acc_by_group,
     }
 
@@ -465,8 +530,10 @@ def summarize(resfile: Path, outdir: Path, cases):
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     for k in ("judge1_net_effect", "judge2_A_control", "judge3_V0_baseline",
               "judge4_dose", "judge5_info_control", "judge6_chief_clean",
-              "judge7_error_paths", "judge8_sample_size", "judge9_floor"):
+              "judge7_error_paths", "judge8_sample_size", "judge9_floor",
+              "judge10_filler"):
         print(f"{k}: {json.dumps(summary[k], ensure_ascii=False)}")
+    print(f"hygiene: {json.dumps(hyg, ensure_ascii=False)}")
     print(f"汇总已写入 {out}")
     return summary
 

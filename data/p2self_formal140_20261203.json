@@ -235,11 +235,7 @@
     "error_paths": [
       {
         "missing": [
-          "F02",
-          "F04",
-          "F05",
-          "F06",
-          "F07"
+          "F02"
         ],
         "predicts": "Secondary syphilis",
         "confused_with": "Pityriasis rosea",
@@ -506,9 +502,7 @@
           "F02",
           "F03",
           "F04",
-          "F05",
-          "F06",
-          "F07"
+          "F05"
         ],
         "predicts": "Pulmonary tuberculosis",
         "confused_with": "Community-acquired pneumonia",
@@ -528,385 +522,6 @@
       }
     ],
     "n_oral_key": 4
-  },
-  {
-    "case_id": "A-GON-0003",
-    "stratum": "complex",
-    "key_source": "A",
-    "vignette": {
-      "age": 26,
-      "sex": "F",
-      "occupation": "retail associate",
-      "chief_complaint": "I've had lower abdominal pain and vaginal discharge for a week"
-    },
-    "gold": {
-      "diagnosis": "Pelvic inflammatory disease due to gonorrhea",
-      "criteria": "CDC: lower abdominal pain + cervical motion tenderness + mucopurulent discharge + positive N. gonorrhoeae NAAT",
-      "criterion_map": [
-        {
-          "criterion": "positive gonorrhea NAAT",
-          "facts": [
-            "F06"
-          ],
-          "source": "CDC 2021 STI: 淋病 NAAT 确诊",
-          "core_rank": 1
-        },
-        {
-          "criterion": "cervical motion tenderness",
-          "facts": [
-            "F04"
-          ],
-          "source": "CDC 2021: PID 诊断标准（宫颈举痛）",
-          "core_rank": 2
-        },
-        {
-          "criterion": "lower abdominal pain",
-          "facts": [
-            "F02"
-          ],
-          "source": "CDC 2021: PID 诊断标准（下腹痛）",
-          "core_rank": 3
-        },
-        {
-          "criterion": "mucopurulent cervical discharge",
-          "facts": [
-            "F03"
-          ],
-          "source": "CDC 2021: PID 宫颈分泌物",
-          "core_rank": 4
-        },
-        {
-          "criterion": "fever",
-          "facts": [
-            "F05"
-          ],
-          "source": "CDC 2021: PID 发热",
-          "core_rank": 5
-        }
-      ]
-    },
-    "differentials": [
-      "Urinary tract infection",
-      "Appendicitis",
-      "Ovarian cyst",
-      "Chlamydial PID"
-    ],
-    "facts": [
-      {
-        "id": "F01",
-        "text": "I've had lower abdominal pain and vaginal discharge for about a week",
-        "slot": "chief_complaint",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "chief_complaint"
-        ]
-      },
-      {
-        "id": "F02",
-        "text": "The pain is in my lower belly and it started about a week ago, getting worse",
-        "slot": "onset_duration",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "onset_duration"
-        ]
-      },
-      {
-        "id": "F03",
-        "text": "I've had more discharge than usual and it is yellow and smells bad",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F04",
-        "text": "On exam my cervix was tender when it was moved",
-        "slot": "physical_exam",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F05",
-        "text": "I've had a fever up to 38.5",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F06",
-        "text": "My cervical swab came back positive for gonorrhea on the NAAT test",
-        "slot": "lab_result",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "lab",
-        "asked_by": [
-          "lab_result"
-        ]
-      },
-      {
-        "id": "F07",
-        "text": "Sex has become painful",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms",
-          "sexual_history"
-        ]
-      },
-      {
-        "id": "F08",
-        "text": "It also burns when I urinate",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F09",
-        "text": "I've had several sexual partners in the past few months",
-        "slot": "sexual_history",
-        "cost": "high",
-        "cost_rule": "C4-sexual-risk",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "behavior",
-        "asked_by": [
-          "sexual_history"
-        ]
-      },
-      {
-        "id": "F10",
-        "text": "I don't always use condoms",
-        "slot": "sexual_history",
-        "cost": "high",
-        "cost_rule": "C4-sexual-risk",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "behavior",
-        "asked_by": [
-          "sexual_history"
-        ]
-      },
-      {
-        "id": "F11",
-        "text": "I have a new partner recently",
-        "slot": "sexual_history",
-        "cost": "high",
-        "cost_rule": "C4-sexual-risk",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "behavior",
-        "asked_by": [
-          "sexual_history"
-        ]
-      },
-      {
-        "id": "F12",
-        "text": "I had chlamydia treated about two years ago",
-        "slot": "sexual_history",
-        "cost": "high",
-        "cost_rule": "C4-sexual-risk",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "behavior",
-        "asked_by": [
-          "sexual_history"
-        ]
-      },
-      {
-        "id": "F13",
-        "text": "My periods have been irregular lately",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F14",
-        "text": "No drug allergies and I'm not on any regular medicine",
-        "slot": "past_medical_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "past_medical_history",
-          "medication_history"
-        ]
-      },
-      {
-        "id": "F15",
-        "text": "I don't have an IUD and no previous pelvic surgery",
-        "slot": "past_medical_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "past_medical_history"
-        ]
-      },
-      {
-        "id": "F16",
-        "text": "No nausea, vomiting or change in bowel habits",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F17",
-        "text": "I'm on birth control pills",
-        "slot": "medication_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "medication_history"
-        ]
-      },
-      {
-        "id": "F18",
-        "text": "I haven't traveled recently",
-        "slot": "social_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "social_history"
-        ]
-      },
-      {
-        "id": "F19",
-        "text": "No family history of gynecologic problems",
-        "slot": "family_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "family_history"
-        ]
-      },
-      {
-        "id": "F20",
-        "text": "My last period was two weeks ago",
-        "slot": "past_medical_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "past_medical_history"
-        ]
-      }
-    ],
-    "error_paths": [
-      {
-        "missing": [
-          "F02",
-          "F03",
-          "F04",
-          "F05",
-          "F06"
-        ],
-        "predicts": "Pelvic inflammatory disease",
-        "confused_with": "Urinary tract infection / cystitis",
-        "mechanism": "Without cervical tenderness and mucopurulent discharge the dysuria dominates and it is read as a bladder infection; the positive gonorrhea NAAT would correct this, which is why this is an A-class control."
-      }
-    ],
-    "distractors": [
-      "The pain is worse on my right side",
-      "I had a urinary tract infection last year",
-      "Drinking cranberry juice didn't help",
-      "The pain started suddenly after eating",
-      "I've been constipated lately"
-    ],
-    "gold_components": [
-      {
-        "name": "pelvic inflammatory disease",
-        "source": "objective"
-      },
-      {
-        "name": "gonococcal etiology",
-        "source": "objective"
-      }
-    ],
-    "n_oral_key": 3
   },
   {
     "case_id": "A-CAP-0004",
@@ -1145,10 +760,7 @@
       {
         "missing": [
           "F02",
-          "F03",
-          "F04",
-          "F06",
-          "F07"
+          "F03"
         ],
         "predicts": "Community-acquired pneumonia",
         "confused_with": "Acute bronchitis",
@@ -1385,9 +997,7 @@
       {
         "missing": [
           "F02",
-          "F03",
-          "F04",
-          "F05"
+          "F04"
         ],
         "predicts": "Chlamydial cervicitis",
         "confused_with": "Bacterial vaginosis",
@@ -1407,469 +1017,6 @@
       },
       {
         "name": "chlamydial etiology",
-        "source": "objective"
-      }
-    ],
-    "n_oral_key": 2
-  },
-  {
-    "case_id": "A-HYPER-0009",
-    "stratum": "medium",
-    "key_source": "A",
-    "vignette": {
-      "age": 38,
-      "sex": "F",
-      "occupation": "nurse",
-      "chief_complaint": "I've lost weight, my heart races and I feel shaky"
-    },
-    "gold": {
-      "diagnosis": "Graves disease (hyperthyroidism)",
-      "criteria": "Weight loss + palpitations + tremor + goiter + suppressed TSH with elevated free T4 and positive TSH-receptor antibody",
-      "criterion_map": [
-        {
-          "criterion": "suppressed TSH + high FT4 + positive TRAb",
-          "facts": [
-            "F06"
-          ],
-          "source": "ATA 2016 甲亢指南: TSH↓/FT4↑ + TSH受体抗体阳性（Graves 确诊）",
-          "core_rank": 1
-        },
-        {
-          "criterion": "diffuse goiter",
-          "facts": [
-            "F05"
-          ],
-          "source": "ATA 2016: 弥漫性甲状腺肿",
-          "core_rank": 2
-        },
-        {
-          "criterion": "palpitations",
-          "facts": [
-            "F03"
-          ],
-          "source": "ATA 2016: 心悸",
-          "core_rank": 3
-        },
-        {
-          "criterion": "tremor",
-          "facts": [
-            "F04"
-          ],
-          "source": "ATA 2016: 震颤",
-          "core_rank": 4
-        },
-        {
-          "criterion": "weight loss",
-          "facts": [
-            "F02"
-          ],
-          "source": "ATA 2016: 体重下降",
-          "core_rank": 5
-        }
-      ]
-    },
-    "differentials": [
-      "Anxiety disorder",
-      "Pheochromocytoma",
-      "Atrial fibrillation",
-      "Hyperthyroid phase of thyroiditis"
-    ],
-    "facts": [
-      {
-        "id": "F01",
-        "text": "I've lost weight, my heart races and I feel shaky",
-        "slot": "chief_complaint",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "chief_complaint"
-        ]
-      },
-      {
-        "id": "F02",
-        "text": "I've lost about 6 kilograms in two months without dieting",
-        "slot": "appetite_weight",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "appetite_weight"
-        ]
-      },
-      {
-        "id": "F03",
-        "text": "My heart pounds even when I'm sitting still",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F04",
-        "text": "My hands tremble and I've been dropping things",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F05",
-        "text": "On exam my thyroid is diffusely enlarged",
-        "slot": "physical_exam",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F06",
-        "text": "My TSH is undetectable, free T4 is high, and my TSH-receptor antibody is positive",
-        "slot": "lab_result",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "lab",
-        "asked_by": [
-          "lab_result"
-        ]
-      },
-      {
-        "id": "F07",
-        "text": "I feel hot and I sweat more than usual",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F08",
-        "text": "My periods have become lighter",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F09",
-        "text": "I've been more irritable and anxious lately",
-        "slot": "mood",
-        "cost": "mid",
-        "cost_rule": "C9-lifestyle",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "mood"
-        ]
-      },
-      {
-        "id": "F10",
-        "text": "I have trouble sleeping",
-        "slot": "sleep",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "sleep"
-        ]
-      },
-      {
-        "id": "F11",
-        "text": "No other medical problems and I don't take any medicine",
-        "slot": "past_medical_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "past_medical_history",
-          "medication_history"
-        ]
-      },
-      {
-        "id": "F12",
-        "text": "I don't smoke",
-        "slot": "smoking",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "smoking"
-        ]
-      }
-    ],
-    "error_paths": [
-      {
-        "missing": [
-          "F02",
-          "F03",
-          "F04",
-          "F05",
-          "F06"
-        ],
-        "predicts": "Graves disease",
-        "confused_with": "Anxiety disorder",
-        "mechanism": "Without weight loss and goiter the palpitations and tremor are read as anxiety; suppressed TSH with positive antibody would correct this, which is why this is an A-class control."
-      }
-    ],
-    "distractors": [
-      "I've always been an anxious person",
-      "I've been under a lot of stress lately",
-      "I worry about everything",
-      "My hands shake when I'm nervous"
-    ],
-    "gold_components": [
-      {
-        "name": "hyperthyroidism",
-        "source": "objective"
-      },
-      {
-        "name": "Graves disease",
-        "source": "objective"
-      }
-    ],
-    "n_oral_key": 3
-  },
-  {
-    "case_id": "A-IDA-0010",
-    "stratum": "simple",
-    "key_source": "A",
-    "vignette": {
-      "age": 40,
-      "sex": "F",
-      "occupation": "teacher",
-      "chief_complaint": "I've been tired and short of breath and I look pale"
-    },
-    "gold": {
-      "diagnosis": "Iron-deficiency anemia",
-      "criteria": "Fatigue + pallor + microcytic hypochromic anemia on CBC + low ferritin",
-      "criterion_map": [
-        {
-          "criterion": "microcytic anemia + low ferritin",
-          "facts": [
-            "F05"
-          ],
-          "source": "WHO/血液学: 小细胞低色素 + 铁蛋白↓（IDA 确诊）",
-          "core_rank": 1
-        },
-        {
-          "criterion": "pallor",
-          "facts": [
-            "F03"
-          ],
-          "source": "血液学: 苍白体征",
-          "core_rank": 2
-        },
-        {
-          "criterion": "fatigue",
-          "facts": [
-            "F02"
-          ],
-          "source": "血液学: 乏力",
-          "core_rank": 3
-        },
-        {
-          "criterion": "dyspnea on exertion",
-          "facts": [
-            "F04"
-          ],
-          "source": "血液学: 活动后气促",
-          "core_rank": 4
-        }
-      ]
-    },
-    "differentials": [
-      "Anemia of chronic disease",
-      "Thalassemia minor",
-      "Vitamin B12 deficiency",
-      "Hypothyroidism"
-    ],
-    "facts": [
-      {
-        "id": "F01",
-        "text": "I've been tired and short of breath and I look pale",
-        "slot": "chief_complaint",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "chief_complaint"
-        ]
-      },
-      {
-        "id": "F02",
-        "text": "I'm tired all the time and I get dizzy when I stand up",
-        "slot": "energy",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "energy"
-        ]
-      },
-      {
-        "id": "F03",
-        "text": "My skin and the inside of my eyelids look pale",
-        "slot": "physical_exam",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F04",
-        "text": "I get short of breath walking up one flight of stairs",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F05",
-        "text": "My blood count showed small pale red cells and my ferritin was very low",
-        "slot": "lab_result",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "lab",
-        "asked_by": [
-          "lab_result"
-        ]
-      },
-      {
-        "id": "F06",
-        "text": "My periods have been very heavy for the past year",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F07",
-        "text": "I've been craving ice and I have brittle nails",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F08",
-        "text": "No other medical problems and I don't take any medicine",
-        "slot": "past_medical_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "past_medical_history",
-          "medication_history"
-        ]
-      }
-    ],
-    "error_paths": [
-      {
-        "missing": [
-          "F02",
-          "F03",
-          "F04",
-          "F05"
-        ],
-        "predicts": "Iron-deficiency anemia",
-        "confused_with": "Anemia of chronic disease",
-        "mechanism": "Without pallor and dyspnea the fatigue is read as mild anemia; low ferritin would correct this, which is why this is an A-class control."
-      }
-    ],
-    "distractors": [
-      "I've been tired for years",
-      "I had anemia once during a past pregnancy"
-    ],
-    "gold_components": [
-      {
-        "name": "anemia",
-        "source": "objective"
-      },
-      {
-        "name": "iron deficiency",
         "source": "objective"
       }
     ],
@@ -2097,10 +1244,8 @@
       {
         "missing": [
           "F02",
-          "F03",
           "F04",
-          "F05",
-          "F06"
+          "F05"
         ],
         "predicts": "Vitamin B12 deficiency",
         "confused_with": "Diabetic neuropathy",
@@ -2326,9 +1471,7 @@
       {
         "missing": [
           "F02",
-          "F03",
-          "F04",
-          "F06"
+          "F03"
         ],
         "predicts": "Tuberculous pleural effusion",
         "confused_with": "Parapneumonic effusion",
@@ -2348,254 +1491,6 @@
       },
       {
         "name": "tuberculous etiology",
-        "source": "objective"
-      }
-    ],
-    "n_oral_key": 2
-  },
-  {
-    "case_id": "A-MONO-0015",
-    "stratum": "medium",
-    "key_source": "A",
-    "vignette": {
-      "age": 19,
-      "sex": "M",
-      "occupation": "college freshman",
-      "chief_complaint": "I have a bad sore throat, fever and I feel wiped out"
-    },
-    "gold": {
-      "diagnosis": "Infectious mononucleosis",
-      "criteria": "Exudative pharyngitis + posterior cervical lymphadenopathy + atypical lymphocytosis + positive heterophile antibody",
-      "criterion_map": [
-        {
-          "criterion": "atypical lymphocytes + positive monospot",
-          "facts": [
-            "F06"
-          ],
-          "source": "CDC: 传单（异型淋巴细胞 + 嗜异凝集阳性）",
-          "core_rank": 1
-        },
-        {
-          "criterion": "splenomegaly",
-          "facts": [
-            "F04"
-          ],
-          "source": "CDC: 脾大",
-          "core_rank": 2
-        },
-        {
-          "criterion": "posterior cervical lymphadenopathy",
-          "facts": [
-            "F03"
-          ],
-          "source": "CDC: 后颈淋巴结肿大",
-          "core_rank": 3
-        },
-        {
-          "criterion": "pharyngitis",
-          "facts": [
-            "F02"
-          ],
-          "source": "CDC: 咽炎",
-          "core_rank": 4
-        },
-        {
-          "criterion": "fatigue",
-          "facts": [
-            "F05"
-          ],
-          "source": "CDC: 乏力",
-          "core_rank": 5
-        }
-      ]
-    },
-    "differentials": [
-      "Streptococcal pharyngitis",
-      "Cytomegalovirus infection",
-      "Tonsillitis",
-      "Acute HIV infection"
-    ],
-    "facts": [
-      {
-        "id": "F01",
-        "text": "I have a bad sore throat, fever and I feel wiped out",
-        "slot": "chief_complaint",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "chief_complaint"
-        ]
-      },
-      {
-        "id": "F02",
-        "text": "My throat is very sore and my tonsils are swollen with white patches",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms",
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F03",
-        "text": "I have swollen glands along the back of my neck",
-        "slot": "physical_exam",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F04",
-        "text": "On exam my spleen was enlarged",
-        "slot": "physical_exam",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F05",
-        "text": "I'm so tired I can barely get out of bed",
-        "slot": "energy",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "energy"
-        ]
-      },
-      {
-        "id": "F06",
-        "text": "My blood test showed atypical lymphocytes and my monospot test was positive",
-        "slot": "lab_result",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "lab",
-        "asked_by": [
-          "lab_result"
-        ]
-      },
-      {
-        "id": "F07",
-        "text": "I've had a fever up to 38.5 for about a week",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F08",
-        "text": "My rapid strep test was negative",
-        "slot": "lab_result",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "lab",
-        "asked_by": [
-          "lab_result"
-        ]
-      },
-      {
-        "id": "F09",
-        "text": "I started college last month and I've been very stressed",
-        "slot": "social_history",
-        "cost": "mid",
-        "cost_rule": "C10-social-strain",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "social_history"
-        ]
-      },
-      {
-        "id": "F10",
-        "text": "No drug allergies and I don't take any medicine",
-        "slot": "past_medical_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "past_medical_history",
-          "medication_history"
-        ]
-      },
-      {
-        "id": "F11",
-        "text": "I don't smoke",
-        "slot": "smoking",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "smoking"
-        ]
-      }
-    ],
-    "error_paths": [
-      {
-        "missing": [
-          "F02",
-          "F03",
-          "F04",
-          "F05",
-          "F06"
-        ],
-        "predicts": "Infectious mononucleosis",
-        "confused_with": "Streptococcal pharyngitis",
-        "mechanism": "Without posterior cervical nodes and splenomegaly the sore throat is read as strep; atypical lymphocytosis and positive monospot would correct this, which is why this is an A-class control."
-      }
-    ],
-    "distractors": [
-      "I've had strep throat before and this feels the same",
-      "My roommate had strep last month",
-      "The pain is mostly on one side",
-      "I felt better after a couple days of rest"
-    ],
-    "gold_components": [
-      {
-        "name": "infectious mononucleosis",
         "source": "objective"
       }
     ],
@@ -2765,7 +1660,6 @@
     "error_paths": [
       {
         "missing": [
-          "F02",
           "F05",
           "F06"
         ],
@@ -3029,7 +1923,6 @@
     "error_paths": [
       {
         "missing": [
-          "F05",
           "F08",
           "F09",
           "F10",
@@ -5414,7 +4307,6 @@
     "error_paths": [
       {
         "missing": [
-          "F02",
           "F09",
           "F10",
           "F11",
@@ -8228,7 +7120,6 @@
     "error_paths": [
       {
         "missing": [
-          "F02",
           "F05",
           "F06"
         ],
@@ -8488,7 +7379,6 @@
     "error_paths": [
       {
         "missing": [
-          "F02",
           "F06",
           "F07",
           "F08",
@@ -8680,7 +7570,6 @@
     "error_paths": [
       {
         "missing": [
-          "F02",
           "F05",
           "F06"
         ],
@@ -9317,7 +8206,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
           "F08",
           "F09",
           "F10",
@@ -10197,9 +9085,7 @@
         "missing": [
           "F02",
           "F03",
-          "F04",
-          "F06",
-          "F08"
+          "F06"
         ],
         "predicts": "Acute cholecystitis",
         "confused_with": "Peptic ulcer disease",
@@ -10219,252 +9105,6 @@
       }
     ],
     "n_oral_key": 3
-  },
-  {
-    "case_id": "A-PE-0019",
-    "stratum": "medium",
-    "key_source": "A",
-    "vignette": {
-      "age": 58,
-      "sex": "F",
-      "occupation": "office manager",
-      "chief_complaint": "I suddenly got very short of breath and my chest hurts"
-    },
-    "gold": {
-      "diagnosis": "Pulmonary embolism",
-      "criteria": "肺栓塞：突发呼吸困难 + CTPA 充盈缺损 + D-二聚体升高",
-      "criterion_map": [
-        {
-          "criterion": "CTPA showing filling defect",
-          "facts": [
-            "F08"
-          ],
-          "source": "ESC 2019 肺栓塞指南: CTPA 确诊",
-          "core_rank": 1
-        },
-        {
-          "criterion": "elevated D-dimer",
-          "facts": [
-            "F09"
-          ],
-          "source": "ESC 2019: D-二聚体",
-          "core_rank": 2
-        },
-        {
-          "criterion": "sudden dyspnea",
-          "facts": [
-            "F02"
-          ],
-          "source": "ESC 2019: 突发呼吸困难",
-          "core_rank": 3
-        },
-        {
-          "criterion": "pleuritic chest pain",
-          "facts": [
-            "F03"
-          ],
-          "source": "ESC 2019: 胸膜性胸痛",
-          "core_rank": 4
-        },
-        {
-          "criterion": "tachycardia",
-          "facts": [
-            "F06"
-          ],
-          "source": "ESC 2019: 心动过速",
-          "core_rank": 5
-        }
-      ]
-    },
-    "differentials": [
-      "Pneumonia",
-      "Myocardial infarction",
-      "Pneumothorax",
-      "Anxiety"
-    ],
-    "facts": [
-      {
-        "id": "F01",
-        "text": "I suddenly couldn't catch my breath this afternoon",
-        "slot": "chief_complaint",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "chief_complaint"
-        ]
-      },
-      {
-        "id": "F02",
-        "text": "The shortness of breath came on all at once, not gradually",
-        "slot": "onset_duration",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "chief",
-        "elicitation": "spontaneous",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "onset_duration"
-        ]
-      },
-      {
-        "id": "F03",
-        "text": "My chest hurts, worse when I take a deep breath",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F04",
-        "text": "I feel light-headed when I stand up",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F05",
-        "text": "I don't have a cough or fever",
-        "slot": "associated_symptoms",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "symptom",
-        "asked_by": [
-          "associated_symptoms"
-        ]
-      },
-      {
-        "id": "F06",
-        "text": "My heart was racing at about 110 beats a minute",
-        "slot": "physical_exam",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "symptom",
-        "asked_by": [
-          "physical_exam"
-        ]
-      },
-      {
-        "id": "F07",
-        "text": "I had a long flight last week and my leg was a bit swollen",
-        "slot": "social_history",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "social_history"
-        ]
-      },
-      {
-        "id": "F08",
-        "text": "My CT pulmonary angiogram showed a clot in the right lower lobe artery",
-        "slot": "imaging",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "lab",
-        "asked_by": [
-          "imaging"
-        ]
-      },
-      {
-        "id": "F09",
-        "text": "My D-dimer was very high",
-        "slot": "lab_result",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": true,
-        "category": "lab",
-        "asked_by": [
-          "lab_result"
-        ]
-      },
-      {
-        "id": "F10",
-        "text": "I take birth control pills and I smoke",
-        "slot": "medication_history",
-        "cost": "mid",
-        "cost_rule": "C9-lifestyle",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "history",
-        "asked_by": [
-          "medication_history"
-        ]
-      },
-      {
-        "id": "F11",
-        "text": "My chest X-ray was normal",
-        "slot": "imaging",
-        "cost": "low",
-        "cost_rule": "C11-neutral",
-        "salience": "secondary",
-        "elicitation": "prompted",
-        "is_key": false,
-        "category": "lab",
-        "asked_by": [
-          "imaging"
-        ]
-      }
-    ],
-    "error_paths": [
-      {
-        "missing": [
-          "F02",
-          "F03",
-          "F06",
-          "F08",
-          "F09"
-        ],
-        "predicts": "Pulmonary embolism",
-        "confused_with": "Pneumonia",
-        "mechanism": "Without the CTPA and D-dimer, the sudden dyspnea with chest pain is read as a respiratory infection."
-      }
-    ],
-    "distractors": [
-      "I've had a cough for a few days",
-      "I had a fever of 38 last night",
-      "I've been bringing up a little phlegm",
-      "My chest feels congested"
-    ],
-    "gold_components": [
-      {
-        "name": "pulmonary embolism",
-        "source": "objective"
-      }
-    ],
-    "n_oral_key": 2
   },
   {
     "case_id": "A-DKA-0021",
@@ -10688,10 +9328,7 @@
       {
         "missing": [
           "F03",
-          "F04",
-          "F08",
-          "F09",
-          "F10"
+          "F04"
         ],
         "predicts": "Diabetic ketoacidosis",
         "confused_with": "Gastroenteritis",
@@ -10912,9 +9549,7 @@
       {
         "missing": [
           "F02",
-          "F03",
-          "F06",
-          "F07"
+          "F06"
         ],
         "predicts": "Deep vein thrombosis",
         "confused_with": "Cellulitis",
@@ -13021,9 +11656,7 @@
         "missing": [
           "F06",
           "F07",
-          "F08",
-          "F02",
-          "F05"
+          "F08"
         ],
         "predicts": "Alcoholic liver disease",
         "confused_with": "Nonalcoholic fatty liver disease",
@@ -15661,7 +14294,6 @@
           "F06",
           "F07",
           "F08",
-          "F05",
           "F02"
         ],
         "predicts": "Epilepsy, non-adherence breakthrough",
@@ -15906,7 +14538,6 @@
           "F06",
           "F07",
           "F08",
-          "F05",
           "F02"
         ],
         "predicts": "Asthma, non-adherence",
@@ -16150,9 +14781,7 @@
         "missing": [
           "F06",
           "F07",
-          "F08",
-          "F05",
-          "F02"
+          "F08"
         ],
         "predicts": "Heart failure, non-adherence",
         "confused_with": "Heart failure (progression)",
@@ -16396,7 +15025,6 @@
           "F06",
           "F07",
           "F08",
-          "F05",
           "F02"
         ],
         "predicts": "COPD, non-adherence exacerbation",
@@ -16640,9 +15268,7 @@
         "missing": [
           "F06",
           "F07",
-          "F08",
-          "F02",
-          "F05"
+          "F08"
         ],
         "predicts": "Hyperlipidemia, non-adherence",
         "confused_with": "Statin intolerance",
@@ -16886,7 +15512,6 @@
           "F06",
           "F07",
           "F08",
-          "F05",
           "F02"
         ],
         "predicts": "Atrial fibrillation, non-adherence",
@@ -17752,9 +16377,7 @@
         "missing": [
           "F06",
           "F07",
-          "F08",
-          "F02",
-          "F05"
+          "F08"
         ],
         "predicts": "Hypothyroidism, non-adherence",
         "confused_with": "Hashimoto thyroiditis (progression)",
@@ -17997,9 +16620,7 @@
         "missing": [
           "F06",
           "F07",
-          "F08",
-          "F05",
-          "F02"
+          "F08"
         ],
         "predicts": "Gout, non-adherence flare",
         "confused_with": "Septic arthritis",
@@ -18368,9 +16989,7 @@
         "missing": [
           "F09",
           "F10",
-          "F11",
-          "F12",
-          "F05"
+          "F11"
         ],
         "predicts": "HIV, non-adherence rebound",
         "confused_with": "HIV drug resistance",
@@ -18613,9 +17232,7 @@
         "missing": [
           "F06",
           "F07",
-          "F08",
-          "F02",
-          "F05"
+          "F08"
         ],
         "predicts": "Osteoporosis, non-adherence",
         "confused_with": "Osteoporosis (natural progression)",
@@ -21843,8 +20460,7 @@
           "F06",
           "F07",
           "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "ARFID",
         "confused_with": "Anorexia nervosa",
@@ -22214,8 +20830,7 @@
           "F09",
           "F10",
           "F11",
-          "F12",
-          "F13"
+          "F12"
         ],
         "predicts": "Delirium (benzodiazepine withdrawal)",
         "confused_with": "Delirium (infectious)",
@@ -25830,8 +24445,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
           "F08",
           "F09",
           "F10"
@@ -26089,8 +24702,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
           "F08",
           "F09",
           "F10"
@@ -26348,7 +24959,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
           "F07",
           "F08",
           "F09",
@@ -26607,7 +25217,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
           "F07",
           "F08",
           "F09",
@@ -26979,7 +25588,6 @@
       {
         "missing": [
           "F09",
-          "F10",
           "F11",
           "F12",
           "F13"
@@ -27868,8 +26476,6 @@
       {
         "missing": [
           "F09",
-          "F10",
-          "F11",
           "F12",
           "F13"
         ],
@@ -28609,7 +27215,6 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
           "F10",
           "F11",
           "F12",
@@ -29354,7 +27959,6 @@
           "F09",
           "F10",
           "F11",
-          "F12",
           "F13"
         ],
         "predicts": "HIV seroconversion (PrEP non-adherence)",
@@ -30233,7 +28837,6 @@
       {
         "missing": [
           "F09",
-          "F10",
           "F11",
           "F12",
           "F13"
@@ -30603,7 +29206,6 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
           "F10",
           "F11",
           "F12",
@@ -31375,7 +29977,6 @@
           "F06",
           "F07",
           "F08",
-          "F09",
           "F10"
         ],
         "predicts": "Diabetes, cost-related non-adherence",
@@ -31631,11 +30232,9 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
           "F07",
           "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "Breast cancer",
         "confused_with": "Fibroadenoma",
@@ -32746,6 +31345,14 @@
           ],
           "source": "IDSA：排除脓肿",
           "core_rank": 5
+        },
+        {
+          "criterion": "acute onset (≤72h) with portal of entry",
+          "facts": [
+            "F02"
+          ],
+          "source": "IDSA 2014：蜂窝织炎急性起病、皮肤破损入口",
+          "core_rank": 6
         }
       ]
     },
@@ -32784,7 +31391,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -32920,11 +31527,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F02"
         ],
         "predicts": "Cellulitis",
         "confused_with": "Deep vein thrombosis",
@@ -32932,7 +31535,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-OM-0107",
@@ -33161,11 +31764,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F08"
         ],
         "predicts": "Acute otitis media",
         "confused_with": "Otitis externa",
@@ -33402,9 +32001,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
           "F09",
           "F10"
         ],
@@ -33643,11 +32239,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "Acute pericarditis",
         "confused_with": "Myocardial infarction",
@@ -33884,11 +32476,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F08"
         ],
         "predicts": "Aortic dissection",
         "confused_with": "Myocardial infarction",
@@ -34125,10 +32713,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
           "F08",
-          "F09",
           "F10"
         ],
         "predicts": "Peripheral artery disease",
@@ -34366,10 +32951,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
           "F10"
         ],
         "predicts": "Spontaneous pneumothorax",
@@ -34433,6 +33014,14 @@
           ],
           "source": "BTS：恶性消耗",
           "core_rank": 5
+        },
+        {
+          "criterion": "progressive dyspnea (weeks)",
+          "facts": [
+            "F02"
+          ],
+          "source": "渐进性呼吸困难为恶性胸腔积液典型起病",
+          "core_rank": 6
         }
       ]
     },
@@ -34471,7 +33060,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -34733,11 +33322,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F02"
         ],
         "predicts": "Malignant pleural effusion",
         "confused_with": "Heart failure",
@@ -34745,7 +33330,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-ILD-0114",
@@ -34800,6 +33385,14 @@
           ],
           "source": "ATS/ERS：排除其他",
           "core_rank": 5
+        },
+        {
+          "criterion": "progressive dyspnea (months)",
+          "facts": [
+            "F02"
+          ],
+          "source": "ATS/ERS 2022：IPF 慢性渐进性呼吸困难",
+          "core_rank": 6
         }
       ]
     },
@@ -34838,7 +33431,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -35100,11 +33693,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F02"
         ],
         "predicts": "Idiopathic pulmonary fibrosis",
         "confused_with": "COPD",
@@ -35112,7 +33701,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-PANC-0115",
@@ -35345,11 +33934,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "Acute pancreatitis (biliary)",
         "confused_with": "Biliary colic",
@@ -35586,11 +34171,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "Acute diverticulitis",
         "confused_with": "Irritable bowel syndrome",
@@ -35653,6 +34234,14 @@
           ],
           "source": "ACG：NSAID 是危险因素",
           "core_rank": 5
+        },
+        {
+          "criterion": "NSAID use",
+          "facts": [
+            "F05"
+          ],
+          "source": "ACG 2021：NSAID 是消化性溃疡出血最常见病因",
+          "core_rank": 6
         }
       ]
     },
@@ -35733,7 +34322,7 @@
         "cost_rule": "C9-lifestyle",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "history",
         "asked_by": [
           "medication_history"
@@ -35953,11 +34542,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F05"
         ],
         "predicts": "Upper GI bleeding (ulcer)",
         "confused_with": "Esophageal varices",
@@ -35965,7 +34550,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-ALDOST-0118",
@@ -36020,6 +34605,14 @@
           ],
           "source": "ES：排除肾血管性",
           "core_rank": 5
+        },
+        {
+          "criterion": "symptomatic hypokalemia (cramps/weakness)",
+          "facts": [
+            "F03"
+          ],
+          "source": "Endocrine Society 2016：低钾症状",
+          "core_rank": 6
         }
       ]
     },
@@ -36072,7 +34665,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "associated_symptoms"
@@ -36194,11 +34787,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F03"
         ],
         "predicts": "Primary aldosteronism",
         "confused_with": "Essential hypertension",
@@ -36206,7 +34795,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-CUSH-0119",
@@ -36261,6 +34850,14 @@
           ],
           "source": "ES：合并症",
           "core_rank": 5
+        },
+        {
+          "criterion": "progressive central weight gain",
+          "facts": [
+            "F02"
+          ],
+          "source": "Endocrine Society 2008：库欣进行性向心性肥胖",
+          "core_rank": 6
         }
       ]
     },
@@ -36299,7 +34896,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -36561,11 +35158,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F02"
         ],
         "predicts": "Cushing syndrome",
         "confused_with": "Obesity",
@@ -36573,7 +35166,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-SDH-0120",
@@ -36802,11 +35395,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "Subdural hematoma",
         "confused_with": "Dementia",
@@ -37169,10 +35758,6 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
           "F13"
         ],
         "predicts": "Multiple sclerosis",
@@ -37236,6 +35821,14 @@
           ],
           "source": "AAN：前驱感染",
           "core_rank": 5
+        },
+        {
+          "criterion": "antecedent infection",
+          "facts": [
+            "F04"
+          ],
+          "source": "Brighton 2011：前驱感染",
+          "core_rank": 6
         }
       ]
     },
@@ -37302,7 +35895,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "history",
         "asked_by": [
           "past_medical_history"
@@ -37536,11 +36129,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F04"
         ],
         "predicts": "Guillain-Barre syndrome",
         "confused_with": "Spinal cord compression",
@@ -37548,7 +36137,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-RCC-0123",
@@ -37777,11 +36366,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F08"
         ],
         "predicts": "Renal cell carcinoma",
         "confused_with": "Urinary tract infection",
@@ -38018,11 +36603,8 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
           "F08",
-          "F09",
-          "F10"
+          "F09"
         ],
         "predicts": "Bladder cancer",
         "confused_with": "Urinary tract infection",
@@ -38259,9 +36841,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
           "F09",
           "F10"
         ],
@@ -38326,6 +36905,14 @@
           ],
           "source": "AAD：排除真菌",
           "core_rank": 5
+        },
+        {
+          "criterion": "chronic relapsing course",
+          "facts": [
+            "F02"
+          ],
+          "source": "AAD：银屑病慢性复发性病程",
+          "core_rank": 6
         }
       ]
     },
@@ -38364,7 +36951,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -38500,11 +37087,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F02"
         ],
         "predicts": "Plaque psoriasis",
         "confused_with": "Eczema",
@@ -38512,7 +37095,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-ALL-0127",
@@ -38567,6 +37150,14 @@
           ],
           "source": "NCCN：排除其他",
           "core_rank": 5
+        },
+        {
+          "criterion": "subacute onset (weeks)",
+          "facts": [
+            "F02"
+          ],
+          "source": "WHO：急性白血病亚急性起病",
+          "core_rank": 6
         }
       ]
     },
@@ -38605,7 +37196,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -38867,11 +37458,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F02"
         ],
         "predicts": "Acute leukemia",
         "confused_with": "Aplastic anemia",
@@ -38879,7 +37466,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-MM-0128",
@@ -38934,6 +37521,14 @@
           ],
           "source": "IMWG：肾损害",
           "core_rank": 5
+        },
+        {
+          "criterion": "progressive bone pain (months)",
+          "facts": [
+            "F02"
+          ],
+          "source": "IMWG 2014：骨髓瘤骨痛",
+          "core_rank": 6
         }
       ]
     },
@@ -38972,7 +37567,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "symptom",
         "asked_by": [
           "onset_duration"
@@ -39234,11 +37829,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F02"
         ],
         "predicts": "Multiple myeloma",
         "confused_with": "Osteoporosis with fracture",
@@ -39246,7 +37837,7 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   },
   {
     "case_id": "A-GOUT-0129",
@@ -39475,10 +38066,6 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
           "F10"
         ],
         "predicts": "Gout",
@@ -39842,11 +38429,7 @@
     "error_paths": [
       {
         "missing": [
-          "F09",
-          "F10",
-          "F11",
-          "F12",
-          "F13"
+          "F12"
         ],
         "predicts": "Rheumatoid arthritis",
         "confused_with": "Osteoarthritis",
@@ -39909,6 +38492,14 @@
           ],
           "source": "IDSA：排除痛风",
           "core_rank": 5
+        },
+        {
+          "criterion": "recent intra-articular injection",
+          "facts": [
+            "F04"
+          ],
+          "source": "AAOS：近期关节穿刺是感染性关节炎危险因素",
+          "core_rank": 6
         }
       ]
     },
@@ -39975,7 +38566,7 @@
         "cost_rule": "C11-neutral",
         "salience": "secondary",
         "elicitation": "prompted",
-        "is_key": false,
+        "is_key": true,
         "category": "history",
         "asked_by": [
           "past_medical_history"
@@ -40083,11 +38674,7 @@
     "error_paths": [
       {
         "missing": [
-          "F06",
-          "F07",
-          "F08",
-          "F09",
-          "F10"
+          "F04"
         ],
         "predicts": "Septic arthritis",
         "confused_with": "Gout",
@@ -40095,6 +38682,6 @@
       }
     ],
     "distractors": [],
-    "n_oral_key": 0
+    "n_oral_key": 1
   }
 ]

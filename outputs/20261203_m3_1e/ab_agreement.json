@@ -1,15 +1,8 @@
 {
   "n": 30,
-  "agreement": 0.9666666666666667,
-  "cohen_kappa": 0.9180327868852459,
-  "n_a": 9,
-  "n_b": 21,
-  "diffs": [
-    {
-      "case_id": "A-TBPL-0014",
-      "first": "A",
-      "second": "B",
-      "gold": "Tuberculous pleural effusion"
-    }
-  ]
+  "agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "n_a": 8,
+  "n_b": 22,
+  "diffs": []
 }
