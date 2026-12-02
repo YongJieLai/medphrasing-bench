@@ -27,3 +27,9 @@ roles:
   reviewer:     # 核对/金标准（强一档，交叉验证）
     provider: qwen
     model: qwen-plus
+  fact_annotator:  # 4e 事实属性主标（§7.14 指定 glm，沙箱无 glm key，降级 qwen-plus，见 docs/m3_4e_results.md）
+    provider: qwen
+    model: qwen-plus
+  fact_reviewer:   # 4e 事实属性复核（deepseek-chat，与主标不同源）
+    provider: deepseek
+    model: deepseek-chat
