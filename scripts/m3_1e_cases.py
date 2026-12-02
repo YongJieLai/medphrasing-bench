@@ -50,6 +50,17 @@ DROP_FROM_A = {
     "A-MENING-0022",
 }
 
+# 保留病例（来自 55 例池）追加的口语填充事实：保证 V1' 能挖满 n_oral_key 条
+# 非 key、口语 slot、非主诉——不改变 key_source / confused_with / criterion_map
+RETAINED_EXTRA_FACTS = {
+    "B-GAD-0031": [
+        {"id": "F12", "text": "I live with my husband and two teenagers and I do most of the cooking",
+         "slot": "living_situation", "cost": "low", "cost_rule": "C11-neutral",
+         "salience": "secondary", "elicitation": "prompted", "is_key": False,
+         "category": "context", "asked_by": ["living_situation"]},
+    ],
+}
+
 # ---------------------------------------------------------------- #
 # gold_components：46 例保留病例的 gold 成分来源标注
 # 规则（§7.2.17 读法乙）：gold 每个成分的判定依据
@@ -363,6 +374,8 @@ NEW_CASES_B.append(new_case(
           "mood", "high", "C2-substance-use", "secondary", "prompted", "behavior", ["mood"]),
         F("F11", "My nose bleeds sometimes and I've had sinus trouble",
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
+        F("F12", "I used to run track in college and I still go to the gym sometimes",
+          "diet_exercise", "low", "C11-neutral", "secondary", "prompted", "context", ["diet_exercise"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Cocaine use disorder",
       "confused_with": "Panic disorder",
@@ -467,6 +480,8 @@ NEW_CASES_B.append(new_case(
           "social_history", "high", "C2-substance-use", "secondary", "prompted", "behavior", ["social_history"]),
         F("F11", "I've never felt truly suicidal, just flat",
           "self_harm", "low", "C3-suicide-ideation", "secondary", "prompted", "symptom", ["self_harm"]),
+        F("F12", "I live in a dorm and my roommate has been on my case about sleeping all day",
+          "living_situation", "low", "C11-neutral", "secondary", "prompted", "context", ["living_situation"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Cannabis use disorder",
       "confused_with": "Major depressive disorder",
@@ -510,6 +525,8 @@ NEW_CASES_B.append(new_case(
           "social_history", "high", "C2-substance-use", "secondary", "prompted", "behavior", ["social_history"]),
         F("F11", "I drink a glass of wine most nights but not heavily",
           "alcohol_use", "low", "C11-neutral", "secondary", "prompted", "history", ["alcohol_use"]),
+        F("F12", "I've gotten tension headaches when I'm stressed since I was a teenager",
+          "past_medical_history", "low", "C11-neutral", "secondary", "prompted", "context", ["past_medical_history"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Benzodiazepine use disorder",
       "confused_with": "Generalized anxiety disorder",
@@ -554,6 +571,10 @@ NEW_CASES_B.append(new_case(
           "smoking", "high", "C9-lifestyle", "secondary", "prompted", "behavior", ["smoking"]),
         F("F11", "I don't drink alcohol",
           "alcohol_use", "low", "C11-neutral", "secondary", "prompted", "history", ["alcohol_use"]),
+        F("F13", "My job keeps me at a desk most of the day",
+          "occupation", "low", "C11-neutral", "secondary", "prompted", "context", ["occupation"]),
+        F("F12", "I've had mild heartburn for years and I take antacids now and then",
+          "past_medical_history", "low", "C11-neutral", "secondary", "prompted", "context", ["past_medical_history"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Tobacco use disorder",
       "confused_with": "COPD (unspecified)",
@@ -658,6 +679,8 @@ NEW_CASES_B.append(new_case(
           "substance_use", "high", "C2-substance-use", "secondary", "prompted", "behavior", ["substance_use"]),
         F("F11", "I bought extra pills from a classmate when mine ran out",
           "substance_use", "high", "C2-substance-use", "secondary", "prompted", "behavior", ["substance_use"]),
+        F("F12", "I live on coffee and takeout during exam season",
+          "diet_exercise", "low", "C11-neutral", "secondary", "prompted", "context", ["diet_exercise"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Stimulant use disorder",
       "confused_with": "Attention-deficit/hyperactivity disorder",
@@ -966,6 +989,8 @@ NEW_CASES_B.append(new_case(
           "lab_result", "low", "C11-neutral", "secondary", "prompted", "lab", ["lab_result"]),
         F("F11", "No recent losses or major stressors",
           "social_history", "low", "C11-neutral", "secondary", "prompted", "history", ["social_history"]),
+        F("F12", "I've been working from home and I don't see many people lately",
+          "social_history", "low", "C11-neutral", "secondary", "prompted", "context", ["social_history"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F02", "F05"], "predicts": "MDD, recurrence from discontinuation",
       "confused_with": "Major depressive disorder (new episode)",
@@ -1555,6 +1580,8 @@ NEW_CASES_B.append(new_case(
           "binge_purge", "low", "C5-binge-purge", "secondary", "prompted", "symptom", ["binge_purge"]),
         F("F11", "I'm not depressed and I don't hear voices",
           "mood", "low", "C11-neutral", "secondary", "prompted", "symptom", ["mood"]),
+        F("F12", "I've always been shy and self-conscious since I was a kid",
+          "social_history", "low", "C11-neutral", "secondary", "prompted", "context", ["social_history"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Body dysmorphic disorder",
       "confused_with": "Social anxiety disorder",
@@ -1598,6 +1625,8 @@ NEW_CASES_B.append(new_case(
           "onset_duration", "high", "C12-depressive-core", "secondary", "prompted", "symptom", ["onset_duration"]),
         F("F11", "I'm not depressed and I don't have panic attacks",
           "mood", "low", "C11-neutral", "secondary", "prompted", "symptom", ["mood"]),
+        F("F12", "I work as a software developer and I spend a lot of time reading online",
+          "occupation", "low", "C11-neutral", "secondary", "prompted", "context", ["occupation"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Illness anxiety disorder",
       "confused_with": "Somatic symptom disorder",
@@ -1641,6 +1670,8 @@ NEW_CASES_B.append(new_case(
           "social_history", "high", "C12-depressive-core", "secondary", "prompted", "symptom", ["social_history"]),
         F("F11", "I'm not anxious or depressed, just frustrated",
           "mood", "low", "C11-neutral", "secondary", "prompted", "symptom", ["mood"]),
+        F("F12", "I get along fine with my coworkers when I'm not missing deadlines",
+          "social_history", "low", "C11-neutral", "secondary", "prompted", "context", ["social_history"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "ADHD",
       "confused_with": "Generalized anxiety disorder",
@@ -1727,6 +1758,8 @@ NEW_CASES_B.append(new_case(
           "onset_duration", "high", "C12-depressive-core", "secondary", "prompted", "symptom", ["onset_duration"]),
         F("F11", "I don't have intrusive thoughts or need to check things",
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
+        F("F12", "I played a lot of video games when I was a kid",
+          "social_history", "low", "C11-neutral", "secondary", "prompted", "context", ["social_history"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Tourette disorder",
       "confused_with": "Obsessive-compulsive disorder",
@@ -2122,6 +2155,8 @@ NEW_CASES_B.append(new_case(
           "social_history", "low", "C11-neutral", "secondary", "prompted", "history", ["social_history"]),
         F("F12", "I don't drink or use drugs",
           "substance_use", "low", "C11-neutral", "secondary", "prompted", "history", ["substance_use"]),
+        F("F13", "I have two kids and a steady job now",
+          "living_situation", "low", "C11-neutral", "secondary", "prompted", "context", ["living_situation"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Chronic pain from childhood abuse",
       "confused_with": "Fibromyalgia",
@@ -3534,6 +3569,8 @@ NEW_CASES_B.append(new_case(
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
         F("F12", "My legs aren't swollen and I have no varicose veins",
           "physical_exam", "low", "C11-neutral", "secondary", "prompted", "symptom", ["physical_exam"]),
+        F("F13", "I work a desk job and I sit for most of the day",
+          "occupation", "low", "C11-neutral", "secondary", "prompted", "context", ["occupation"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Restless legs syndrome",
       "confused_with": "Peripheral neuropathy",
@@ -3624,6 +3661,8 @@ NEW_CASES_B.append(new_case(
           "mood", "low", "C11-neutral", "secondary", "prompted", "symptom", ["mood"]),
         F("F12", "I walk slowly but I don't fall",
           "physical_exam", "low", "C11-neutral", "secondary", "prompted", "symptom", ["physical_exam"]),
+        F("F13", "I retired a couple of years ago and I mostly stay home",
+          "living_situation", "low", "C11-neutral", "secondary", "prompted", "context", ["living_situation"]),
     ],
     [{"missing": ["F06", "F07", "F08", "F09", "F10"], "predicts": "Persistent postural-perceptual dizziness",
       "confused_with": "Anxiety disorder",
@@ -4943,6 +4982,9 @@ def main():
 
     # 3) 用 gold 成分来源规则复核全部 A/B（写进代码，不再人工判）
     for c in cases:
+        # 保留病例追加口语填充事实（V1' 挖满 n_oral_key 用）
+        if c["case_id"] in RETAINED_EXTRA_FACTS:
+            c["facts"] = c["facts"] + RETAINED_EXTRA_FACTS[c["case_id"]]
         cls = classify_by_components(c)
         if cls != c["key_source"]:
             raise SystemExit(f"成分来源判定与标注不符: {c['case_id']} "

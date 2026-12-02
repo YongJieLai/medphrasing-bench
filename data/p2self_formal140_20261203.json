@@ -11151,6 +11151,20 @@
         "asked_by": [
           "lab_result"
         ]
+      },
+      {
+        "id": "F12",
+        "text": "I live with my husband and two teenagers and I do most of the cooking",
+        "slot": "living_situation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "living_situation"
+        ]
       }
     ],
     "error_paths": [
@@ -13608,6 +13622,20 @@
         "asked_by": [
           "associated_symptoms"
         ]
+      },
+      {
+        "id": "F12",
+        "text": "I used to run track in college and I still go to the gym sometimes",
+        "slot": "diet_exercise",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "diet_exercise"
+        ]
       }
     ],
     "error_paths": [
@@ -14216,6 +14244,20 @@
         "asked_by": [
           "self_harm"
         ]
+      },
+      {
+        "id": "F12",
+        "text": "I live in a dorm and my roommate has been on my case about sleeping all day",
+        "slot": "living_situation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "living_situation"
+        ]
       }
     ],
     "error_paths": [
@@ -14456,6 +14498,20 @@
         "category": "history",
         "asked_by": [
           "alcohol_use"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I've gotten tension headaches when I'm stressed since I was a teenager",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "past_medical_history"
         ]
       }
     ],
@@ -14701,6 +14757,34 @@
         "category": "history",
         "asked_by": [
           "alcohol_use"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "My job keeps me at a desk most of the day",
+        "slot": "occupation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "occupation"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I've had mild heartburn for years and I take antacids now and then",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "past_medical_history"
         ]
       }
     ],
@@ -15309,6 +15393,20 @@
         "category": "behavior",
         "asked_by": [
           "substance_use"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I live on coffee and takeout during exam season",
+        "slot": "diet_exercise",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "diet_exercise"
         ]
       }
     ],
@@ -17018,6 +17116,20 @@
         "elicitation": "prompted",
         "is_key": false,
         "category": "history",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I've been working from home and I don't see many people lately",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
         "asked_by": [
           "social_history"
         ]
@@ -20462,6 +20574,20 @@
         "asked_by": [
           "mood"
         ]
+      },
+      {
+        "id": "F12",
+        "text": "I've always been shy and self-conscious since I was a kid",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "social_history"
+        ]
       }
     ],
     "error_paths": [
@@ -20703,6 +20829,20 @@
         "asked_by": [
           "mood"
         ]
+      },
+      {
+        "id": "F12",
+        "text": "I work as a software developer and I spend a lot of time reading online",
+        "slot": "occupation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "occupation"
+        ]
       }
     ],
     "error_paths": [
@@ -20943,6 +21083,20 @@
         "category": "symptom",
         "asked_by": [
           "mood"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I get along fine with my coworkers when I'm not missing deadlines",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "social_history"
         ]
       }
     ],
@@ -21425,6 +21579,20 @@
         "category": "symptom",
         "asked_by": [
           "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I played a lot of video games when I was a kid",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "social_history"
         ]
       }
     ],
@@ -23760,6 +23928,20 @@
         "category": "history",
         "asked_by": [
           "substance_use"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "I have two kids and a steady job now",
+        "slot": "living_situation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "living_situation"
         ]
       }
     ],
@@ -31954,6 +32136,20 @@
         "asked_by": [
           "physical_exam"
         ]
+      },
+      {
+        "id": "F13",
+        "text": "I work a desk job and I sit for most of the day",
+        "slot": "occupation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "occupation"
+        ]
       }
     ],
     "error_paths": [
@@ -32463,6 +32659,20 @@
         "category": "symptom",
         "asked_by": [
           "physical_exam"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "I retired a couple of years ago and I mostly stay home",
+        "slot": "living_situation",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "context",
+        "asked_by": [
+          "living_situation"
         ]
       }
     ],
