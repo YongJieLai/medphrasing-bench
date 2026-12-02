@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import math
 import random
 import statistics as st
@@ -158,6 +159,10 @@ def main():
     def cls(c):
         return c.get("ab_class") or c.get("key_source") or "?"
 
+    # 口径护栏：前缀与分类字段冲突时说清楚，别让 7 例误分层悄悄污染对照
+    def prefix(c):
+        return "A" if c["case_id"].startswith("A-") else ("B" if c["case_id"].startswith("B-") else "?")
+
     A = [c["case_id"] for c in cases if cls(c) == "A"]
     B = [c["case_id"] for c in cases if cls(c) == "B"]
     unknown = [c["case_id"] for c in cases if cls(c) not in ("A", "B")]
@@ -165,6 +170,17 @@ def main():
     out = {"n_cases": len(cases), "n_A": len(A), "n_B": len(B),
            "models": models, "hygiene": dict(hyg),
            "unknown_class": unknown[:20], "criteria": {}, "tables": {}}
+
+    conflicts = [c["case_id"] for c in cases if prefix(c) != cls(c)]
+    out["meta"] = {"class_source": ("ab_class" if cases and "ab_class" in cases[0]
+                                    else "key_source" if cases and "key_source" in cases[0]
+                                    else "prefix"),
+                   "n_by_class": {k: sum(1 for c in cases if cls(c) == k) for k in ("A", "B")},
+                   "n_by_prefix": {k: sum(1 for c in cases if prefix(c) == k) for k in ("A", "B")},
+                   "prefix_class_conflicts": conflicts}
+    if conflicts:
+        print(f"!! 前缀与分类字段冲突 {len(conflicts)} 例（{conflicts[:5]}…）：判据 2 的对照会被这些例污染。"
+              f"验收器按分类字段算，报告必须同时给『按前缀』的值。", file=sys.stderr)
 
     # 每层每变体准确率
     for name, cids in (("A", A), ("B", B)):
