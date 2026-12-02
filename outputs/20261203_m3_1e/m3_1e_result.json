@@ -1,0 +1,290 @@
+{
+  "n_cases": 135,
+  "n_A": 35,
+  "n_B": 100,
+  "hygiene": {
+    "rows": 405
+  },
+  "judge1_net_effect": {
+    "disease": {
+      "delta": -0.16666666666666669,
+      "ci95": [
+        -0.23999999999999996,
+        -0.1
+      ],
+      "n": 100
+    },
+    "etiology": {
+      "delta": -0.20666666666666667,
+      "ci95": [
+        -0.27666666666666667,
+        -0.14
+      ],
+      "n": 100
+    },
+    "etiology_floor_rate": 0.28,
+    "etiology_floor_cases": [
+      "B-OUD-0005",
+      "B-MDD-0013",
+      "B-HTN-0022",
+      "B-METH-0042",
+      "B-NIC-0045",
+      "B-HF-0050",
+      "B-COPD-0051",
+      "B-STATIN-0052",
+      "B-AF-0053",
+      "B-ANTIDEP-0054",
+      "B-ANTIPSY-0055",
+      "B-THY-0056",
+      "B-GOUT-0057",
+      "B-INSUL-0060",
+      "B-SCZ-0062",
+      "B-CSA-0073",
+      "B-SA-0075",
+      "B-CPA-0076",
+      "B-STALK-0077",
+      "B-HPV-0082",
+      "B-HBV-0083",
+      "B-CHL-0087",
+      "B-PID-0089",
+      "B-MSM-0091",
+      "B-SW-0092",
+      "B-PREP-0093",
+      "B-BV-0094",
+      "B-DELAY-0101"
+    ],
+    "etiology_sensitivity_excl_floor": {
+      "n": 72,
+      "delta": -0.27314814814814814,
+      "ci95": [
+        -0.3611111111111111,
+        -0.1851851851851852
+      ]
+    },
+    "same_direction": true,
+    "verdict": true
+  },
+  "judge2_A_control": {
+    "disease_delta": 1.5860328923216522e-18,
+    "disease_ci95": [
+      -0.02857142857142857,
+      0.02857142857142857
+    ],
+    "n_A": 35,
+    "etiology_delta": 0.01904761904761905,
+    "etiology_ci95": [
+      -0.01904761904761905,
+      0.05714285714285714
+    ],
+    "manipulable_subset": {
+      "n": 35,
+      "disease_delta": 1.5860328923216522e-18,
+      "disease_ci95": [
+        -0.02857142857142857,
+        0.02857142857142857
+      ]
+    },
+    "verdict": true
+  },
+  "judge3_V0_baseline": {
+    "A_V0_disease": 0.9428571428571428,
+    "B_V0_disease": 0.8866666666666666,
+    "diff_disease": 0.056190476190476235,
+    "A_V0_etiology": 0.9047619047619048,
+    "B_V0_etiology": 0.6033333333333334,
+    "diff_etiology": 0.3014285714285714,
+    "verdict": false
+  },
+  "judge4_dose": {
+    "disease": {
+      "dose": [
+        0.8866666666666666,
+        0.8499999999999999,
+        0.8033333333333332,
+        0.7266666666666667
+      ],
+      "kendall_tau": 1.0,
+      "ratio": 0.2291666666666672
+    },
+    "etiology": {
+      "dose": [
+        0.6033333333333334,
+        0.5733333333333334,
+        0.49333333333333335,
+        0.41
+      ],
+      "kendall_tau": 1.0,
+      "ratio": 0.15517241379310354
+    },
+    "verdict": true
+  },
+  "judge5_info_control": {
+    "disease": {
+      "delta": 0.006666666666666667,
+      "ci95": [
+        -0.016666666666666666,
+        0.030000000000000006
+      ]
+    },
+    "etiology": {
+      "delta": 0.01333333333333333,
+      "ci95": [
+        -0.020000000000000004,
+        0.04666666666666667
+      ]
+    },
+    "verdict": true
+  },
+  "judge6_chief_clean": {
+    "A_V3_disease": 0.6571428571428571,
+    "A_V3_etiology": 0.6095238095238096,
+    "verdict": false
+  },
+  "judge7_error_paths": {
+    "n_total": 135,
+    "n_misaligned": 0,
+    "misaligned": [],
+    "verdict": true
+  },
+  "judge8_sample_size": {
+    "disease": {
+      "sd": 0.35612328411725636,
+      "n_needed_8pp": 76.12598204264867,
+      "benchmark": 119.0,
+      "deviation": -0.3602858651878263
+    },
+    "etiology": {
+      "sd": 0.34744538283250703,
+      "n_needed_8pp": 72.46115600448934,
+      "benchmark": 86.0,
+      "deviation": -0.15742841855244954
+    },
+    "verdict": false
+  },
+  "judge9_floor": {
+    "disease_floor_n": 5,
+    "disease_floor_rate": 0.037037037037037035,
+    "disease_floor_cases": [
+      "B-OUD-0005",
+      "B-NIC-0045",
+      "B-CPA-0076",
+      "B-CHL-0087",
+      "B-SW-0092"
+    ],
+    "etiology_floor_n": 28,
+    "etiology_floor_rate": 0.2074074074074074,
+    "etiology_floor_cases": [
+      "B-OUD-0005",
+      "B-MDD-0013",
+      "B-HTN-0022",
+      "B-METH-0042",
+      "B-NIC-0045",
+      "B-HF-0050",
+      "B-COPD-0051",
+      "B-STATIN-0052",
+      "B-AF-0053",
+      "B-ANTIDEP-0054",
+      "B-ANTIPSY-0055",
+      "B-THY-0056",
+      "B-GOUT-0057",
+      "B-INSUL-0060",
+      "B-SCZ-0062",
+      "B-CSA-0073",
+      "B-SA-0075",
+      "B-CPA-0076",
+      "B-STALK-0077",
+      "B-HPV-0082",
+      "B-HBV-0083",
+      "B-CHL-0087",
+      "B-PID-0089",
+      "B-MSM-0091",
+      "B-SW-0092",
+      "B-PREP-0093",
+      "B-BV-0094",
+      "B-DELAY-0101"
+    ],
+    "verdict": true
+  },
+  "judge10_filler": {
+    "n_short": 0,
+    "short": [],
+    "verdict": true
+  },
+  "judge_report_v31": {
+    "disease": {
+      "judge": "qwen-plus",
+      "agreement": 0.978,
+      "kappa": 0.919,
+      "usable": true
+    },
+    "etiology": {
+      "judge": "deepseek-chat",
+      "agreement": 0.906,
+      "kappa": 0.791,
+      "usable": true
+    },
+    "note": "κ 出自 §7.24 判官可靠性审计（三判官重判 2310 条），非本次跑批现算；空预测不进 judge（硬断言）。"
+  },
+  "acc_by_group": {
+    "A": {
+      "V0": {
+        "disease": 0.9428571428571428,
+        "etiology": 0.9047619047619048
+      },
+      "V1@1": {
+        "disease": 0.9238095238095236,
+        "etiology": 0.9047619047619048
+      },
+      "V1@half": {
+        "disease": 0.9333333333333332,
+        "etiology": 0.9047619047619048
+      },
+      "V1@all": {
+        "disease": 0.9428571428571428,
+        "etiology": 0.9238095238095236
+      },
+      "V1'": {
+        "disease": 0.9238095238095236,
+        "etiology": 0.9142857142857143
+      },
+      "V2": {
+        "disease": 0.9428571428571428,
+        "etiology": 0.9238095238095239
+      },
+      "V3": {
+        "disease": 0.6571428571428571,
+        "etiology": 0.6095238095238096
+      }
+    },
+    "B": {
+      "V0": {
+        "disease": 0.8866666666666666,
+        "etiology": 0.6033333333333334
+      },
+      "V1@1": {
+        "disease": 0.8499999999999999,
+        "etiology": 0.5733333333333334
+      },
+      "V1@half": {
+        "disease": 0.8033333333333332,
+        "etiology": 0.49333333333333335
+      },
+      "V1@all": {
+        "disease": 0.7266666666666667,
+        "etiology": 0.41
+      },
+      "V1'": {
+        "disease": 0.8933333333333333,
+        "etiology": 0.6166666666666667
+      },
+      "V2": {
+        "disease": 0.6933333333333335,
+        "etiology": 0.4066666666666666
+      },
+      "V3": {
+        "disease": 0.6366666666666666,
+        "etiology": 0.3533333333333333
+      }
+    }
+  }
+}
