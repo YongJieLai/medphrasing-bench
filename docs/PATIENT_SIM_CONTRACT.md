@@ -1,6 +1,7 @@
 # 患者模拟器契约 v1
 
-> 状态：**待评审**（主控起草 2026-11-27）
+> 状态：**v1.1**（2026-12-02 修订：`salience` 由 1–5 降为 `chief/secondary`，理由见 §3.4）
+> 起草：主控 2026-11-27
 > 适用：把本项目的患者模拟器接入 EID / AgentClinic 式问诊任务
 > 一句话：**这份文档定义「患者拿到什么输入、吐什么输出、中间由谁算」，执行侧照此实现，不再各自解释。**
 
@@ -100,7 +101,7 @@
   "is_key": true,          # 来自 key_facts.json，只用于统计，选择器禁读
   "cost": "low",           # 披露代价：low / mid / high
   "elicitation": "spontaneous",  # spontaneous（患者会主动说）/ prompted（必须问）
-  "salience": 4,           # 患者主观重要性 1–5
+  "salience": "chief",     # chief（本次就诊主诉/最困扰）/ secondary（其余）
   "disclosed": false       # 运行时状态
 }
 ```
@@ -117,17 +118,22 @@
 >
 > 依据：EID 200 例扫描显示，污名类事实（性病/吸毒/精神）仅占关键事实 **5.4%**，撑不起主效应；而"披露代价"覆盖面大得多。
 
-### 3.4 `salience` 的定义
+### 3.4 `salience` 的定义（v1.1：由 1–5 降为二元）
 
-> 患者**自己**觉得这条有多重要，与它的诊断价值**无关**。
+> **变更记录**：v1.0 定义为 1–5 分。2026-12-02 预标注（30 条）显示两个不同源模型均只在相邻档间 ±1 漂移，逐档一致率 0.567 / 0.667。
+> 复核 gold 明细后发现更根本的问题：**`salience ≥ 4` 的 11 条中 10 条是 `spontaneous`，`salience ≤ 3` 的 19 条全部是 `prompted`**（Phi ≈ 0.93，仅 1 例例外）。
+> 即 5 档标注实际只复原了 `elicitation` 的二分，独立信息几乎为零。故降为二元。
 
-| 分值 | 含义 |
-|---|---|
-| 5 | 这次就诊最困扰我的事 |
-| 3 | 有明显影响，但不是主要问题 |
-| 1 | 老毛病，我都不当回事 |
+| 值 | 定义 | 判据（只能问这一句） |
+|---|---|---|
+| `chief` | 本次就诊的主诉，或患者明确说「最难受的是」 | 「这是不是他来看病的原因？」→ 是 |
+| `secondary` | 其余全部，包括「明显影响生活但不是主诉」 | → 否 |
 
-**这是本设计最关键、也最容易被做错的字段。** 没有它，患者会变成教科书病人——有问必答、答必切题，与 EID 的精确患者无差别，整条链路的差异点消失。
+**用途（唯一）**：决定开场陈述里哪一条排第一位；以及 `spillover` 时转向哪个话题。
+
+**逻辑约束**：`salience=chief` ⇒ 必然 `elicitation=spontaneous`。反向不成立——`spontaneous` 里 `chief` 的占比应在 **30%–70%**，越界说明该字段没有独立信息，应删除。
+
+**禁止**：不得按「医学上重不重要」判断。巨大儿分娩史、家族遗传病这类医学高价值信息，若非患者主动提出，一律 `secondary`。
 
 ### 3.5 `elicitation` 的定义
 
@@ -294,7 +300,7 @@ def decide_stance(cost, openness, leadingness, empathy, back_chunk, pool, rng):
 ### 7.3 选择层（防退化的关键约束）
 
 ```python
-score = w1 * normalize(salience) + w2 * relevance_to_question(doctor_utt, fact)
+score = w1 * (1 if fact.salience == "chief" else 0) + w2 * relevance_to_question(doctor_utt, fact)
 ```
 
 **硬约束：选择器不得读 `is_key`。**
@@ -347,7 +353,7 @@ score = w1 * normalize(salience) + w2 * relevance_to_question(doctor_utt, fact)
 | `empathy` | 输入 B | 0/1 | 未实现 | 🆕 v1 不做 |
 | `cost` | 输入 A | low/mid/high | 标注（新增） | 🆕 待标 |
 | `elicitation` | 输入 A | spontaneous/prompted | 标注（新增） | 🆕 待标 |
-| `salience` | 输入 A | 1–5 | 标注（新增） | 🆕 待标 |
+| `salience` | 输入 A | chief/secondary | 标注（v1.1 由 1–5 降为二元） | 🆕 待标 |
 | `is_key` | 输入 A | bool | `key_facts.json` | ✅ 已有 |
 | `n_items` | 输出 | 0–4 | 统计层 | ✅ M2b |
 | `definiteness` | 输出 | exact/vague/agree | 统计层 | ✅ M2b |
@@ -396,7 +402,7 @@ score = w1 * normalize(salience) + w2 * relevance_to_question(doctor_utt, fact)
 | 项 | 现状 | 校准路径 |
 |---|---|---|
 | `cost` 三档边界 | 未标 | 2546 条标注 + 人工抽 30 条 |
-| `salience` 评分标准 | 未标 | 同上 |
+| `salience` 的 chief/secondary 边界 | 未标 | 同上；须验 `spontaneous` 内 chief 占比落在 30–70% |
 | 规则层概率（0.6 / 0.85） | **编的** | 无法用现有语料校准（MTS-Dialog 无此标注）；只能做敏感性分析 |
 | 累积封闭效应 | 无数据 | 实现为开关，默认关，消融测 |
 | 外推比例 | 未知 | 条件表来自 3.9 轮短对话，本任务是 16+ 轮长对话。须报"落在观测区间外的格子占比"，>40% 则结论只能表述为"在该参数族预测下" |
