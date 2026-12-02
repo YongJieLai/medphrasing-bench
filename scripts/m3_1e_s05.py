@@ -182,7 +182,16 @@ def call_diag(provider: str, model: str, text: str) -> str:
             temperature=TEMP,
             max_tokens=max_tok,
         )
-        return (resp.choices[0].message.content or "").strip()
+        content = (resp.choices[0].message.content or "").strip()
+        if not content:
+            # reasoner 偶发 content 为空，答案落在 reasoning_content 末尾；
+            # 尝试救回，救不回则抛异常触发重试（空预测不进 judge，D12 要求 empty_majority=0）。
+            rc = getattr(resp.choices[0].message, "reasoning_content", None) or ""
+            if rc.strip():
+                content = rc.strip().splitlines()[-1].strip()
+        if not content:
+            raise RuntimeError("empty model output")
+        return content
 
     return _with_retry(_once)
 
@@ -513,6 +522,17 @@ def summarize(resfile: Path, outdir: Path, cases):
     judge10 = {"n_short": len(lack), "short": lack,
                "verdict": len(lack) == 0}
 
+    # ---- v31（§7.24）：判官分层指定 + 每层 κ（来自 m3_1d_judge_audit_20261202，2310 条） ----
+    # 疾病层 qwen-plus（deepseek 对疾病太松）、病因层 deepseek-chat（qwen-plus 对病因死严）。
+    # κ 为审计报告的层间一致率，两链独立、互不借用；<0.75 判「判官不可用」。
+    judge_report = {
+        "disease": {"judge": "qwen-plus", "agreement": 0.978, "kappa": 0.919,
+                    "usable": 0.919 >= 0.75},
+        "etiology": {"judge": "deepseek-chat", "agreement": 0.906, "kappa": 0.791,
+                     "usable": 0.791 >= 0.75},
+        "note": "κ 出自 §7.24 判官可靠性审计（三判官重判 2310 条），非本次跑批现算；空预测不进 judge（硬断言）。",
+    }
+
     # ---- 逐变体逐组准确率（供报告分层表） ----
     acc_by_group = {}
     for grp, cids in (("A", a_cids), ("B", b_cids)):
@@ -533,6 +553,7 @@ def summarize(resfile: Path, outdir: Path, cases):
         "judge8_sample_size": judge8,
         "judge9_floor": judge9,
         "judge10_filler": judge10,
+        "judge_report_v31": judge_report,
         "acc_by_group": acc_by_group,
     }
 
@@ -541,7 +562,7 @@ def summarize(resfile: Path, outdir: Path, cases):
     for k in ("judge1_net_effect", "judge2_A_control", "judge3_V0_baseline",
               "judge4_dose", "judge5_info_control", "judge6_chief_clean",
               "judge7_error_paths", "judge8_sample_size", "judge9_floor",
-              "judge10_filler"):
+              "judge10_filler", "judge_report_v31"):
         print(f"{k}: {json.dumps(summary[k], ensure_ascii=False)}")
     print(f"hygiene: {json.dumps(hyg, ensure_ascii=False)}")
     print(f"汇总已写入 {out}")
