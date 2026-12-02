@@ -3705,7 +3705,7 @@ NEW_CASES_B.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-CELL-0106", "medium",
     {"age": 41, "sex": "M", "occupation": "landscaper",
-     "chief_complaint": "My lower leg is red, hot and swollen"},
+     "chief_complaint": "My lower leg is painful and swollen"},
     "Cellulitis",
     "蜂窝织炎：查体红肿热痛边界清晰 + 血象升高 + 超声排除 DVT（IDSA 指南）",
     _cm(("erythema/warmth/tenderness on exam", ["F06"], "IDSA 2014：蜂窝织炎临床诊断（查体）",),
@@ -3716,7 +3716,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "cellulitis", "source": "objective"}],
     ["Deep vein thrombosis", "Erysipelas", "Contact dermatitis", "Necrotizing fasciitis"],
     [
-        F("F01", "My lower leg is red, hot and swollen",
+        F("F01", "My lower leg is painful and swollen",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It started two days ago after I scratched my leg on a bush",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -3748,7 +3748,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-OM-0107", "medium",
     {"age": 5, "sex": "F", "occupation": "child (kindergarten)",
-     "chief_complaint": "My ear hurts and I have a fever (from mother)"},
+     "chief_complaint": "My child has been fussy and running a fever (from mother)"},
     "Acute otitis media",
     "急性中耳炎：鼓膜膨隆/充血 + 中耳积液（AAP 指南）",
     _cm(("bulging tympanic membrane on otoscopy", ["F06"], "AAP 2013：鼓膜膨隆是 AOM 关键",),
@@ -3759,7 +3759,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "acute otitis media", "source": "objective"}],
     ["Otitis media with effusion", "Otitis externa", "Pharyngitis", "Teething pain"],
     [
-        F("F01", "My ear hurts and I have a fever (from mother)",
+        F("F01", "My child has been fussy and running a fever (from mother)",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "She's been pulling at her right ear",
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
@@ -3791,7 +3791,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-SINUS-0108", "medium",
     {"age": 33, "sex": "F", "occupation": "nurse",
-     "chief_complaint": "My face hurts and I've had a thick yellow nasal discharge for two weeks"},
+     "chief_complaint": "I've had a stuffy nose and some face pressure"},
     "Acute bacterial sinusitis",
     "细菌性鼻窦炎：症状>10天 + 鼻窦 CT 液平/黏膜增厚（IDSA 指南）",
     _cm(("sinus opacification on CT", ["F06"], "IDSA 2012：影像学鼻窦炎",),
@@ -3802,7 +3802,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "acute bacterial sinusitis", "source": "objective"}],
     ["Viral rhinosinusitis", "Allergic rhinitis", "Migraine", "Dental abscess"],
     [
-        F("F01", "My face hurts and I've had a thick yellow nasal discharge for two weeks",
+        F("F01", "I've had a stuffy nose and some face pressure",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It started with a cold that never went away",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -3834,7 +3834,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-PERIC-0109", "medium",
     {"age": 38, "sex": "M", "occupation": "teacher",
-     "chief_complaint": "My chest hurts, worse when I lie down and better when I lean forward"},
+     "chief_complaint": "I've had chest pain for a few days"},
     "Acute pericarditis",
     "急性心包炎：心包摩擦音 + ECG 弥漫 ST 抬高 + 肌钙蛋白轻度升高（ESC 指南）",
     _cm(("pericardial friction rub", ["F06"], "ESC 2015：心包摩擦音",),
@@ -3845,7 +3845,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "acute pericarditis", "source": "objective"}],
     ["Myocardial infarction", "Gastroesophageal reflux", "Pleurisy", "Anxiety"],
     [
-        F("F01", "My chest hurts, worse when I lie down and better when I lean forward",
+        F("F01", "I've had chest pain for a few days",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The pain is sharp and in the middle of my chest",
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
@@ -3877,7 +3877,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-DISSECT-0110", "medium",
     {"age": 62, "sex": "M", "occupation": "retired police officer",
-     "chief_complaint": "I have tearing chest pain that goes into my back"},
+     "chief_complaint": "I have severe chest pain"},
     "Aortic dissection (Stanford type B)",
     "主动脉夹层：CTA 内膜片 + 撕裂样胸背痛 + 血压不对称（ESC 主动脉指南）",
     _cm(("intimal flap on CTA", ["F06"], "ESC 2014：CTA 确诊夹层",),
@@ -3888,7 +3888,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "aortic dissection", "source": "objective"}],
     ["Myocardial infarction", "Pulmonary embolism", "Musculoskeletal pain", "Pancreatitis"],
     [
-        F("F01", "I have tearing chest pain that goes into my back",
+        F("F01", "I have severe chest pain",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The pain started suddenly about an hour ago",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -3920,7 +3920,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-PAD-0111", "medium",
     {"age": 66, "sex": "M", "occupation": "retired bus driver",
-     "chief_complaint": "My calf cramps when I walk and it stops when I rest"},
+     "chief_complaint": "My legs cramp when I walk"},
     "Peripheral artery disease",
     "外周动脉疾病：ABI<0.9 + 间歇性跛行 + 下肢脉搏减弱（AHA/ACC 指南）",
     _cm(("low ankle-brachial index", ["F06"], "AHA/ACC 2016：ABI<0.9 诊断 PAD",),
@@ -3931,7 +3931,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "peripheral artery disease", "source": "objective"}],
     ["Spinal stenosis", "Venous insufficiency", "Diabetic neuropathy", "Muscle strain"],
     [
-        F("F01", "My calf cramps when I walk and it stops when I rest",
+        F("F01", "My legs cramp when I walk",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It's been happening for about six months",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -3963,7 +3963,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-PTX-0112", "medium",
     {"age": 24, "sex": "M", "occupation": "musician",
-     "chief_complaint": "I suddenly have sharp chest pain and I can't catch my breath"},
+     "chief_complaint": "I have chest pain and I'm short of breath"},
     "Spontaneous pneumothorax",
     "气胸：胸片肺压缩 + 呼吸音减弱（BTS 指南）",
     _cm(("pneumothorax on chest X-ray", ["F06"], "BTS 2010：胸片确诊气胸",),
@@ -3974,7 +3974,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "spontaneous pneumothorax", "source": "objective"}],
     ["Pulmonary embolism", "Myocardial infarction", "Costochondritis", "Anxiety"],
     [
-        F("F01", "I suddenly have sharp chest pain and I can't catch my breath",
+        F("F01", "I have chest pain and I'm short of breath",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It started this afternoon while I was sitting down",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4128,7 +4128,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-PANC-0115", "medium",
     {"age": 46, "sex": "F", "occupation": "dentist",
-     "chief_complaint": "I have severe pain in my upper belly that goes through to my back"},
+     "chief_complaint": "I have severe pain in my upper belly"},
     "Acute pancreatitis (biliary)",
     "胆源性胰腺炎：脂肪酶升高 + 影像胆结石/胰腺水肿（ACG 指南）",
     _cm(("elevated lipase", ["F06"], "ACG 2013：脂肪酶>3倍",),
@@ -4140,7 +4140,7 @@ NEW_CASES_A.append(new_case(
      {"name": "biliary etiology (gallstones)", "source": "objective"}],
     ["Biliary colic", "Peptic ulcer", "Myocardial infarction", "Cholecystitis"],
     [
-        F("F01", "I have severe pain in my upper belly that goes through to my back",
+        F("F01", "I have severe pain in my upper belly",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The pain started suddenly after dinner last night",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4172,7 +4172,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-DIVERT-0116", "medium",
     {"age": 55, "sex": "M", "occupation": "accountant",
-     "chief_complaint": "I have pain in my lower left belly and a fever"},
+     "chief_complaint": "I have pain in my lower belly and a fever"},
     "Acute diverticulitis",
     "急性憩室炎：CT 结肠壁增厚/憩室周围炎 + 左下腹痛（AGA 指南）",
     _cm(("colonic inflammation on CT", ["F06"], "AGA 2015：CT 憩室炎",),
@@ -4183,7 +4183,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "acute diverticulitis", "source": "objective"}],
     ["Irritable bowel syndrome", "Ureteral stone", "Colon cancer", "Appendicitis"],
     [
-        F("F01", "I have pain in my lower left belly and a fever",
+        F("F01", "I have pain in my lower belly and a fever",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The pain started three days ago and has been constant",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4215,7 +4215,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-GIB-0117", "complex",
     {"age": 59, "sex": "M", "occupation": "salesman",
-     "chief_complaint": "I vomited blood and my stool has been black"},
+     "chief_complaint": "I've been feeling weak and dizzy"},
     "Upper gastrointestinal bleeding (peptic ulcer)",
     "上消化道出血：呕血+黑便+贫血+内镜溃疡（ACG 指南）",
     _cm(("hematemesis/melena", ["F09"], "ACG 2021：上消化道出血表现",),
@@ -4226,7 +4226,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "upper GI bleeding (peptic ulcer)", "source": "objective"}],
     ["Lower GI bleeding", "Esophageal varices", "Mallory-Weiss tear", "Gastritis"],
     [
-        F("F01", "I vomited blood and my stool has been black",
+        F("F01", "I've been feeling weak and dizzy",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "I vomited dark red blood twice this morning",
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
@@ -4276,7 +4276,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-ALDOST-0118", "medium",
     {"age": 48, "sex": "M", "occupation": "engineer",
-     "chief_complaint": "My blood pressure is hard to control and my potassium is low"},
+     "chief_complaint": "My blood pressure has been hard to control and I feel tired"},
     "Primary aldosteronism",
     "原发性醛固酮增多症：醛固酮/肾素比值升高 + 低钾（ES 指南）",
     _cm(("elevated aldosterone-renin ratio", ["F06"], "Endocrine Society 2016：ARR 筛查",),
@@ -4287,7 +4287,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "primary aldosteronism", "source": "objective"}],
     ["Essential hypertension", "Renal artery stenosis", "Cushing syndrome", "Diuretic-induced hypokalemia"],
     [
-        F("F01", "My blood pressure is hard to control and my potassium is low",
+        F("F01", "My blood pressure has been hard to control and I feel tired",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "I'm on three blood pressure pills and it's still high",
           "medication_history", "low", "C11-neutral", "secondary", "prompted", "history", ["medication_history"]),
@@ -4319,7 +4319,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-CUSH-0119", "complex",
     {"age": 44, "sex": "F", "occupation": "pharmacist",
-     "chief_complaint": "I've been gaining weight in my belly and face, and my skin bruises easily"},
+     "chief_complaint": "I've been gaining weight and feeling tired"},
     "Cushing syndrome",
     "库欣综合征：血皮质醇升高 + 地塞米松抑制异常 + 垂体瘤（ES 指南）",
     _cm(("elevated cortisol", ["F09"], "Endocrine Society 2008：皮质醇升高",),
@@ -4330,7 +4330,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "Cushing syndrome", "source": "objective"}],
     ["Obesity", "Polycystic ovary syndrome", "Depression", "Metabolic syndrome"],
     [
-        F("F01", "I've been gaining weight in my belly and face, and my skin bruises easily",
+        F("F01", "I've been gaining weight and feeling tired",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The weight gain has been over the past year",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4423,7 +4423,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-MS-0121", "complex",
     {"age": 32, "sex": "F", "occupation": "lawyer",
-     "chief_complaint": "My vision blurred in one eye and my leg went numb, and it's not the first time"},
+     "chief_complaint": "I've been having some numbness and tingling"},
     "Multiple sclerosis",
     "多发性硬化：MRI 脑白质脱髓鞘斑块 + 脑脊液寡克隆带（McDonald 标准）",
     _cm(("demyelinating lesions on MRI", ["F09"], "McDonald 2017：MRI 空间多发",),
@@ -4434,7 +4434,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "multiple sclerosis", "source": "objective"}],
     ["Optic neuritis (isolated)", "Stroke", "Neuromyelitis optica", "Anxiety"],
     [
-        F("F01", "My vision blurred in one eye and my leg went numb, and it's not the first time",
+        F("F01", "I've been having some numbness and tingling",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The vision in my right eye got blurry and painful with eye movement",
           "associated_symptoms", "low", "C11-neutral", "secondary", "prompted", "symptom", ["associated_symptoms"]),
@@ -4484,7 +4484,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-GBS-0122", "complex",
     {"age": 39, "sex": "M", "occupation": "chef",
-     "chief_complaint": "My legs got weak and tingly and now I can barely walk"},
+     "chief_complaint": "My legs feel weak and tingly"},
     "Guillain-Barre syndrome",
     "格林巴利：脑脊液蛋白-细胞分离 + 神经传导脱髓鞘 + 上行性无力（AAN 指南）",
     _cm(("albuminocytologic dissociation in CSF", ["F09"], "AAN：蛋白-细胞分离",),
@@ -4495,7 +4495,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "Guillain-Barre syndrome", "source": "objective"}],
     ["Spinal cord compression", "Myasthenia gravis", "Peripheral neuropathy", "Transverse myelitis"],
     [
-        F("F01", "My legs got weak and tingly and now I can barely walk",
+        F("F01", "My legs feel weak and tingly",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It started with tingling in my feet and moved up",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4545,7 +4545,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-RCC-0123", "medium",
     {"age": 57, "sex": "M", "occupation": "truck driver",
-     "chief_complaint": "I saw blood in my urine and I have a dull ache in my side"},
+     "chief_complaint": "I've noticed blood in my urine"},
     "Renal cell carcinoma",
     "肾细胞癌：CT 增强肾肿块 + 血尿（AUA 指南）",
     _cm(("enhancing renal mass on CT", ["F06"], "AUA 2021：CT 增强肾肿块",),
@@ -4556,7 +4556,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "renal cell carcinoma", "source": "objective"}],
     ["Urinary tract infection", "Kidney stone", "Bladder cancer", "Benign renal cyst"],
     [
-        F("F01", "I saw blood in my urine and I have a dull ache in my side",
+        F("F01", "I've noticed blood in my urine",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The blood came and went over the past week",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4588,7 +4588,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-BLAD-0124", "medium",
     {"age": 64, "sex": "M", "occupation": "retired painter",
-     "chief_complaint": "I've been passing blood in my urine for weeks, with no pain"},
+     "chief_complaint": "I've noticed blood in my urine"},
     "Bladder cancer",
     "膀胱癌：膀胱镜肿瘤 + 病理 + 无痛血尿（AUA 指南）",
     _cm(("tumor on cystoscopy", ["F06"], "AUA 2020：膀胱镜确诊",),
@@ -4599,7 +4599,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "bladder cancer", "source": "objective"}],
     ["Urinary tract infection", "Kidney stone", "Benign prostatic hyperplasia", "Glomerulonephritis"],
     [
-        F("F01", "I've been passing blood in my urine for weeks, with no pain",
+        F("F01", "I've noticed blood in my urine",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The blood is there most days now",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4631,7 +4631,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-MEL-0125", "medium",
     {"age": 49, "sex": "F", "occupation": "teacher",
-     "chief_complaint": "A mole on my back has been changing and getting darker"},
+     "chief_complaint": "I noticed a spot on my skin"},
     "Melanoma",
     "黑色素瘤：皮肤镜/活检病理 + ABCDE 特征（AAD 指南）",
     _cm(("malignant melanocytes on biopsy", ["F06"], "AAD：活检病理确诊",),
@@ -4642,7 +4642,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "melanoma", "source": "objective"}],
     ["Dysplastic nevus", "Seborrheic keratosis", "Basal cell carcinoma", "Hemangioma"],
     [
-        F("F01", "A mole on my back has been changing and getting darker",
+        F("F01", "I noticed a spot on my skin",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "I noticed it changing over the past few months",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4674,7 +4674,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-PSOR-0126", "medium",
     {"age": 35, "sex": "M", "occupation": "graphic designer",
-     "chief_complaint": "I have red scaly patches on my elbows and knees that won't go away"},
+     "chief_complaint": "I have some dry, flaky patches on my skin"},
     "Plaque psoriasis",
     "斑块型银屑病：查体鳞屑斑块 + Auspitz 征（AAD/NPF 指南）",
     _cm(("well-demarcated plaques with scale", ["F06"], "AAD：典型鳞屑斑块",),
@@ -4685,7 +4685,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "plaque psoriasis", "source": "objective"}],
     ["Eczema", "Fungal infection", "Lichen planus", "Seborrheic dermatitis"],
     [
-        F("F01", "I have red scaly patches on my elbows and knees that won't go away",
+        F("F01", "I have some dry, flaky patches on my skin",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "They've been there for years and flare up sometimes",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4778,7 +4778,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-MM-0128", "complex",
     {"age": 65, "sex": "M", "occupation": "retired plumber",
-     "chief_complaint": "I have back pain and I've been feeling run down and anemic"},
+     "chief_complaint": "I have back pain and I've been feeling run down"},
     "Multiple myeloma",
     "多发性骨髓瘤：M 蛋白 + 溶骨性病变 + 骨髓浆细胞（IMWG 标准）",
     _cm(("monoclonal protein on electrophoresis", ["F09"], "IMWG 2014：M 蛋白",),
@@ -4789,7 +4789,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "multiple myeloma", "source": "objective"}],
     ["Osteoporosis with fracture", "Metastatic cancer", "Anemia of chronic disease", "Chronic kidney disease"],
     [
-        F("F01", "I have back pain and I've been feeling run down and anemic",
+        F("F01", "I have back pain and I've been feeling run down",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "The back pain has been there for a couple of months",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4839,7 +4839,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-GOUT-0129", "medium",
     {"age": 50, "sex": "M", "occupation": "sales manager",
-     "chief_complaint": "My knee suddenly swelled up and it's hot and painful"},
+     "chief_complaint": "My knee is swollen and painful"},
     "Gout (monosodium urate crystals)",
     "痛风：关节液尿酸盐结晶 + 单关节炎（ACR 痛风指南）",
     _cm(("urate crystals in synovial fluid", ["F06"], "ACR 2020：关节液结晶是金标准",),
@@ -4850,7 +4850,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "gout", "source": "objective"}],
     ["Septic arthritis", "Pseudogout", "Reactive arthritis", "Traumatic effusion"],
     [
-        F("F01", "My knee suddenly swelled up and it's hot and painful",
+        F("F01", "My knee is swollen and painful",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It came on overnight and woke me from sleep",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4882,7 +4882,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-RA-0130", "complex",
     {"age": 44, "sex": "F", "occupation": "hairdresser",
-     "chief_complaint": "My hands and wrists are stiff and swollen, especially in the morning"},
+     "chief_complaint": "My hands feel stiff and sore"},
     "Rheumatoid arthritis",
     "类风湿关节炎：抗 CCP/RF 阳性 + 对称性小关节炎 + 影像侵蚀（ACR/EULAR 标准）",
     _cm(("anti-CCP/RF positive", ["F09"], "ACR/EULAR 2010：血清学",),
@@ -4893,7 +4893,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "rheumatoid arthritis", "source": "objective"}],
     ["Osteoarthritis", "Psoriatic arthritis", "Systemic lupus", "Viral arthritis"],
     [
-        F("F01", "My hands and wrists are stiff and swollen, especially in the morning",
+        F("F01", "My hands feel stiff and sore",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "This has been going on for about three months",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),
@@ -4943,7 +4943,7 @@ NEW_CASES_A.append(new_case(
 NEW_CASES_A.append(new_case(
     "A-SEPTIC-0131", "medium",
     {"age": 58, "sex": "F", "occupation": "retired nurse",
-     "chief_complaint": "My knee is swollen, hot and I can't put any weight on it"},
+     "chief_complaint": "My knee is swollen and painful"},
     "Septic arthritis",
     "化脓性关节炎：关节液培养阳性 + 高白细胞关节液（IDSA 指南）",
     _cm(("positive synovial fluid culture", ["F06"], "IDSA 2013：关节液培养确诊",),
@@ -4954,7 +4954,7 @@ NEW_CASES_A.append(new_case(
     [{"name": "septic arthritis", "source": "objective"}],
     ["Gout", "Pseudogout", "Reactive arthritis", "Cellulitis"],
     [
-        F("F01", "My knee is swollen, hot and I can't put any weight on it",
+        F("F01", "My knee is swollen and painful",
           "chief_complaint", "low", "C11-neutral", "chief", "spontaneous", "symptom", ["chief_complaint"]),
         F("F02", "It started yesterday and got much worse overnight",
           "onset_duration", "low", "C11-neutral", "secondary", "prompted", "symptom", ["onset_duration"]),

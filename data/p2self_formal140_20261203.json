@@ -31300,7 +31300,7 @@
       "age": 41,
       "sex": "M",
       "occupation": "landscaper",
-      "chief_complaint": "My lower leg is red, hot and swollen"
+      "chief_complaint": "My lower leg is painful and swollen"
     },
     "gold": {
       "diagnosis": "Cellulitis",
@@ -31371,7 +31371,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My lower leg is red, hot and swollen",
+        "text": "My lower leg is painful and swollen",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -31545,7 +31545,7 @@
       "age": 5,
       "sex": "F",
       "occupation": "child (kindergarten)",
-      "chief_complaint": "My ear hurts and I have a fever (from mother)"
+      "chief_complaint": "My child has been fussy and running a fever (from mother)"
     },
     "gold": {
       "diagnosis": "Acute otitis media",
@@ -31608,7 +31608,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My ear hurts and I have a fever (from mother)",
+        "text": "My child has been fussy and running a fever (from mother)",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -31782,7 +31782,7 @@
       "age": 33,
       "sex": "F",
       "occupation": "nurse",
-      "chief_complaint": "My face hurts and I've had a thick yellow nasal discharge for two weeks"
+      "chief_complaint": "I've had a stuffy nose and some face pressure"
     },
     "gold": {
       "diagnosis": "Acute bacterial sinusitis",
@@ -31845,7 +31845,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My face hurts and I've had a thick yellow nasal discharge for two weeks",
+        "text": "I've had a stuffy nose and some face pressure",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -32020,7 +32020,7 @@
       "age": 38,
       "sex": "M",
       "occupation": "teacher",
-      "chief_complaint": "My chest hurts, worse when I lie down and better when I lean forward"
+      "chief_complaint": "I've had chest pain for a few days"
     },
     "gold": {
       "diagnosis": "Acute pericarditis",
@@ -32083,7 +32083,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My chest hurts, worse when I lie down and better when I lean forward",
+        "text": "I've had chest pain for a few days",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -32257,7 +32257,7 @@
       "age": 62,
       "sex": "M",
       "occupation": "retired police officer",
-      "chief_complaint": "I have tearing chest pain that goes into my back"
+      "chief_complaint": "I have severe chest pain"
     },
     "gold": {
       "diagnosis": "Aortic dissection (Stanford type B)",
@@ -32320,7 +32320,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I have tearing chest pain that goes into my back",
+        "text": "I have severe chest pain",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -32494,7 +32494,7 @@
       "age": 66,
       "sex": "M",
       "occupation": "retired bus driver",
-      "chief_complaint": "My calf cramps when I walk and it stops when I rest"
+      "chief_complaint": "My legs cramp when I walk"
     },
     "gold": {
       "diagnosis": "Peripheral artery disease",
@@ -32557,7 +32557,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My calf cramps when I walk and it stops when I rest",
+        "text": "My legs cramp when I walk",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -32732,7 +32732,7 @@
       "age": 24,
       "sex": "M",
       "occupation": "musician",
-      "chief_complaint": "I suddenly have sharp chest pain and I can't catch my breath"
+      "chief_complaint": "I have chest pain and I'm short of breath"
     },
     "gold": {
       "diagnosis": "Spontaneous pneumothorax",
@@ -32795,7 +32795,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I suddenly have sharp chest pain and I can't catch my breath",
+        "text": "I have chest pain and I'm short of breath",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -33711,7 +33711,7 @@
       "age": 46,
       "sex": "F",
       "occupation": "dentist",
-      "chief_complaint": "I have severe pain in my upper belly that goes through to my back"
+      "chief_complaint": "I have severe pain in my upper belly"
     },
     "gold": {
       "diagnosis": "Acute pancreatitis (biliary)",
@@ -33778,7 +33778,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I have severe pain in my upper belly that goes through to my back",
+        "text": "I have severe pain in my upper belly",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -33952,7 +33952,7 @@
       "age": 55,
       "sex": "M",
       "occupation": "accountant",
-      "chief_complaint": "I have pain in my lower left belly and a fever"
+      "chief_complaint": "I have pain in my lower belly and a fever"
     },
     "gold": {
       "diagnosis": "Acute diverticulitis",
@@ -34015,7 +34015,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I have pain in my lower left belly and a fever",
+        "text": "I have pain in my lower belly and a fever",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -34189,7 +34189,7 @@
       "age": 59,
       "sex": "M",
       "occupation": "salesman",
-      "chief_complaint": "I vomited blood and my stool has been black"
+      "chief_complaint": "I've been feeling weak and dizzy"
     },
     "gold": {
       "diagnosis": "Upper gastrointestinal bleeding (peptic ulcer)",
@@ -34260,7 +34260,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I vomited blood and my stool has been black",
+        "text": "I've been feeling weak and dizzy",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -34560,7 +34560,7 @@
       "age": 48,
       "sex": "M",
       "occupation": "engineer",
-      "chief_complaint": "My blood pressure is hard to control and my potassium is low"
+      "chief_complaint": "My blood pressure has been hard to control and I feel tired"
     },
     "gold": {
       "diagnosis": "Primary aldosteronism",
@@ -34631,7 +34631,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My blood pressure is hard to control and my potassium is low",
+        "text": "My blood pressure has been hard to control and I feel tired",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -34805,7 +34805,7 @@
       "age": 44,
       "sex": "F",
       "occupation": "pharmacist",
-      "chief_complaint": "I've been gaining weight in my belly and face, and my skin bruises easily"
+      "chief_complaint": "I've been gaining weight and feeling tired"
     },
     "gold": {
       "diagnosis": "Cushing syndrome",
@@ -34876,7 +34876,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I've been gaining weight in my belly and face, and my skin bruises easily",
+        "text": "I've been gaining weight and feeling tired",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -35413,7 +35413,7 @@
       "age": 32,
       "sex": "F",
       "occupation": "lawyer",
-      "chief_complaint": "My vision blurred in one eye and my leg went numb, and it's not the first time"
+      "chief_complaint": "I've been having some numbness and tingling"
     },
     "gold": {
       "diagnosis": "Multiple sclerosis",
@@ -35476,7 +35476,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My vision blurred in one eye and my leg went numb, and it's not the first time",
+        "text": "I've been having some numbness and tingling",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -35776,7 +35776,7 @@
       "age": 39,
       "sex": "M",
       "occupation": "chef",
-      "chief_complaint": "My legs got weak and tingly and now I can barely walk"
+      "chief_complaint": "My legs feel weak and tingly"
     },
     "gold": {
       "diagnosis": "Guillain-Barre syndrome",
@@ -35847,7 +35847,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My legs got weak and tingly and now I can barely walk",
+        "text": "My legs feel weak and tingly",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -36147,7 +36147,7 @@
       "age": 57,
       "sex": "M",
       "occupation": "truck driver",
-      "chief_complaint": "I saw blood in my urine and I have a dull ache in my side"
+      "chief_complaint": "I've noticed blood in my urine"
     },
     "gold": {
       "diagnosis": "Renal cell carcinoma",
@@ -36210,7 +36210,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I saw blood in my urine and I have a dull ache in my side",
+        "text": "I've noticed blood in my urine",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -36384,7 +36384,7 @@
       "age": 64,
       "sex": "M",
       "occupation": "retired painter",
-      "chief_complaint": "I've been passing blood in my urine for weeks, with no pain"
+      "chief_complaint": "I've noticed blood in my urine"
     },
     "gold": {
       "diagnosis": "Bladder cancer",
@@ -36447,7 +36447,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I've been passing blood in my urine for weeks, with no pain",
+        "text": "I've noticed blood in my urine",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -36622,7 +36622,7 @@
       "age": 49,
       "sex": "F",
       "occupation": "teacher",
-      "chief_complaint": "A mole on my back has been changing and getting darker"
+      "chief_complaint": "I noticed a spot on my skin"
     },
     "gold": {
       "diagnosis": "Melanoma",
@@ -36685,7 +36685,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "A mole on my back has been changing and getting darker",
+        "text": "I noticed a spot on my skin",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -36860,7 +36860,7 @@
       "age": 35,
       "sex": "M",
       "occupation": "graphic designer",
-      "chief_complaint": "I have red scaly patches on my elbows and knees that won't go away"
+      "chief_complaint": "I have some dry, flaky patches on my skin"
     },
     "gold": {
       "diagnosis": "Plaque psoriasis",
@@ -36931,7 +36931,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I have red scaly patches on my elbows and knees that won't go away",
+        "text": "I have some dry, flaky patches on my skin",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -37476,7 +37476,7 @@
       "age": 65,
       "sex": "M",
       "occupation": "retired plumber",
-      "chief_complaint": "I have back pain and I've been feeling run down and anemic"
+      "chief_complaint": "I have back pain and I've been feeling run down"
     },
     "gold": {
       "diagnosis": "Multiple myeloma",
@@ -37547,7 +37547,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "I have back pain and I've been feeling run down and anemic",
+        "text": "I have back pain and I've been feeling run down",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -37847,7 +37847,7 @@
       "age": 50,
       "sex": "M",
       "occupation": "sales manager",
-      "chief_complaint": "My knee suddenly swelled up and it's hot and painful"
+      "chief_complaint": "My knee is swollen and painful"
     },
     "gold": {
       "diagnosis": "Gout (monosodium urate crystals)",
@@ -37910,7 +37910,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My knee suddenly swelled up and it's hot and painful",
+        "text": "My knee is swollen and painful",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -38084,7 +38084,7 @@
       "age": 44,
       "sex": "F",
       "occupation": "hairdresser",
-      "chief_complaint": "My hands and wrists are stiff and swollen, especially in the morning"
+      "chief_complaint": "My hands feel stiff and sore"
     },
     "gold": {
       "diagnosis": "Rheumatoid arthritis",
@@ -38147,7 +38147,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My hands and wrists are stiff and swollen, especially in the morning",
+        "text": "My hands feel stiff and sore",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
@@ -38447,7 +38447,7 @@
       "age": 58,
       "sex": "F",
       "occupation": "retired nurse",
-      "chief_complaint": "My knee is swollen, hot and I can't put any weight on it"
+      "chief_complaint": "My knee is swollen and painful"
     },
     "gold": {
       "diagnosis": "Septic arthritis",
@@ -38518,7 +38518,7 @@
     "facts": [
       {
         "id": "F01",
-        "text": "My knee is swollen, hot and I can't put any weight on it",
+        "text": "My knee is swollen and painful",
         "slot": "chief_complaint",
         "cost": "low",
         "cost_rule": "C11-neutral",
