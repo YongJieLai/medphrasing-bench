@@ -1,6 +1,6 @@
 # 现在在做什么
 
-> 更新 2026-12-02 20:40 · 一页纸版本。技术细节见 [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md)，研究定位见 [README.md](README.md)。
+> 更新 2026-12-02 20:50 · 一页纸版本。技术细节见 [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md)，研究定位见 [README.md](README.md)，**换人接手时先读 [CONTROLLER_HANDOVER.md](docs/CONTROLLER_HANDOVER.md)**。
 
 ## 一句话
 
