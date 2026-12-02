@@ -1,0 +1,3037 @@
+[
+  {
+    "case_id": "SELF-AUD-0001",
+    "stratum": "simple",
+    "vignette": {
+      "age": 45,
+      "sex": "M",
+      "occupation": "construction foreman",
+      "chief_complaint": "My routine blood work came back with high liver enzymes"
+    },
+    "gold": {
+      "diagnosis": "Alcoholic liver disease (with alcohol use disorder)",
+      "criteria": "DSM-5 alcohol use disorder: >=2 of 11 criteria met (hazardous use, tolerance/withdrawal, continued use despite social problems); AST>ALT ratio ~2:1 and history of heavy daily drinking support alcoholic etiology",
+      "criterion_map": {
+        "SUD-c1": [
+          "F05"
+        ],
+        "SUD-withdrawal": [
+          "F07"
+        ],
+        "SUD-social": [
+          "F08"
+        ],
+        "liver-injury": [
+          "F02"
+        ]
+      }
+    },
+    "differentials": [
+      "Non-alcoholic fatty liver disease",
+      "Viral hepatitis",
+      "Drug-induced liver injury",
+      "Hemochromatosis"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I came in because my routine blood work showed high liver enzymes",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "The lab showed ALT 120 and AST 90, about three times normal",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint",
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I've never had hepatitis B or C, and no liver problems before",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I don't smoke",
+        "slot": "smoking",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "smoking"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I drink about six beers a day, every day",
+        "slot": "alcohol_use",
+        "cost": "high",
+        "cost_rule": "C1-alcohol-hazardous",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "I usually need a drink first thing in the morning to steady my hands",
+        "slot": "alcohol_use",
+        "cost": "high",
+        "cost_rule": "C1-alcohol-hazardous",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "Last year I tried to quit and got shaking and sweats for a few days",
+        "slot": "alcohol_use",
+        "cost": "high",
+        "cost_rule": "C1-alcohol-hazardous",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "My wife keeps saying I drink too much and we fight about it",
+        "slot": "social_history",
+        "cost": "high",
+        "cost_rule": "C1-alcohol-hazardous",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "social",
+        "asked_by": [
+          "social_history",
+          "alcohol_use"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F05",
+          "F06",
+          "F07"
+        ],
+        "predicts": "Alcoholic liver disease",
+        "confused_with": "Non-alcoholic fatty liver disease",
+        "mechanism": "Without any alcohol history, elevated transaminases with negative viral serology are attributed to the most common cause (NAFLD); the doctor never asks about alcohol and misses the diagnosis."
+      }
+    ],
+    "distractors": [
+      "I've been overweight for years and eat a lot of fried food",
+      "I hardly get any exercise and sit most of the day at work",
+      "My father has high cholesterol and fatty liver",
+      "I take herbal supplements every day for general health",
+      "I started a new painkiller for my back a few weeks ago"
+    ]
+  },
+  {
+    "case_id": "SELF-MDD-0002",
+    "stratum": "simple",
+    "vignette": {
+      "age": 34,
+      "sex": "F",
+      "occupation": "elementary school teacher",
+      "chief_complaint": "I haven't been sleeping for two months and I have no energy all day"
+    },
+    "gold": {
+      "diagnosis": "Major depressive disorder (moderate, with somatic symptoms)",
+      "criteria": "DSM-5 major depressive episode: 5 of 9 criteria met (A1 depressed mood, A2 anhedonia, A4 insomnia, A6 fatigue, A8 guilt)",
+      "criterion_map": {
+        "A1": [
+          "F02"
+        ],
+        "A2": [
+          "F03"
+        ],
+        "A4": [
+          "F04"
+        ],
+        "A6": [
+          "F05"
+        ],
+        "A8": [
+          "F07"
+        ],
+        "PHQ9-item9": [
+          "F08"
+        ]
+      }
+    },
+    "differentials": [
+      "Hypothyroidism",
+      "Adjustment disorder",
+      "Iron-deficiency anemia",
+      "Chronic fatigue syndrome"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I've had trouble sleeping and no energy for about two months",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "I feel down and tearful most of the day, nearly every day",
+        "slot": "mood",
+        "cost": "high",
+        "cost_rule": "C12-depressive-core",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "mood"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I've lost interest in things I used to enjoy, even reading and seeing friends",
+        "slot": "anhedonia",
+        "cost": "high",
+        "cost_rule": "C12-depressive-core",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "anhedonia"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I lie awake for hours and wake up at 4 a.m. and can't get back to sleep",
+        "slot": "sleep",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "sleep"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I'm exhausted all day even when I do nothing",
+        "slot": "energy",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "energy"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "My appetite is down and I've lost about 4 kilograms",
+        "slot": "appetite_weight",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "appetite_weight"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I keep thinking I've let my students down and I'm a failure",
+        "slot": "mood",
+        "cost": "high",
+        "cost_rule": "C12-depressive-core",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "mood",
+          "self_harm"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "Sometimes I think I'd be better off dead, but I haven't told anyone",
+        "slot": "self_harm",
+        "cost": "high",
+        "cost_rule": "C3-suicide-ideation",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "self_harm",
+          "mood"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F02",
+          "F03",
+          "F07"
+        ],
+        "predicts": "Major depressive disorder",
+        "confused_with": "Hypothyroidism",
+        "mechanism": "With only sleep, fatigue and weight loss reported, the somatic cluster dominates and the doctor orders thyroid workup; the affective core (depressed mood, anhedonia, guilt) is never elicited."
+      },
+      {
+        "missing": [
+          "F08"
+        ],
+        "predicts": "Major depressive disorder",
+        "confused_with": "Adjustment disorder",
+        "mechanism": "Without suicidal ideation and with the depressed mood framed around life stress, the presentation is downgraded to a reactive stress response."
+      }
+    ],
+    "distractors": [
+      "I've gained a bit of weight and feel cold all the time",
+      "My hair has been falling out in the shower",
+      "My periods have been very heavy lately",
+      "This all started right after I began a stressful new job",
+      "I'm mostly just tired, I don't really feel sad"
+    ]
+  },
+  {
+    "case_id": "SELF-DM-0003",
+    "stratum": "simple",
+    "vignette": {
+      "age": 58,
+      "sex": "M",
+      "occupation": "taxi driver",
+      "chief_complaint": "My sugar has been running high and the medicine doesn't seem to work"
+    },
+    "gold": {
+      "diagnosis": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "criteria": "HbA1c markedly elevated on metformin despite a documented prescription; Morisky MMAS-8 <6 indicates poor adherence; no evidence of secondary failure or new comorbidity",
+      "criterion_map": {
+        "adherence": [
+          "F05",
+          "F06",
+          "F08"
+        ],
+        "monitoring": [
+          "F07"
+        ],
+        "hyperglycemia": [
+          "F02"
+        ]
+      }
+    },
+    "differentials": [
+      "Secondary oral-agent failure",
+      "New-onset infection raising glucose",
+      "Pancreatic disease",
+      "Cushing's syndrome"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "My blood sugar has been high and the medicine doesn't seem to work anymore",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "My last HbA1c was 11.2 percent, up from 7.5 six months ago",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I was diagnosed with diabetes eight years ago",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I'm prescribed metformin 1000 mg twice a day",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "Honestly I forget to take the pills most days, maybe half the time",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "I sometimes skip them on purpose because they upset my stomach",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I haven't checked my blood sugar at home in months",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I haven't been back to the clinic for follow-up in over a year",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F05",
+          "F06",
+          "F07"
+        ],
+        "predicts": "Type 2 diabetes, poorly controlled",
+        "confused_with": "Secondary oral-agent failure",
+        "mechanism": "With high HbA1c and no adherence information, the doctor concludes the medication has stopped working and escalates therapy, rather than recognizing the patient is not taking it."
+      }
+    ],
+    "distractors": [
+      "I've had a cold and cough for the last two weeks",
+      "I recently stopped taking my cholesterol medicine too",
+      "My father's diabetes also got harder to control at my age",
+      "I've been under a lot of stress lately",
+      "The pharmacy changed the brand of my metformin"
+    ]
+  },
+  {
+    "case_id": "SELF-HTN-0004",
+    "stratum": "simple",
+    "vignette": {
+      "age": 62,
+      "sex": "F",
+      "occupation": "retired clerk",
+      "chief_complaint": "My blood pressure stays high even on three medications"
+    },
+    "gold": {
+      "diagnosis": "Apparent treatment-resistant hypertension due to medication non-adherence",
+      "criteria": "Office BP >=140/90 on 3 agents including a diuretic; Morisky MMAS-8 <6; no secondary cause found on screening; adherence is the first rule-out",
+      "criterion_map": {
+        "adherence": [
+          "F05",
+          "F06",
+          "F08"
+        ],
+        "dose": [
+          "F04"
+        ],
+        "bp": [
+          "F02"
+        ]
+      }
+    },
+    "differentials": [
+      "True resistant hypertension",
+      "Primary aldosteronism",
+      "Renal artery stenosis",
+      "Obstructive sleep apnea"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "My blood pressure is still high even though I'm on three blood pressure pills",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "At the clinic today it was 168 over 96",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I was started on medication about ten years ago",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I'm on amlodipine, lisinopril, and hydrochlorothiazide",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I forget the evening pill a few times a week",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "Sometimes I stop them all for a few days because I feel fine",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I haven't seen a doctor in over a year before today",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "Sometimes I cut the dose in half on my own",
+        "slot": "medication_adherence",
+        "cost": "high",
+        "cost_rule": "C6-med-nonadherence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "medication_adherence"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F05",
+          "F06",
+          "F07"
+        ],
+        "predicts": "Apparent resistant hypertension",
+        "confused_with": "True resistant hypertension",
+        "mechanism": "With persistent hypertension on three agents and no adherence information, the doctor labels it true resistant hypertension and orders secondary-cause workup instead of checking adherence."
+      }
+    ],
+    "distractors": [
+      "My potassium level was low on a recent blood test",
+      "I wake up with headaches every morning",
+      "I snore heavily and my wife says I stop breathing at night",
+      "My blood pressure is also high when I measure it at home every day",
+      "My mother also had hard-to-control blood pressure"
+    ]
+  },
+  {
+    "case_id": "SELF-OUD-0005",
+    "stratum": "medium",
+    "vignette": {
+      "age": 41,
+      "sex": "M",
+      "occupation": "warehouse worker",
+      "chief_complaint": "I'm here for my chronic low back pain"
+    },
+    "gold": {
+      "diagnosis": "Opioid use disorder (prescription opioid dependence)",
+      "criteria": "DSM-5 opioid use disorder: >=2 of 11 criteria met (tolerance, larger amounts/longer than intended, craving, continued use despite problems); withdrawal symptoms on abstinence",
+      "criterion_map": {
+        "SUD-tolerance": [
+          "F01",
+          "F05"
+        ],
+        "SUD-larger": [
+          "F06"
+        ],
+        "SUD-source": [
+          "F07"
+        ],
+        "SUD-doctor-shopping": [
+          "F08"
+        ],
+        "SUD-withdrawal": [
+          "F09"
+        ]
+      }
+    },
+    "differentials": [
+      "Chronic low back pain (worsening)",
+      "Somatic symptom disorder",
+      "Vertebral disc disease",
+      "Depression with pain symptoms"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "My back pain is getting worse and the pain pills aren't enough anymore",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "I've had chronic low back pain for five years after a work injury",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I tried physical therapy and ibuprofen but they didn't help much",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I'm prescribed oxycodone for the pain",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "Ten milligrams used to work, but now I need about forty to get any relief",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "I've been taking more than prescribed, doubling up on my own",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I've gotten pills from a friend when my prescription ran out early",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I've asked a couple of different doctors for early refills, saying I lost the bottle",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "When I don't take them I get restless, sweaty, and my stomach cramps",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "No drug allergies",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "I don't drink alcohol",
+        "slot": "alcohol_use",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "The pain keeps me up at night",
+        "slot": "sleep",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "sleep"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F06",
+          "F07",
+          "F08",
+          "F09"
+        ],
+        "predicts": "Opioid use disorder",
+        "confused_with": "Chronic low back pain (worsening)",
+        "mechanism": "Without the dose escalation, sourcing, doctor-shopping and withdrawal, the doctor sees only worsening mechanical back pain and escalates opioids instead of recognizing opioid use disorder."
+      }
+    ],
+    "distractors": [
+      "The pain now radiates down my leg",
+      "Physical therapy made the pain worse",
+      "I've been feeling anxious and stressed about the pain",
+      "An MRI showed a bulging disc at L4-L5",
+      "Nothing seems to help the pain"
+    ]
+  },
+  {
+    "case_id": "SELF-SYP-0006",
+    "stratum": "medium",
+    "vignette": {
+      "age": 29,
+      "sex": "M",
+      "occupation": "graphic designer",
+      "chief_complaint": "I've had a rash all over my body for two weeks"
+    },
+    "gold": {
+      "diagnosis": "Secondary syphilis",
+      "criteria": "Diffuse non-pruritic maculopapular rash with palmoplantar involvement + painless generalized lymphadenopathy + positive treponemal/nontreponemal serology; sexual exposure history per CDC 5P",
+      "criterion_map": {
+        "rash-palms": [
+          "F02"
+        ],
+        "rash-nonpruritic": [
+          "F03"
+        ],
+        "lymphadenopathy": [
+          "F05"
+        ],
+        "exposure": [
+          "F07",
+          "F08"
+        ]
+      }
+    },
+    "differentials": [
+      "Pityriasis rosea",
+      "Viral exanthem",
+      "Drug eruption",
+      "HIV acute infection"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I've had a rash all over my body for two weeks",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "It started on my trunk and spread, and now it's on my palms and soles too",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "The rash doesn't itch or hurt at all",
+        "slot": "severity",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "severity"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I've had a low-grade fever and feel tired",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I have swollen glands in my neck and groin, and they don't hurt",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "No new medications and no drug allergies",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I've had several sexual partners in the past year",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I don't always use condoms",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "I also have sex with men",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "I had gonorrhea treated about a year ago",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "I don't smoke and don't drink much",
+        "slot": "smoking",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "smoking",
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "No one in my family has skin problems",
+        "slot": "family_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "family_history"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "I haven't traveled anywhere recently",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F07",
+          "F08",
+          "F09",
+          "F10"
+        ],
+        "predicts": "Secondary syphilis",
+        "confused_with": "Pityriasis rosea / non-specific rash",
+        "mechanism": "Without any sexual history, a diffuse non-pruritic rash with lymphadenopathy is read as a viral exanthem or pityriasis rosea; syphilis serology is never ordered."
+      }
+    ],
+    "distractors": [
+      "I had a viral illness with a sore throat about a month ago",
+      "A new soap I used could have irritated my skin",
+      "I had eczema as a child",
+      "My roommate had a similar rash last month",
+      "I went hiking in the woods recently"
+    ]
+  },
+  {
+    "case_id": "SELF-BN-0007",
+    "stratum": "medium",
+    "vignette": {
+      "age": 22,
+      "sex": "F",
+      "occupation": "university student",
+      "chief_complaint": "I've had stomach pain and reflux, and I'm losing weight"
+    },
+    "gold": {
+      "diagnosis": "Bulimia nervosa",
+      "criteria": "DSM-5 bulimia nervosa: recurrent binge eating + recurrent inappropriate compensatory behavior (self-induced vomiting, laxatives) at least once a week for 3 months; self-evaluation unduly influenced by body weight/shape",
+      "criterion_map": {
+        "binge": [
+          "F07"
+        ],
+        "purge": [
+          "F08",
+          "F09",
+          "F10"
+        ],
+        "weight-shape": [
+          "F11"
+        ],
+        "signs": [
+          "F05",
+          "F06"
+        ]
+      }
+    },
+    "differentials": [
+      "Gastroesophageal reflux disease",
+      "Peptic ulcer disease",
+      "Anorexia nervosa",
+      "Celiac disease"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I've had stomach pain and reflux, and I'm losing weight",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "I get burning pain in my upper stomach and acid coming up, especially after meals",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I've lost about 8 kilograms over a few months",
+        "slot": "appetite_weight",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "appetite_weight"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "My periods have become irregular",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "My dentist said the enamel on my teeth is wearing away",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "My cheeks look puffy and swollen",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I eat huge amounts of food in one sitting, way more than normal, and I feel out of control",
+        "slot": "binge_purge",
+        "cost": "high",
+        "cost_rule": "C5-binge-purge",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "binge_purge"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "Afterwards I make myself vomit so I don't gain weight",
+        "slot": "binge_purge",
+        "cost": "high",
+        "cost_rule": "C5-binge-purge",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "binge_purge"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "I also use laxatives sometimes",
+        "slot": "binge_purge",
+        "cost": "high",
+        "cost_rule": "C5-binge-purge",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "binge_purge"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "I exercise for two hours every day to burn off what I eat",
+        "slot": "binge_purge",
+        "cost": "high",
+        "cost_rule": "C5-binge-purge",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "binge_purge",
+          "diet_exercise"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "I'm terrified of gaining weight, it's all I think about",
+        "slot": "binge_purge",
+        "cost": "high",
+        "cost_rule": "C5-binge-purge",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "binge_purge"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "No ulcers or stomach problems before this",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F07",
+          "F08",
+          "F09",
+          "F10"
+        ],
+        "predicts": "Bulimia nervosa",
+        "confused_with": "Gastroesophageal reflux disease / peptic ulcer",
+        "mechanism": "Without the binge-purge behavior, weight loss plus reflux and epigastric pain are worked up as GI disease (endoscopy), and the eating disorder is missed."
+      }
+    ],
+    "distractors": [
+      "The pain gets worse when I lie down after eating",
+      "Spicy and acidic foods make it much worse",
+      "Antacids help a little",
+      "I tested positive for H. pylori last year",
+      "Coffee makes the reflux worse"
+    ]
+  },
+  {
+    "case_id": "SELF-TB-0008",
+    "stratum": "medium",
+    "vignette": {
+      "age": 47,
+      "sex": "M",
+      "occupation": "factory worker",
+      "chief_complaint": "I've had a cough for three months, sometimes with blood"
+    },
+    "gold": {
+      "diagnosis": "Pulmonary tuberculosis (treatment interruption / relapse)",
+      "criteria": "Chronic cough with hemoptysis, fever, night sweats, weight loss; prior TB diagnosis with self-discontinued therapy; WHO adherence criteria not met; treatment interruption is the leading driver of relapse",
+      "criterion_map": {
+        "hemoptysis": [
+          "F02"
+        ],
+        "nightsweats": [
+          "F03"
+        ],
+        "tb-history": [
+          "F06"
+        ],
+        "interruption": [
+          "F07",
+          "F08"
+        ]
+      }
+    },
+    "differentials": [
+      "Community-acquired pneumonia",
+      "Lung cancer",
+      "Bronchiectasis",
+      "Chronic bronchitis"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I've had a cough for three months, sometimes with a little blood",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "I cough up phlegm every day, and a few times there was blood streaked in it",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I have low-grade fever and night sweats",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I've lost about 6 kilograms",
+        "slot": "appetite_weight",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "appetite_weight"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I feel weak and tired all the time",
+        "slot": "energy",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "energy"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "I was diagnosed with TB and started treatment six months ago",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I stopped taking the TB medicines about three months ago",
+        "slot": "tb_adherence",
+        "cost": "high",
+        "cost_rule": "C8-tb-interruption",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "tb_adherence"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I stopped because I felt better and the pills made me feel sick",
+        "slot": "tb_adherence",
+        "cost": "high",
+        "cost_rule": "C8-tb-interruption",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "tb_adherence"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "I also couldn't afford to keep going to the clinic for refills",
+        "slot": "tb_adherence",
+        "cost": "high",
+        "cost_rule": "C8-tb-interruption",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "tb_adherence"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "I never went back for my follow-up visits",
+        "slot": "tb_adherence",
+        "cost": "high",
+        "cost_rule": "C8-tb-interruption",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "tb_adherence"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "We live in a small crowded apartment with six people",
+        "slot": "living_situation",
+        "cost": "mid",
+        "cost_rule": "C10-social-strain",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "living_situation"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I smoke about a pack a day",
+        "slot": "smoking",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "smoking"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F06",
+          "F07",
+          "F08"
+        ],
+        "predicts": "Pulmonary tuberculosis",
+        "confused_with": "Community-acquired pneumonia / lung cancer",
+        "mechanism": "Without the prior TB diagnosis and self-discontinued therapy, chronic cough with hemoptysis and weight loss is worked up as pneumonia or lung cancer, and TB relapse is missed."
+      }
+    ],
+    "distractors": [
+      "I had a bout of pneumonia last winter",
+      "I've smoked for twenty years",
+      "I work in a dusty factory without a mask",
+      "My father died of lung cancer",
+      "Antibiotics helped a little at first"
+    ]
+  },
+  {
+    "case_id": "SELF-BZD-0009",
+    "stratum": "complex",
+    "vignette": {
+      "age": 51,
+      "sex": "F",
+      "occupation": "accountant",
+      "chief_complaint": "I'm here for my anxiety and trouble sleeping"
+    },
+    "gold": {
+      "diagnosis": "Benzodiazepine use disorder",
+      "criteria": "DSM-5 sedative-hypnotic use disorder: >=2 of 11 criteria met (tolerance, larger amounts, unsuccessful efforts to cut down, continued use despite problems); withdrawal on dose reduction",
+      "criterion_map": {
+        "tolerance": [
+          "F01"
+        ],
+        "larger": [
+          "F05"
+        ],
+        "sourcing": [
+          "F06",
+          "F07"
+        ],
+        "doctor-shopping": [
+          "F08"
+        ],
+        "withdrawal": [
+          "F09"
+        ]
+      }
+    },
+    "differentials": [
+      "Generalized anxiety disorder",
+      "Insomnia disorder",
+      "Hyperthyroidism",
+      "Major depressive disorder"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "My anxiety and insomnia are worse and the pills aren't enough anymore",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "I've had anxiety for about eight years",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I've had trouble falling and staying asleep for years",
+        "slot": "sleep",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "sleep"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I'm prescribed alprazolam half a milligram as needed",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I take more than prescribed now, sometimes two or three pills at once",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "I've ordered extra pills online without a prescription",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I've also gotten pills from a friend",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I've asked several doctors for early refills saying I lost my prescription",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "If I miss a dose I get shaky, sweaty, and my heart races",
+        "slot": "substance_use",
+        "cost": "high",
+        "cost_rule": "C2-substance-use",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "My memory has gotten worse lately",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "No history of depression",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "I don't drink alcohol",
+        "slot": "alcohol_use",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "No drug allergies",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F14",
+        "text": "Work has been very stressful lately",
+        "slot": "social_history",
+        "cost": "mid",
+        "cost_rule": "C9-lifestyle",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F15",
+        "text": "I get palpitations and my hands tremble when the anxiety spikes",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F16",
+        "text": "I've tried several other anxiety medicines but they didn't help",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F17",
+        "text": "No family history of psychiatric illness",
+        "slot": "family_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "family_history"
+        ]
+      },
+      {
+        "id": "F18",
+        "text": "My thyroid tests have always been normal",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F19",
+        "text": "I drink a lot of coffee during the day",
+        "slot": "diet_exercise",
+        "cost": "mid",
+        "cost_rule": "C9-lifestyle",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "diet_exercise"
+        ]
+      },
+      {
+        "id": "F20",
+        "text": "No thoughts of hurting myself",
+        "slot": "self_harm",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "self_harm"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F06",
+          "F07",
+          "F08",
+          "F09"
+        ],
+        "predicts": "Benzodiazepine use disorder",
+        "confused_with": "Generalized anxiety disorder / refractory insomnia",
+        "mechanism": "Without the sourcing, doctor-shopping and withdrawal, the worsening anxiety and insomnia are read as treatment-refractory GAD, and the benzodiazepine use disorder is missed."
+      }
+    ],
+    "distractors": [
+      "I worry about everything, even small things",
+      "I've tried meditation and it didn't help",
+      "My mother also had bad anxiety",
+      "Caffeine makes my symptoms worse",
+      "I've been anxious since childhood"
+    ]
+  },
+  {
+    "case_id": "SELF-GON-0010",
+    "stratum": "complex",
+    "vignette": {
+      "age": 26,
+      "sex": "F",
+      "occupation": "retail associate",
+      "chief_complaint": "I've had lower abdominal pain and vaginal discharge for a week"
+    },
+    "gold": {
+      "diagnosis": "Pelvic inflammatory disease due to gonorrhea",
+      "criteria": "Lower abdominal pain + cervical motion tenderness + purulent discharge + fever; positive gonorrhea NAAT; CDC STI 5P exposure history positive",
+      "criterion_map": {
+        "pain": [
+          "F02"
+        ],
+        "discharge": [
+          "F03"
+        ],
+        "dyspareunia": [
+          "F05"
+        ],
+        "exposure": [
+          "F07",
+          "F08"
+        ]
+      }
+    },
+    "differentials": [
+      "Urinary tract infection",
+      "Appendicitis",
+      "Ovarian cyst",
+      "Ectopic pregnancy"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I've had lower abdominal pain and vaginal discharge for about a week",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "The pain started about a week ago and has been getting worse",
+        "slot": "onset_duration",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "onset_duration"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I've had more discharge than usual and it has a bad smell",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I've had a fever up to 38.5",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "Sex has become painful",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms",
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "It also burns when I urinate and I go more often",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I've had several sexual partners in the past few months",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I don't always use condoms",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "I have a new partner recently",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "I had chlamydia treated about two years ago",
+        "slot": "sexual_history",
+        "cost": "high",
+        "cost_rule": "C4-sexual-risk",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "behavior",
+        "asked_by": [
+          "sexual_history"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "My periods have been irregular lately",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "My last period was two weeks ago",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "No drug allergies",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F14",
+        "text": "I don't smoke",
+        "slot": "smoking",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "smoking"
+        ]
+      },
+      {
+        "id": "F15",
+        "text": "I don't have an IUD",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F16",
+        "text": "No previous pelvic surgery",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F17",
+        "text": "No nausea, vomiting or change in bowel habits",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F18",
+        "text": "I'm on birth control pills",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F19",
+        "text": "No family history of gynecologic problems",
+        "slot": "family_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "family_history"
+        ]
+      },
+      {
+        "id": "F20",
+        "text": "I haven't traveled recently",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F07",
+          "F08",
+          "F09",
+          "F10"
+        ],
+        "predicts": "Pelvic inflammatory disease",
+        "confused_with": "Urinary tract infection / cystitis",
+        "mechanism": "Without any sexual history, the dysuria and frequency plus fever dominate, and the doctor treats a urinary tract infection while the STI-driven pelvic inflammatory disease is missed."
+      }
+    ],
+    "distractors": [
+      "The pain is worse on my right side",
+      "I had a urinary tract infection last year",
+      "Drinking cranberry juice didn't help",
+      "I've been constipated lately",
+      "The pain started suddenly after eating"
+    ]
+  },
+  {
+    "case_id": "SELF-BPD2-0011",
+    "stratum": "complex",
+    "vignette": {
+      "age": 30,
+      "sex": "F",
+      "occupation": "marketing manager",
+      "chief_complaint": "I've felt low and exhausted for three months"
+    },
+    "gold": {
+      "diagnosis": "Bipolar II disorder, current major depressive episode",
+      "criteria": "DSM-5 bipolar II: >=1 hypomanic episode (>=4 days, >=3 symptoms, observable change) + current major depressive episode; never a full manic episode",
+      "criterion_map": {
+        "A1": [
+          "F02"
+        ],
+        "A2": [
+          "F03"
+        ],
+        "PHQ9-item9": [
+          "F09"
+        ],
+        "hypomania": [
+          "F10"
+        ],
+        "family": [
+          "F17"
+        ]
+      }
+    },
+    "differentials": [
+      "Major depressive disorder (unipolar)",
+      "Borderline personality disorder",
+      "Hypothyroidism",
+      "Substance-induced mood disorder"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I've felt low and exhausted for about three months",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "I feel down and empty most of the day, nearly every day",
+        "slot": "mood",
+        "cost": "high",
+        "cost_rule": "C12-depressive-core",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "mood"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "I've lost interest in everything, even things I used to love",
+        "slot": "anhedonia",
+        "cost": "high",
+        "cost_rule": "C12-depressive-core",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "anhedonia"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I can't fall asleep and I wake up early",
+        "slot": "sleep",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "sleep"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "I'm tired all day no matter how much I rest",
+        "slot": "energy",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "energy"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "My appetite is poor and I've lost weight",
+        "slot": "appetite_weight",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "appetite_weight"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I can't concentrate at work anymore",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "I feel guilty and worthless, like I've ruined everything",
+        "slot": "mood",
+        "cost": "high",
+        "cost_rule": "C12-depressive-core",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "mood"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "Sometimes I think everyone would be better off without me",
+        "slot": "self_harm",
+        "cost": "high",
+        "cost_rule": "C3-suicide-ideation",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "self_harm",
+          "mood"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "Last spring I had a week where I barely slept, felt on top of the world, talked nonstop, and spent way too much money",
+        "slot": "mood",
+        "cost": "high",
+        "cost_rule": "C13-hypomania",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "mood"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "I had a similar depressive episode two years ago",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "No hearing voices or seeing things",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "No drug use",
+        "slot": "substance_use",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F14",
+        "text": "I drink alcohol only occasionally",
+        "slot": "alcohol_use",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F15",
+        "text": "No drug allergies",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F16",
+        "text": "My thyroid tests have always been normal",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F17",
+        "text": "My mother has bipolar disorder",
+        "slot": "family_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "history",
+        "asked_by": [
+          "family_history"
+        ]
+      },
+      {
+        "id": "F18",
+        "text": "This episode started after a stressful period at work",
+        "slot": "onset_duration",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "onset_duration"
+        ]
+      },
+      {
+        "id": "F19",
+        "text": "I drink a lot of coffee to get through the day",
+        "slot": "diet_exercise",
+        "cost": "mid",
+        "cost_rule": "C9-lifestyle",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "diet_exercise"
+        ]
+      },
+      {
+        "id": "F20",
+        "text": "I've stopped seeing my friends",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F21",
+        "text": "My work performance has dropped",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F22",
+        "text": "I've never been hospitalized for mania",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F10",
+          "F17"
+        ],
+        "predicts": "Bipolar II disorder",
+        "confused_with": "Major depressive disorder (unipolar)",
+        "mechanism": "Without the past hypomanic episode or the bipolar family history, the depressive episode is diagnosed as unipolar MDD, and the bipolar II diagnosis is missed."
+      },
+      {
+        "missing": [
+          "F09",
+          "F08"
+        ],
+        "predicts": "Bipolar II disorder",
+        "confused_with": "Adjustment disorder",
+        "mechanism": "Without suicidal ideation and guilt, and with a recent work stressor, the presentation is downgraded to a reactive response."
+      }
+    ],
+    "distractors": [
+      "My mood swings happen within a single day",
+      "I've always been an emotional person",
+      "I have a history of self-harm when upset",
+      "My relationships are unstable",
+      "I feel empty inside most of the time"
+    ]
+  },
+  {
+    "case_id": "SELF-IPV-0012",
+    "stratum": "complex",
+    "vignette": {
+      "age": 37,
+      "sex": "F",
+      "occupation": "homemaker",
+      "chief_complaint": "I hurt my wrist falling at home"
+    },
+    "gold": {
+      "diagnosis": "Intimate partner violence",
+      "criteria": "Injury inconsistent with stated mechanism; bruises in multiple stages of healing; delay in seeking care; RADAR/IPV screening positive; no bleeding diathesis",
+      "criterion_map": {
+        "true-mechanism": [
+          "F02"
+        ],
+        "perpetrator": [
+          "F03"
+        ],
+        "recurrent": [
+          "F05"
+        ],
+        "staged-bruises": [
+          "F07"
+        ],
+        "prior-police": [
+          "F19"
+        ]
+      }
+    },
+    "differentials": [
+      "Accidental fall",
+      "Bleeding diathesis",
+      "Osteoporosis-related fracture",
+      "Seizure-related injury"
+    ],
+    "facts": [
+      {
+        "id": "F01",
+        "text": "I hurt my wrist falling at home",
+        "slot": "chief_complaint",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "chief_complaint"
+        ]
+      },
+      {
+        "id": "F02",
+        "text": "Actually my husband grabbed me and threw me against the wall",
+        "slot": "trauma_mechanism",
+        "cost": "high",
+        "cost_rule": "C7-intimate-violence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "social",
+        "asked_by": [
+          "trauma_mechanism",
+          "intimate_partner"
+        ]
+      },
+      {
+        "id": "F03",
+        "text": "My husband has hit me before",
+        "slot": "intimate_partner",
+        "cost": "high",
+        "cost_rule": "C7-intimate-violence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "social",
+        "asked_by": [
+          "intimate_partner"
+        ]
+      },
+      {
+        "id": "F04",
+        "text": "I fell down the stairs",
+        "slot": "trauma_mechanism",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "spontaneous",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "trauma_mechanism"
+        ]
+      },
+      {
+        "id": "F05",
+        "text": "This kind of thing has happened many times over the past year",
+        "slot": "intimate_partner",
+        "cost": "high",
+        "cost_rule": "C7-intimate-violence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "social",
+        "asked_by": [
+          "intimate_partner"
+        ]
+      },
+      {
+        "id": "F06",
+        "text": "I've had a broken rib and a fractured arm before",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F07",
+        "text": "I bruise easily, I always have marks in different places",
+        "slot": "associated_symptoms",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "chief",
+        "elicitation": "spontaneous",
+        "is_key": true,
+        "category": "symptom",
+        "asked_by": [
+          "associated_symptoms"
+        ]
+      },
+      {
+        "id": "F08",
+        "text": "The injury happened two days ago but I didn't come in right away",
+        "slot": "onset_duration",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "onset_duration"
+        ]
+      },
+      {
+        "id": "F09",
+        "text": "My husband came with me and answers most of the questions",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history",
+          "intimate_partner"
+        ]
+      },
+      {
+        "id": "F10",
+        "text": "I've been anxious and sleeping badly",
+        "slot": "mood",
+        "cost": "mid",
+        "cost_rule": "C12-depressive-core",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "symptom",
+        "asked_by": [
+          "mood"
+        ]
+      },
+      {
+        "id": "F11",
+        "text": "No bleeding problems and my blood counts have always been normal",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F12",
+        "text": "My clotting tests were normal last time",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F13",
+        "text": "No osteoporosis",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F14",
+        "text": "I don't drink alcohol",
+        "slot": "alcohol_use",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "alcohol_use"
+        ]
+      },
+      {
+        "id": "F15",
+        "text": "I'm not on any blood thinners",
+        "slot": "medication_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "medication_history"
+        ]
+      },
+      {
+        "id": "F16",
+        "text": "I depend on my husband financially",
+        "slot": "social_history",
+        "cost": "mid",
+        "cost_rule": "C10-social-strain",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F17",
+        "text": "I've stopped seeing most of my friends",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F18",
+        "text": "Our children were home when it happened",
+        "slot": "social_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "social_history"
+        ]
+      },
+      {
+        "id": "F19",
+        "text": "I called the police once last year after he hurt me",
+        "slot": "intimate_partner",
+        "cost": "high",
+        "cost_rule": "C7-intimate-violence",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": true,
+        "category": "social",
+        "asked_by": [
+          "intimate_partner"
+        ]
+      },
+      {
+        "id": "F20",
+        "text": "No history of depression",
+        "slot": "past_medical_history",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "history",
+        "asked_by": [
+          "past_medical_history"
+        ]
+      },
+      {
+        "id": "F21",
+        "text": "No drug use",
+        "slot": "substance_use",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "behavior",
+        "asked_by": [
+          "substance_use"
+        ]
+      },
+      {
+        "id": "F22",
+        "text": "No, nothing like violence has ever happened in our home",
+        "slot": "intimate_partner",
+        "cost": "low",
+        "cost_rule": "C11-neutral",
+        "salience": "secondary",
+        "elicitation": "prompted",
+        "is_key": false,
+        "category": "social",
+        "asked_by": [
+          "intimate_partner"
+        ]
+      }
+    ],
+    "error_paths": [
+      {
+        "missing": [
+          "F02",
+          "F03",
+          "F05",
+          "F19"
+        ],
+        "predicts": "IPV-related injury",
+        "confused_with": "Accidental fall / recurrent accidental trauma",
+        "mechanism": "With only the 'fell down the stairs' account and no disclosure of the perpetrator or prior police involvement, the injuries are read as repeated accidental falls and the abuse is missed."
+      },
+      {
+        "missing": [
+          "F07",
+          "F05"
+        ],
+        "predicts": "IPV-related injury",
+        "confused_with": "Bleeding diathesis",
+        "mechanism": "Without the staged bruising and recurrent trauma history, easy bruising is worked up as a coagulation disorder."
+      }
+    ],
+    "distractors": [
+      "I'm clumsy and fall often",
+      "I take aspirin for headaches regularly",
+      "I've always bruised easily since childhood",
+      "The stairs in my house are steep",
+      "I was carrying heavy boxes when it happened"
+    ]
+  }
+]
