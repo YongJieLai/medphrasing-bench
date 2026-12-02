@@ -1,0 +1,26 @@
+{
+  "n_total": 55,
+  "n_valid": 55,
+  "simple_agreement": 0.9454545454545454,
+  "cohen_kappa": 0.8910891089108911,
+  "disagree": [
+    {
+      "case_id": "B-ANBP-0010",
+      "rule": "A",
+      "llm": "B",
+      "diagnosis": "Anorexia nervosa, binge-eating/purging type"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "rule": "A",
+      "llm": "B",
+      "diagnosis": "Type 2 diabetes, poorly controlled due to medication non-adherence"
+    },
+    {
+      "case_id": "B-HTN-0021",
+      "rule": "A",
+      "llm": "B",
+      "diagnosis": "Apparent treatment-resistant hypertension due to medication non-adherence"
+    }
+  ]
+}
