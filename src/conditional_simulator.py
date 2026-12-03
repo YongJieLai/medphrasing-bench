@@ -286,6 +286,11 @@ class ConditionalSimulator:
             deff = self._draw(self.probs["definiteness"], (leadingness, rbin, tbin), DEFINITENESS, rng)
             comp = self._draw(self.probs["completeness"], (multi_barreled, rbin, tbin), COMPLETENESS, rng)
             iu = self._draw(self.probs["info_units"], (openness, rbin, tbin), INFO_UNITS, rng)
+            # 物理约束（§7.1 铁律 + 派单 D-20261203-02 G4）：池空（remaining_n=0）
+            # 必须零披露，防「剩 0 条还能说 2.56 个」历史 bug（§7.2.5 记录二）复发。
+            # 注意：r0 档在 M2b 校准里 iu 均值异常高（混入了附和的零），采样后必须硬置零。
+            if remaining_n <= 0:
+                iu = 0
             # 附和不计披露（§2.2 契约；真实数据 agree 轮 info_units 均值 0.034）
             if deff == "agree":
                 iu = 0

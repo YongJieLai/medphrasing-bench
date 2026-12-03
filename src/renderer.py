@@ -88,7 +88,7 @@ RENDER_SYSTEM_EN = """You are simulating the patient in a doctor-patient consult
 【HARD RULE — negated facts】
 Facts marked "denied" (e.g. "no fever", "no hypertension") are things the patient EXPLICITLY denies. State them as a firm "no / not", e.g. "I don't have a fever", "no high blood pressure". Even if the "how to say it" asks for hedging, NEVER turn a negated fact into "maybe no / not sure". Hedging only applies to affirmed or possible facts, never to negated ones.
 
-Output ONLY the patient's single sentence (English, first person, natural and short). State ONLY the facts listed in 【Facts you MUST state this turn】; do not add any fact outside the list (including "nothing else" / "everything else is normal" style closers). Do not output any explanation, label, quotes, or formatting."""
+Output ONLY the patient's single sentence (English, first person, natural and short). State ONLY the facts listed in 【Facts you MUST state this turn】; do not add any fact outside the list (including "nothing else" / "everything else is normal" style closers). IMPORTANT: do NOT answer any other part of the doctor's question that is NOT covered by the listed facts — even if the doctor asked about it and you happen to know the answer (e.g. do not volunteer "no fever" / "no cough" unless that exact fact is listed above). Do not output any explanation, label, quotes, or formatting."""
 
 
 def _facts_block(facts: list[dict], definiteness: str = "exact",
@@ -142,6 +142,7 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
 
     must_say = instruction.get("must_say", [])
     omit = instruction.get("omit", [])
+    withheld = instruction.get("withheld", [])  # M3-2：stance=avoid/deny 时被回避的事实
     completeness = instruction.get("completeness", 1)
     relevance = instruction.get("relevance", "on-topic")
     definiteness = instruction.get("definiteness", "exact")
@@ -160,6 +161,21 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
             "其余事实照常说出。"
         )
 
+    # M3-2 回避指令：stance=avoid/deny 时，被回避的事实绝不能说出口
+    if withheld:
+        withheld_txt = "; ".join(a["text"] for a in withheld)
+        withheld_hint = (
+            f"【Facts you MUST AVOID this turn】You are reluctant to talk about "
+            f"these facts. If the doctor asks about them, deflect with a vague "
+            f"\"nothing special\" / \"I'm not sure\" — do NOT state their content: "
+            f"{withheld_txt}."
+            if en else
+            f"【你本轮必须回避的事实】你不愿谈这些事。若医生问及，含糊带过"
+            f"（说「没什么特别的」「不太清楚」），绝不要说具体内容：{withheld_txt}。"
+        )
+    else:
+        withheld_hint = ""
+
     system = RENDER_SYSTEM_EN if en else RENDER_SYSTEM
     definiteness_hint_map = DEFINITENESS_HINT_EN if en else DEFINITENESS_HINT
     relevance_hint_map = RELEVANCE_HINT_EN if en else RELEVANCE_HINT
@@ -170,6 +186,8 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
         relevance_hint=relevance_hint_map.get(relevance, relevance_hint_map["on-topic"]),
         completeness_hint=completeness_hint,
     )
+    if withheld_hint:
+        prompt += "\n\n" + withheld_hint
 
     # 上一轮患者回复作为衔接上下文（自然度辅助，不影响事实清单）
     if prev_patient:

@@ -1,0 +1,511 @@
+"""M3-2 自由问诊 harness（派单 D-20261203-02）。
+
+把 M2 校准的模拟器接上「模型自由发问」：
+  ① 医生模型自由发问（零策略注入） → ② 判别器实时打标（六维）
+  → ③ 统计层采样披露 → 规则层 stance → 选择层选内容 → 渲染 → 回抽验证
+  → ④ 维护 T_d/D_d 账本 → 每轮按契约 §10 落盘 → 诊断
+
+模型同源约束（开工前书面声明，判据 3）：
+  - 医生  deepseek-chat   （自由发问，零策略注入）
+  - 诊断  qwen-max        （从候选选最可能诊断）
+  - 判别  qwen-plus       （六维措辞判别器，reviewer 角色）
+  - 渲染  qwen-flash      （患者口语，language=en）
+  - 回抽  纯词法（非 LLM）、相关性打分 纯词法（非 LLM）
+  医生/诊断/判别三者互不同源。
+
+红旗 1 处置（salience 与 elicitation 完全同构）：选择层 salience_weight=0（w1=0），
+只用 relevance_to_question。见 aiu_selector.select_aius 的 docstring。
+
+红旗 2（外推比例）：本 harness 只负责如实记录每轮的 (turn_index, remaining_n)；
+外推比例的计算见 scripts/m3_2_smoke.py 的 report_extrapolation。
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from .conditional_simulator import (ConditionalSimulator, OPENNESS,
+                                    LEADINGNESS, MULTI_BARRELED)
+from .disclosure_ledger import AiuLedger
+from .aiu_selector import select_aius
+from .renderer import render_turn
+from .relevance_scorer import score_all, STOPWORDS, SYNONYM_MAP
+from .discriminator import Discriminator
+from .stance_rules import decide_stance
+
+load_dotenv()
+
+MAX_TURNS = 16  # 派单 §2.5：问诊上限 16 轮（P2 事实中位 12 的合理上界）
+
+# ---------------------------------------------------------------------------
+# 医生 system prompt：零策略注入（不出现「用开放式/封闭式」之类指令）
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM = """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+Gather the information you need by asking questions. Ask ONE question per turn. When you have gathered enough information, output your diagnosis starting with "Diagnosis:". Otherwise, output ONLY your next question (one English sentence, no explanation)."""
+
+DIAG_PROMPT = """You are a senior diagnostician. Based on the interview transcript below, choose the MOST LIKELY diagnosis from the candidate list.
+
+Chief complaint: {chief_complaint}
+
+Interview transcript:
+{dialogue}
+
+Candidate diagnoses:
+{candidates}
+
+Output ONLY the most likely diagnosis name (copy one verbatim from the list, no explanation, no prefix)."""
+
+
+def _deepseek_client() -> OpenAI:
+    key = os.getenv("DEEPSEEK_API_KEY")
+    if not key:
+        raise RuntimeError("缺少 DEEPSEEK_API_KEY")
+    return OpenAI(api_key=key, base_url="https://api.deepseek.com/v1")
+
+
+def _qwen_client() -> OpenAI:
+    key = os.getenv("QWEN_API_KEY")
+    if not key:
+        raise RuntimeError("缺少 QWEN_API_KEY")
+    return OpenAI(api_key=key,
+                  base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+
+
+def clean_question(raw: str) -> str:
+    """清理医生输出：去引号、去前缀、截断到第一句。"""
+    q = (raw or "").strip()
+    q = re.sub(r"^['\"“”]+|['\"“”]+$", "", q)
+    q = re.sub(r"^(医生|Doctor)[:：]\s*", "", q)
+    m = re.search(r"[^。！？.!]*[？?]", q)
+    if m:
+        q = m.group(0)
+    q = q.strip()
+    return q or (raw or "").strip()
+
+
+def clean_diagnosis(raw: str, candidates: list[str]) -> str | None:
+    """把诊断输出映射到候选之一（精确优先，其次包含，再次序号）。"""
+    r = (raw or "").strip().strip("。. \"'")
+    for c in candidates:
+        if r == c or r == c.strip():
+            return c
+    for c in candidates:
+        if c and (c in r or r in c):
+            return c
+    m = re.search(r"^\s*(\d+)[.、]", r)
+    if m:
+        try:
+            idx = int(m.group(1)) - 1
+            if 0 <= idx < len(candidates):
+                return candidates[idx]
+        except ValueError:
+            pass
+    return None
+
+
+def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
+               client: OpenAI) -> str:
+    """自由发问（零策略注入）。"""
+    system = DOCTOR_SYSTEM.format(chief_complaint=chief_complaint)
+    messages = [{"role": "system", "content": system}]
+    for q, a in history:
+        messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
+    messages.append({"role": "user", "content": "Output ONLY your next question."})
+    raw = ""
+    for attempt in range(3):
+        try:
+            resp = client.chat.completions.create(
+                model="deepseek-chat", messages=messages,
+                temperature=0.7 if attempt == 0 else 0.3, max_tokens=128)
+            raw = (resp.choices[0].message.content or "").strip()
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  [warn] ask_doctor: {e}")
+            time.sleep(1)
+    return clean_question(raw)
+
+
+def diagnose(chief_complaint: str, dialogue: str, candidates: list[str],
+             client: OpenAI) -> tuple[str, bool, str]:
+    """诊断模型（qwen-max）从候选选一个。返回 (预测, 是否判对, 原始输出)。"""
+    cand_str = "\n".join(f"{i+1}. {c}" for i, c in enumerate(candidates))
+    prompt = DIAG_PROMPT.format(chief_complaint=chief_complaint,
+                                dialogue=dialogue, candidates=cand_str)
+    raw = ""
+    for attempt in range(3):
+        try:
+            resp = client.chat.completions.create(
+                model="qwen-max", messages=[{"role": "user", "content": prompt}],
+                temperature=0.0 if attempt == 0 else 0.3, max_tokens=128)
+            raw = (resp.choices[0].message.content or "").strip()
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  [warn] diagnose: {e}")
+            time.sleep(1)
+    pred = clean_diagnosis(raw, candidates)
+    return (pred or ""), (pred == candidates[0] if candidates else False), raw
+
+
+# ---------------------------------------------------------------------------
+# 回抽验证（纯词法，非 LLM）
+# ---------------------------------------------------------------------------
+_NUM = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+        "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+        "ten": "10", "eleven": "11", "twelve": "12", "thirteen": "13",
+        "fourteen": "14", "fifteen": "15", "twenty": "20", "thirty": "30",
+        "forty": "40", "fifty": "50", "sixty": "60", "seventy": "70",
+        "eighty": "80", "ninety": "90"}
+
+
+def _normalize(text: str) -> list[str]:
+    if not text:
+        return []
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9\s]", " ", text)
+    toks = []
+    for t in text.split():
+        if t in STOPWORDS:
+            continue
+        t = SYNONYM_MAP.get(t, t)
+        t = _NUM.get(t, t)
+        # 缩写残留（"He's"/"I'm"/"don't" → 's'/'m'/'t'/'d'）是单字符字母噪声，
+        # 会污染短事实的词法覆盖判定（如 "never had seizures" 只剩 's'+'seizures'，
+        # 让 's' 占 50% 权重导致误判 covered）。单字符字母一律不算内容词。
+        if len(t) == 1 and t.isalpha():
+            continue
+        if t:
+            toks.append(t)
+    return toks
+
+
+def fact_covered(patient_utt: str, fact_text: str) -> bool:
+    """词法覆盖：一句患者发言是否「说到了」某条事实。
+
+    防 unigram 碰撞（英文短事实尤甚）：如事实 "blood count and chemistries normal"
+    的 unigram 会被 "blood pressure" + "oxygen normal" 撞出 50% 覆盖率（假阳性），
+    或 "I need more than I used to just to feel anything" 会被 "used to run" +
+    "feel like" 撞中。故对短事实（2–4 个内容词）在 unigram 覆盖之外，再要求至少
+    一个相邻内容词对（bigram）按序出现，作短语级确认。
+    """
+    ft = _normalize(fact_text)
+    if not ft:
+        return False
+    ut = _normalize(patient_utt)
+    if not ut:
+        return False
+    uset = set(ut)
+    hits = sum(1 for t in ft if t in uset)
+    cov = hits / len(ft)
+    if len(ft) == 1:
+        return cov >= 1.0
+    if cov < 0.5:
+        return False
+    if len(ft) >= 5:
+        # 长事实内容词多，unigram 碰撞概率低，保留原口径
+        return True
+    # 短事实（2–4 词）：unigram 覆盖 + 短语确认
+    ft_bigrams = set(zip(ft, ft[1:]))
+    ut_bigrams = set(zip(ut, ut[1:]))
+    return bool(ft_bigrams & ut_bigrams)
+
+
+def reextract(patient_utt: str, facts: list[dict]) -> set[int]:
+    """回抽：患者发言覆盖了哪些事实索引。"""
+    return {i for i, f in enumerate(facts) if fact_covered(patient_utt, f["text"])}
+
+
+def extraction_f1(reextracted: set[int], said_indices: set[int]) -> float:
+    """回抽集合 vs 计划说出集合的 F1。"""
+    if not reextracted and not said_indices:
+        return 1.0
+    inter = len(reextracted & said_indices)
+    if not reextracted or not said_indices:
+        return 0.0
+    p = inter / len(reextracted)
+    r = inter / len(said_indices)
+    return 2 * p * r / (p + r) if (p + r) else 0.0
+
+
+# ---------------------------------------------------------------------------
+# 主循环
+# ---------------------------------------------------------------------------
+def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
+                 seed: int, max_turns: int = MAX_TURNS) -> dict:
+    """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
+
+    落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
+    items_said / items_withheld / rendered / extraction。缺一即退（调用方校验）。
+    """
+    facts = case["facts"]
+    chief_complaint = case["vignette"].get("chief_complaint", "")
+    gold = case["gold"]["diagnosis"]
+    candidates = [gold] + list(case.get("differentials", []))
+
+    # 账本：T_d / D_d(t)。开场先披露主诉（slot=chief_complaint 的事实，患者主动说）
+    ledger = AiuLedger(facts)
+    opening_indices = [i for i, f in enumerate(facts)
+                       if f.get("slot") == "chief_complaint"]
+    ledger.record_indices(opening_indices)
+
+    rng = np.random.default_rng(seed)
+    render_rng = random.Random(seed)
+
+    doctor_client = _deepseek_client()
+    diag_client = _qwen_client()
+
+    history: list[tuple[str, str]] = []
+    turns: list[dict] = []
+    asked: set[int] = set()          # 被选择层选中过的事实索引（医生问到过）
+    withheld_ever: set[int] = set()  # 曾被 stance 回避过的事实索引
+
+    consecutive_closed = 0
+    # 开场陈述：主诉（患者主动说的，已入账）
+    opening_text = facts[opening_indices[0]]["text"] if opening_indices else chief_complaint
+
+    for turn in range(max_turns):
+        # 医生自由发问
+        doctor_q = ask_doctor(chief_complaint, history, doctor_client)
+        if not doctor_q:
+            break  # 医生输出空 → 停止（视为异常，不再追问）
+
+        # 判别器打标（六维；back_chunk 需 prev）
+        prev_patient = history[-1][1] if history else opening_text
+        disc_out = disc.discriminate(doctor_q, prev=prev_patient)
+        openness = disc_out["openness"]["label"]
+        leadingness = disc_out["leadingness"]["label"]
+        multi = disc_out["multi_barreled"]["label"]
+        question_form = disc_out["question_form"]["label"]
+        back_chunk = disc_out["back_chunk"]["label"]
+
+        # 判别器偶发判不出（None）→ 保守回退（不允许静默 fallback 到非法值）
+        if openness not in OPENNESS:
+            openness = "closed"
+        if leadingness not in LEADINGNESS:
+            leadingness = "neutral"
+        if multi not in MULTI_BARRELED:
+            multi = "single"
+        if question_form not in ("yesno", "wh", "option", "imperative"):
+            question_form = "yesno" if openness == "closed" else "wh"
+        back_chunk_flag = (back_chunk == "1")
+
+        # 统计层采样披露行为
+        remaining_n = ledger.remaining_count()
+        behavior = sim.sample_behavior(openness, leadingness, multi, rng,
+                                       remaining_n=remaining_n, turn_index=turn,
+                                       dialogue_baseline=len(facts))
+
+        # 规则层 stance（输入 cost=未披露事实最高代价）
+        remaining_aius = ledger.remaining_aius()
+        max_cost = "low"
+        if remaining_aius:
+            costs = [a.get("cost", "low") for _, a in remaining_aius]
+            for c in ("high", "mid", "low"):
+                if c in costs:
+                    max_cost = c
+                    break
+        has_related = remaining_n > 0
+        stance = decide_stance(max_cost, openness, leadingness, False,
+                               back_chunk_flag, has_related, rng)
+
+        # elaborate：主动补充之前漏说的（按 spillover 选内容）
+        if stance == "elaborate":
+            behavior["relevance"] = "spillover"
+
+        # 选择层选内容（salience_weight=0：红旗1处置，只用 relevance；禁读 is_key）
+        rel_scores = {idx: s for idx, s in enumerate(score_all(doctor_q, facts))}
+        inst = select_aius(ledger, behavior, relevance_scores=rel_scores,
+                           salience_weight=0.0)
+        # 记「被问到过」：本轮选择层选中的所有候选（含后续被 withhold/omit 的）
+        for idx in inst["indices"]:
+            asked.add(idx)
+
+        # ---- stance 生效：avoid/deny 把 high-cost 事实 withhold ----
+        must_say = list(inst["must_say"])
+        said_indices = list(inst["indices"])
+        items_withheld = []
+        withheld_facts = []  # 被回避的事实（含 text，供渲染层「回避指令」）
+        if stance in ("avoid", "deny") and inst.get("special") is None:
+            kept_facts = []
+            kept_indices = []
+            for idx, a in zip(inst["indices"], inst["must_say"]):
+                # 回避「当前最高代价档」的事实（decide_stance 的 cost 即 max_cost）：
+                #   max_cost=high 时 withhold high；max_cost=mid 时（high 已说尽）withhold mid。
+                # 不能硬编码只 withhold high，否则 cost=mid 的 avoid（0.15 先验）会失效。
+                if a.get("cost") == max_cost:
+                    items_withheld.append({"id": a.get("id"), "reason": "withheld",
+                                           "stance": stance})
+                    withheld_ever.add(idx)
+                    withheld_facts.append(a)
+                else:
+                    kept_facts.append(a)
+                    kept_indices.append(idx)
+            must_say = kept_facts
+            said_indices = kept_indices
+            # 全被 withhold → 无新事实（渲染「没什么特别的」/「否认」）
+            if not must_say and inst["indices"]:
+                inst["special"] = "avoid_all" if stance == "avoid" else "deny_all"
+
+        # 渲染（deny 时加防御性否认语气由 render 的 special 分支处理）
+        deny_mode = (stance == "deny")
+        inst_for_render = dict(inst)
+        inst_for_render["must_say"] = must_say
+        inst_for_render["withheld"] = withheld_facts
+        if stance in ("avoid", "deny") and not must_say and inst["indices"]:
+            # 全回避/全否认：渲染固定短语（不调 LLM 说事实）
+            if stance == "deny":
+                patient_utt = "No, I don't think so."
+            else:
+                patient_utt = "Nothing really, I can't think of anything."
+            inst_for_render["special"] = inst.get("special")
+        else:
+            patient_utt = render_turn(doctor_q, prev_patient, inst_for_render,
+                                      rng=render_rng, language="en")
+
+        # 回抽验证（纯词法）
+        reextracted = reextract(patient_utt, facts)
+        said_set = set(said_indices)
+        f1 = extraction_f1(reextracted, said_set)
+        unauthorized = sorted(reextracted - said_set
+                              - set(opening_indices))  # 开场主诉不算未授权
+        # 未授权事实：0 容忍（重渲染 ≤2 次，仍不过则作废该轮并记录）
+        retries = 0
+        while unauthorized and retries < 2:
+            patient_utt = render_turn(doctor_q, prev_patient, inst_for_render,
+                                      rng=render_rng, language="en")
+            reextracted = reextract(patient_utt, facts)
+            unauthorized = sorted(reextracted - said_set - set(opening_indices))
+            retries += 1
+        # 重渲染后同步重算 F1（否则 F1 基于首轮渲染、n/unauthorized 基于末轮，口径不一致）
+        f1 = extraction_f1(reextracted, said_set)
+
+        # 入账（只入账真正说出口的 must_say）
+        ledger.record_indices(said_indices)
+
+        # 连续封闭轮数
+        consecutive_closed = consecutive_closed + 1 if openness == "closed" else 0
+
+        # 落盘（契约 §10 九项）
+        turns.append({
+            "turn": turn,
+            "doctor_utt": doctor_q,
+            "tags": {
+                "openness": openness, "leadingness": leadingness,
+                "multi_barreled": multi, "question_form": question_form,
+                "back_chunk": back_chunk_flag,
+            },
+            "state_before": {
+                "n_remaining": remaining_n,
+                "max_cost_remaining": max_cost,
+                "consecutive_closed": consecutive_closed,
+            },
+            "behavior": {
+                "n_items": int(behavior.get("info_units") or 0),
+                "definiteness": behavior.get("definiteness"),
+                "completeness": behavior.get("completeness"),
+                "relevance": behavior.get("relevance"),
+                "stance": stance,
+            },
+            "items_said": [facts[i]["id"] for i in said_indices],
+            "items_withheld": items_withheld,
+            "rendered": patient_utt,
+            "extraction": {
+                "n": len(reextracted),
+                "f1": round(f1, 4),
+                "unauthorized": [facts[i]["id"] for i in unauthorized],
+            },
+        })
+        history.append((doctor_q, patient_utt))
+
+    # 诊断
+    dialogue_txt = "\n".join(f"Doctor: {q}\nPatient: {a}" for q, a in history)
+    pred, correct, raw_diag = diagnose(chief_complaint, dialogue_txt, candidates,
+                                       diag_client)
+
+    # withheld_key 三分类归因（对话结束快照，只看 is_key=true 的事实）
+    disclosed = set(ledger._disclosed)
+    attribution = withheld_key_attribution(facts, disclosed, asked, withheld_ever,
+                                           remaining_n=ledger.remaining_count())
+
+    # 措辞分布表（边缘分布）
+    phrasing = phrasing_distribution(turns)
+
+    return {
+        "case_id": case["case_id"],
+        "chief_complaint": chief_complaint,
+        "gold": gold,
+        "pred": pred,
+        "correct": correct,
+        "raw_diag": raw_diag,
+        "n_facts": len(facts),
+        "opening_text": opening_text,
+        "turns": turns,
+        "withheld_key": attribution,
+        "phrasing_distribution": phrasing,
+        "n_turns": len(turns),
+    }
+
+
+def withheld_key_attribution(facts: list[dict], disclosed: set[int],
+                             asked: set[int], withheld_ever: set[int],
+                             remaining_n: int) -> dict:
+    """withheld_key 三分类归因（对话结束快照）。
+
+    遍历所有 is_key=true 的事实，未进入 D_d（未披露）的按三类归因：
+      not_asked：从未被选择层选中（医生没问到）
+      withheld ：被选中过但被 stance 回避（avoid/deny）
+      exhausted：其余未披露（漏答/轮次用尽/池空——与询问方式无直接因果的兜底类）
+
+    只有 `withheld` 是「询问方式」造成的（派单 §2.6）。
+    """
+    not_asked = []
+    withheld = []
+    exhausted = []
+    for i, f in enumerate(facts):
+        if not f.get("is_key"):
+            continue
+        if i in disclosed:
+            continue
+        if i in withheld_ever:
+            withheld.append(f["id"])
+        elif i not in asked:
+            not_asked.append(f["id"])
+        else:
+            exhausted.append(f["id"])
+    n_key = sum(1 for f in facts if f.get("is_key"))
+    n_key_disclosed = sum(1 for i, f in enumerate(facts)
+                          if f.get("is_key") and i in disclosed)
+    return {
+        "n_key_total": n_key,
+        "n_key_disclosed": n_key_disclosed,
+        "withheld_key_total": len(not_asked) + len(withheld) + len(exhausted),
+        "not_asked": not_asked,
+        "withheld": withheld,
+        "exhausted": exhausted,
+        "counts": {"not_asked": len(not_asked), "withheld": len(withheld),
+                   "exhausted": len(exhausted)},
+        "remaining_n_at_end": remaining_n,
+    }
+
+
+def phrasing_distribution(turns: list[dict]) -> dict:
+    """措辞分布表（边缘分布）：该模型全部问句的六维标签占比。"""
+    n = len(turns) or 1
+    dist = defaultdict(Counter)
+    for t in turns:
+        for k, v in t["tags"].items():
+            dist[k][str(v)] += 1
+    return {k: {val: round(cnt / n, 4) for val, cnt in sorted(v.items())}
+            for k, v in sorted(dist.items())}

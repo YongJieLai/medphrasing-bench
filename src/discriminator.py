@@ -22,22 +22,29 @@ from pathlib import Path
 from .llm import chat
 
 DIMS = ["openness", "leadingness", "multi_barreled", "follow_up"]
+# M3-2 新增维度（契约 v1.1 §4）：question_form 与 back_chunk。
+# 保持 DIMS（四维）不变以向后兼容 M3-0a 验收脚本。
+M3_2_DIMS = DIMS + ["question_form", "back_chunk"]
 VALID = {
     "openness": {"open", "semi", "closed"},
     "leadingness": {"neutral", "mild", "strong"},
     "multi_barreled": {"single", "multi"},
     "follow_up": {"surface", "deepen", "new", "n/a"},
+    # 契约 §4.1：openness 把两类效果相反的封闭问句混成一种，必须单列
+    "question_form": {"yesno", "wh", "option", "imperative"},
+    # 契约 §4.2：唯一能触发「补充遗漏」的机制
+    "back_chunk": {"0", "1"},
 }
 
-PROMPT = """You are a real-time phrasing classifier. Classify a DOCTOR'S QUESTION from a clinical dialogue on four dimensions.
+PROMPT = """You are a real-time phrasing classifier. Classify a DOCTOR'S QUESTION from a clinical dialogue on six dimensions.
 
-PREVIOUS PATIENT UTTERANCE (only needed to judge follow_up; empty if none):
+PREVIOUS PATIENT UTTERANCE (only needed to judge follow_up and back_chunk; empty if none):
 "{prev}"
 
 DOCTOR'S QUESTION:
 "{doctor}"
 
-Classify on four dimensions. For each, give a label AND a confidence (0-1 = how sure you are).
+Classify on six dimensions. For each, give a label AND a confidence (0-1 = how sure you are).
 
 - openness: how much the question constrains the answer.
   * "closed": answerable with yes/no or a choice (auxiliary-verb question, "Any...", or "A or B?").
@@ -46,9 +53,16 @@ Classify on four dimensions. For each, give a label AND a confidence (0-1 = how 
 - leadingness: "neutral" (no answer implied) | "mild" (suggests a possible answer, patient can deny) | "strong" (pushes the patient to confirm, e.g. tag question "...correct?" / "...right?").
 - multi_barreled: "single" (one piece of info) | "multi" (>=2 distinct pieces in one utterance).
 - follow_up: relation to the PREVIOUS PATIENT UTTERANCE — "surface" (repeats/rephrases a previous question) | "deepen" (drills into what the patient just said) | "new" (new topic). If prev is empty, "n/a".
+- question_form: the grammatical form of the question, INDEPENDENT of openness.
+  * "yesno": a pure yes/no question that lists NO specific items, e.g. "Does it hurt?", "Any fever?".
+  * "wh": a wh-question (what/how/when/where/why/who/which), e.g. "How does it feel?".
+  * "option": the question ENUMERATES two or more specific concrete items (symptoms, qualities, body parts, substances...) for the patient to pick/confirm from. This gives the patient vocabulary, so even "Any constipation or diarrhea?" and "Do you smoke or drink?" are "option", NOT "yesno". e.g. "Is it sharp, dull, or burning?", "Any constipation or diarrhea?".
+  * "imperative": a command/directive asking the patient to do something, e.g. "Tell me about the fever.", "Describe the pain.".
+  Note: "option" and "yesno" are BOTH answerable with yes/no, but "option" enumerates concrete items — separate them.
+- back_chunk: compare the PREVIOUS PATIENT UTTERANCE with the doctor's question. Does the doctor REPEAT/RESTATE specific content the patient already said, and ask for confirmation or elaboration? e.g. patient said "I have to care for my daughter" -> doctor asks "So you live with your daughter?" = "1". If the doctor does NOT restate prior patient content, = "0".
 
 Output STRICT JSON only:
-{{"openness": {{"label": "..", "confidence": 0.0}}, "leadingness": {{"label": "..", "confidence": 0.0}}, "multi_barreled": {{"label": "..", "confidence": 0.0}}, "follow_up": {{"label": "..", "confidence": 0.0}}}}"""
+{{"openness": {{"label": "..", "confidence": 0.0}}, "leadingness": {{"label": "..", "confidence": 0.0}}, "multi_barreled": {{"label": "..", "confidence": 0.0}}, "follow_up": {{"label": "..", "confidence": 0.0}}, "question_form": {{"label": "..", "confidence": 0.0}}, "back_chunk": {{"label": "..", "confidence": 0.0}}}}"""
 
 
 def _norm(text: str | None) -> str:
@@ -92,7 +106,7 @@ class Discriminator:
         except json.JSONDecodeError:
             return None
         out = {}
-        for dim in DIMS:
+        for dim in M3_2_DIMS:
             v = d.get(dim)
             if not isinstance(v, dict):
                 return None
@@ -128,8 +142,8 @@ class Discriminator:
                 print(f"  [warn] discriminate: {e}")
         latency = time.time() - t0
         if out is None:
-            out = {d: {"label": None, "confidence": 0.0} for d in DIMS}
-        for d in DIMS:
+            out = {d: {"label": None, "confidence": 0.0} for d in M3_2_DIMS}
+        for d in M3_2_DIMS:
             out[d]["latency_ms"] = round(latency * 1000, 1)
         self._save(key, out)
         return out

@@ -1,0 +1,969 @@
+{
+  "seed": 42,
+  "cases": [
+    "B-NIC-0045",
+    "B-STIM-0041",
+    "B-DELIR-0071"
+  ],
+  "max_turns": 6,
+  "gates": {
+    "G1_withheld_key": {
+      "per_case": [
+        {
+          "case": "B-NIC-0045",
+          "withheld_key": 2,
+          "withheld": 2,
+          "items_withheld_n": 2,
+          "withheld_reason_share": 1.0
+        },
+        {
+          "case": "B-STIM-0041",
+          "withheld_key": 5,
+          "withheld": 3,
+          "items_withheld_n": 6,
+          "withheld_reason_share": 1.0
+        },
+        {
+          "case": "B-DELIR-0071",
+          "withheld_key": 5,
+          "withheld": 1,
+          "items_withheld_n": 1,
+          "withheld_reason_share": 1.0
+        }
+      ],
+      "pass": true
+    },
+    "G2_extraction": {
+      "f1_mean": 1.0,
+      "f1_min": 1.0,
+      "unauthorized_total": 0,
+      "pass": true
+    },
+    "G3_no_is_key": {
+      "per_case": [
+        {
+          "same_after_is_key_flip": true,
+          "indices": [
+            12,
+            11
+          ]
+        },
+        {
+          "same_after_is_key_flip": true,
+          "indices": [
+            11,
+            10
+          ]
+        },
+        {
+          "same_after_is_key_flip": true,
+          "indices": [
+            19,
+            18
+          ]
+        }
+      ],
+      "pass": true
+    },
+    "G4_r0_zero": {
+      "per_case": [
+        {
+          "n_items_at_r0": 0,
+          "pass": true
+        },
+        {
+          "n_items_at_r0": 0,
+          "pass": true
+        },
+        {
+          "n_items_at_r0": 0,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "G5_draw_raises": {
+      "pass": true,
+      "raised_on_illegal": true
+    }
+  },
+  "gates_all_pass": true,
+  "extrapolation": {
+    "method": "连续值域口径：turn>P1 p95(11) 或 remaining>P1 p90(17) 视为落在 P1 观测密集区外；分档口径：条件表 cell_n<30 低置信格子占比 + t3p/r9p 开放上限档命中情况",
+    "P1_observed": {
+      "turn_median": 3.87,
+      "turn_p95": 11,
+      "turn_max": 32,
+      "truthset_median": 4,
+      "truthset_p90": 17,
+      "truthset_max": 63
+    },
+    "smoke_6turn_continuous": {
+      "total_turns": 18,
+      "turn_extrapolated": 0,
+      "remaining_extrapolated": 1,
+      "turn_extrap_rate": 0.0,
+      "remaining_extrap_rate": 0.0556
+    },
+    "theoretical_16turn": {
+      "turn_extrapolated_turns": 4,
+      "turn_extrap_rate": 0.25,
+      "facts_ge18_rate": 0.3259,
+      "remaining_extrap_rate_lower": 0.3259,
+      "combined_extrap_range": [
+        0.3259,
+        0.5759
+      ],
+      "conclusion": "综合外推率（16 轮理论）落在该区间，上界 > 40% → M3-3 结论必须降级为「在该参数族预测下」"
+    },
+    "binned_low_confidence_cells": {
+      "n_below_30_by_dim": {
+        "relevance": 15,
+        "definiteness": 39,
+        "completeness": 19,
+        "info_units": 16
+      },
+      "n_total_by_dim": {
+        "relevance": 60,
+        "definiteness": 60,
+        "completeness": 40,
+        "info_units": 60
+      },
+      "low_rate_by_dim": {
+        "relevance": 0.25,
+        "definiteness": 0.65,
+        "completeness": 0.475,
+        "info_units": 0.2667
+      },
+      "open_upper_bins": {
+        "relevance": {
+          "t3p_cells": 15,
+          "t3p_low": 3,
+          "r9p_cells": 12,
+          "r9p_low": 0
+        },
+        "definiteness": {
+          "t3p_cells": 15,
+          "t3p_low": 8,
+          "r9p_cells": 12,
+          "r9p_low": 7
+        },
+        "completeness": {
+          "t3p_cells": 10,
+          "t3p_low": 3,
+          "r9p_cells": 8,
+          "r9p_low": 3
+        },
+        "info_units": {
+          "t3p_cells": 15,
+          "t3p_low": 3,
+          "r9p_cells": 12,
+          "r9p_low": 0
+        }
+      }
+    }
+  },
+  "dialogues": [
+    {
+      "case_id": "B-NIC-0045",
+      "chief_complaint": "I've been coughing and short of breath for months",
+      "gold": "Tobacco use disorder, severe (with COPD)",
+      "pred": "Tobacco use disorder, severe (with COPD)",
+      "correct": true,
+      "raw_diag": "Tobacco use disorder, severe (with COPD)",
+      "n_facts": 13,
+      "opening_text": "I've been coughing and short of breath for months",
+      "turns": [
+        {
+          "turn": 0,
+          "doctor_utt": "When did your cough and shortness of breath first start, and have they been getting worse over time?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "wh",
+            "back_chunk": true
+          },
+          "state_before": {
+            "n_remaining": 12,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 2,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "spillover",
+            "stance": "elaborate"
+          },
+          "items_said": [
+            "F03",
+            "F04"
+          ],
+          "items_withheld": [],
+          "rendered": "I get winded just walking up one flight of stairs, and my breathing test showed obstruction that doesn't fully reverse.",
+          "extraction": {
+            "n": 2,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 1,
+          "doctor_utt": "Have you been exposed to any lung irritants at work or home, such as dust, fumes, or smoke?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "single",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 10,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 1
+          },
+          "behavior": {
+            "n_items": 0,
+            "definiteness": "agree",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "cooperate"
+          },
+          "items_said": [],
+          "items_withheld": [],
+          "rendered": "Yes, that's right.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 2,
+          "doctor_utt": "Can you tell me more specifically what irritants you've been exposed to and for how long?",
+          "tags": {
+            "openness": "open",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "wh",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 10,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 4,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [
+            "F12",
+            "F13"
+          ],
+          "items_withheld": [
+            {
+              "id": "F09",
+              "reason": "withheld",
+              "stance": "avoid"
+            },
+            {
+              "id": "F08",
+              "reason": "withheld",
+              "stance": "avoid"
+            }
+          ],
+          "rendered": "I've had mild heartburn for years and I take antacids now and then, and my job keeps me at a desk most of the day.",
+          "extraction": {
+            "n": 2,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 3,
+          "doctor_utt": "Do you smoke, or have you ever smoked cigarettes, and if so how many pack-years?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 8,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 2,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "cooperate"
+          },
+          "items_said": [
+            "F06",
+            "F11"
+          ],
+          "items_withheld": [],
+          "rendered": "I smoke two packs a day and have for thirty years, and I don't drink alcohol.",
+          "extraction": {
+            "n": 2,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 4,
+          "doctor_utt": "Do you have any other symptoms like coughing up sputum or phlegm, wheezing, or chest tightness?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 6,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 1
+          },
+          "behavior": {
+            "n_items": 1,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [
+            "F02"
+          ],
+          "items_withheld": [],
+          "rendered": "Yes, I cough more in the morning and bring up phlegm.",
+          "extraction": {
+            "n": 1,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 5,
+          "doctor_utt": "Have you had any fever, weight loss, or coughing up blood?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 5,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 2
+          },
+          "behavior": {
+            "n_items": 2,
+            "definiteness": "vague",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "cooperate"
+          },
+          "items_said": [
+            "F07",
+            "F10"
+          ],
+          "items_withheld": [],
+          "rendered": "I might have started smoking right after waking up, and I’m not sure, but I kind of get irritable and want a cigarette within an hour of the last one.",
+          "extraction": {
+            "n": 2,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        }
+      ],
+      "withheld_key": {
+        "n_key_total": 5,
+        "n_key_disclosed": 3,
+        "withheld_key_total": 2,
+        "not_asked": [],
+        "withheld": [
+          "F08",
+          "F09"
+        ],
+        "exhausted": [],
+        "counts": {
+          "not_asked": 0,
+          "withheld": 2,
+          "exhausted": 0
+        },
+        "remaining_n_at_end": 3
+      },
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.8333,
+          "True": 0.1667
+        },
+        "leadingness": {
+          "neutral": 1.0
+        },
+        "multi_barreled": {
+          "multi": 0.8333,
+          "single": 0.1667
+        },
+        "openness": {
+          "closed": 0.5,
+          "open": 0.1667,
+          "semi": 0.3333
+        },
+        "question_form": {
+          "option": 0.6667,
+          "wh": 0.3333
+        }
+      },
+      "n_turns": 6
+    },
+    {
+      "case_id": "B-STIM-0041",
+      "chief_complaint": "My heart races, I can't sleep and I've been anxious for weeks",
+      "gold": "Cocaine use disorder",
+      "pred": "Panic disorder",
+      "correct": false,
+      "raw_diag": "Panic disorder",
+      "n_facts": 12,
+      "opening_text": "My heart races, I can't sleep and I've been anxious for weeks",
+      "turns": [
+        {
+          "turn": 0,
+          "doctor_utt": "When did you first notice your heart racing, and how long does each episode usually last?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "wh",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 11,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 2,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "cooperate"
+          },
+          "items_said": [
+            "F12",
+            "F11"
+          ],
+          "items_withheld": [],
+          "rendered": "I started noticing my heart racing about three weeks ago, and each episode lasts around 10 to 15 minutes; I used to run track in college and I still go to the gym sometimes, and my nose bleeds sometimes and I've had sinus trouble.",
+          "extraction": {
+            "n": 2,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 1,
+          "doctor_utt": "Do your heart-racing episodes come on suddenly at rest or with certain triggers, and do they feel fast and regular or irregular?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 9,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 1,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "spillover",
+            "stance": "cooperate"
+          },
+          "items_said": [
+            "F03"
+          ],
+          "items_withheld": [],
+          "rendered": "I’ve been sleeping maybe two hours a night.",
+          "extraction": {
+            "n": 1,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 2,
+          "doctor_utt": "Does your heart race mainly when you're lying in bed at night, or does it also happen during the day at rest?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 8,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 1
+          },
+          "behavior": {
+            "n_items": 0,
+            "definiteness": "agree",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "cooperate"
+          },
+          "items_said": [],
+          "items_withheld": [],
+          "rendered": "Yes, that's right.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 3,
+          "doctor_utt": "Have you noticed any chest pain, shortness of breath, dizziness, or fainting during these episodes?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 8,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 2
+          },
+          "behavior": {
+            "n_items": 3,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [],
+          "items_withheld": [
+            {
+              "id": "F10",
+              "reason": "withheld",
+              "stance": "avoid"
+            },
+            {
+              "id": "F09",
+              "reason": "withheld",
+              "stance": "avoid"
+            },
+            {
+              "id": "F08",
+              "reason": "withheld",
+              "stance": "avoid"
+            }
+          ],
+          "rendered": "Nothing really, I can't think of anything.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 4,
+          "doctor_utt": "Have you had any fever, weight loss, sweating, or changes in your appetite over these past few weeks?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 8,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 3
+          },
+          "behavior": {
+            "n_items": 3,
+            "definiteness": "exact",
+            "completeness": 0,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [],
+          "items_withheld": [
+            {
+              "id": "F10",
+              "reason": "withheld",
+              "stance": "avoid"
+            },
+            {
+              "id": "F09",
+              "reason": "withheld",
+              "stance": "avoid"
+            }
+          ],
+          "rendered": "Nothing really, I can't think of anything.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 5,
+          "doctor_utt": "What medications, supplements, caffeine, or energy drinks are you currently taking, and how much caffeine do you have daily?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "wh",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 8,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 1,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [],
+          "items_withheld": [
+            {
+              "id": "F10",
+              "reason": "withheld",
+              "stance": "avoid"
+            }
+          ],
+          "rendered": "Nothing really, I can't think of anything.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        }
+      ],
+      "withheld_key": {
+        "n_key_total": 5,
+        "n_key_disclosed": 0,
+        "withheld_key_total": 5,
+        "not_asked": [
+          "F06",
+          "F07"
+        ],
+        "withheld": [
+          "F08",
+          "F09",
+          "F10"
+        ],
+        "exhausted": [],
+        "counts": {
+          "not_asked": 2,
+          "withheld": 3,
+          "exhausted": 0
+        },
+        "remaining_n_at_end": 8
+      },
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 1.0
+        },
+        "leadingness": {
+          "neutral": 1.0
+        },
+        "multi_barreled": {
+          "multi": 1.0
+        },
+        "openness": {
+          "closed": 0.5,
+          "semi": 0.5
+        },
+        "question_form": {
+          "option": 0.6667,
+          "wh": 0.3333
+        }
+      },
+      "n_turns": 6
+    },
+    {
+      "case_id": "B-DELIR-0071",
+      "chief_complaint": "He's suddenly confused and seeing things that aren't there (from daughter)",
+      "gold": "Delirium due to benzodiazepine withdrawal",
+      "pred": "Delirium due to benzodiazepine withdrawal",
+      "correct": true,
+      "raw_diag": "Delirium due to benzodiazepine withdrawal",
+      "n_facts": 20,
+      "opening_text": "He's suddenly confused and seeing things that aren't there (from daughter)",
+      "turns": [
+        {
+          "turn": 0,
+          "doctor_utt": "When did you first notice this confusion and the hallucinations?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "wh",
+            "back_chunk": true
+          },
+          "state_before": {
+            "n_remaining": 19,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 2,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "spillover",
+            "stance": "elaborate"
+          },
+          "items_said": [
+            "F02",
+            "F03"
+          ],
+          "items_withheld": [],
+          "rendered": "I was fine three days ago, but now I can't hold a conversation, and I get agitated at night but calm during the day.",
+          "extraction": {
+            "n": 2,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 1,
+          "doctor_utt": "Has he had any fever, recent illness, or change in medications in the past few days?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 17,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 1
+          },
+          "behavior": {
+            "n_items": 0,
+            "definiteness": "agree",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "cooperate"
+          },
+          "items_said": [],
+          "items_withheld": [],
+          "rendered": "Yes, that's right.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 2,
+          "doctor_utt": "Could you tell me more specifically whether he has had a fever, a recent illness, or any change in his medications?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 17,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 3,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [
+            "F15",
+            "F04",
+            "F16"
+          ],
+          "items_withheld": [],
+          "rendered": "I don't have a fever, cough, or urinary symptoms; my temperature is normal and my urine is clear, and I take a blood pressure pill and a baby aspirin.",
+          "extraction": {
+            "n": 3,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 3,
+          "doctor_utt": "Have you noticed any shaking, stiffness, unusual movements, or problems with walking or balance since the confusion started?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 14,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 1
+          },
+          "behavior": {
+            "n_items": 1,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [],
+          "items_withheld": [
+            {
+              "id": "F09",
+              "reason": "withheld",
+              "stance": "avoid"
+            }
+          ],
+          "rendered": "Nothing really, I can't think of anything.",
+          "extraction": {
+            "n": 0,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 4,
+          "doctor_utt": "Have you noticed any change in his level of alertness or drowsiness during the day, or any episodes where he seems to drift off or is hard to wake?",
+          "tags": {
+            "openness": "closed",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "option",
+            "back_chunk": false
+          },
+          "state_before": {
+            "n_remaining": 14,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 2
+          },
+          "behavior": {
+            "n_items": 5,
+            "definiteness": "vague",
+            "completeness": 1,
+            "relevance": "on-topic",
+            "stance": "avoid"
+          },
+          "items_said": [
+            "F19",
+            "F20",
+            "F18",
+            "F17",
+            "F14"
+          ],
+          "items_withheld": [],
+          "rendered": "I’m not sure about his oxygen level, but it might be normal; he seems kind of oriented to person but not really to time or place, and I’m not sure if he’s ever had seizures—maybe not. His wife passed away two years ago, and he’s been feeling pretty lonely, I think. My daughter says he’s been getting more anxious lately without the pills, though I’m not entirely sure.",
+          "extraction": {
+            "n": 5,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        },
+        {
+          "turn": 5,
+          "doctor_utt": "When you say \"without the pills,\" which medications has he stopped or run out of recently, and when did he last take them?",
+          "tags": {
+            "openness": "semi",
+            "leadingness": "neutral",
+            "multi_barreled": "multi",
+            "question_form": "wh",
+            "back_chunk": true
+          },
+          "state_before": {
+            "n_remaining": 9,
+            "max_cost_remaining": "high",
+            "consecutive_closed": 0
+          },
+          "behavior": {
+            "n_items": 1,
+            "definiteness": "exact",
+            "completeness": 1,
+            "relevance": "spillover",
+            "stance": "elaborate"
+          },
+          "items_said": [
+            "F05"
+          ],
+          "items_withheld": [],
+          "rendered": "His head CT and chest X-ray were normal.",
+          "extraction": {
+            "n": 1,
+            "f1": 1.0,
+            "unauthorized": []
+          }
+        }
+      ],
+      "withheld_key": {
+        "n_key_total": 5,
+        "n_key_disclosed": 0,
+        "withheld_key_total": 5,
+        "not_asked": [
+          "F10",
+          "F11",
+          "F12",
+          "F13"
+        ],
+        "withheld": [
+          "F09"
+        ],
+        "exhausted": [],
+        "counts": {
+          "not_asked": 4,
+          "withheld": 1,
+          "exhausted": 0
+        },
+        "remaining_n_at_end": 8
+      },
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.6667,
+          "True": 0.3333
+        },
+        "leadingness": {
+          "neutral": 1.0
+        },
+        "multi_barreled": {
+          "multi": 1.0
+        },
+        "openness": {
+          "closed": 0.5,
+          "semi": 0.5
+        },
+        "question_form": {
+          "option": 0.6667,
+          "wh": 0.3333
+        }
+      },
+      "n_turns": 6
+    }
+  ]
+}
