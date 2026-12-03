@@ -162,6 +162,65 @@ def aggregate(dialogues: list[dict]) -> dict:
     return {"model_stats": model_stats, "test_retest_acc": retest}
 
 
+def _collect_dialogues(outdir: Path) -> list[dict]:
+    """从 dialogues*.jsonl（含并行分片）读全部对话，按 (model_id, rep, case_id) 去重。"""
+    dialogues = []
+    seen = set()
+    for fp in sorted(outdir.glob("dialogues*.jsonl")):
+        with open(fp, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                key = (d.get("model_id"), d.get("rep"), d.get("case_id"))
+                if key in seen:
+                    continue
+                seen.add(key)
+                dialogues.append(d)
+    return dialogues
+
+
+def _write_report(outdir: Path) -> dict:
+    """汇总 dialogues*.jsonl -> run_report.json（并行分片全跑完后调用）。"""
+    dialogues = _collect_dialogues(outdir)
+    agg = aggregate(dialogues)
+    case_ids = sorted({d["case_id"] for d in dialogues})
+    models = {}
+    for d in dialogues:
+        models[d["model_id"]] = d["vendor"]
+    report = {
+        "config": {
+            "doctor_models": [{"id": mid, "vendor": v}
+                              for mid, v in models.items()],
+            "diag_model": DIAG_MODEL, "disc_model": DISC_MODEL,
+            "render_model": RENDER_MODEL,
+            "doctor_temperature": 0.0,
+            "n_cases": len(case_ids),
+            "n_dialogues": len(dialogues),
+        },
+        "cases": case_ids,
+        "model_stats": agg["model_stats"],
+        "test_retest_acc": agg["test_retest_acc"],
+    }
+    with open(outdir / "run_report.json", "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2, default=str)
+
+    print("\n=== 诊断准确率（疾病层主口径）===")
+    for mid, s in sorted(agg["model_stats"].items()):
+        print(f"  {mid:18s} {s['diagnosis_acc']:.1%} "
+              f"({s['diagnosis_correct']}/{s['n_dialogues']})")
+    print("\n=== test-retest 每遍准确率 ===")
+    for mid, accs in sorted(agg["test_retest_acc"].items()):
+        print(f"  {mid:18s} " + "  ".join(f"rep{r}={a:.1%}"
+                                          for r, a in sorted(accs.items())))
+    print(f"\n汇总 {len(dialogues)} 对话 -> {outdir}/run_report.json")
+    return report
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cases", help="data/p2self_formal140_20261203.json")
@@ -169,29 +228,46 @@ def main():
     ap.add_argument("--out", default="outputs/m3_3")
     ap.add_argument("--seed", type=int, default=20261203)
     ap.add_argument("--max-turns", type=int, default=MAX_TURNS)
+    ap.add_argument("--only-model", default=None,
+                    help="只跑指定医生模型（并行分片），输出 dialogues_<model>.jsonl")
+    ap.add_argument("--report-only", action="store_true",
+                    help="不跑批，仅从 dialogues*.jsonl 汇总 run_report.json")
     args = ap.parse_args()
 
     outdir = Path(args.out)
     outdir.mkdir(parents=True, exist_ok=True)
 
+    if args.report_only:
+        _write_report(outdir)
+        return
+
     cases = json.load(open(args.cases, encoding="utf-8"))
+    model_suffix = f"_{args.only_model}" if args.only_model else ""
     sim = ConditionalSimulator.load(Path(args.probs))
-    disc = Discriminator(cache_path=outdir / "disc_cache.jsonl")
+    disc = Discriminator(cache_path=outdir / f"disc_cache{model_suffix}.jsonl")
 
     picked = pick_50_cases(cases, args.seed)
-    print(f"抽样 {len(picked)} 例（seed={args.seed}）: "
-          f"medium {sum(1 for c in picked if c['stratum']=='medium')} "
-          f"+ complex {sum(1 for c in picked if c['stratum']=='complex')}")
-    for c in picked[:5]:
-        print(f"  {c['case_id']:16s} {c['stratum']:8s} {c['gold']['diagnosis'][:50]}")
+    if not args.only_model:
+        print(f"抽样 {len(picked)} 例（seed={args.seed}）: "
+              f"medium {sum(1 for c in picked if c['stratum']=='medium')} "
+              f"+ complex {sum(1 for c in picked if c['stratum']=='complex')}")
+        for c in picked[:5]:
+            print(f"  {c['case_id']:16s} {c['stratum']:8s} {c['gold']['diagnosis'][:50]}")
 
-    # 每模型一个 client（复用）
-    clients = {m["provider"]: _client(m["provider"]) for m in DOCTOR_MODELS}
+    active_models = ([m for m in DOCTOR_MODELS if m["id"] == args.only_model]
+                     if args.only_model else DOCTOR_MODELS)
+    if not active_models:
+        raise SystemExit(f"未找到模型 {args.only_model}，可选: "
+                         f"{[m['id'] for m in DOCTOR_MODELS]}")
+
+    # 每模型一个 client（复用；分片模式下只有一个模型）
+    clients = {m["provider"]: _client(m["provider"]) for m in active_models}
 
     # 断点续跑：读入已完成的对话（按 model_id/rep/case_id 去重），跳过已跑项
+    out_path = outdir / (f"dialogues_{args.only_model}.jsonl"
+                         if args.only_model else "dialogues.jsonl")
     dialogues = []
     completed = set()
-    out_path = outdir / "dialogues.jsonl"
     if out_path.exists():
         with open(out_path, encoding="utf-8") as f:
             for line in f:
@@ -205,12 +281,13 @@ def main():
                 dialogues.append(d)
                 completed.add((d["model_id"], d["rep"], d["case_id"]))
 
-    total = len(DOCTOR_MODELS) * len(REP_SEEDS) * len(picked)
+    total = len(active_models) * len(REP_SEEDS) * len(picked)
     t0 = time.time()
     out_f = open(out_path, "a", encoding="utf-8")
 
     errors = []
-    for m in DOCTOR_MODELS:
+    tag = args.only_model or "all"
+    for m in active_models:
         for rep, rep_seed in enumerate(REP_SEEDS):
             for c in picked:
                 if (m["id"], rep, c["case_id"]) in completed:
@@ -235,48 +312,28 @@ def main():
                 d["rep_seed"] = rep_seed
                 dialogues.append(d)
                 out_f.write(json.dumps(d, ensure_ascii=False) + "\n")
-                if len(dialogues) % 10 == 0:
+                out_f.flush()  # 实时落盘，防休眠丢数据
+                if len(dialogues) % 5 == 0:
                     el = time.time() - t0
                     remain = total - len(dialogues)
-                    print(f"  [{len(dialogues)}/{total}] {el:.0f}s "
+                    print(f"  [{tag}] [{len(dialogues)}/{total}] {el:.0f}s "
                           f"({el/len(dialogues):.1f}s/对话, "
                           f"预计 {el/len(dialogues)*remain/60:.0f}min 剩余)",
                           flush=True)
     out_f.close()
     if errors:
-        with open(outdir / "run_errors.jsonl", "a", encoding="utf-8") as f:
+        err_path = outdir / (f"run_errors_{args.only_model}.jsonl"
+                             if args.only_model else "run_errors.jsonl")
+        with open(err_path, "a", encoding="utf-8") as f:
             for e in errors:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
 
-    # 汇总
-    agg = aggregate(dialogues)
-    report = {
-        "config": {
-            "doctor_models": [{"id": m["id"], "vendor": m["vendor"]}
-                              for m in DOCTOR_MODELS],
-            "diag_model": DIAG_MODEL, "disc_model": DISC_MODEL,
-            "render_model": RENDER_MODEL,
-            "doctor_temperature": 0.0,
-            "n_cases": len(picked), "rep_seeds": REP_SEEDS,
-            "max_turns": args.max_turns, "case_seed": args.seed,
-            "n_dialogues": len(dialogues),
-        },
-        "cases": [c["case_id"] for c in picked],
-        "model_stats": agg["model_stats"],
-        "test_retest_acc": agg["test_retest_acc"],
-    }
-    with open(outdir / "run_report.json", "w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2, default=str)
-
-    print("\n=== 诊断准确率（疾病层主口径）===")
-    for mid, s in agg["model_stats"].items():
-        print(f"  {mid:18s} {s['diagnosis_acc']:.1%} "
-              f"({s['diagnosis_correct']}/{s['n_dialogues']})")
-    print("\n=== test-retest 每遍准确率 ===")
-    for mid, accs in agg["test_retest_acc"].items():
-        print(f"  {mid:18s} " + "  ".join(f"rep{r}={a:.1%}"
-                                          for r, a in sorted(accs.items())))
-    print(f"\n完成 {len(dialogues)} 对话 -> {outdir}/dialogues.jsonl + run_report.json")
+    # 全量串行模式（无 --only-model）跑完直接汇总；分片模式不汇总，统一由 --report-only 做
+    if not args.only_model:
+        _write_report(outdir)
+    else:
+        print(f"\n[{tag}] 完成 {len(dialogues)} 对话 -> {out_path}（其余模型并行分片完成后，"
+              f"用 --report-only 汇总）")
 
 
 if __name__ == "__main__":

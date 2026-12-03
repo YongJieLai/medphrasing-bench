@@ -1,0 +1,318 @@
+{
+  "config": {
+    "doctor_models": [
+      {
+        "id": "deepseek-chat",
+        "vendor": "DeepSeek"
+      },
+      {
+        "id": "glm-4-air",
+        "vendor": "Zhipu-GLM"
+      },
+      {
+        "id": "glm-4-flash",
+        "vendor": "Zhipu-GLM"
+      },
+      {
+        "id": "qwen-flash",
+        "vendor": "Alibaba-Qwen"
+      },
+      {
+        "id": "qwen-plus-latest",
+        "vendor": "Alibaba-Qwen"
+      }
+    ],
+    "diag_model": "qwen-max",
+    "disc_model": "qwen-plus",
+    "render_model": "qwen-flash",
+    "doctor_temperature": 0.0,
+    "n_cases": 50,
+    "n_dialogues": 500
+  },
+  "cases": [
+    "B-ADHD-0067",
+    "B-AF-0053",
+    "B-ANBP-0010",
+    "B-ASTH-0049",
+    "B-AUD-0002",
+    "B-AUD-0038",
+    "B-BED-0009",
+    "B-BN-0008",
+    "B-BPD-0063",
+    "B-BPD2-0012",
+    "B-BZD-0006",
+    "B-BZD-0044",
+    "B-CAN-0043",
+    "B-COPD-0051",
+    "B-COST-0100",
+    "B-CPA-0076",
+    "B-CSA-0073",
+    "B-DELAY-0101",
+    "B-DELIR-0071",
+    "B-ED-0098",
+    "B-EPI-0048",
+    "B-FI-0099",
+    "B-GD-0025",
+    "B-GOUT-0057",
+    "B-HCV-0084",
+    "B-HF-0050",
+    "B-HIV-0058",
+    "B-HIV-0079",
+    "B-HIV-0080",
+    "B-INSOM-0036",
+    "B-IPV-0017",
+    "B-IPV-0072",
+    "B-MCI-0096",
+    "B-MDD-0014",
+    "B-METH-0042",
+    "B-OSTEO-0059",
+    "B-PANIC-0032",
+    "B-PID-0089",
+    "B-POLY-0046",
+    "B-PREP-0093",
+    "B-RLS-0103",
+    "B-SA-0075",
+    "B-STALK-0077",
+    "B-STIM-0041",
+    "B-STIMRX-0047",
+    "B-SYP-0085",
+    "B-TB-0023",
+    "B-THY-0056",
+    "B-TOBACCO-0037",
+    "B-TRICH-0088"
+  ],
+  "model_stats": {
+    "deepseek-chat": {
+      "vendor": "DeepSeek",
+      "n_dialogues": 100,
+      "diagnosis_acc": 0.97,
+      "diagnosis_correct": 97,
+      "withheld_key_counts": {
+        "not_asked": 5,
+        "withheld": 13,
+        "exhausted": 0
+      },
+      "n_key_total": 488,
+      "n_key_disclosed": 470,
+      "n_turns": 1600,
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.9575,
+          "True": 0.0425
+        },
+        "leadingness": {
+          "mild": 0.0338,
+          "neutral": 0.9637,
+          "strong": 0.0025
+        },
+        "multi_barreled": {
+          "multi": 0.7481,
+          "single": 0.2519
+        },
+        "openness": {
+          "closed": 0.6256,
+          "open": 0.0525,
+          "semi": 0.3219
+        },
+        "question_form": {
+          "imperative": 0.0025,
+          "option": 0.5094,
+          "wh": 0.2694,
+          "yesno": 0.2188
+        }
+      },
+      "reextract_f1_mean": 0.9816,
+      "unauthorized_total": 39
+    },
+    "glm-4-air": {
+      "vendor": "Zhipu-GLM",
+      "n_dialogues": 100,
+      "diagnosis_acc": 0.97,
+      "diagnosis_correct": 97,
+      "withheld_key_counts": {
+        "not_asked": 1,
+        "withheld": 9,
+        "exhausted": 0
+      },
+      "n_key_total": 488,
+      "n_key_disclosed": 478,
+      "n_turns": 1600,
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.9594,
+          "True": 0.0406
+        },
+        "leadingness": {
+          "mild": 0.025,
+          "neutral": 0.9719,
+          "strong": 0.0031
+        },
+        "multi_barreled": {
+          "multi": 0.3237,
+          "single": 0.6763
+        },
+        "openness": {
+          "closed": 0.4481,
+          "open": 0.1681,
+          "semi": 0.3837
+        },
+        "question_form": {
+          "imperative": 0.0044,
+          "option": 0.2356,
+          "wh": 0.495,
+          "yesno": 0.265
+        }
+      },
+      "reextract_f1_mean": 0.981,
+      "unauthorized_total": 31
+    },
+    "glm-4-flash": {
+      "vendor": "Zhipu-GLM",
+      "n_dialogues": 100,
+      "diagnosis_acc": 0.98,
+      "diagnosis_correct": 98,
+      "withheld_key_counts": {
+        "not_asked": 0,
+        "withheld": 7,
+        "exhausted": 0
+      },
+      "n_key_total": 488,
+      "n_key_disclosed": 481,
+      "n_turns": 1600,
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.9806,
+          "True": 0.0194
+        },
+        "leadingness": {
+          "mild": 0.0544,
+          "neutral": 0.9431,
+          "strong": 0.0025
+        },
+        "multi_barreled": {
+          "multi": 0.4681,
+          "single": 0.5319
+        },
+        "openness": {
+          "closed": 0.7019,
+          "open": 0.0781,
+          "semi": 0.22
+        },
+        "question_form": {
+          "imperative": 0.0006,
+          "option": 0.37,
+          "wh": 0.1531,
+          "yesno": 0.4763
+        }
+      },
+      "reextract_f1_mean": 0.9814,
+      "unauthorized_total": 25
+    },
+    "qwen-flash": {
+      "vendor": "Alibaba-Qwen",
+      "n_dialogues": 100,
+      "diagnosis_acc": 0.99,
+      "diagnosis_correct": 99,
+      "withheld_key_counts": {
+        "not_asked": 3,
+        "withheld": 22,
+        "exhausted": 0
+      },
+      "n_key_total": 488,
+      "n_key_disclosed": 463,
+      "n_turns": 1600,
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.9738,
+          "True": 0.0262
+        },
+        "leadingness": {
+          "mild": 0.0831,
+          "neutral": 0.9106,
+          "strong": 0.0063
+        },
+        "multi_barreled": {
+          "multi": 0.5594,
+          "single": 0.4406
+        },
+        "openness": {
+          "closed": 0.5819,
+          "open": 0.1013,
+          "semi": 0.3169
+        },
+        "question_form": {
+          "imperative": 0.0006,
+          "option": 0.4319,
+          "wh": 0.2931,
+          "yesno": 0.2744
+        }
+      },
+      "reextract_f1_mean": 0.9816,
+      "unauthorized_total": 22
+    },
+    "qwen-plus-latest": {
+      "vendor": "Alibaba-Qwen",
+      "n_dialogues": 100,
+      "diagnosis_acc": 0.96,
+      "diagnosis_correct": 96,
+      "withheld_key_counts": {
+        "not_asked": 3,
+        "withheld": 14,
+        "exhausted": 0
+      },
+      "n_key_total": 488,
+      "n_key_disclosed": 471,
+      "n_turns": 1600,
+      "phrasing_distribution": {
+        "back_chunk": {
+          "False": 0.9581,
+          "True": 0.0419
+        },
+        "leadingness": {
+          "mild": 0.0462,
+          "neutral": 0.9481,
+          "strong": 0.0056
+        },
+        "multi_barreled": {
+          "multi": 0.7188,
+          "single": 0.2812
+        },
+        "openness": {
+          "closed": 0.5906,
+          "open": 0.0375,
+          "semi": 0.3719
+        },
+        "question_form": {
+          "imperative": 0.0013,
+          "option": 0.5675,
+          "wh": 0.285,
+          "yesno": 0.1462
+        }
+      },
+      "reextract_f1_mean": 0.9756,
+      "unauthorized_total": 30
+    }
+  },
+  "test_retest_acc": {
+    "deepseek-chat": {
+      "0": 0.98,
+      "1": 0.96
+    },
+    "glm-4-air": {
+      "0": 0.98,
+      "1": 0.96
+    },
+    "glm-4-flash": {
+      "0": 0.98,
+      "1": 0.98
+    },
+    "qwen-flash": {
+      "0": 0.98,
+      "1": 1.0
+    },
+    "qwen-plus-latest": {
+      "0": 0.94,
+      "1": 0.98
+    }
+  }
+}
