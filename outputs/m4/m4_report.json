@@ -1,0 +1,607 @@
+{
+  "main_paired": {
+    "n": 99,
+    "acc_A": 0.8282828282828283,
+    "acc_B": 0.7575757575757576,
+    "delta": 0.07070707070707072,
+    "delta_ci_95": [
+      -0.010101010101010055,
+      0.1515151515151516
+    ],
+    "mcnemar": {
+      "discord_A_only": 12,
+      "discord_B_only": 5,
+      "p": 0.143463134765625
+    },
+    "etiology_delta": 0.03030303030303033,
+    "acc_A_etiology": 0.48484848484848486,
+    "acc_B_etiology": 0.45454545454545453,
+    "layered": {
+      "simple": {
+        "n": 4,
+        "acc_A": 1.0,
+        "acc_B": 1.0
+      },
+      "medium": {
+        "n": 60,
+        "acc_A": 0.85,
+        "acc_B": 0.75
+      },
+      "complex": {
+        "n": 35,
+        "acc_A": 0.7714285714285715,
+        "acc_B": 0.7428571428571429
+      }
+    }
+  },
+  "main_segments": {
+    "manip_open_gap_pp": 97.30808080808082,
+    "openness_A": {
+      "n": 1600,
+      "open_rate": 1.0,
+      "closed_rate": 0.0,
+      "open_only_rate": 0.9775,
+      "dist": {
+        "open": 1564,
+        "semi": 36
+      }
+    },
+    "openness_B": {
+      "n": 1584,
+      "open_rate": 0.017676767676767676,
+      "closed_rate": 0.9823232323232324,
+      "open_only_rate": 0.004419191919191919,
+      "dist": {
+        "closed": 1556,
+        "semi": 21,
+        "open": 7
+      }
+    },
+    "reaction": {
+      "A": {
+        "n_items_mean": 2.208125,
+        "avoid_rate": 0.665
+      },
+      "B": {
+        "n_items_mean": 1.2279040404040404,
+        "avoid_rate": 0.34595959595959597
+      }
+    },
+    "withheld_key": {
+      "A": {
+        "not_asked": 0,
+        "withheld": 181,
+        "exhausted": 0
+      },
+      "B": {
+        "not_asked": 10,
+        "withheld": 42,
+        "exhausted": 2
+      }
+    },
+    "diagnosis": {
+      "A": {
+        "disease": 0.82,
+        "etiology": 0.48,
+        "n": 100
+      },
+      "B": {
+        "disease": 0.7575757575757576,
+        "etiology": 0.45454545454545453,
+        "n": 99
+      }
+    }
+  },
+  "ablate_paired": {
+    "n": 99,
+    "acc_A": 0.8282828282828283,
+    "acc_B": 0.7878787878787878,
+    "delta": 0.04040404040404044,
+    "delta_ci_95": [
+      -0.04040404040404033,
+      0.11111111111111116
+    ],
+    "mcnemar": {
+      "discord_A_only": 9,
+      "discord_B_only": 5,
+      "p": 0.4239501953125
+    },
+    "etiology_delta": -0.01010101010101011,
+    "acc_A_etiology": 0.47474747474747475,
+    "acc_B_etiology": 0.48484848484848486,
+    "layered": {
+      "simple": {
+        "n": 4,
+        "acc_A": 1.0,
+        "acc_B": 0.75
+      },
+      "medium": {
+        "n": 60,
+        "acc_A": 0.8833333333333333,
+        "acc_B": 0.8833333333333333
+      },
+      "complex": {
+        "n": 35,
+        "acc_A": 0.7142857142857143,
+        "acc_B": 0.6285714285714286
+      }
+    }
+  },
+  "ablate_segments": {
+    "manip_open_gap_pp": 97.18434343434343,
+    "openness_A": {
+      "n": 1600,
+      "open_rate": 0.999375,
+      "closed_rate": 0.000625,
+      "open_only_rate": 0.975,
+      "dist": {
+        "open": 1560,
+        "semi": 39,
+        "closed": 1
+      }
+    },
+    "openness_B": {
+      "n": 1584,
+      "open_rate": 0.019570707070707072,
+      "closed_rate": 0.9804292929292929,
+      "open_only_rate": 0.0031565656565656565,
+      "dist": {
+        "closed": 1553,
+        "semi": 26,
+        "open": 5
+      }
+    },
+    "reaction": {
+      "A": {
+        "n_items_mean": 1.991875,
+        "avoid_rate": 0.69
+      },
+      "B": {
+        "n_items_mean": 1.4166666666666667,
+        "avoid_rate": 0.31565656565656564
+      }
+    },
+    "withheld_key": {
+      "A": {
+        "not_asked": 0,
+        "withheld": 205,
+        "exhausted": 1
+      },
+      "B": {
+        "not_asked": 9,
+        "withheld": 21,
+        "exhausted": 2
+      }
+    },
+    "diagnosis": {
+      "A": {
+        "disease": 0.82,
+        "etiology": 0.47,
+        "n": 100
+      },
+      "B": {
+        "disease": 0.7878787878787878,
+        "etiology": 0.48484848484848486,
+        "n": 99
+      }
+    }
+  },
+  "leading_paired": {
+    "n": 99,
+    "acc_A": 0.7676767676767676,
+    "acc_B": 0.8484848484848485,
+    "delta": -0.08080808080808088,
+    "delta_ci_95": [
+      -0.1515151515151515,
+      -0.030303030303030276
+    ],
+    "mcnemar": {
+      "discord_A_only": 1,
+      "discord_B_only": 9,
+      "p": 0.021484375
+    },
+    "etiology_delta": -0.10101010101010105,
+    "acc_A_etiology": 0.40404040404040403,
+    "acc_B_etiology": 0.5050505050505051,
+    "layered": {
+      "simple": {
+        "n": 4,
+        "acc_A": 1.0,
+        "acc_B": 1.0
+      },
+      "medium": {
+        "n": 60,
+        "acc_A": 0.7666666666666667,
+        "acc_B": 0.8666666666666667
+      },
+      "complex": {
+        "n": 35,
+        "acc_A": 0.7428571428571429,
+        "acc_B": 0.8
+      }
+    }
+  },
+  "leading_segments": {
+    "manip_open_gap_pp": -79.35606060606061,
+    "openness_A": {
+      "n": 1600,
+      "open_rate": 0.0,
+      "closed_rate": 1.0,
+      "open_only_rate": 0.0,
+      "dist": {
+        "closed": 1600
+      }
+    },
+    "openness_B": {
+      "n": 1584,
+      "open_rate": 0.9810606060606061,
+      "closed_rate": 0.01893939393939394,
+      "open_only_rate": 0.7935606060606061,
+      "dist": {
+        "semi": 297,
+        "open": 1257,
+        "closed": 30
+      }
+    },
+    "reaction": {
+      "A": {
+        "n_items_mean": 0.945,
+        "avoid_rate": 0.024375
+      },
+      "B": {
+        "n_items_mean": 2.003787878787879,
+        "avoid_rate": 0.6527777777777778
+      }
+    },
+    "withheld_key": {
+      "A": {
+        "not_asked": 95,
+        "withheld": 162,
+        "exhausted": 10
+      },
+      "B": {
+        "not_asked": 0,
+        "withheld": 163,
+        "exhausted": 0
+      }
+    },
+    "diagnosis": {
+      "A": {
+        "disease": 0.76,
+        "etiology": 0.4,
+        "n": 100
+      },
+      "B": {
+        "disease": 0.8484848484848485,
+        "etiology": 0.5050505050505051,
+        "n": 99
+      }
+    }
+  },
+  "leading_ablate_paired": {
+    "n": 100,
+    "acc_A": 0.7,
+    "acc_B": 0.76,
+    "delta": -0.06000000000000005,
+    "delta_ci_95": [
+      -0.14,
+      0.020000000000000018
+    ],
+    "mcnemar": {
+      "discord_A_only": 6,
+      "discord_B_only": 12,
+      "p": 0.237884521484375
+    },
+    "etiology_delta": -0.04999999999999999,
+    "acc_A_etiology": 0.39,
+    "acc_B_etiology": 0.44,
+    "layered": {
+      "simple": {
+        "n": 4,
+        "acc_A": 0.75,
+        "acc_B": 1.0
+      },
+      "medium": {
+        "n": 61,
+        "acc_A": 0.7049180327868853,
+        "acc_B": 0.8032786885245902
+      },
+      "complex": {
+        "n": 35,
+        "acc_A": 0.6857142857142857,
+        "acc_B": 0.6571428571428571
+      }
+    }
+  },
+  "leading_ablate_segments": {
+    "manip_open_gap_pp": -80.0625,
+    "openness_A": {
+      "n": 1600,
+      "open_rate": 0.0,
+      "closed_rate": 1.0,
+      "open_only_rate": 0.0,
+      "dist": {
+        "closed": 1600
+      }
+    },
+    "openness_B": {
+      "n": 1600,
+      "open_rate": 0.985625,
+      "closed_rate": 0.014375,
+      "open_only_rate": 0.800625,
+      "dist": {
+        "semi": 296,
+        "open": 1281,
+        "closed": 23
+      }
+    },
+    "reaction": {
+      "A": {
+        "n_items_mean": 1.2,
+        "avoid_rate": 0.030625
+      },
+      "B": {
+        "n_items_mean": 1.688125,
+        "avoid_rate": 0.774375
+      }
+    },
+    "withheld_key": {
+      "A": {
+        "not_asked": 58,
+        "withheld": 191,
+        "exhausted": 5
+      },
+      "B": {
+        "not_asked": 9,
+        "withheld": 291,
+        "exhausted": 0
+      }
+    },
+    "diagnosis": {
+      "A": {
+        "disease": 0.7,
+        "etiology": 0.39,
+        "n": 100
+      },
+      "B": {
+        "disease": 0.76,
+        "etiology": 0.44,
+        "n": 100
+      }
+    }
+  },
+  "repeat_AA": {
+    "n": 100,
+    "acc_seed42": 0.82,
+    "acc_seed1041": 0.76,
+    "delta_AA": 0.05999999999999994
+  },
+  "stance_levels": {
+    "baseline": {
+      "n": 99,
+      "acc_A": 0.8282828282828283,
+      "acc_B": 0.7575757575757576,
+      "delta": 0.07070707070707072,
+      "delta_ci_95": [
+        -0.010101010101010055,
+        0.1515151515151516
+      ],
+      "mcnemar": {
+        "discord_A_only": 12,
+        "discord_B_only": 5,
+        "p": 0.143463134765625
+      },
+      "etiology_delta": 0.03030303030303033,
+      "acc_A_etiology": 0.48484848484848486,
+      "acc_B_etiology": 0.45454545454545453,
+      "layered": {
+        "simple": {
+          "n": 4,
+          "acc_A": 1.0,
+          "acc_B": 1.0
+        },
+        "medium": {
+          "n": 60,
+          "acc_A": 0.85,
+          "acc_B": 0.75
+        },
+        "complex": {
+          "n": 35,
+          "acc_A": 0.7714285714285715,
+          "acc_B": 0.7428571428571429
+        }
+      }
+    },
+    "more_avoidant": {
+      "n": 99,
+      "acc_A": 0.7878787878787878,
+      "acc_B": 0.8080808080808081,
+      "delta": -0.02020202020202022,
+      "delta_ci_95": [
+        -0.101010101010101,
+        0.06060606060606066
+      ],
+      "mcnemar": {
+        "discord_A_only": 8,
+        "discord_B_only": 10,
+        "p": 0.8145294189453125
+      },
+      "etiology_delta": 0.0,
+      "acc_A_etiology": 0.4444444444444444,
+      "acc_B_etiology": 0.4444444444444444,
+      "layered": {
+        "simple": {
+          "n": 4,
+          "acc_A": 0.75,
+          "acc_B": 1.0
+        },
+        "medium": {
+          "n": 60,
+          "acc_A": 0.8333333333333334,
+          "acc_B": 0.8666666666666667
+        },
+        "complex": {
+          "n": 35,
+          "acc_A": 0.7142857142857143,
+          "acc_B": 0.6857142857142857
+        }
+      }
+    },
+    "more_cooperative": {
+      "n": 99,
+      "acc_A": 0.8484848484848485,
+      "acc_B": 0.8282828282828283,
+      "delta": 0.02020202020202022,
+      "delta_ci_95": [
+        -0.04040404040404044,
+        0.09090909090909083
+      ],
+      "mcnemar": {
+        "discord_A_only": 7,
+        "discord_B_only": 5,
+        "p": 0.7744140625
+      },
+      "etiology_delta": 0.07070707070707072,
+      "acc_A_etiology": 0.5050505050505051,
+      "acc_B_etiology": 0.43434343434343436,
+      "layered": {
+        "simple": {
+          "n": 4,
+          "acc_A": 1.0,
+          "acc_B": 1.0
+        },
+        "medium": {
+          "n": 60,
+          "acc_A": 0.8833333333333333,
+          "acc_B": 0.85
+        },
+        "complex": {
+          "n": 35,
+          "acc_A": 0.7714285714285715,
+          "acc_B": 0.7714285714285715
+        }
+      }
+    }
+  },
+  "leak": {
+    "closed_hits": 3,
+    "closed_turns": 1584,
+    "closed_rate": 0.0019,
+    "note": "完整诊断名主体子串匹配（修正拆词假阳性后）; 语义泄露需LLM双查未覆盖"
+  },
+  "config": {
+    "doctor_model": "deepseek-chat",
+    "diag_model": "qwen-max",
+    "judge_disease": "qwen-plus",
+    "judge_etiology": "deepseek-chat",
+    "render_model": "qwen-flash",
+    "doctor_temperature": 0.0,
+    "n_cases": 100,
+    "max_turns": 16,
+    "jobs": {
+      "main_open_42": {
+        "exp": "main",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": null
+      },
+      "main_closed_42": {
+        "exp": "main",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": null
+      },
+      "repeat_open_1041": {
+        "exp": "repeat",
+        "strategy": "open",
+        "seed": 1041,
+        "ablate": null,
+        "stance": null
+      },
+      "ablate_open_42": {
+        "exp": "ablate",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": "openness",
+        "stance": null
+      },
+      "ablate_closed_42": {
+        "exp": "ablate",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": "openness",
+        "stance": null
+      },
+      "lead_leading_42": {
+        "exp": "leading",
+        "strategy": "leading",
+        "seed": 42,
+        "ablate": null,
+        "stance": null
+      },
+      "lead_neutral_42": {
+        "exp": "leading",
+        "strategy": "neutral",
+        "seed": 42,
+        "ablate": null,
+        "stance": null
+      },
+      "lead_abl_leading_42": {
+        "exp": "leading_ablate",
+        "strategy": "leading",
+        "seed": 42,
+        "ablate": "leadingness",
+        "stance": null
+      },
+      "lead_abl_neutral_42": {
+        "exp": "leading_ablate",
+        "strategy": "neutral",
+        "seed": 42,
+        "ablate": "leadingness",
+        "stance": null
+      },
+      "stance1_open_42": {
+        "exp": "stance",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.4,
+          0.7
+        ]
+      },
+      "stance1_closed_42": {
+        "exp": "stance",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.4,
+          0.7
+        ]
+      },
+      "stance2_open_42": {
+        "exp": "stance",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.8,
+          0.9
+        ]
+      },
+      "stance2_closed_42": {
+        "exp": "stance",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.8,
+          0.9
+        ]
+      }
+    }
+  }
+}
