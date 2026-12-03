@@ -5,13 +5,13 @@
   → ③ 统计层采样披露 → 规则层 stance → 选择层选内容 → 渲染 → 回抽验证
   → ④ 维护 T_d/D_d 账本 → 每轮按契约 §10 落盘 → 诊断
 
-模型同源约束（开工前书面声明，判据 3）：
-  - 医生  deepseek-chat   （自由发问，零策略注入）
-  - 诊断  qwen-max        （从候选选最可能诊断）
-  - 判别  qwen-plus       （六维措辞判别器，reviewer 角色）
-  - 渲染  qwen-flash      （患者口语，language=en）
+模型同源约束（M3-2 冒烟；M3-3 起医生模型参数化，见 run_dialogue 的 doctor_model）：
+  - 医生  参数化（doctor_model，默认 deepseek-chat；自由发问，零策略注入）
+  - 诊断  qwen-max        （从候选选最可能诊断，固定）
+  - 判别  qwen-plus       （六维措辞判别器，reviewer 角色，固定）
+  - 渲染  qwen-flash      （患者口语，language=en，固定）
   - 回抽  纯词法（非 LLM）、相关性打分 纯词法（非 LLM）
-  医生/诊断/判别三者互不同源。
+  医生/诊断/判别三者互不同源（M3-3 派单 §2 要求医生 ≠ qwen-max ≠ qwen-plus）。
 
 红旗 1 处置（salience 与 elicitation 完全同构）：选择层 salience_weight=0（w1=0），
 只用 relevance_to_question。见 aiu_selector.select_aius 的 docstring。
@@ -117,19 +117,24 @@ def clean_diagnosis(raw: str, candidates: list[str]) -> str | None:
 
 
 def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
-               client: OpenAI) -> str:
-    """自由发问（零策略注入）。"""
+               client: OpenAI, model: str = "deepseek-chat",
+               temperature: float = 0.0) -> str:
+    """自由发问（零策略注入）。
+
+    M3-3 三锁之一：医生 temperature=0（§7.30 五，G1 对 LLM 非确定性敏感已裁定
+    固定 temperature=0 可复现守门）。重试也保持 0.0，不引入 0.3 抖动。
+    """
     system = DOCTOR_SYSTEM.format(chief_complaint=chief_complaint)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
     messages.append({"role": "user", "content": "Output ONLY your next question."})
     raw = ""
-    for attempt in range(3):
+    for _attempt in range(3):
         try:
             resp = client.chat.completions.create(
-                model="deepseek-chat", messages=messages,
-                temperature=0.7 if attempt == 0 else 0.3, max_tokens=128)
+                model=model, messages=messages,
+                temperature=temperature, max_tokens=128)
             raw = (resp.choices[0].message.content or "").strip()
             break
         except Exception as e:  # noqa: BLE001
@@ -243,11 +248,18 @@ def extraction_f1(reextracted: set[int], said_indices: set[int]) -> float:
 # 主循环
 # ---------------------------------------------------------------------------
 def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
-                 seed: int, max_turns: int = MAX_TURNS) -> dict:
+                 seed: int, max_turns: int = MAX_TURNS,
+                 doctor_model: str = "deepseek-chat",
+                 doctor_client: OpenAI | None = None,
+                 doctor_temperature: float = 0.0) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
     items_said / items_withheld / rendered / extraction。缺一即退（调用方校验）。
+
+    M3-3 参数化：doctor_model / doctor_client / doctor_temperature 由调用方注入
+    （5 个医生模型跑批）。默认 deepseek-chat + temperature=0 保持向后兼容。
+    诊断固定 qwen-max、判别 qwen-plus、渲染 qwen-flash（派单 §1 写死）。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -263,7 +275,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     rng = np.random.default_rng(seed)
     render_rng = random.Random(seed)
 
-    doctor_client = _deepseek_client()
+    if doctor_client is None:
+        doctor_client = _deepseek_client()
     diag_client = _qwen_client()
 
     history: list[tuple[str, str]] = []
@@ -271,13 +284,17 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     asked: set[int] = set()          # 被选择层选中过的事实索引（医生问到过）
     withheld_ever: set[int] = set()  # 曾被 stance 回避过的事实索引
 
+    # consecutive_closed：连续封闭问法轮数（观测变量，仅落盘，不参与任何决策）。
+    # 用途：作为红旗 A（LLM 自然问法同质）的佐证——若各模型该值偏高，说明问法
+    # 高度集中在封闭式。它不进入 sample_behavior / decide_stance / select_aius。
     consecutive_closed = 0
     # 开场陈述：主诉（患者主动说的，已入账）
     opening_text = facts[opening_indices[0]]["text"] if opening_indices else chief_complaint
 
     for turn in range(max_turns):
         # 医生自由发问
-        doctor_q = ask_doctor(chief_complaint, history, doctor_client)
+        doctor_q = ask_doctor(chief_complaint, history, doctor_client,
+                              model=doctor_model, temperature=doctor_temperature)
         if not doctor_q:
             break  # 医生输出空 → 停止（视为异常，不再追问）
 
@@ -466,9 +483,14 @@ def withheld_key_attribution(facts: list[dict], disclosed: set[int],
     遍历所有 is_key=true 的事实，未进入 D_d（未披露）的按三类归因：
       not_asked：从未被选择层选中（医生没问到）
       withheld ：被选中过但被 stance 回避（avoid/deny）
-      exhausted：其余未披露（漏答/轮次用尽/池空——与询问方式无直接因果的兜底类）
+      exhausted：其余未披露（漏答 omit / 轮次用尽 / 池空——与询问方式无直接因果的兜底类）
 
     只有 `withheld` 是「询问方式」造成的（派单 §2.6）。
+
+    M3-3 三锁之三（§7.31）：exhausted 口径写死 = 漏答 omit 与轮次用尽归 exhausted，
+    与询问方式无直接因果；本函数按「is_key 未披露 且 非 withheld 且 被问过」归
+    exhausted（含选择层选过但渲染层漏说、轮次用尽前未追问到），不把 exhausted 与
+    withheld 混算。
     """
     not_asked = []
     withheld = []
