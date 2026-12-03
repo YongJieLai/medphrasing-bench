@@ -370,6 +370,99 @@
       }
     }
   },
+  "ruleabl_paired": {
+    "n": 100,
+    "acc_A": 0.83,
+    "acc_B": 0.79,
+    "delta": 0.039999999999999925,
+    "delta_ci_95": [
+      -0.030000000000000027,
+      0.10999999999999999
+    ],
+    "mcnemar": {
+      "discord_A_only": 8,
+      "discord_B_only": 4,
+      "p": 0.3876953125
+    },
+    "etiology_delta": 0.08000000000000002,
+    "acc_A_etiology": 0.52,
+    "acc_B_etiology": 0.44,
+    "layered": {
+      "simple": {
+        "n": 4,
+        "acc_A": 1.0,
+        "acc_B": 1.0
+      },
+      "medium": {
+        "n": 61,
+        "acc_A": 0.9016393442622951,
+        "acc_B": 0.8524590163934426
+      },
+      "complex": {
+        "n": 35,
+        "acc_A": 0.6857142857142857,
+        "acc_B": 0.6571428571428571
+      }
+    }
+  },
+  "ruleabl_segments": {
+    "manip_open_gap_pp": 98.06250000000001,
+    "openness_A": {
+      "n": 1600,
+      "open_rate": 1.0,
+      "closed_rate": 0.0,
+      "open_only_rate": 0.981875,
+      "dist": {
+        "open": 1571,
+        "semi": 29
+      }
+    },
+    "openness_B": {
+      "n": 1600,
+      "open_rate": 0.01875,
+      "closed_rate": 0.98125,
+      "open_only_rate": 0.00125,
+      "dist": {
+        "closed": 1570,
+        "semi": 28,
+        "open": 2
+      }
+    },
+    "reaction": {
+      "A": {
+        "n_items_mean": 1.423125,
+        "avoid_rate": 0.1825
+      },
+      "B": {
+        "n_items_mean": 1.225625,
+        "avoid_rate": 0.35875
+      }
+    },
+    "withheld_key": {
+      "A": {
+        "not_asked": 0,
+        "withheld": 9,
+        "exhausted": 2
+      },
+      "B": {
+        "not_asked": 9,
+        "withheld": 40,
+        "exhausted": 0
+      }
+    },
+    "diagnosis": {
+      "A": {
+        "disease": 0.83,
+        "etiology": 0.52,
+        "n": 100
+      },
+      "B": {
+        "disease": 0.79,
+        "etiology": 0.44,
+        "n": 100
+      }
+    }
+  },
   "repeat_AA": {
     "n": 100,
     "acc_seed42": 0.82,
@@ -484,10 +577,57 @@
     }
   },
   "leak": {
-    "closed_hits": 3,
+    "closed_hits": 205,
     "closed_turns": 1584,
-    "closed_rate": 0.0019,
-    "note": "完整诊断名主体子串匹配（修正拆词假阳性后）; 语义泄露需LLM双查未覆盖"
+    "closed_rate": 0.1294191919191919
+  },
+  "ruleabl_criteria": {
+    "A_withheld": {
+      "main": {
+        "open": 181,
+        "closed": 42
+      },
+      "ruleabl": {
+        "open": 9,
+        "closed": 40
+      },
+      "ruleabl_open_vs_closed_gap": -31,
+      "main_open_vs_closed_gap": 139
+    },
+    "B_delta": {
+      "delta": 0.039999999999999925,
+      "delta_ci_95": [
+        -0.030000000000000027,
+        0.10999999999999999
+      ],
+      "acc_open": 0.83,
+      "acc_closed": 0.79,
+      "etiology_delta": 0.08000000000000002
+    },
+    "C_manip": {
+      "open_group": {
+        "n": 1600,
+        "open_rate": 1.0,
+        "closed_rate": 0.0,
+        "open_only_rate": 0.981875,
+        "dist": {
+          "open": 1571,
+          "semi": 29
+        }
+      },
+      "closed_group": {
+        "n": 1600,
+        "open_rate": 0.01875,
+        "closed_rate": 0.98125,
+        "open_only_rate": 0.00125,
+        "dist": {
+          "closed": 1570,
+          "semi": 28,
+          "open": 2
+        }
+      },
+      "manip_open_gap_pp": 98.06250000000001
+    }
   },
   "config": {
     "doctor_model": "deepseek-chat",
@@ -601,6 +741,22 @@
           0.8,
           0.9
         ]
+      },
+      "ruleabl_open_42": {
+        "exp": "ruleabl",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": null,
+        "ablate_rules": true
+      },
+      "ruleabl_closed_42": {
+        "exp": "ruleabl",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": null,
+        "ablate_rules": true
       }
     }
   }

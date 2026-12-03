@@ -276,7 +276,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  doctor_client: OpenAI | None = None,
                  doctor_temperature: float = 0.0,
                  doctor_strategy: str | None = None,
-                 stance_prior: tuple[float, float] | None = None) -> dict:
+                 stance_prior: tuple[float, float] | None = None,
+                 ablate_rules: bool = False) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -289,7 +290,9 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     M4 参数化：doctor_strategy=None（零策略注入）或 open/closed/leading/neutral
     （只注入「提问形式」指令，不注入领域知识，见 DOCTOR_SYSTEM_STRATEGIES）；
     stance_prior=None（默认 0.6/0.85）或 (p_high, p_mid) 覆盖 stance 编造先验
-    （M4 阶段 3 敏感性：0.4/0.7 与 0.8/0.9）。
+    （M4 阶段 3 敏感性：0.4/0.7 与 0.8/0.9）；
+    ablate_rules=False（D-20261203-07 定向消融：只抹规则层 open→avoid/strong→deny，
+    保留统计层 sample_behavior，见 decide_stance.ablate_rules）。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -366,13 +369,15 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         has_related = remaining_n > 0
         if stance_prior is None:
             stance = decide_stance(max_cost, openness, leadingness, False,
-                                   back_chunk_flag, has_related, rng)
+                                   back_chunk_flag, has_related, rng,
+                                   ablate_rules=ablate_rules)
         else:
             # M4 阶段 3 stance 敏感性：覆盖编造先验（0.6/0.85 → 三档）
             stance = decide_stance(max_cost, openness, leadingness, False,
                                    back_chunk_flag, has_related, rng,
                                    p_cooperate_high=stance_prior[0],
-                                   p_cooperate_mid=stance_prior[1])
+                                   p_cooperate_mid=stance_prior[1],
+                                   ablate_rules=ablate_rules)
 
         # elaborate：主动补充之前漏说的（按 spillover 选内容）
         if stance == "elaborate":

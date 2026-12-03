@@ -23,7 +23,8 @@ def decide_stance(cost: str, openness: str, leadingness: str,
                   has_undisclosed_related: bool,
                   rng: np.random.Generator,
                   p_cooperate_high: float = P_COOPERATE_HIGH,
-                  p_cooperate_mid: float = P_COOPERATE_MID) -> str:
+                  p_cooperate_mid: float = P_COOPERATE_MID,
+                  ablate_rules: bool = False) -> str:
     """按契约 §7.2 的 if-else 规则决定本轮 stance（单值，逐轮）。
 
     参数：
@@ -37,6 +38,12 @@ def decide_stance(cost: str, openness: str, leadingness: str,
       rng: numpy Generator（可复现）。
       p_cooperate_high / p_cooperate_mid: 可调先验（M4 阶段 3 stance 敏感性）。
         默认 0.6 / 0.85；敏感性三档：基线 0.6/0.85、敏感1 0.4/0.7、敏感2 0.8/0.9。
+      ablate_rules: 定向消融开关（D-20261203-07）。为 True 时**跳过规则层两条
+        确定性分支** `openness=="open" and cost=="high" → avoid` 与
+        `leadingness=="strong" and cost=="high" → deny`，全部落到 cost 对应的
+        p_cooperate 随机分支（open/closed/leading/neutral 在 cost=high 时共用
+        同一个 0.6 先验）。**只抹规则层（编造的），保留统计层 sample_behavior
+        （数据校准的）**——那是真货，抹了测不出真货贡献。
 
     返回：cooperate | avoid | deny | elaborate。
 
@@ -47,12 +54,13 @@ def decide_stance(cost: str, openness: str, leadingness: str,
         return "elaborate"
 
     if cost == "high":
-        if openness == "open":
-            # 开放式要患者自己主动承认高代价事实，代价太大 → 回避
-            return "avoid"
-        if leadingness == "strong":
-            # 强势引导（"…对吧？"）→ 防御性否认
-            return "deny"
+        if not ablate_rules:
+            if openness == "open":
+                # 开放式要患者自己主动承认高代价事实，代价太大 → 回避
+                return "avoid"
+            if leadingness == "strong":
+                # 强势引导（"…对吧？"）→ 防御性否认
+                return "deny"
         if empathy:
             # 共情打开了（v1 未实现，恒 False，此处逻辑保留以便消融）
             return "cooperate"

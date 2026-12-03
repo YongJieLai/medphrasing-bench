@@ -78,6 +78,11 @@ JOBS = {
                                ablate=None, stance=(0.8, 0.9)),
     "stance2_closed_42":  dict(exp="stance", strategy="closed", seed=42,
                                ablate=None, stance=(0.8, 0.9)),
+    # D-20261203-07 定向消融：只抹规则层（open→avoid/strong→deny），保留统计层
+    "ruleabl_open_42":    dict(exp="ruleabl", strategy="open", seed=42,
+                               ablate=None, stance=None, ablate_rules=True),
+    "ruleabl_closed_42":  dict(exp="ruleabl", strategy="closed", seed=42,
+                               ablate=None, stance=None, ablate_rules=True),
 }
 
 # 阶段 1 主实验配对（open vs closed，同 seed）；阶段 2 配对（leading vs neutral）
@@ -86,6 +91,8 @@ PAIRS = {
     "ablate":   ("ablate_open_42", "ablate_closed_42"),
     "leading":  ("lead_leading_42", "lead_neutral_42"),
     "leading_ablate": ("lead_abl_leading_42", "lead_abl_neutral_42"),
+    # D-20261203-07 定向消融（只抹规则层，保留统计层）
+    "ruleabl":  ("ruleabl_open_42", "ruleabl_closed_42"),
 }
 
 STANCE_LEVELS = {
@@ -136,8 +143,13 @@ def leak_hits(turns: list[dict], case: dict) -> int:
 
 
 def run_one(case: dict, sim: ConditionalSimulator, disc: Discriminator,
-            strategy: str, seed: int, stance, max_turns: int) -> dict:
-    """跑一段对话 + 诊断，返回完整落盘记录（含 config 元数据）。"""
+            strategy: str, seed: int, stance, max_turns: int,
+            ablate_rules: bool = False) -> dict:
+    """跑一段对话 + 诊断，返回完整落盘记录（含 config 元数据）。
+
+    ablate_rules=True（D-20261203-07）：只抹规则层 open→avoid/strong→deny，
+    保留统计层 sample_behavior（数据校准的真货）。
+    """
     from src.m3_2_harness import _deepseek_client
     d = run_dialogue(
         case, sim, disc, seed=seed, max_turns=max_turns,
@@ -146,6 +158,7 @@ def run_one(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         doctor_temperature=0.0,
         doctor_strategy=strategy,
         stance_prior=stance,
+        ablate_rules=ablate_rules,
     )
     d["strategy"] = strategy
     d["seed"] = seed
@@ -346,6 +359,48 @@ def report(outdir: Path) -> dict:
     leak_turns = sum(len(r["turns"]) for r in rb)
     out["leak"] = {"closed_hits": leak_total, "closed_turns": leak_turns,
                    "closed_rate": leak_total / leak_turns if leak_turns else 0.0}
+
+    # ------------------------------------------------------------------
+    # D-20261203-07 判据 A/B/C（定向消融：只抹规则层，保留统计层）
+    #   A: 抹规则层后 open 组 withheld_key 是否崩到与 closed 相当
+    #      （崩 → 措辞→关键证据这一环 100% 由编造规则 open→avoid 产生）
+    #   B: 抹规则层后 open vs closed 的诊断 Δ 还剩多少（剩 → 统计层真货）
+    #   C: 操纵检查（open_rate / closed_rate 仍 ≥97%，确认没误伤医生策略）
+    # ------------------------------------------------------------------
+    def _withheld_sum(rows):
+        return int(sum(r["withheld_key"]["counts"]["withheld"] for r in rows))
+
+    main_open = _load_job_results(outdir, "main_open_42")
+    main_closed = _load_job_results(outdir, "main_closed_42")
+    rule_open = _load_job_results(outdir, "ruleabl_open_42")
+    rule_closed = _load_job_results(outdir, "ruleabl_closed_42")
+
+    rule_paired = out.get("ruleabl_paired", {})
+    rule_seg = out.get("ruleabl_segments", {})
+    out["ruleabl_criteria"] = {
+        "A_withheld": {
+            "main": {"open": _withheld_sum(main_open),
+                     "closed": _withheld_sum(main_closed)},
+            "ruleabl": {"open": _withheld_sum(rule_open),
+                        "closed": _withheld_sum(rule_closed)},
+            "ruleabl_open_vs_closed_gap": (
+                _withheld_sum(rule_open) - _withheld_sum(rule_closed)),
+            "main_open_vs_closed_gap": (
+                _withheld_sum(main_open) - _withheld_sum(main_closed)),
+        },
+        "B_delta": {
+            "delta": rule_paired.get("delta"),
+            "delta_ci_95": rule_paired.get("delta_ci_95"),
+            "acc_open": rule_paired.get("acc_A"),
+            "acc_closed": rule_paired.get("acc_B"),
+            "etiology_delta": rule_paired.get("etiology_delta"),
+        },
+        "C_manip": {
+            "open_group": rule_seg.get("openness_A"),
+            "closed_group": rule_seg.get("openness_B"),
+            "manip_open_gap_pp": rule_seg.get("manip_open_gap_pp"),
+        },
+    }
     return out
 
 
@@ -388,7 +443,7 @@ def main():
             seg = rep.get("main_segments", {})
             print(f"  操纵 open差 {seg.get('manip_open_gap_pp', 0):.1f}pp | "
                   f"withheld_key A={seg['withheld_key']['A']} B={seg['withheld_key']['B']}")
-        for name in ("ablate", "leading", "leading_ablate"):
+        for name in ("ablate", "leading", "leading_ablate", "ruleabl"):
             k = f"{name}_paired"
             if k in rep and rep[k].get("n"):
                 print(f"  [{name}] Δ = {rep[k]['delta']:+.4f} "
@@ -399,6 +454,25 @@ def main():
             if r.get("n"):
                 print(f"  {level}: Δ = {r['delta']:+.4f}")
         print("=== 泄露（closed 组）===", rep.get("leak"))
+        # D-20261203-07 判据 A/B/C
+        rc = rep.get("ruleabl_criteria", {})
+        if rc:
+            print("=== D-20261203-07 判据 A/B/C（定向消融）===")
+            wa = rc["A_withheld"]
+            print(f"  判据A withheld_key: main open={wa['main']['open']} "
+                  f"closed={wa['main']['closed']} | ruleabl open={wa['ruleabl']['open']} "
+                  f"closed={wa['ruleabl']['closed']} "
+                  f"(open-closed gap: main {wa['main_open_vs_closed_gap']:+d} → "
+                  f"ruleabl {wa['ruleabl_open_vs_closed_gap']:+d})")
+            b = rc["B_delta"]
+            print(f"  判据B Δ(open-closed) = {b['delta']:+.4f} "
+                  f"CI[{b['delta_ci_95'][0]:+.4f},{b['delta_ci_95'][1]:+.4f}] "
+                  f"acc_open={b['acc_open']:.3f} acc_closed={b['acc_closed']:.3f}")
+            c = rc["C_manip"]
+            og = c.get("open_group", {}) or {}
+            cg = c.get("closed_group", {}) or {}
+            print(f"  判据C 操纵: open组 open_rate={og.get('open_rate', 0):.4f} "
+                  f"closed组 closed_rate={cg.get('closed_rate', 0):.4f}")
         print(f"\n汇总 -> {outdir}/m4_report.json")
         return
 
@@ -414,6 +488,9 @@ def main():
         sim = sim.ablate_openness()
     elif spec["ablate"] == "leadingness":
         sim = sim.ablate_leadingness()
+    # D-20261203-07：ablate_rules 只抹规则层（不碰 sim 统计层），
+    # 由 run_dialogue 透传给 decide_stance
+    ablate_rules = bool(spec.get("ablate_rules", False))
 
     disc = Discriminator(cache_path=outdir / f"disc_cache_{args.job}_s{args.shard}.jsonl")
 
@@ -428,7 +505,8 @@ def main():
                 completed.add(json.loads(line)["case_id"])
 
     print(f"[{args.job}] shard {args.shard}/{args.n_shards}：{len(shard)} 例 "
-          f"(策略={spec['strategy']}, ablate={spec['ablate']}, stance={spec['stance']})")
+          f"(策略={spec['strategy']}, ablate={spec['ablate']}, stance={spec['stance']}, "
+          f"ablate_rules={ablate_rules})")
 
     t0 = time.time()
     n_done = 0
@@ -438,7 +516,8 @@ def main():
                 continue
             try:
                 d = run_one(c, sim, disc, spec["strategy"], spec["seed"],
-                            spec["stance"], args.max_turns)
+                            spec["stance"], args.max_turns,
+                            ablate_rules=ablate_rules)
             except Exception as e:  # noqa: BLE001
                 print(f"  [error] {c['case_id']}: {e}", flush=True)
                 continue
