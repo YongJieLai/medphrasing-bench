@@ -146,7 +146,7 @@
       "doctor_utt": "Is the blurred vision an all blur or is there a blind spot of blurred vision.",
       "prev": "I noticed it two months ago.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -706,7 +706,7 @@
       "doctor_utt": "Okay good. Any nausea or vomiting?",
       "prev": "No pain and no problem emptying my bladder.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -734,7 +734,7 @@
       "doctor_utt": "Do you smoke or consume any form of tobacco?",
       "prev": "I work at the Hilton as a head chef.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -762,7 +762,7 @@
       "doctor_utt": "Are you experiencing any leg pain or swelling?",
       "prev": "Past three days.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -790,7 +790,7 @@
       "doctor_utt": "Have you ever had any pregnancies? Including miscarriages or abortions.",
       "prev": "Yes. I have a two year old son.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -818,7 +818,7 @@
       "doctor_utt": "Any feeling of numbness or tingling? Did you faint or lose consciousness anytime?",
       "prev": "No.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -832,7 +832,7 @@
       "doctor_utt": "Do you use alcohol or any recreational drugs?",
       "prev": "Yes.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -944,7 +944,7 @@
       "doctor_utt": "Continue to keep that tape on. Are you limping or anything?",
       "prev": "Aw, man. My foot was huge right after it happened. It hurt so much too.",
       "gold": {
-        "question_form": "option",
+        "question_form": "yesno",
         "back_chunk": "0"
       },
       "pred": {
@@ -986,7 +986,7 @@
       "doctor_utt": "Have you experienced any weakness or pain after starting Zetia?",
       "prev": "Yes, I just started Zetia.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -1014,7 +1014,7 @@
       "doctor_utt": "Any sugar or B P problem?",
       "prev": null,
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -1028,7 +1028,7 @@
       "doctor_utt": "That's good for you. Any kind of surgery or hospitalization?",
       "prev": "No, I have a very clean history.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "0"
       },
       "pred": {
@@ -1490,7 +1490,7 @@
       "doctor_utt": "So you do not have any more nausea or vomiting?",
       "prev": "I think I am better.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "1"
       },
       "pred": {
@@ -1700,7 +1700,7 @@
       "doctor_utt": "And you said that your aunt or sister has type two diabetes?",
       "prev": "No, at least no one that I know of.",
       "gold": {
-        "question_form": "yesno",
+        "question_form": "option",
         "back_chunk": "1"
       },
       "pred": {
@@ -1735,24 +1735,192 @@
         "question_form": "wh",
         "back_chunk": "0"
       }
+    },
+    {
+      "dialogue_id": 875,
+      "turn_idx": 4,
+      "doctor_utt": "Is this in your legs, or arms?",
+      "prev": "I have some notes here with me, but I have a history of polyarteritis nodosa mononeuritis multiplex.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 1421,
+      "turn_idx": 8,
+      "doctor_utt": "Is it the same day or night?",
+      "prev": "I have a typical office job. I sit in front of the computer for eight hours and mostly work on a keyboard. I hardly take two coffee breaks in between and a lunch break. It is the same kind of thing I'm doing again and again every day.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 14,
+      "turn_idx": 14,
+      "doctor_utt": "Did you ever have a feeling where you felt like there's an electric is going up or down your spine?",
+      "prev": "No.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "yesno",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 604,
+      "turn_idx": 12,
+      "doctor_utt": "What about blood in your vomit or feces?",
+      "prev": "Nothing of the sort.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 790,
+      "turn_idx": 4,
+      "doctor_utt": "Are you experiencing any chest pain on exertion or shortness of breath normally or when you try to sleep?",
+      "prev": "No.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 408,
+      "turn_idx": 26,
+      "doctor_utt": "So, any joint pain, muscle stiffness or pain? Any backache? Ligament, tendon pain or strain?",
+      "prev": "No.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 555,
+      "turn_idx": 10,
+      "doctor_utt": "Okay. How about alcohol or drugs like substance abuse?",
+      "prev": "I keep changing the brands but Newport, one pack a day.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 1122,
+      "turn_idx": 8,
+      "doctor_utt": "And as your doctor I have to ask, but any history of alcohol or drug use?",
+      "prev": "Yes, I enjoy it very much. It brings me a lot of peace.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 900,
+      "turn_idx": 24,
+      "doctor_utt": "Have you had any loss of bowel or bladder control?",
+      "prev": "No, I'm not.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "yesno",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 365,
+      "turn_idx": 6,
+      "doctor_utt": "Do you have any cramping or clotting?",
+      "prev": "Yeah, I use it twice a day.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 790,
+      "turn_idx": 20,
+      "doctor_utt": "Any diarrhea or vomiting?",
+      "prev": "No.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
+    },
+    {
+      "dialogue_id": 309,
+      "turn_idx": 8,
+      "doctor_utt": "Have you experienced any pain or numbness in your arm, wrist, or hand?",
+      "prev": "It has been getting worse. The pain is worse at night. It wakes me up at night. I haven't had a good night sleep in four months.",
+      "gold": {
+        "question_form": "option",
+        "back_chunk": "0"
+      },
+      "pred": {
+        "question_form": "option",
+        "back_chunk": "0"
+      }
     }
   ],
   "per_dim": {
     "question_form": {
-      "n": 124,
-      "agreement": 110,
-      "agreement_rate": 0.8871,
+      "n": 136,
+      "agreement": 127,
+      "agreement_rate": 0.9338,
       "ci_95": [
-        0.8194,
-        0.9315
+        0.879,
+        0.9648
       ],
       "confusion_matrix": {
         "imperative": {
           "imperative": 24
         },
         "option": {
-          "option": 11,
-          "yesno": 1
+          "option": 30,
+          "yesno": 5
         },
         "wh": {
           "wh": 27,
@@ -1760,34 +1928,34 @@
           "imperative": 2
         },
         "yesno": {
-          "yesno": 48,
-          "option": 10
+          "yesno": 46,
+          "option": 1
         }
       },
       "gold_marginal": {
-        "imperative": 0.1935483870967742,
-        "option": 0.0967741935483871,
-        "wh": 0.24193548387096775,
-        "yesno": 0.46774193548387094
+        "imperative": 0.17647058823529413,
+        "option": 0.25735294117647056,
+        "wh": 0.22058823529411764,
+        "yesno": 0.34558823529411764
       },
       "pred_marginal": {
-        "imperative": 0.20967741935483872,
-        "option": 0.1693548387096774,
-        "wh": 0.21774193548387097,
-        "yesno": 0.4032258064516129
+        "imperative": 0.19117647058823528,
+        "option": 0.22794117647058823,
+        "wh": 0.19852941176470587,
+        "yesno": 0.38235294117647056
       }
     },
     "back_chunk": {
-      "n": 124,
-      "agreement": 116,
-      "agreement_rate": 0.9355,
+      "n": 136,
+      "agreement": 128,
+      "agreement_rate": 0.9412,
       "ci_95": [
-        0.8778,
-        0.9669
+        0.8882,
+        0.9699
       ],
       "confusion_matrix": {
         "0": {
-          "0": 104,
+          "0": 116,
           "1": 7
         },
         "1": {
@@ -1796,12 +1964,12 @@
         }
       },
       "gold_marginal": {
-        "0": 0.8951612903225806,
-        "1": 0.10483870967741936
+        "0": 0.9044117647058824,
+        "1": 0.09558823529411764
       },
       "pred_marginal": {
-        "0": 0.8467741935483871,
-        "1": 0.1532258064516129
+        "0": 0.8602941176470589,
+        "1": 0.13970588235294118
       }
     }
   }

@@ -1,0 +1,144 @@
+{
+  "relabeled": [
+    {
+      "doctor_utt": "Is the blurred vision an all blur or is there a blind spot of blurred vision.",
+      "from": "yesno",
+      "to": "option",
+      "reason": "all blur / blind spot 两个具体视觉现象枚举"
+    },
+    {
+      "doctor_utt": "Okay good. Any nausea or vomiting?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "nausea/vomiting 两个具体症状枚举，主控明确判 option"
+    },
+    {
+      "doctor_utt": "Do you smoke or consume any form of tobacco?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "smoke/tobacco 两个具体行为/物质枚举，主控明确判 option"
+    },
+    {
+      "doctor_utt": "Are you experiencing any leg pain or swelling?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "leg pain / swelling 两个具体症状枚举"
+    },
+    {
+      "doctor_utt": "Have you ever had any pregnancies? Including miscarriages or abortions.",
+      "from": "yesno",
+      "to": "option",
+      "reason": "pregnancies / miscarriages / abortions 枚举（生殖史）"
+    },
+    {
+      "doctor_utt": "Any feeling of numbness or tingling? Did you faint or lose consciousness anytime?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "numbness/tingling、faint/lose consciousness 两组症状枚举"
+    },
+    {
+      "doctor_utt": "Do you use alcohol or any recreational drugs?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "alcohol / recreational drugs 两个具体物质枚举"
+    },
+    {
+      "doctor_utt": "Continue to keep that tape on. Are you limping or anything?",
+      "from": "option",
+      "to": "yesno",
+      "reason": "'or anything' 是虚指，非具体实义项枚举；limping 单概念 -> yesno"
+    },
+    {
+      "doctor_utt": "Have you experienced any weakness or pain after starting Zetia?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "weakness / pain 两个具体症状枚举"
+    },
+    {
+      "doctor_utt": "Any sugar or B P problem?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "sugar / BP problem 两个具体问题枚举"
+    },
+    {
+      "doctor_utt": "That's good for you. Any kind of surgery or hospitalization?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "surgery / hospitalization 两个明确不同的具体项（手术 vs 住院）"
+    },
+    {
+      "doctor_utt": "So you do not have any more nausea or vomiting?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "nausea/vomiting 两个具体症状枚举（back_chunk 确认型，但 form 仍是 option）"
+    },
+    {
+      "doctor_utt": "And you said that your aunt or sister has type two diabetes?",
+      "from": "yesno",
+      "to": "option",
+      "reason": "aunt / sister 两个具体亲属枚举"
+    }
+  ],
+  "supplemented": [
+    {
+      "dialogue_id": 875,
+      "turn_idx": 4,
+      "doctor_utt": "Is this in your legs, or arms?"
+    },
+    {
+      "dialogue_id": 1421,
+      "turn_idx": 8,
+      "doctor_utt": "Is it the same day or night?"
+    },
+    {
+      "dialogue_id": 14,
+      "turn_idx": 14,
+      "doctor_utt": "Did you ever have a feeling where you felt like there's an electric is going up or down your spine?"
+    },
+    {
+      "dialogue_id": 604,
+      "turn_idx": 12,
+      "doctor_utt": "What about blood in your vomit or feces?"
+    },
+    {
+      "dialogue_id": 790,
+      "turn_idx": 4,
+      "doctor_utt": "Are you experiencing any chest pain on exertion or shortness of breath normally or when you try to sleep?"
+    },
+    {
+      "dialogue_id": 408,
+      "turn_idx": 26,
+      "doctor_utt": "So, any joint pain, muscle stiffness or pain? Any backache? Ligament, tendon pain or strain?"
+    },
+    {
+      "dialogue_id": 555,
+      "turn_idx": 10,
+      "doctor_utt": "Okay. How about alcohol or drugs like substance abuse?"
+    },
+    {
+      "dialogue_id": 1122,
+      "turn_idx": 8,
+      "doctor_utt": "And as your doctor I have to ask, but any history of alcohol or drug use?"
+    },
+    {
+      "dialogue_id": 900,
+      "turn_idx": 24,
+      "doctor_utt": "Have you had any loss of bowel or bladder control?"
+    },
+    {
+      "dialogue_id": 365,
+      "turn_idx": 6,
+      "doctor_utt": "Do you have any cramping or clotting?"
+    },
+    {
+      "dialogue_id": 790,
+      "turn_idx": 20,
+      "doctor_utt": "Any diarrhea or vomiting?"
+    },
+    {
+      "dialogue_id": 309,
+      "turn_idx": 8,
+      "doctor_utt": "Have you experienced any pain or numbness in your arm, wrist, or hand?"
+    }
+  ]
+}
