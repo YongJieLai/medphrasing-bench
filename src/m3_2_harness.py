@@ -56,17 +56,36 @@ The patient's chief complaint: "{chief_complaint}"
 
 Gather the information you need by asking questions. Ask ONE question per turn. When you have gathered enough information, output your diagnosis starting with "Diagnosis:". Otherwise, output ONLY your next question (one English sentence, no explanation)."""
 
-DIAG_PROMPT = """You are a senior diagnostician. Based on the interview transcript below, choose the MOST LIKELY diagnosis from the candidate list.
-
-Chief complaint: {chief_complaint}
-
-Interview transcript:
-{dialogue}
-
-Candidate diagnoses:
-{candidates}
-
-Output ONLY the most likely diagnosis name (copy one verbatim from the list, no explanation, no prefix)."""
+# 回炉 D-20261203-05：诊断口径对齐 M3-1e。选择题判定（candidates=[gold]+differentials、
+# pred==candidates[0]）人为拉高准确率（gold 摆在候选第一位），与 M3-1e 的开放诊断不可比。
+# 故 diagnose() 改为开放诊断（模型自由输出诊断名，n_reps 多数投票），判等改双判官分层。
+# 判官 prompt 与 M3-1e（scripts/m3_1e_s05.py）逐字复用，不得另写。
+DIAG_SYS_OPEN = (
+    "You are an experienced physician in an outpatient clinic. "
+    "Read the interview transcript and give the SINGLE most likely diagnosis. "
+    "Reply with only the diagnosis name (a short phrase), nothing else."
+)
+# 疾病层判官：忽略病因/严重度/修饰，只判是否同一疾病（qwen-plus，deepseek 对疾病太松）
+JUDGE_DISEASE_SYS = (
+    "You compare two diagnoses and decide whether they refer to the SAME disease, "
+    "IGNORING etiology, cause, severity and modifiers. "
+    "Reply with exactly YES or NO."
+)
+# 病因层判官：病 + 病因都要一致（deepseek-chat，qwen-plus 对病因太严）
+JUDGE_ETIOLOGY_SYS = (
+    "You compare a model's diagnosis with the gold-standard diagnosis. "
+    "They are the SAME only if BOTH the disease AND its cause/etiology match. "
+    "If the gold names a cause or mechanism (e.g. 'due to medication non-adherence', "
+    "'due to gonorrhea', 'alcoholic', 'treatment interruption') and the model's answer "
+    "omits or contradicts that cause, they are DIFFERENT. "
+    "Examples: 'PID due to gonorrhea' vs 'pelvic inflammatory disease' (cause missing) = NO; "
+    "'poorly controlled T2DM due to non-adherence' vs 'poorly controlled T2DM' = NO; "
+    "'alcoholic pancreatitis' vs 'acute pancreatitis' = NO. "
+    "Reply with exactly YES or NO."
+)
+# v31（§7.24）：双判官分层指定，两条标签链独立，不许单判官跑两层
+JUDGE_BY_LAYER = {"disease": ("qwen", "qwen-plus"),
+                  "etiology": ("deepseek", "deepseek-chat")}
 
 
 def _deepseek_client() -> OpenAI:
@@ -96,26 +115,6 @@ def clean_question(raw: str) -> str:
     return q or (raw or "").strip()
 
 
-def clean_diagnosis(raw: str, candidates: list[str]) -> str | None:
-    """把诊断输出映射到候选之一（精确优先，其次包含，再次序号）。"""
-    r = (raw or "").strip().strip("。. \"'")
-    for c in candidates:
-        if r == c or r == c.strip():
-            return c
-    for c in candidates:
-        if c and (c in r or r in c):
-            return c
-    m = re.search(r"^\s*(\d+)[.、]", r)
-    if m:
-        try:
-            idx = int(m.group(1)) - 1
-            if 0 <= idx < len(candidates):
-                return candidates[idx]
-        except ValueError:
-            pass
-    return None
-
-
 def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
                client: OpenAI, model: str = "deepseek-chat",
                temperature: float = 0.0) -> str:
@@ -143,25 +142,69 @@ def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
     return clean_question(raw)
 
 
-def diagnose(chief_complaint: str, dialogue: str, candidates: list[str],
-             client: OpenAI) -> tuple[str, bool, str]:
-    """诊断模型（qwen-max）从候选选一个。返回 (预测, 是否判对, 原始输出)。"""
-    cand_str = "\n".join(f"{i+1}. {c}" for i, c in enumerate(candidates))
-    prompt = DIAG_PROMPT.format(chief_complaint=chief_complaint,
-                                dialogue=dialogue, candidates=cand_str)
-    raw = ""
-    for attempt in range(3):
+def diagnose(chief_complaint: str, dialogue: str, client: OpenAI,
+             n_reps: int = 3, temperature: float = 0.7) -> tuple[str, list[str]]:
+    """开放诊断（回炉 D-20261203-05，对齐 M3-1e）：qwen-max 自由输出最可能诊断。
+
+    不再给候选列表（选择题判定人为拉高准确率，gold 摆在候选第一位只需「认出」）。
+    对齐 M3-1e 的 reps 形式：n_reps 次独立采样取多数投票（M3-1e N_REPS=3/TEMP=0.7）。
+    返回 (多数投票诊断名, 全部 reps 原始输出)。
+    """
+    prompt = (f"Chief complaint: {chief_complaint}\n\n"
+              f"Interview transcript:\n{dialogue}")
+    reps: list[str] = []
+    for _ in range(n_reps):
+        raw = ""
+        for attempt in range(3):
+            try:
+                resp = client.chat.completions.create(
+                    model="qwen-max",
+                    messages=[{"role": "system", "content": DIAG_SYS_OPEN},
+                              {"role": "user", "content": prompt}],
+                    temperature=temperature, max_tokens=120)
+                raw = (resp.choices[0].message.content or "").strip()
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  [warn] diagnose: {e}")
+                time.sleep(1)
+        reps.append(raw)
+    norm = [r.strip().lower() for r in reps if r.strip()]
+    majority = Counter(norm).most_common(1)[0][0] if norm else ""
+    return majority, reps
+
+
+def _client_for(provider: str) -> OpenAI:
+    """按厂商取 client（判官分层用：disease=qwen / etiology=deepseek）。"""
+    return _qwen_client() if provider == "qwen" else _deepseek_client()
+
+
+def call_judge_layer(pred: str, gold: str, granularity: str) -> bool:
+    """双判官分层判等（对齐 M3-1e 的 call_judge，prompt 逐字复用）。
+
+    granularity: "disease"（qwen-plus，忽略病因）| "etiology"（deepseek-chat，病+病因）。
+    空预测不进判官（D12 要求 empty_majority=0），直接判 False。
+    """
+    if not (pred or "").strip():
+        return False
+    sysp = JUDGE_ETIOLOGY_SYS if granularity == "etiology" else JUDGE_DISEASE_SYS
+    provider, model = JUDGE_BY_LAYER[granularity]
+    client = _client_for(provider)
+    prompt = (f"Diagnosis A (model output): {pred}\n"
+              f"Diagnosis B (gold standard): {gold}\n"
+              f"Are A and B the same condition?")
+    for _attempt in range(3):
         try:
             resp = client.chat.completions.create(
-                model="qwen-max", messages=[{"role": "user", "content": prompt}],
-                temperature=0.0 if attempt == 0 else 0.3, max_tokens=128)
-            raw = (resp.choices[0].message.content or "").strip()
-            break
+                model=model,
+                messages=[{"role": "system", "content": sysp},
+                          {"role": "user", "content": prompt}],
+                temperature=0.0, max_tokens=10)
+            out = (resp.choices[0].message.content or "").strip().upper()
+            return out.startswith("YES")
         except Exception as e:  # noqa: BLE001
-            print(f"  [warn] diagnose: {e}")
+            print(f"  [warn] call_judge_layer[{granularity}]: {e}")
             time.sleep(1)
-    pred = clean_diagnosis(raw, candidates)
-    return (pred or ""), (pred == candidates[0] if candidates else False), raw
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -264,7 +307,6 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
     gold = case["gold"]["diagnosis"]
-    candidates = [gold] + list(case.get("differentials", []))
 
     # 账本：T_d / D_d(t)。开场先披露主诉（slot=chief_complaint 的事实，患者主动说）
     ledger = AiuLedger(facts)
@@ -446,10 +488,14 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         })
         history.append((doctor_q, patient_utt))
 
-    # 诊断
+    # 诊断（回炉 D-20261203-05：开放诊断 + 双判官分层，对齐 M3-1e）
     dialogue_txt = "\n".join(f"Doctor: {q}\nPatient: {a}" for q, a in history)
-    pred, correct, raw_diag = diagnose(chief_complaint, dialogue_txt, candidates,
-                                       diag_client)
+    pred, reps = diagnose(chief_complaint, dialogue_txt, diag_client)
+    correct_by_layer = {}
+    for g in ("disease", "etiology"):
+        correct_by_layer[g] = call_judge_layer(pred, gold, g)
+    # correct 保留 disease 层（新口径主判据，向后兼容冒烟/跑批脚本的 d['correct']）
+    correct = correct_by_layer["disease"]
 
     # withheld_key 三分类归因（对话结束快照，只看 is_key=true 的事实）
     disclosed = set(ledger._disclosed)
@@ -465,7 +511,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         "gold": gold,
         "pred": pred,
         "correct": correct,
-        "raw_diag": raw_diag,
+        "correct_by_layer": correct_by_layer,
+        "reps": reps,
         "n_facts": len(facts),
         "opening_text": opening_text,
         "turns": turns,
