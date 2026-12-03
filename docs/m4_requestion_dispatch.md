@@ -1,61 +1,63 @@
-# 回炉/裁定派单 D-20261203-07：M4 决定性全消融
+# 回炉/裁定派单 D-20261203-07（v2 修正版）：M4 定向消融——抹规则层、留统计层
 
-> 主控 2026-12-03 22:53 复核 M4 跑批（D-20261203-06）后派发。只做一件事：**决定性全消融**，不重跑其他 job。
+> 主控 2026-12-03 23:10 修正。上一版（全消融：统计层+规则层一起抹）**方向错了**，本版纠正：**只抹规则层（编造的），保留统计层（数据校准的）**。
 
-## 0. 背景与结论（主控裁定）
+## 0. 为什么上一版错了（主控认领）
 
-执行侧 M4 报告判定「效度论证未成立（判据 4/5 FAIL）」**正确**。但主控独立核对源码与原始数据后，发现执行侧**漏报一个致命混杂**，且掩盖了更深的结构性问题：
+M4 消融实验的**目的**是验证：项目宣称的「措辞→披露→诊断」效应，是**数据校准出来的真货**，还是**编造规则的产物**。
 
-1. **leadingness 实验混杂**：`leading` 策略 prompt 必然产生封闭式问题（"是不是胸口疼，对吧？"），`neutral` 策略必然产生开放式问题。故 leading vs neutral 的 −8.08pp 是 openness 效应（closed vs open）的翻版，不是 leadingness 效应。证据：
-   - leading 组 openness 分布 = closed 1600（100%）；neutral 组 = open 1257 + semi 297（98%）
-   - leading acc 0.760 ≈ closed acc 0.758；neutral acc 0.848 ≈ open acc 0.820
+但项目的「披露」其实有两个不同层次，由**两层机制**分别决定：
 
-2. **措辞→披露效应主要来自编造规则，不是数据校准统计层**：
-   - 消融只抹平统计层（info_units/relevance）后，openness Δ 只缩 43%（+7.07 → +4.04pp），剩余 57% 来自 `stance_rules.py` 里 `openness=="open" and cost=="high" → avoid` 这个**确定性规则**（M3-2 契约 §7.2 就有的设计假设，非数据校准）。
-   - leadingness 效应走 `not_asked`（医生没问，95 vs 0），`withheld` 无差异（162 vs 163）——根本没经过「患者披露」这一环。
+| 层 | 机制 | 决定什么 | 来源 |
+|---|---|---|---|
+| 统计层 `sample_behavior` | info_units/relevance/definiteness/completeness 的条件分布 | **说几条**（n_items）、说多确定、说多相关 | **MTS-Dialog 数据校准**（n=5167），可写成「发现」 |
+| 规则层 `decide_stance` | `openness=="open" and cost=="high" → avoid`、`strong → deny` | **关键证据（is_key）说不说**（withheld_key） | **编造的**（契约 §7.2 明令 `PRIOR, UNCALIBRATED`，「禁止写成发现」） |
+
+**关键事实**：统计层校准的是「量」（说几条），它**根本不碰**「关键证据说不说」。「关键证据的披露」（withheld_key）**100% 由规则层 `open→avoid` 决定**。
+
+而诊断准确率由「关键证据」决定（M3-1e 已证 −17.33pp），**不由「说几条」决定**。
+
+所以：项目「措辞→诊断」因果链里**真正关键的一环（措辞→关键证据披露），是编造规则的产物，数据校准层对此零贡献**。
+
+上一版「全消融」（统计层+规则层一起抹）恰恰**把数据校准的统计层也抹了**，等于把「真货」和「编造」一起烧掉，反而测不出「真货有没有独立效应」。**正确消融是：抹掉规则层（编造），保留统计层（数据校准），看「措辞→关键证据→诊断」还剩多少。**
 
 ## 1. 本单做什么（唯一任务）
 
-**决定性全消融**：把「措辞→披露」的**全部人为机制**一次性抹平，看 open/leading 的诊断 Δ 还剩多少。
+**定向消融：只抹规则层，保留统计层。**
 
-具体抹平两个层面（现有 `ablate_openness` / `ablate_leadingness` 只抹了统计层，本单要**再抹规则层**）：
+给 `decide_stance` 加 `ablate_rules: bool = False` 参数；为 True 时**跳过** `openness=="open" and cost=="high" → avoid` 与 `leadingness=="strong" and cost=="high" → deny` 两条确定性分支，全部落到 `cost` 对应的 `p_cooperate` 随机分支（open/closed/leading/neutral 在 cost=high 时用同一个 0.6 先验）。
 
-| 层 | 现有消融 | 本单追加 |
-|---|---|---|
-| 统计层（conditional_simulator） | `ablate_openness()` 抹 info_units+relevance 的 openness 依赖；`ablate_leadingness()` 抹 definiteness | 保留 |
-| **规则层（stance_rules）** | **未抹** | **新增：抹平 `openness=="open" and cost=="high" → avoid` 与 `leadingness=="strong" and cost=="high" → deny` 两条确定性规则**（改为走通用 `p_cooperate` 随机分支） |
+**统计层 `sample_behavior` 原样保留**（open→2.73 条 vs closed→2.07 条的数据校准效应不动）。
 
-实现建议：给 `decide_stance` 加一个 `ablate_rules: bool = False` 参数；为 True 时跳过 `open→avoid` 和 `strong→deny` 两条确定性分支，全部落到 `cost` 对应的 `p_cooperate` 随机分支。`run_dialogue` 透传该开关。
-
-## 2. 跑什么 job（4 个，全部复用已落盘病例与 seed）
+## 2. 跑什么 job（2 个，复用已落盘病例与 seed）
 
 | job | 策略 | 消融 |
 |---|---|---|
-| `fullablate_open_42` | open | 统计层 + 规则层全抹 |
-| `fullablate_closed_42` | closed | 统计层 + 规则层全抹 |
-| `fullablate_lead_leading_42` | leading | 统计层 + 规则层全抹 |
-| `fullablate_lead_neutral_42` | neutral | 统计层 + 规则层全抹 |
+| `ruleabl_open_42` | open | 只抹规则层 |
+| `ruleabl_closed_42` | closed | 只抹规则层 |
 
-只跑这 4 个，各 100 例（B 类，同 seed=42，16 轮，开放诊断 + 双判官分层，doctor temperature=0）。不重跑 main/ablate/leading/stance/repeat 的任何既有 job。
+各 100 例（B 类，seed=42，16 轮，开放诊断 + 双判官分层，doctor temperature=0）。不跑 leading（leadingness 与 openness 混杂已另行裁定，本单只针对 openness 主轴）。
 
 ## 3. 判据（写死，跑后不改）
 
-| # | 判据 | 通过线 |
+| # | 判据 | 预期与判读 |
 |---|---|---|
-| A | 全消融后 openness Δ（open−closed 疾病层） | **趋 0**（\|Δ\| ≤ 2pp，或 CI 明显跨 0 且点估计 < 2pp）→ 坐实「措辞效应主要来自编造规则」 |
-| B | 全消融后 leadingness Δ（leading−neutral 疾病层） | 同 A，趋 0 |
-| C | 操纵检查 | open 组 open_rate 仍 ≥97%、closed 组 closed_rate 仍 ≥97%（确认全消融没误伤医生策略层） |
+| A | 抹规则层后，open 组 `withheld_key` 是否**崩到与 closed 相当** | **崩 → 证明「措辞→关键证据披露」这一环 100% 由编造规则 `open→avoid` 产生，数据校准层零贡献** |
+| B | 抹规则层后，open vs closed 的诊断 Δ 还剩多少 | 剩 → 那部分是统计层（开放式说得更多）的数据校准效应；归零 → 连「说几条」都没传导到诊断 |
+| C | 操纵检查 | open 组 open_rate 仍 ≥97%、closed 组 closed_rate 仍 ≥97%（确认抹规则层没误伤医生策略） |
+
+**判据 A 是核心**：它直接回答「措辞→关键证据」这一环到底是数据校准还是编造规则。
 
 ## 4. 两种结果 → 两种战略走向（供用户拍板）
 
-- **若 A、B 均趋 0**：证明本项目的「措辞→披露→诊断」效应主要来自 `open→avoid`/`strong→deny` 两个**人为设计规则**，而非 MTS-Dialog 校准的连续分布。→ 项目转向**诚实报告**：这本身是与四家竞争者同病的方法学发现，可写成「患者模拟器里措辞效应的人为来源」。
-- **若 A、B 不趋 0**：证明统计层（数据校准）有独立贡献，措辞效应部分真实。→ 继续，但须先修 leadingness 与 openness 的混杂（分离操纵）再谈归因。
+- **若 A 成立（withheld 差异消失）**：坐实「措辞→关键证据披露」是编造规则 `open→avoid` 的产物，数据校准层对「关键证据」零贡献。项目核心卖点「数据校准的措辞效应」在**关键证据这一环**破产 → 转向诚实报告：本项目与四家竞争者同病，「措辞影响披露」在模拟器里主要是人为设计。
+- **若 A 不成立（withheld 差异仍在）**：说明「措辞→关键证据」另有数据校准通道（需再查代码，但契约 §7.2 显示不存在）→ 复核实现是否有 bug。
 
-**两种结果都不得删改**，如实上报。全消融结果出来后，主控再决定 M4 是「降级为方法学发现」还是「继续修混杂重证因果」。
+**无论哪种，都必须如实上报，不得删改。**
 
-## 5. 禁止项（继承 M3-0/M4 全部教训）
+## 5. 禁止项（继承全部教训）
 
-- 不得把「全消融后 Δ 趋 0」写成「无效应」——应写「效应主要来自规则层（人为设计）」
+- 不得把「withheld 差异消失」写成「无效应」——应写「措辞→关键证据这一环是规则层（编造）产物，非数据校准」
+- 不得抹统计层（那是真货，抹了测不出真货贡献）
 - 不得事后改判据、不得重抽病例、不得退回选择题诊断
-- 不得只抹统计层不抹规则层（那样等于没做本单）
-- 不得把 leadingness 的 −8.08pp 再当 leadingness 效应写（混杂，已裁定）
+- 不得把 leadingness 的 −8.08pp 当 leadingness 效应（混杂，已裁定）
