@@ -102,28 +102,29 @@ def pick_cases(cases: list[dict]) -> list[dict]:
     return b
 
 
-def _clean_diag_name(name: str) -> list[str]:
-    """诊断名 → 可匹配短语列表（去括号病因、去 'due to' 修饰、按逗号/空格拆短词）。"""
-    n = re.sub(r"\([^)]*\)", "", name)  # 去括号病因
-    n = re.sub(r"\bdue to\b.*$", "", n, flags=re.I)
-    n = re.sub(r"\bwith\b.*$", "", n, flags=re.I)
-    n = re.sub(r"\bfrom\b.*$", "", n, flags=re.I)
+def _clean_diag_name(name: str) -> str:
+    """诊断名 → 主体短语（第一个逗号前、去括号病因），用于泄露检查。
+
+    只匹配「完整疾病主体」（如 "alcoholic liver disease" / "epilepsy" /
+    "cocaine use disorder"），不拆词——拆词会把 "seizure"（癫痫的症状、也是
+    诊断名修饰成分）/"liver"（"abnormal liver enzymes" 的正常询问）误判成泄露。
+    语义泄露（医生间接暗示诊断）属「语义双查」，需 LLM，字符串检查不覆盖。
+    """
+    n = str(name)
+    n = n.split(",")[0]          # 疾病主体（逗号后是修饰/病因）
+    n = re.sub(r"\([^)]*\)", "", n)
     n = re.sub(r"[^a-z0-9\s]", " ", n.lower())
-    toks = [t for t in n.split() if len(t) > 2]  # 过滤太短的词（避免 'pid' 等）
-    # 返回完整短语 + 每个 >=4 字的实义词（作子串检查）
-    phrases = [n.strip()]
-    phrases += [t for t in toks if len(t) >= 4]
-    return [p for p in phrases if p]
+    return " ".join(n.split())
 
 
 def leak_hits(turns: list[dict], case: dict) -> int:
-    """泄露检查（字符串）：问句含金标准/鉴别诊断名（子串匹配）的轮数。"""
+    """泄露检查（字符串）：问句含金标准/鉴别诊断名主体短语（完整子串）的轮数。"""
     banned = [case["gold"]["diagnosis"]] + list(case.get("differentials", []))
     phrases = set()
     for b in banned:
-        for p in _clean_diag_name(str(b)):
-            if p:
-                phrases.add(p)
+        p = _clean_diag_name(str(b))
+        if p and len(p) >= 3:
+            phrases.add(p)
     hits = 0
     for t in turns:
         q = t["doctor_utt"].lower()
