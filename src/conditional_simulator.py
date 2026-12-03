@@ -239,6 +239,56 @@ class ConditionalSimulator:
         return sim
 
     # =====================================================================
+    # M4 消融：抹平措辞维的条件依赖（各档用同一分布）
+    # =====================================================================
+    def _ablate_cond_var(self, dim: str) -> None:
+        """把 dim 维的条件变量（3 维 key 的第一元素）抹平：
+
+        对每个 (rbin, tbin)，第一维所有档（openness 三档 / leadingness 三档）
+        替换为同一（边际平均）分布，等价于「该措辞维系数 = 0」。
+        原地修改 self.probs[dim]。
+        """
+        table = self.probs[dim]
+        rt_sum = defaultdict(lambda: defaultdict(float))
+        for key, dist in table.items():
+            _x, rb, tb = key
+            for y, p in dist.items():
+                rt_sum[(rb, tb)][y] += p
+        new = {}
+        for key, dist in table.items():
+            _x, rb, tb = key
+            avg = rt_sum[(rb, tb)]
+            s = sum(avg.values())
+            new[key] = {y: p / s for y, p in avg.items()} if s > 0 else dict(avg)
+        self.probs[dim] = new
+
+    def ablate_openness(self) -> "ConditionalSimulator":
+        """抹平 openness 依赖（M4 阶段 1 消融，派单 §2.6）。
+
+        info_units 与 relevance 两维的 openness 依赖回退到边际分布（各档同一分布），
+        等价于「openness 系数 = 0」。返回新实例（深拷贝，不改原实例），
+        加 `_meta.ablated_openness=True` 供 D14 可指认。
+        """
+        import copy
+        ab = copy.deepcopy(self)
+        for dim in ("info_units", "relevance"):
+            ab._ablate_cond_var(dim)
+        ab.probs["_meta"]["ablated_openness"] = True
+        return ab
+
+    def ablate_leadingness(self) -> "ConditionalSimulator":
+        """抹平 leadingness 依赖（M4 阶段 2 消融）。
+
+        definiteness 维的 leadingness 依赖回退到边际分布（各档同一分布）。
+        返回新实例（深拷贝），加 `_meta.ablated_leadingness=True`。
+        """
+        import copy
+        ab = copy.deepcopy(self)
+        ab._ablate_cond_var("definiteness")
+        ab.probs["_meta"]["ablated_leadingness"] = True
+        return ab
+
+    # =====================================================================
     # 采样
     # =====================================================================
     def _draw(self, table: dict, key, y_vals: tuple, rng: np.random.Generator):

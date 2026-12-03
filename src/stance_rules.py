@@ -21,7 +21,9 @@ P_COOPERATE_MID = 0.85    # PRIOR, UNCALIBRATED
 def decide_stance(cost: str, openness: str, leadingness: str,
                   empathy: bool, back_chunk: bool,
                   has_undisclosed_related: bool,
-                  rng: np.random.Generator) -> str:
+                  rng: np.random.Generator,
+                  p_cooperate_high: float = P_COOPERATE_HIGH,
+                  p_cooperate_mid: float = P_COOPERATE_MID) -> str:
     """按契约 §7.2 的 if-else 规则决定本轮 stance（单值，逐轮）。
 
     参数：
@@ -33,6 +35,8 @@ def decide_stance(cost: str, openness: str, leadingness: str,
       has_undisclosed_related: 池里是否还有「与已说内容相关但未披露」的事实
         （elaborate 的唯一触发条件，契约 §4.2 / §7.2 首行）。
       rng: numpy Generator（可复现）。
+      p_cooperate_high / p_cooperate_mid: 可调先验（M4 阶段 3 stance 敏感性）。
+        默认 0.6 / 0.85；敏感性三档：基线 0.6/0.85、敏感1 0.4/0.7、敏感2 0.8/0.9。
 
     返回：cooperate | avoid | deny | elaborate。
 
@@ -52,12 +56,12 @@ def decide_stance(cost: str, openness: str, leadingness: str,
         if empathy:
             # 共情打开了（v1 未实现，恒 False，此处逻辑保留以便消融）
             return "cooperate"
-        # PRIOR, UNCALIBRATED：0.6 是编造先验，非估计值
-        return "cooperate" if rng.random() < P_COOPERATE_HIGH else "avoid"
+        # PRIOR, UNCALIBRATED：p_cooperate_high 是编造先验，非估计值
+        return "cooperate" if rng.random() < p_cooperate_high else "avoid"
 
     if cost == "mid":
-        # PRIOR, UNCALIBRATED：0.85 是编造先验，非估计值
-        return "cooperate" if rng.random() < P_COOPERATE_MID else "avoid"
+        # PRIOR, UNCALIBRATED：p_cooperate_mid 是编造先验，非估计值
+        return "cooperate" if rng.random() < p_cooperate_mid else "avoid"
 
     # cost == "low"：说出来无负面后果，恒配合
     return "cooperate"

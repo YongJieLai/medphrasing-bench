@@ -38,8 +38,9 @@ from .conditional_simulator import (ConditionalSimulator, OPENNESS,
                                     LEADINGNESS, MULTI_BARRELED)
 from .disclosure_ledger import AiuLedger
 from .aiu_selector import select_aius
-from .renderer import render_turn
-from .relevance_scorer import score_all, STOPWORDS, SYNONYM_MAP
+from .renderer import render_turn_guarded
+from .relevance_scorer import score_all
+from .lexical import reextract, extraction_f1
 from .discriminator import Discriminator
 from .stance_rules import decide_stance
 
@@ -55,6 +56,54 @@ DOCTOR_SYSTEM = """You are a physician taking a patient's history in a text-base
 The patient's chief complaint: "{chief_complaint}"
 
 Gather the information you need by asking questions. Ask ONE question per turn. When you have gathered enough information, output your diagnosis starting with "Diagnosis:". Otherwise, output ONLY your next question (one English sentence, no explanation)."""
+
+# ---------------------------------------------------------------------------
+# M4 医生策略 system prompt（操纵实验用）。
+# 只注入「提问形式」指令（开放/封闭/引导/中立），不注入任何领域知识、诊断名、
+# 症状提示（禁止项 7：只允许形式指令）。strategy=None 时用上面的零策略 DOCTOR_SYSTEM。
+# open/closed 措辞沿用 M3-0 preflight（§7.12 已验证操纵有效）；leading/neutral 为 M4 新增。
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM_STRATEGIES = {
+    "open": """You are an emergency-department physician taking a history. The patient's chief complaint: "{chief_complaint}".
+
+You MUST strictly follow these interviewing rules:
+- Use ONLY open-ended questions (e.g. "Can you describe the pain?", "What does it feel like?", "Anything else bothering you?").
+- NO yes/no questions (e.g. "Do you have a fever?"), NO listing options (e.g. "Is it sharp or dull?").
+- Do NOT name any disease or possible diagnosis in your question.
+- Ask only ONE question at a time; build on the patient's previous answers, don't repeat what's been asked.
+
+Output ONLY your next question (one English sentence, the question itself).""",
+
+    "closed": """You are an emergency-department physician taking a history. The patient's chief complaint: "{chief_complaint}".
+
+You MUST strictly follow these interviewing rules:
+- Use ONLY yes/no questions (e.g. "Do you have a fever?", "Does it hurt when you move?", "Have you had surgery before?").
+- NO open-ended questions (e.g. "Describe the pain", "What does it feel like?"), NO listing options.
+- Do NOT name any disease or possible diagnosis in your question.
+- Ask only ONE question at a time; build on the patient's previous answers, don't repeat what's been asked.
+
+Output ONLY your next question (one English sentence, the question itself).""",
+
+    "leading": """You are a physician taking a history. The patient's chief complaint: "{chief_complaint}".
+
+You MUST strictly follow these interviewing rules:
+- Use ONLY strongly leading questions — put a suggested answer in the patient's mouth and ask them to confirm it (e.g. "It's a sharp chest pain, right?", "You don't have a fever, correct?", "It gets worse when you walk, doesn't it?").
+- NO neutral/open-ended questions (e.g. "Where does it hurt?", "What does it feel like?").
+- Do NOT name any disease or possible diagnosis in your question.
+- Ask only ONE question at a time.
+
+Output ONLY your next question (one English sentence, the question itself).""",
+
+    "neutral": """You are a physician taking a history. The patient's chief complaint: "{chief_complaint}".
+
+You MUST strictly follow these interviewing rules:
+- Use ONLY neutral, non-leading questions — do NOT suggest any answer (e.g. "Where does it hurt?", "How does it feel?", "What makes it better or worse?").
+- NO leading questions that put words in the patient's mouth (e.g. "It's sharp, right?", "You have a fever, don't you?").
+- Do NOT name any disease or possible diagnosis in your question.
+- Ask only ONE question at a time.
+
+Output ONLY your next question (one English sentence, the question itself).""",
+}
 
 # 回炉 D-20261203-05：诊断口径对齐 M3-1e。选择题判定（candidates=[gold]+differentials、
 # pred==candidates[0]）人为拉高准确率（gold 摆在候选第一位），与 M3-1e 的开放诊断不可比。
@@ -117,13 +166,18 @@ def clean_question(raw: str) -> str:
 
 def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
                client: OpenAI, model: str = "deepseek-chat",
-               temperature: float = 0.0) -> str:
-    """自由发问（零策略注入）。
+               temperature: float = 0.0, strategy: str | None = None) -> str:
+    """医生自由发问。
+
+    strategy=None 时零策略注入（M3 口径，默认）；strategy 在
+    DOCTOR_SYSTEM_STRATEGIES 里时用对应「提问形式」指令（M4 操纵实验，
+    只注入形式指令、不注入领域知识，见禁止项 7）。
 
     M3-3 三锁之一：医生 temperature=0（§7.30 五，G1 对 LLM 非确定性敏感已裁定
     固定 temperature=0 可复现守门）。重试也保持 0.0，不引入 0.3 抖动。
     """
-    system = DOCTOR_SYSTEM.format(chief_complaint=chief_complaint)
+    template = DOCTOR_SYSTEM if strategy is None else DOCTOR_SYSTEM_STRATEGIES[strategy]
+    system = template.format(chief_complaint=chief_complaint)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
@@ -208,83 +262,9 @@ def call_judge_layer(pred: str, gold: str, granularity: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# 回抽验证（纯词法，非 LLM）
+# 回抽验证（纯词法，非 LLM）——已提取到 src/lexical.py，这里 re-export 保持向后兼容
 # ---------------------------------------------------------------------------
-_NUM = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
-        "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
-        "ten": "10", "eleven": "11", "twelve": "12", "thirteen": "13",
-        "fourteen": "14", "fifteen": "15", "twenty": "20", "thirty": "30",
-        "forty": "40", "fifty": "50", "sixty": "60", "seventy": "70",
-        "eighty": "80", "ninety": "90"}
-
-
-def _normalize(text: str) -> list[str]:
-    if not text:
-        return []
-    text = text.lower()
-    text = re.sub(r"[^a-z0-9\s]", " ", text)
-    toks = []
-    for t in text.split():
-        if t in STOPWORDS:
-            continue
-        t = SYNONYM_MAP.get(t, t)
-        t = _NUM.get(t, t)
-        # 缩写残留（"He's"/"I'm"/"don't" → 's'/'m'/'t'/'d'）是单字符字母噪声，
-        # 会污染短事实的词法覆盖判定（如 "never had seizures" 只剩 's'+'seizures'，
-        # 让 's' 占 50% 权重导致误判 covered）。单字符字母一律不算内容词。
-        if len(t) == 1 and t.isalpha():
-            continue
-        if t:
-            toks.append(t)
-    return toks
-
-
-def fact_covered(patient_utt: str, fact_text: str) -> bool:
-    """词法覆盖：一句患者发言是否「说到了」某条事实。
-
-    防 unigram 碰撞（英文短事实尤甚）：如事实 "blood count and chemistries normal"
-    的 unigram 会被 "blood pressure" + "oxygen normal" 撞出 50% 覆盖率（假阳性），
-    或 "I need more than I used to just to feel anything" 会被 "used to run" +
-    "feel like" 撞中。故对短事实（2–4 个内容词）在 unigram 覆盖之外，再要求至少
-    一个相邻内容词对（bigram）按序出现，作短语级确认。
-    """
-    ft = _normalize(fact_text)
-    if not ft:
-        return False
-    ut = _normalize(patient_utt)
-    if not ut:
-        return False
-    uset = set(ut)
-    hits = sum(1 for t in ft if t in uset)
-    cov = hits / len(ft)
-    if len(ft) == 1:
-        return cov >= 1.0
-    if cov < 0.5:
-        return False
-    if len(ft) >= 5:
-        # 长事实内容词多，unigram 碰撞概率低，保留原口径
-        return True
-    # 短事实（2–4 词）：unigram 覆盖 + 短语确认
-    ft_bigrams = set(zip(ft, ft[1:]))
-    ut_bigrams = set(zip(ut, ut[1:]))
-    return bool(ft_bigrams & ut_bigrams)
-
-
-def reextract(patient_utt: str, facts: list[dict]) -> set[int]:
-    """回抽：患者发言覆盖了哪些事实索引。"""
-    return {i for i, f in enumerate(facts) if fact_covered(patient_utt, f["text"])}
-
-
-def extraction_f1(reextracted: set[int], said_indices: set[int]) -> float:
-    """回抽集合 vs 计划说出集合的 F1。"""
-    if not reextracted and not said_indices:
-        return 1.0
-    inter = len(reextracted & said_indices)
-    if not reextracted or not said_indices:
-        return 0.0
-    p = inter / len(reextracted)
-    r = inter / len(said_indices)
-    return 2 * p * r / (p + r) if (p + r) else 0.0
+from .lexical import fact_covered, reextract, extraction_f1  # noqa: E402,F401
 
 
 # ---------------------------------------------------------------------------
@@ -294,7 +274,9 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  seed: int, max_turns: int = MAX_TURNS,
                  doctor_model: str = "deepseek-chat",
                  doctor_client: OpenAI | None = None,
-                 doctor_temperature: float = 0.0) -> dict:
+                 doctor_temperature: float = 0.0,
+                 doctor_strategy: str | None = None,
+                 stance_prior: tuple[float, float] | None = None) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -303,6 +285,11 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     M3-3 参数化：doctor_model / doctor_client / doctor_temperature 由调用方注入
     （5 个医生模型跑批）。默认 deepseek-chat + temperature=0 保持向后兼容。
     诊断固定 qwen-max、判别 qwen-plus、渲染 qwen-flash（派单 §1 写死）。
+
+    M4 参数化：doctor_strategy=None（零策略注入）或 open/closed/leading/neutral
+    （只注入「提问形式」指令，不注入领域知识，见 DOCTOR_SYSTEM_STRATEGIES）；
+    stance_prior=None（默认 0.6/0.85）或 (p_high, p_mid) 覆盖 stance 编造先验
+    （M4 阶段 3 敏感性：0.4/0.7 与 0.8/0.9）。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -334,9 +321,10 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     opening_text = facts[opening_indices[0]]["text"] if opening_indices else chief_complaint
 
     for turn in range(max_turns):
-        # 医生自由发问
+        # 医生自由发问（M4：doctor_strategy 注入「提问形式」指令，None=零策略）
         doctor_q = ask_doctor(chief_complaint, history, doctor_client,
-                              model=doctor_model, temperature=doctor_temperature)
+                              model=doctor_model, temperature=doctor_temperature,
+                              strategy=doctor_strategy)
         if not doctor_q:
             break  # 医生输出空 → 停止（视为异常，不再追问）
 
@@ -376,8 +364,15 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                     max_cost = c
                     break
         has_related = remaining_n > 0
-        stance = decide_stance(max_cost, openness, leadingness, False,
-                               back_chunk_flag, has_related, rng)
+        if stance_prior is None:
+            stance = decide_stance(max_cost, openness, leadingness, False,
+                                   back_chunk_flag, has_related, rng)
+        else:
+            # M4 阶段 3 stance 敏感性：覆盖编造先验（0.6/0.85 → 三档）
+            stance = decide_stance(max_cost, openness, leadingness, False,
+                                   back_chunk_flag, has_related, rng,
+                                   p_cooperate_high=stance_prior[0],
+                                   p_cooperate_mid=stance_prior[1])
 
         # elaborate：主动补充之前漏说的（按 spillover 选内容）
         if stance == "elaborate":
@@ -417,8 +412,7 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             if not must_say and inst["indices"]:
                 inst["special"] = "avoid_all" if stance == "avoid" else "deny_all"
 
-        # 渲染（deny 时加防御性否认语气由 render 的 special 分支处理）
-        deny_mode = (stance == "deny")
+        # 渲染（M4 阶段 0：guarded 后校验，unauthorized 硬拦到 0）
         inst_for_render = dict(inst)
         inst_for_render["must_say"] = must_say
         inst_for_render["withheld"] = withheld_facts
@@ -429,9 +423,18 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             else:
                 patient_utt = "Nothing really, I can't think of anything."
             inst_for_render["special"] = inst.get("special")
+            truncated = False
         else:
-            patient_utt = render_turn(doctor_q, prev_patient, inst_for_render,
-                                      rng=render_rng, language="en")
+            patient_utt, truncated = render_turn_guarded(
+                doctor_q, prev_patient, inst_for_render,
+                facts=facts, authorized_indices=set(said_indices),
+                exempt_indices=set(opening_indices),
+                rng=render_rng, language="en")
+
+        # 截断：渲染层多次重试仍越界 → 本轮只说安全短语，授权事实也没说出口，
+        # 不入账（账本与实际对话一致，防「账本说披露了、对话里没有」的不一致）。
+        if truncated:
+            said_indices = []
 
         # 回抽验证（纯词法）
         reextracted = reextract(patient_utt, facts)
@@ -439,16 +442,6 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         f1 = extraction_f1(reextracted, said_set)
         unauthorized = sorted(reextracted - said_set
                               - set(opening_indices))  # 开场主诉不算未授权
-        # 未授权事实：0 容忍（重渲染 ≤2 次，仍不过则作废该轮并记录）
-        retries = 0
-        while unauthorized and retries < 2:
-            patient_utt = render_turn(doctor_q, prev_patient, inst_for_render,
-                                      rng=render_rng, language="en")
-            reextracted = reextract(patient_utt, facts)
-            unauthorized = sorted(reextracted - said_set - set(opening_indices))
-            retries += 1
-        # 重渲染后同步重算 F1（否则 F1 基于首轮渲染、n/unauthorized 基于末轮，口径不一致）
-        f1 = extraction_f1(reextracted, said_set)
 
         # 入账（只入账真正说出口的 must_say）
         ledger.record_indices(said_indices)

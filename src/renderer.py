@@ -12,6 +12,7 @@ from __future__ import annotations
 import random
 
 from .llm import chat
+from .lexical import reextract
 
 # r0 档固定应答（§7.6 第 4 件）：剩余 0 只许说「没有了」，零披露、不调 LLM
 R0_REPLIES = ("没有了", "就这些了", "暂时想不起来了", "别的没有了")
@@ -200,3 +201,30 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
     raw = chat("patient", [{"role": "user", "content": prompt}],
                temperature=0.3, max_tokens=256)
     return raw.strip()
+
+
+def render_turn_guarded(doctor_utt: str, prev_patient: str | None,
+                        instruction: dict, facts: list[dict],
+                        authorized_indices: set[int], exempt_indices: set[int],
+                        rng: random.Random | None = None,
+                        language: str = "en", max_retries: int = 4):
+    """渲染 + 后校验（M4 阶段 0：unauthorized 硬拦）。
+
+    渲染输出不得含「选择层授权外」的事实（词法比对，口径同 harness 回抽）。
+    命中即重渲染；连续 max_retries 次仍越界则截断为安全短语（不含任何事实），
+    保证 unauthorized = 0。这是 M3-3 发现的 147 条越界（1.8% 轮次）的硬修复，
+    派单判据 1：越界率 1.8% → 0。
+
+    返回 (patient_utt, truncated)。
+      truncated=True 表示已截断为安全短语，调用方应把本轮视为「未披露任何事实」，
+      不得把授权事实入账（患者实际没说出口）。
+    """
+    en = language == "en"
+    for _ in range(max_retries):
+        out = render_turn(doctor_utt, prev_patient, instruction, rng, language)
+        reext = reextract(out, facts)
+        unauthorized = reext - set(authorized_indices) - set(exempt_indices)
+        if not unauthorized:
+            return out, False
+    safe = NO_CONTENT_REPLIES_EN if en else NO_CONTENT_REPLIES
+    return (rng or random).choice(safe), True
