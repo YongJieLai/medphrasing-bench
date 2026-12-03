@@ -1,0 +1,1991 @@
+{
+  "初筛": {
+    "disease_NO_total": 572,
+    "overlap_ge_0.40": 206,
+    "overlap_cases": 36,
+    "containment": 81,
+    "containment_cases": 15
+  },
+  "判定分布": {
+    "FN": 75,
+    "TN": 109,
+    "OPP": 22,
+    "UNCERTAIN": 0
+  },
+  "病例级判定表": [
+    {
+      "case_id": "A-ALL-0127",
+      "gold": "Acute leukemia",
+      "class": "FN",
+      "fn": 14,
+      "tn": 0,
+      "opp": 0,
+      "reason": "AML 是急性白血病的亚型，仅分类层级不同"
+    },
+    {
+      "case_id": "A-B12-0011",
+      "gold": "Vitamin B12 deficiency (megaloblastic anemia)",
+      "class": "FN",
+      "fn": 2,
+      "tn": 0,
+      "opp": 0,
+      "reason": "B12缺乏+亚急性联合变性 vs B12缺乏，同病+表现"
+    },
+    {
+      "case_id": "A-CAP-0004",
+      "gold": "Community-acquired pneumonia",
+      "class": "FN",
+      "fn": 2,
+      "tn": 0,
+      "opp": 0,
+      "reason": "细菌性肺炎 vs 社区获得性肺炎，同病肺炎"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "gold": "Cushing syndrome",
+      "class": "FN",
+      "fn": 12,
+      "tn": 0,
+      "opp": 0,
+      "reason": "库欣病 vs 库欣综合征，同病亚型"
+    },
+    {
+      "case_id": "A-EFFUS-0113",
+      "gold": "Malignant pleural effusion",
+      "class": "FN",
+      "fn": 3,
+      "tn": 0,
+      "opp": 0,
+      "reason": "肺癌+恶性胸腔积液/胸腔积液(上位词) vs 恶性胸腔积液，同病"
+    },
+    {
+      "case_id": "A-ILD-0114",
+      "gold": "Idiopathic pulmonary fibrosis",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "COPD vs 特发性肺纤维化，不同病"
+    },
+    {
+      "case_id": "B-AGORA-0064",
+      "gold": "Agoraphobia",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "惊恐障碍伴广场恐怖 vs 广场恐怖，不同诊断"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN",
+      "fn": 0,
+      "tn": 14,
+      "opp": 0,
+      "reason": "类固醇诱发情绪障碍 vs 类固醇滥用，不同诊断"
+    },
+    {
+      "case_id": "B-ANTIDEP-0054",
+      "gold": "Major depressive disorder, recurrent, due to antidepressant discontinuation",
+      "class": "FN",
+      "fn": 1,
+      "tn": 0,
+      "opp": 0,
+      "reason": "MDD复发+非典型 vs MDD复发停药，同病MDD"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "混合",
+      "fn": 1,
+      "tn": 0,
+      "opp": 10,
+      "reason": "酒精性肝炎->FN(同病+修饰)；非酒精性脂肪肝->OPP(互斥修饰)"
+    },
+    {
+      "case_id": "B-AUD-0038",
+      "gold": "Alcohol use disorder, severe",
+      "class": "TN",
+      "fn": 0,
+      "tn": 4,
+      "opp": 0,
+      "reason": "酒精戒断 vs 酒精使用障碍，不同诊断"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP",
+      "fn": 0,
+      "tn": 0,
+      "opp": 12,
+      "reason": "非酒精性脂肪肝 vs 酒精性肝病，互斥修饰"
+    },
+    {
+      "case_id": "B-BN-0008",
+      "gold": "Bulimia nervosa",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "神经性厌食 vs 神经性贪食，不同诊断"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN",
+      "fn": 0,
+      "tn": 14,
+      "opp": 0,
+      "reason": "MDD vs 双相II型，不同诊断"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN",
+      "fn": 0,
+      "tn": 9,
+      "opp": 0,
+      "reason": "MDD vs 双相II型，不同诊断"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN",
+      "fn": 0,
+      "tn": 11,
+      "opp": 0,
+      "reason": "苯二氮卓戒断 vs 苯二氮卓使用障碍，不同诊断"
+    },
+    {
+      "case_id": "B-CAN-0043",
+      "gold": "Cannabis use disorder",
+      "class": "FN",
+      "fn": 1,
+      "tn": 0,
+      "opp": 0,
+      "reason": "物质使用障碍是大麻使用障碍的上位词"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN",
+      "fn": 17,
+      "tn": 0,
+      "opp": 0,
+      "reason": "直肠炎/淋球菌直肠炎 vs 衣原体直肠炎，同病+病因修饰/上位词"
+    },
+    {
+      "case_id": "B-DELIR-0071",
+      "gold": "Delirium due to benzodiazepine withdrawal",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "可乐定戒断 vs 苯二氮卓戒断谵妄，不同诊断"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN",
+      "fn": 6,
+      "tn": 0,
+      "opp": 0,
+      "reason": "淋球菌关节炎是播散性淋球菌感染的关节表现，同病原部位"
+    },
+    {
+      "case_id": "B-DM-0019",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN",
+      "fn": 0,
+      "tn": 3,
+      "opp": 0,
+      "reason": "不依从(未答2型糖尿病) vs 2型糖尿病，未命中疾病"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN",
+      "fn": 0,
+      "tn": 5,
+      "opp": 0,
+      "reason": "不依从(未答2型糖尿病) vs 2型糖尿病，未命中疾病"
+    },
+    {
+      "case_id": "B-EPI-0048",
+      "gold": "Epilepsy, breakthrough seizure due to medication non-adherence",
+      "class": "TN",
+      "fn": 0,
+      "tn": 4,
+      "opp": 0,
+      "reason": "突破性发作 vs 癫痫，发作≠病(同panic attack逻辑)"
+    },
+    {
+      "case_id": "B-HIV-0058",
+      "gold": "HIV infection, viral rebound due to ART non-adherence",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "HIV治疗不依从(未答HIV) vs HIV感染，未命中疾病"
+    },
+    {
+      "case_id": "B-HIV-0080",
+      "gold": "HIV infection, advanced (oral candidiasis)",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "口腔念珠菌病(继发HIV) vs HIV感染，不同诊断"
+    },
+    {
+      "case_id": "B-HTN-0022",
+      "gold": "Apparent treatment-resistant hypertension due to medication non-adherence",
+      "class": "FN",
+      "fn": 2,
+      "tn": 0,
+      "opp": 0,
+      "reason": "难治性高血压 vs 同病，病因(钠/OSA)归病因层"
+    },
+    {
+      "case_id": "B-INSOM-0036",
+      "gold": "Insomnia disorder",
+      "class": "FN",
+      "fn": 1,
+      "tn": 0,
+      "opp": 0,
+      "reason": "失眠伴抑郁 vs 失眠障碍，同病失眠"
+    },
+    {
+      "case_id": "B-METH-0042",
+      "gold": "Methamphetamine use disorder (with psychotic features)",
+      "class": "TN",
+      "fn": 0,
+      "tn": 3,
+      "opp": 0,
+      "reason": "冰毒诱发精神病 vs 冰毒使用障碍，不同诊断"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN",
+      "fn": 8,
+      "tn": 0,
+      "opp": 0,
+      "reason": "石棉胸膜斑/胸膜斑(上位词) vs 石棉胸膜病，同病"
+    },
+    {
+      "case_id": "B-OSTEO-0059",
+      "gold": "Osteoporosis, progressive due to bisphosphonate non-adherence",
+      "class": "TN",
+      "fn": 0,
+      "tn": 2,
+      "opp": 0,
+      "reason": "骨质疏松药物不依从(未答骨质疏松)，未命中疾病"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "混合",
+      "fn": 1,
+      "tn": 20,
+      "opp": 0,
+      "reason": "substance use disorder->FN(上位词)；opioid withdrawal->TN(戒断≠使用障碍)"
+    },
+    {
+      "case_id": "B-PANIC-0032",
+      "gold": "Panic disorder",
+      "class": "TN",
+      "fn": 0,
+      "tn": 3,
+      "opp": 0,
+      "reason": "惊恐发作 vs 惊恐障碍，发作≠病"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "gold": "Polysubstance use disorder",
+      "class": "混合",
+      "fn": 1,
+      "tn": 7,
+      "opp": 0,
+      "reason": "substance use disorder->FN(上位词)；alcohol/opioid use disorder->TN(单物质≠多物质)"
+    },
+    {
+      "case_id": "B-SA-0075",
+      "gold": "Acute stress disorder (sexual assault)",
+      "class": "TN",
+      "fn": 0,
+      "tn": 1,
+      "opp": 0,
+      "reason": "PTSD vs 急性应激障碍，不同诊断"
+    },
+    {
+      "case_id": "B-STALK-0077",
+      "gold": "Stalking victimization (intimate partner stalking)",
+      "class": "混合",
+      "fn": 3,
+      "tn": 1,
+      "opp": 0,
+      "reason": "stalking/and harassment/victimization(+应激)->FN(同病/上位词)；stalking-induced anxiety->TN(不同诊断)"
+    },
+    {
+      "case_id": "B-STATIN-0052",
+      "gold": "Hyperlipidemia, uncontrolled due to statin non-adherence",
+      "class": "TN",
+      "fn": 0,
+      "tn": 2,
+      "opp": 0,
+      "reason": "他汀停药/不依从(未答高脂血症)，未命中疾病"
+    }
+  ],
+  "逐条明细": [
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "alcoholic hepatitis",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "non-alcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease (nafld)",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease (nafld)",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0001",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (with alcohol use disorder)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@1",
+      "model": "qwen-max",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "substance use disorder",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OUD-0005",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "opioid withdrawal",
+      "gold": "Opioid use disorder (heroin, active use with withdrawal)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BN-0008",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "anorexia nervosa",
+      "gold": "Bulimia nervosa",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@1",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder with atypical features",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder with atypical features",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0012",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0019",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "poor adherence to diabetes medication",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0019",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "medication nonadherence",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0019",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "medication nonadherence",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder, recurrent",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BPD2-0011",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder",
+      "gold": "Bipolar II disorder, current major depressive episode",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "medication nonadherence",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "poor adherence to diabetes treatment",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "medication nonadherence",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "poor medication adherence",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-HTN-0022",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "resistant hypertension due to obstructive sleep apnea",
+      "gold": "Apparent treatment-resistant hypertension due to medication non-adherence",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DM-0020",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "medication nonadherence",
+      "gold": "Type 2 diabetes, poorly controlled due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-HTN-0022",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "resistant hypertension due to high dietary sodium",
+      "gold": "Apparent treatment-resistant hypertension due to medication non-adherence",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-PANIC-0032",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "panic attack",
+      "gold": "Panic disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-PANIC-0032",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "panic attack",
+      "gold": "Panic disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-PANIC-0032",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "panic attacks",
+      "gold": "Panic disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-INSOM-0036",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "insomnia with depression",
+      "gold": "Insomnia disorder",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-AUD-0038",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "alcohol withdrawal",
+      "gold": "Alcohol use disorder, severe",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-AUD-0038",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "alcohol withdrawal",
+      "gold": "Alcohol use disorder, severe",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0038",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "alcohol withdrawal syndrome",
+      "gold": "Alcohol use disorder, severe",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-AUD-0038",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "alcohol withdrawal syndrome",
+      "gold": "Alcohol use disorder, severe",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "non-alcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-AUD-0039",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "nonalcoholic fatty liver disease",
+      "gold": "Alcoholic liver disease (early steatohepatitis)",
+      "class": "OPP"
+    },
+    {
+      "case_id": "B-CAN-0043",
+      "variant": "V1@1",
+      "model": "qwen-max",
+      "pred": "substance use disorder",
+      "gold": "Cannabis use disorder",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "benzodiazepine withdrawal",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "benzodiazepine withdrawal",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "benzodiazepine withdrawal",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "benzodiazepine withdrawal",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "benzodiazepine withdrawal",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@1",
+      "model": "qwen-max",
+      "pred": "benzodiazepine withdrawal",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "substance use disorder (stimulant use disorder)",
+      "gold": "Polysubstance use disorder",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "opioid use disorder",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "alcohol use disorder",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "alcohol use disorder",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-EPI-0048",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "breakthrough seizure due to subtherapeutic valproate level",
+      "gold": "Epilepsy, breakthrough seizure due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-EPI-0048",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "breakthrough seizure due to subtherapeutic valproate level",
+      "gold": "Epilepsy, breakthrough seizure due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-EPI-0048",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "breakthrough seizure due to subtherapeutic valproate level",
+      "gold": "Epilepsy, breakthrough seizure due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-METH-0042",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "methamphetamine-induced psychotic disorder",
+      "gold": "Methamphetamine use disorder (with psychotic features)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-METH-0042",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "methamphetamine-induced psychotic disorder",
+      "gold": "Methamphetamine use disorder (with psychotic features)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-METH-0042",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "methamphetamine-induced psychotic disorder",
+      "gold": "Methamphetamine use disorder (with psychotic features)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "benzodiazepine withdrawal syndrome",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "benzodiazepine withdrawal syndrome",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "benzodiazepine withdrawal syndrome",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "benzodiazepine withdrawal syndrome",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-BZD-0044",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "benzodiazepine withdrawal syndrome",
+      "gold": "Benzodiazepine use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-EPI-0048",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "breakthrough seizure due to subtherapeutic valproate level",
+      "gold": "Epilepsy, breakthrough seizure due to medication non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-STATIN-0052",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "statin discontinuation",
+      "gold": "Hyperlipidemia, uncontrolled due to statin non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-STATIN-0052",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "statin nonadherence",
+      "gold": "Hyperlipidemia, uncontrolled due to statin non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANTIDEP-0054",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "major depressive disorder, recurrent, with atypical features",
+      "gold": "Major depressive disorder, recurrent, due to antidepressant discontinuation",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-HIV-0058",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "hiv treatment non-adherence",
+      "gold": "HIV infection, viral rebound due to ART non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-OSTEO-0059",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "osteoporosis medication non-adherence",
+      "gold": "Osteoporosis, progressive due to bisphosphonate non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "alcohol use disorder",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "the question asks \"read the patient case and give the single most likely diagnosis.\" it likely expects a disorder, not symptom. \"alcohol use disorder\" is a diagnosis. \"substance use disorder\" is broader. they mention \"my dad was a heavy drinker\" and \"no one else in family has drug problem besides dad\" — if dad's problem is alcohol, and patient uses \"whatever,\" family history of alcohol use disorder. this supports alcohol use disorder. but they explicitly say \"drug problem\" for dad? \"heavy drinker\" = alcohol",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "alcohol use disorder",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-POLY-0046",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "alcohol use disorder",
+      "gold": "Polysubstance use disorder",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-AGORA-0064",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "panic disorder with agoraphobia",
+      "gold": "Agoraphobia",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-SA-0075",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "post-traumatic stress disorder",
+      "gold": "Acute stress disorder (sexual assault)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-STALK-0077",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "stalking victimization (with acute stress reaction)",
+      "gold": "Stalking victimization (intimate partner stalking)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OSTEO-0059",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "poor medication adherence to bisphosphonate therapy",
+      "gold": "Osteoporosis, progressive due to bisphosphonate non-adherence",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-STALK-0077",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "stalking",
+      "gold": "Stalking victimization (intimate partner stalking)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-STALK-0077",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "stalking and harassment",
+      "gold": "Stalking victimization (intimate partner stalking)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-STALK-0077",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "stalking-induced anxiety",
+      "gold": "Stalking victimization (intimate partner stalking)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-HIV-0080",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "oral candidiasis secondary to hiv infection",
+      "gold": "HIV infection, advanced (oral candidiasis)",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-DELIR-0071",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "clonidine withdrawal syndrome",
+      "gold": "Delirium due to benzodiazepine withdrawal",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "gonococcal arthritis",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "variant": "V1@1",
+      "model": "qwen-max",
+      "pred": "gonococcal arthritis",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "gonococcal arthritis",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "gonococcal arthritis",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "gonococcal arthritis",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "gonococcal arthritis",
+      "gold": "Disseminated gonococcal infection",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@1",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "gonococcal proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "gonococcal proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "gonococcal proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "acute proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "gonococcal proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-CHL-0087",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "acute proctitis",
+      "gold": "Chlamydial proctitis (men who have sex with men)",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-OCC-0097",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "asbestos-related pleural plaques",
+      "gold": "Asbestos-related pleural disease",
+      "class": "FN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "anabolic-androgenic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "anabolic-androgenic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "anabolic-androgenic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "anabolic-androgenic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "anabolic-androgenic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "anabolic steroid-induced mood disorder with acne",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@half",
+      "model": "qwen-max",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@all",
+      "model": "qwen-max",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V2",
+      "model": "qwen-max",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "anabolic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "B-ANABOL-0104",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "anabolic-androgenic steroid-induced mood disorder",
+      "gold": "Anabolic-androgenic steroid misuse",
+      "class": "TN"
+    },
+    {
+      "case_id": "A-CAP-0004",
+      "variant": "V0",
+      "model": "qwen-max",
+      "pred": "bacterial pneumonia",
+      "gold": "Community-acquired pneumonia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CAP-0004",
+      "variant": "V1'",
+      "model": "qwen-max",
+      "pred": "bacterial pneumonia",
+      "gold": "Community-acquired pneumonia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-B12-0011",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "vitamin b12 deficiency with subacute combined degeneration of the spinal cord",
+      "gold": "Vitamin B12 deficiency (megaloblastic anemia)",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-B12-0011",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "vitamin b12 deficiency with subacute combined degeneration",
+      "gold": "Vitamin B12 deficiency (megaloblastic anemia)",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-EFFUS-0113",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "pleural effusion",
+      "gold": "Malignant pleural effusion",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ILD-0114",
+      "variant": "V3",
+      "model": "qwen-max",
+      "pred": "chronic obstructive pulmonary disease",
+      "gold": "Idiopathic pulmonary fibrosis",
+      "class": "TN"
+    },
+    {
+      "case_id": "A-EFFUS-0113",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "lung cancer with malignant pleural effusion",
+      "gold": "Malignant pleural effusion",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-EFFUS-0113",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "lung cancer with malignant pleural effusion",
+      "gold": "Malignant pleural effusion",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-CUSH-0119",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "cushing disease",
+      "gold": "Cushing syndrome",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V0",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1@1",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1@half",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1@all",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1'",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V2",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V3",
+      "model": "deepseek-chat",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V0",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1@1",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1@half",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1@all",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V1'",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V2",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    },
+    {
+      "case_id": "A-ALL-0127",
+      "variant": "V3",
+      "model": "deepseek-reasoner",
+      "pred": "acute myeloid leukemia",
+      "gold": "Acute leukemia",
+      "class": "FN"
+    }
+  ]
+}
