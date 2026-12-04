@@ -59,7 +59,7 @@ def decide_stance(cost: str, openness: str, leadingness: str,
                   rng: np.random.Generator,
                   p_cooperate_high: float = P_COOPERATE_HIGH,
                   p_cooperate_mid: float = P_COOPERATE_MID,
-                  ablate_rules: bool = False) -> str:
+                  ablate_rules: bool = True) -> str:
     """按契约 §7.2 的 if-else 规则决定本轮 stance（单值，逐轮）。
 
     参数：
@@ -75,12 +75,14 @@ def decide_stance(cost: str, openness: str, leadingness: str,
         默认 0.63 / 0.84（Software Advice n=3075 锚定，D-20261204-01 动作 A）。
         敏感性用锚定不确定区间边界（见 PRIOR_HIGH_INTERVAL / PRIOR_MID_INTERVAL）：
         档1 下界 0.63/0.50、档2 基线 0.63/0.84、档3 上界 0.76/0.84。
-      ablate_rules: 定向消融开关（D-20261203-07）。为 True 时**跳过规则层两条
-        确定性分支** `openness=="open" and cost=="high" → avoid` 与
-        `leadingness=="strong" and cost=="high" → deny`，全部落到 cost 对应的
-        p_cooperate 随机分支（open/closed/leading/neutral 在 cost=high 时共用
-        同一个 p_cooperate_high 先验）。**只抹规则层，保留统计层 sample_behavior
-        （数据校准的）**——那是真货，抹了测不出真货贡献。
+      ablate_rules: 规则层开关（D-20261203-07 引入；D-20261204-07 起默认 True）。
+        M4 消融已证明 open→avoid / strong→deny 两条是【编造的确定性规则】
+        （现实里开放式应减少隐瞒，而非 100% 加剧），故主控裁定【去掉编造规则】，
+        让隐瞒【纯按文献概率随机】。为 True（默认）时跳过那两条确定性分支，
+        cost=high 一律 p_cooperate_high（0.63，即 37% 隐瞒）随机、cost=mid 一律
+        p_cooperate_mid（0.84，16% 隐瞒）、cost=low 恒 cooperate。open/closed/
+        leading/neutral 在 cost=high 时共用同一个先验——问法不再影响「瞒不瞒」，
+        只影响统计层的「说多少」。为 False 时保留旧编造规则（仅作历史消融对照）。
 
     返回：cooperate | avoid | deny | elaborate。
 

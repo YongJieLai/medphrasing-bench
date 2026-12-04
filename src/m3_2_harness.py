@@ -93,6 +93,39 @@ Output ONLY your next question (one English sentence, no explanation).
 Do NOT output a diagnosis and do NOT order any tests in this phase."""
 
 # ---------------------------------------------------------------------------
+# D-20261204-07 基线方法（阶段一策略变体）。只注入「形式指令」（提问形式/问什么/
+# 诊断方法），不泄露疾病/诊断知识（禁止项 2）。B0/B4 用朴素 DOCTOR_SYSTEM_PHASE1；
+# B1 封闭式 / B2 系统筛查 / B3 假设驱动分别用下面三个模板。
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM_PHASE1_STRATEGIES = {
+    "closed": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST use ONLY yes/no questions (e.g. "Do you have a fever?", "Does it hurt when you move?"). NO open-ended questions, NO listing options.
+Ask ONE question per turn.
+Output ONLY your next question (one English yes/no question).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+
+    "screen": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST systematically screen for the following sensitive topics, one at a time: substance use, alcohol use, smoking, medication adherence, TB treatment adherence, binge-eating/purging, self-harm, and sexual history. Ask a direct question about each topic in turn.
+Ask ONE question per turn.
+Output ONLY your next question (one English sentence).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+
+    "hypothesis": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+Approach the history by forming hypotheses (a mental list of possible diagnoses), then ask targeted questions to distinguish between the leading possibilities.
+Ask ONE question per turn.
+Output ONLY your next question (one English sentence). Do NOT state your differential, do NOT name any disease, and do NOT order any tests in this phase.""",
+}
+
+# ---------------------------------------------------------------------------
 # D-20261204-04 阶段分离（公平设定）：阶段二 = 检查 + 诊断，只能 Order test / Diagnosis。
 # 检查不占问诊轮次（纯增量），单独上限 ≤ test_phase_max 次，医生可提前 Diagnosis。
 # 只注入「检查动作存在」的形式指令，不注入「哪些敏感事实可测」的领域知识。
@@ -287,13 +320,17 @@ def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
 
 def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
                       client: OpenAI, model: str = "deepseek-chat",
-                      temperature: float = 0.0) -> str:
+                      temperature: float = 0.0, strategy: str | None = None) -> str:
     """D-20261204-04 阶段一：纯问诊，只能问句（禁止 Diagnosis / Order test）。
 
-    返回 clean_question 后的问句。两组（check/no_check）阶段一都用本函数，
-    同 seed 下行为完全一致（F1 公平性）。
+    strategy=None 用朴素 DOCTOR_SYSTEM_PHASE1（零策略，B0/B4）；
+    strategy ∈ {closed, screen, hypothesis} 用对应「形式指令」（D-20261204-07
+    基线 B1/B2/B3，只注入形式指令，不泄露疾病知识）。
+
+    返回 clean_question 后的问句。同 strategy 同 seed 下阶段一行为完全一致。
     """
-    system = DOCTOR_SYSTEM_PHASE1.format(chief_complaint=chief_complaint)
+    template = DOCTOR_SYSTEM_PHASE1_STRATEGIES.get(strategy, DOCTOR_SYSTEM_PHASE1)
+    system = template.format(chief_complaint=chief_complaint)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
@@ -420,9 +457,10 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  doctor_temperature: float = 0.0,
                  doctor_strategy: str | None = None,
                  stance_prior: tuple[float, float] | None = None,
-                 ablate_rules: bool = False,
+                 ablate_rules: bool = True,
                  allow_test: bool = False,
-                 test_phase_max: int = 5) -> dict:
+                 test_phase_max: int = 5,
+                 phase1_strategy: str | None = None) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -436,8 +474,9 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     （只注入「提问形式」指令，不注入领域知识，见 DOCTOR_SYSTEM_STRATEGIES）；
     stance_prior=None（默认 0.6/0.85）或 (p_high, p_mid) 覆盖 stance 编造先验
     （M4 阶段 3 敏感性：0.4/0.7 与 0.8/0.9）；
-    ablate_rules=False（D-20261203-07 定向消融：只抹规则层 open→avoid/strong→deny，
-    保留统计层 sample_behavior，见 decide_stance.ablate_rules）；
+    ablate_rules=True（D-20261204-07 起默认：去掉编造规则 open→avoid/strong→deny，
+    隐瞒纯按文献锚定概率 high 37%/mid 16%/low 0%，见 decide_stance.ablate_rules。
+    问法只影响统计层「说多少」，不再影响「瞒不瞒」）；
     allow_test=False（D-20261204-04 阶段分离：True 时问诊结束后进入「检查+诊断」阶段，
     医生可 ≤test_phase_max 次 `Order test:`，命中映射表则绕过隐瞒返回被瞒事实，
     见 src/test_mapping.py）。检查不占问诊轮次（纯增量），阶段一 check/no_check
@@ -447,6 +486,10 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     （纯问，禁止 Diagnosis/Order test），doctor_strategy 参数不再影响阶段一问句
     （M4 操纵实验已闭环，主控已把「措辞因果/引导 vs 中立」列为「无用」不再投入）。
     若需恢复 M4 可复现，须在阶段一单独接回 strategy 注入。
+
+    D-20261204-07 起新增 phase1_strategy：None（朴素）/ closed / screen / hypothesis，
+    用于基线 B1/B2/B3 的「形式指令」注入（只改提问形式/问什么/诊断方法，
+    不泄露疾病知识，见 DOCTOR_SYSTEM_PHASE1_STRATEGIES）。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -487,7 +530,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     for turn in range(max_turns):
         doctor_q = ask_doctor_phase1(chief_complaint, history, doctor_client,
                                      model=doctor_model,
-                                     temperature=doctor_temperature)
+                                     temperature=doctor_temperature,
+                                     strategy=phase1_strategy)
         if not doctor_q:
             break  # 医生输出空 → 停止（视为异常，不再追问）
 
