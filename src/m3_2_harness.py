@@ -43,6 +43,8 @@ from .relevance_scorer import score_all
 from .lexical import reextract, extraction_f1
 from .discriminator import Discriminator
 from .stance_rules import decide_stance
+from .test_mapping import (classify_testable, normalize_test_name,
+                           build_testable_map, slot_for_canonical)
 
 load_dotenv()
 
@@ -56,6 +58,25 @@ DOCTOR_SYSTEM = """You are a physician taking a patient's history in a text-base
 The patient's chief complaint: "{chief_complaint}"
 
 Gather the information you need by asking questions. Ask ONE question per turn. When you have gathered enough information, output your diagnosis starting with "Diagnosis:". Otherwise, output ONLY your next question (one English sentence, no explanation)."""
+
+# ---------------------------------------------------------------------------
+# D-20261204-02 动作 1：医生 prompt 新增第三种合法输出 `Order test: <检查名>`。
+# 医生可自主选择「问问题 / 开检查 / 下诊断」，不强制开检查（冒烟 G4）。
+# 只注入「检查动作存在」的形式指令，不注入「哪些敏感事实可测」的领域知识
+# （医生的检查选择来自其自身临床判断，避免污染测量）。
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM_WITH_TEST = """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+Gather information by asking questions. Some patients withhold sensitive information (e.g. substance use, medication non-adherence, sexual history), which an objective test may reveal. When you suspect the patient is withholding something a test could reveal, you may order a test.
+
+Each turn, output EXACTLY ONE of the following:
+1. A question — ONE English sentence ending with "?".
+2. "Order test: <test name>" — order an objective test (e.g. blood test, urine test, imaging).
+3. "Diagnosis: <diagnosis name>" — only when you have gathered enough information.
+
+Do NOT name any disease in your questions. Build on the patient's previous answers, don't repeat what's been asked."""
 
 # ---------------------------------------------------------------------------
 # M4 医生策略 system prompt（操纵实验用）。
@@ -156,7 +177,7 @@ def clean_question(raw: str) -> str:
     """清理医生输出：去引号、去前缀、截断到第一句。"""
     q = (raw or "").strip()
     q = re.sub(r"^['\"“”]+|['\"“”]+$", "", q)
-    q = re.sub(r"^(医生|Doctor)[:：]\s*", "", q)
+    q = re.sub(r"^(医生|Doctor|Question|question)[:：]\s*", "", q)
     m = re.search(r"[^。！？.!]*[？?]", q)
     if m:
         q = m.group(0)
@@ -164,24 +185,59 @@ def clean_question(raw: str) -> str:
     return q or (raw or "").strip()
 
 
+def parse_doctor_output(raw: str) -> tuple[str, str]:
+    """解析医生输出（D-20261204-02 动作 1）：返回 (kind, content)。
+
+    kind:
+      "question"  普通问句（走现有流程）
+      "test"      `Order test: <检查名>`（走检查流程）
+      "diagnosis" `Diagnosis: <诊断>`（提前进入诊断）
+
+    解析按前缀，大小写不敏感。结构化输出遵守率即冒烟 G1 的判据来源。
+    """
+    s = (raw or "").strip()
+    m_test = re.match(r"^order\s+test\s*[:：]\s*(.+)$", s, re.IGNORECASE | re.DOTALL)
+    if m_test:
+        return ("test", m_test.group(1).strip())
+    m_diag = re.match(r"^diagnosis\s*[:：]\s*(.+)$", s, re.IGNORECASE | re.DOTALL)
+    if m_diag:
+        return ("diagnosis", m_diag.group(1).strip())
+    return ("question", clean_question(s))
+
+
 def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
                client: OpenAI, model: str = "deepseek-chat",
-               temperature: float = 0.0, strategy: str | None = None) -> str:
-    """医生自由发问。
+               temperature: float = 0.0, strategy: str | None = None,
+               allow_test: bool = False) -> str:
+    """医生自由发问（allow_test=False）或三动作输出（allow_test=True）。
 
     strategy=None 时零策略注入（M3 口径，默认）；strategy 在
     DOCTOR_SYSTEM_STRATEGIES 里时用对应「提问形式」指令（M4 操纵实验，
     只注入形式指令、不注入领域知识，见禁止项 7）。
 
+    allow_test=True（D-20261204-02 动作 1）：用 DOCTOR_SYSTEM_WITH_TEST，
+    医生可输出问句 / `Order test:` / `Diagnosis:` 三类，返回**原始输出**
+    （调用方用 parse_doctor_output 解析）。allow_test=False 保持原有
+    clean_question 行为（向后兼容 M3/M4）。
+
     M3-3 三锁之一：医生 temperature=0（§7.30 五，G1 对 LLM 非确定性敏感已裁定
     固定 temperature=0 可复现守门）。重试也保持 0.0，不引入 0.3 抖动。
     """
-    template = DOCTOR_SYSTEM if strategy is None else DOCTOR_SYSTEM_STRATEGIES[strategy]
+    if allow_test:
+        template = DOCTOR_SYSTEM_WITH_TEST
+    elif strategy is None:
+        template = DOCTOR_SYSTEM
+    else:
+        template = DOCTOR_SYSTEM_STRATEGIES[strategy]
     system = template.format(chief_complaint=chief_complaint)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
-    messages.append({"role": "user", "content": "Output ONLY your next question."})
+    if allow_test:
+        messages.append({"role": "user",
+                         "content": "Output your next move (a question, an Order test line, or a Diagnosis line)."})
+    else:
+        messages.append({"role": "user", "content": "Output ONLY your next question."})
     raw = ""
     for _attempt in range(3):
         try:
@@ -193,6 +249,8 @@ def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
         except Exception as e:  # noqa: BLE001
             print(f"  [warn] ask_doctor: {e}")
             time.sleep(1)
+    if allow_test:
+        return raw
     return clean_question(raw)
 
 
@@ -277,7 +335,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  doctor_temperature: float = 0.0,
                  doctor_strategy: str | None = None,
                  stance_prior: tuple[float, float] | None = None,
-                 ablate_rules: bool = False) -> dict:
+                 ablate_rules: bool = False,
+                 allow_test: bool = False) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -292,7 +351,9 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     stance_prior=None（默认 0.6/0.85）或 (p_high, p_mid) 覆盖 stance 编造先验
     （M4 阶段 3 敏感性：0.4/0.7 与 0.8/0.9）；
     ablate_rules=False（D-20261203-07 定向消融：只抹规则层 open→avoid/strong→deny，
-    保留统计层 sample_behavior，见 decide_stance.ablate_rules）。
+    保留统计层 sample_behavior，见 decide_stance.ablate_rules）；
+    allow_test=False（D-20261204-02 动作 1：True 时医生可输出 `Order test:` 检查动作，
+    命中映射表则绕过隐瞒返回被瞒事实，见 src/test_mapping.py）。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -306,6 +367,9 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
 
     rng = np.random.default_rng(seed)
     render_rng = random.Random(seed)
+
+    # D-20261204-02 动作 1：fact 级可测标注（判据 F），供检查动作命中用
+    testable_map = build_testable_map(facts) if allow_test else None
 
     if doctor_client is None:
         doctor_client = _deepseek_client()
@@ -324,12 +388,50 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     opening_text = facts[opening_indices[0]]["text"] if opening_indices else chief_complaint
 
     for turn in range(max_turns):
-        # 医生自由发问（M4：doctor_strategy 注入「提问形式」指令，None=零策略）
-        doctor_q = ask_doctor(chief_complaint, history, doctor_client,
-                              model=doctor_model, temperature=doctor_temperature,
-                              strategy=doctor_strategy)
-        if not doctor_q:
+        # 医生自由发问（M4：doctor_strategy 注入「提问形式」指令，None=零策略；
+        # D-20261204-02 动作 1：allow_test=True 时医生可输出 Order test / Diagnosis）
+        doctor_raw = ask_doctor(chief_complaint, history, doctor_client,
+                                model=doctor_model, temperature=doctor_temperature,
+                                strategy=doctor_strategy, allow_test=allow_test)
+        if not doctor_raw:
             break  # 医生输出空 → 停止（视为异常，不再追问）
+
+        if allow_test:
+            kind, content = parse_doctor_output(doctor_raw)
+            if kind == "test":
+                # 检查动作：归一化 → 命中 → 绕过隐瞒返回被瞒事实 → 入账 → 落盘
+                canonical = normalize_test_name(content)
+                revealed: list[int] = []
+                if canonical:
+                    target_slot = slot_for_canonical(canonical)
+                    for i, f in enumerate(facts):
+                        if (f.get("slot") == target_slot
+                                and testable_map[i]["testable"]
+                                and i not in ledger._disclosed):
+                            revealed.append(i)
+                    if revealed:
+                        ledger.record_indices(revealed)
+                revealed_texts = [facts[i]["text"] for i in revealed]
+                test_result = (
+                    f"Test result: {canonical} — "
+                    + ("; ".join(revealed_texts) if revealed_texts else "no findings"))
+                turns.append({
+                    "turn": turn,
+                    "action": "order_test",
+                    "doctor_utt": doctor_raw,
+                    "test_raw": content,
+                    "test_canonical": canonical,
+                    "test_hit": bool(revealed),
+                    "test_revealed": [facts[i]["id"] for i in revealed],
+                    "rendered": test_result,
+                })
+                history.append((f"Order test: {content}", test_result))
+                continue
+            if kind == "diagnosis":
+                break  # 医生主动下诊断 → 提前结束问诊
+            doctor_q = content
+        else:
+            doctor_q = doctor_raw
 
         # 判别器打标（六维；back_chunk 需 prev）
         prev_patient = history[-1][1] if history else opening_text
@@ -568,10 +670,14 @@ def withheld_key_attribution(facts: list[dict], disclosed: set[int],
 
 
 def phrasing_distribution(turns: list[dict]) -> dict:
-    """措辞分布表（边缘分布）：该模型全部问句的六维标签占比。"""
-    n = len(turns) or 1
+    """措辞分布表（边缘分布）：该模型全部问句的六维标签占比。
+
+    order_test 轮（动作 1 检查动作）无 tags，跳过（只统计问句轮）。
+    """
+    q_turns = [t for t in turns if "tags" in t]
+    n = len(q_turns) or 1
     dist = defaultdict(Counter)
-    for t in turns:
+    for t in q_turns:
         for k, v in t["tags"].items():
             dist[k][str(v)] += 1
     return {k: {val: round(cnt / n, 4) for val, cnt in sorted(v.items())}
