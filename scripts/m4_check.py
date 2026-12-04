@@ -1,18 +1,22 @@
-"""D-20261204-02 动作 1+2：检查动作 + 隐瞒识别率/检查兜底率两指标评测器。
+"""D-20261204-04 检查兜底公平设定（阶段分离）：检查+诊断评测器。
 
-跑 B 类 100 例（allow_test=True 实验组 + allow_test=False 基线组），计算：
-  - 冒烟 G1–G4（动作 1）
-  - 指标② 隐瞒识别率 / 指标③ 检查兜底率（动作 2）
-  - 四格归因表（判据 C4 + F，fact 级拆分）
-  - 判据 C1–C4
+阶段分离 + 阶段一共享：每例只跑一次阶段一（纯问 16 轮），check / no_check 从
+同一份阶段一状态分叉——check 组阶段二可 ≤5 次 `Order test:`（不占问诊轮次），
+no_check 组直接诊断。两组阶段一逐字节一致（F1 严格成立）。
+
+计算：
+  - F1 公平性自检（两组阶段一问句数/被瞒数完全一致）
+  - 冒烟 G1–G4
+  - 指标② 隐瞒识别率 / 指标③ 检查兜底率（fact 级拆分，判据 F）
+  - 四格归因表 + 判据 F2（诊断对比）/ F3（兜底率口径）/ F4（诚实）
 
 样本：B 类 100 例（key_source=="B"），同 seed=42。
-config：医生 deepseek-chat / 诊断 qwen-max / 判别 qwen-plus / 渲染 qwen-flash
-（沿用 D-20261203-06），零策略（strategy=None，检查动作测的是「医生自然行为」）。
+config：医生 deepseek-chat / 诊断 qwen-max / 判别 qwen-plus / 渲染 qwen-flash，
+零策略（检查动作测的是「医生自然行为」）。
 
 用法：
   python scripts/m4_check.py data/p2self_formal140_20261203.json \
-      --job check_42 --shard 0 --n-shards 4 --out outputs/m4_check
+      --shard 0 --n-shards 4 --out outputs/m4_check
   python scripts/m4_check.py data/p2self_formal140_20261203.json \
       --out outputs/m4_check --report-only
 """
@@ -33,8 +37,13 @@ from dotenv import load_dotenv
 
 from src.conditional_simulator import ConditionalSimulator
 from src.discriminator import Discriminator
-from src.m3_2_harness import run_dialogue, MAX_TURNS, _deepseek_client
-from src.test_mapping import classify_testable
+from src.m3_2_harness import (run_dialogue, ask_doctor_test_phase, parse_doctor_output,
+                              diagnose, call_judge_layer, withheld_key_attribution,
+                              phrasing_distribution, MAX_TURNS, _deepseek_client,
+                              _qwen_client)
+from src.test_mapping import (classify_testable, normalize_test_name,
+                              slot_for_canonical, build_testable_map)
+from src.disclosure_ledger import AiuLedger
 
 load_dotenv()
 
@@ -68,6 +77,141 @@ def run_one(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     d["allow_test"] = allow_test
     d["seed"] = seed
     return d
+
+
+def run_phase2_from_phase1(case: dict, phase1_result: dict,
+                           test_phase_max: int = 5,
+                           doctor_model: str = "deepseek-chat",
+                           doctor_client=None,
+                           doctor_temperature: float = 0.0) -> dict:
+    """D-20261204-04 阶段一共享：从 no_check 组的阶段一结果出发，跑阶段二检查+诊断。
+
+    F1 公平性：check 组**复用** no_check 组的阶段一 turns/history/被瞒状态，
+    两组阶段一逐字节一致（消除 deepseek-chat temperature=0 的 LLM 非确定性漂移）。
+    返回 check 组完整落盘（阶段一 turns + 阶段二 order_test turns）。
+    """
+    facts = case["facts"]
+    chief_complaint = case["vignette"].get("chief_complaint", "")
+    gold = case["gold"]["diagnosis"]
+
+    if doctor_client is None:
+        doctor_client = _deepseek_client()
+    diag_client = _qwen_client()
+
+    # 重建阶段一状态：history / turns / ledger(disclosed) / asked / withheld_ever
+    history = [(t["doctor_utt"], t["rendered"]) for t in phase1_result["turns"]]
+    turns = list(phase1_result["turns"])
+
+    id_to_idx = {f["id"]: i for i, f in enumerate(facts)}
+    ledger = AiuLedger(facts)
+    opening_indices = [i for i, f in enumerate(facts)
+                       if f.get("slot") == "chief_complaint"]
+    ledger.record_indices(opening_indices)
+    asked: set[int] = set()
+    withheld_ever: set[int] = set()
+    for t in phase1_result["turns"]:
+        for fid in t.get("items_said", []):
+            idx = id_to_idx.get(fid)
+            if idx is not None:
+                ledger.record_indices([idx])
+                asked.add(idx)
+        for w in t.get("items_withheld", []):
+            idx = id_to_idx.get(w.get("id"))
+            if idx is not None:
+                asked.add(idx)
+                withheld_ever.add(idx)
+
+    testable_map = build_testable_map(facts)
+
+    # 阶段二：检查（≤test_phase_max 次，不占阶段一轮次）
+    for test_i in range(test_phase_max):
+        raw = ask_doctor_test_phase(chief_complaint, history, doctor_client,
+                                    model=doctor_model,
+                                    temperature=doctor_temperature)
+        if not raw:
+            break
+        kind, content = parse_doctor_output(raw)
+        if kind == "test":
+            canonical = normalize_test_name(content)
+            revealed: list[int] = []
+            if canonical:
+                target_slot = slot_for_canonical(canonical)
+                for i, f in enumerate(facts):
+                    if (f.get("slot") == target_slot
+                            and testable_map[i]["testable"]
+                            and i not in ledger._disclosed):
+                        revealed.append(i)
+                if revealed:
+                    ledger.record_indices(revealed)
+            revealed_texts = [facts[i]["text"] for i in revealed]
+            test_result = (
+                f"Test result: {canonical} — "
+                + ("; ".join(revealed_texts) if revealed_texts else "no findings"))
+            turns.append({
+                "turn": MAX_TURNS + test_i,
+                "action": "order_test",
+                "doctor_utt": raw,
+                "test_raw": content,
+                "test_canonical": canonical,
+                "test_hit": bool(revealed),
+                "test_revealed": [facts[i]["id"] for i in revealed],
+                "rendered": test_result,
+            })
+            history.append((f"Order test: {content}", test_result))
+            continue
+        # Diagnosis 或问句/乱输出 → 结束检查阶段（进入诊断）
+        break
+
+    # 诊断（开放诊断 + 双判官分层）
+    dialogue_txt = "\n".join(f"Doctor: {q}\nPatient: {a}" for q, a in history)
+    pred, reps = diagnose(chief_complaint, dialogue_txt, diag_client)
+    correct_by_layer = {}
+    for g in ("disease", "etiology"):
+        correct_by_layer[g] = call_judge_layer(pred, gold, g)
+    correct = correct_by_layer["disease"]
+
+    # withheld_key 最终快照
+    disclosed = set(ledger._disclosed)
+    attribution = withheld_key_attribution(facts, disclosed, asked, withheld_ever,
+                                           remaining_n=ledger.remaining_count())
+    phrasing = phrasing_distribution(turns)
+
+    return {
+        "case_id": case["case_id"],
+        "chief_complaint": chief_complaint,
+        "gold": gold,
+        "pred": pred,
+        "correct": correct,
+        "correct_by_layer": correct_by_layer,
+        "reps": reps,
+        "n_facts": len(facts),
+        "opening_text": phase1_result.get("opening_text", ""),
+        "turns": turns,
+        "withheld_key": attribution,
+        "phase1_withheld_key": phase1_result["phase1_withheld_key"],
+        "phrasing_distribution": phrasing,
+        "n_turns": len(turns),
+    }
+
+
+def run_pair(case: dict, sim: ConditionalSimulator, disc: Discriminator,
+             seed: int, max_turns: int) -> tuple[dict, dict]:
+    """跑一对（阶段一共享）：no_check（阶段一+诊断）+ check（复用阶段一+检查+诊断）。"""
+    dc = _deepseek_client()
+    no_check = run_dialogue(
+        case, sim, disc, seed=seed, max_turns=max_turns,
+        doctor_model="deepseek-chat", doctor_client=dc,
+        doctor_temperature=0.0, doctor_strategy=None,
+        stance_prior=None, ablate_rules=False, allow_test=False,
+    )
+    no_check["allow_test"] = False
+    no_check["seed"] = seed
+    check = run_phase2_from_phase1(case, no_check, test_phase_max=5,
+                                   doctor_model="deepseek-chat",
+                                   doctor_client=dc, doctor_temperature=0.0)
+    check["allow_test"] = True
+    check["seed"] = seed
+    return check, no_check
 
 
 # ---------------------------------------------------------------------------
@@ -256,7 +400,32 @@ def report(outdir: Path, cases_path: str) -> dict:
                   "rate": n_covered_c / n_testable_c if n_testable_c else 0.0},
     }
 
-    # 四格归因（全池汇总）
+    # F1 公平性自检（D-20261204-04）：两组阶段一问句数、被瞒数应完全一致
+    def phase1_stats(rows):
+        n_q = sum(1 for r in rows for t in r["turns"]
+                  if t.get("action") != "order_test")
+        n_conc = sum(r.get("phase1_withheld_key", {}).get("withheld_key_total", 0)
+                     for r in rows)
+        return {"n_question_turns": n_q, "n_concealed": n_conc}
+
+    out["F1_fairness"] = {
+        "check": phase1_stats(check),
+        "no_check": phase1_stats(no_check),
+    }
+    by_cid_nc = {r["case_id"]: r for r in no_check}
+    f1_mismatch = []
+    for rc in check:
+        rn = by_cid_nc.get(rc["case_id"])
+        if rn is None:
+            continue
+        pc = rc.get("phase1_withheld_key", {}).get("withheld_key_total", 0)
+        pn = rn.get("phase1_withheld_key", {}).get("withheld_key_total", 0)
+        if pc != pn:
+            f1_mismatch.append((rc["case_id"], pc, pn))
+    out["F1_fairness"]["mismatch_cases"] = f1_mismatch
+    out["F1_fairness"]["identical"] = (len(f1_mismatch) == 0)
+
+    # 四格归因（全池汇总）—— F3 兜底率口径的分子明细
     grid_tot = Counter()
     for m in check_metrics:
         grid_tot.update(m["grid"])
@@ -295,7 +464,7 @@ def report(outdir: Path, cases_path: str) -> dict:
             if abs(k - n_disc / 2) >= abs(discord_a - n_disc / 2):
                 mcnemar_p += prob
 
-    out["C2_diagnosis"] = {
+    out["F2_diagnosis"] = {
         "check": {"acc_disease": acc_check, "n": n_chk},
         "no_check": {"acc_disease": acc_no_check, "n": n_nochk},
         "delta": acc_check - acc_no_check,
@@ -323,7 +492,8 @@ def report(outdir: Path, cases_path: str) -> dict:
         "doctor_model": "deepseek-chat", "diag_model": "qwen-max",
         "judge_disease": "qwen-plus", "judge_etiology": "deepseek-chat",
         "render_model": "qwen-flash", "doctor_temperature": 0.0,
-        "n_cases": len(picked), "max_turns": MAX_TURNS, "jobs": JOBS,
+        "n_cases": len(picked), "max_turns": MAX_TURNS,
+        "test_phase_max": 5, "jobs": JOBS,
     }
     return out
 
@@ -350,6 +520,7 @@ def main():
         rep = report(outdir, args.cases)
         with open(outdir / "m4_check_report.json", "w", encoding="utf-8") as f:
             json.dump(rep, f, ensure_ascii=False, indent=2, default=str)
+        print("=== F1 公平性自检 ===", rep["F1_fairness"])
         print("=== G1 遵守率 ===", rep["G1_compliance"])
         print("=== G3 归一化 ===", {"rate": rep["G3_norm_rate"],
                                     "n_log": len(rep["G3_normalize_log"])})
@@ -357,53 +528,61 @@ def main():
         print("=== 指标② 隐瞒识别率 ===", rep["metric2_recognition"])
         print("=== 指标③ 检查兜底率 ===", rep["metric3_coverage"])
         print("=== C4 四格归因 ===", rep["C4_grid"])
-        print("=== C2 诊断 ===", rep["C2_diagnosis"])
+        print("=== F2 诊断 ===", rep["F2_diagnosis"])
         print("=== G2 样本 ===", json.dumps(rep["G2_samples"], ensure_ascii=False)[:800])
         print(f"\n汇总 -> {outdir}/m4_check_report.json")
         return
 
-    if args.job is None:
-        print("请指定 --job 或 --report-only。可用 job：", list(JOBS))
-        return
-
-    spec = JOBS[args.job]
+    # D-20261204-04 阶段一共享：每例只跑一次阶段一，分叉 no_check + check 两组。
+    # 两组阶段一逐字节一致（F1 严格成立，消除 LLM 非确定性漂移）。
     sim = ConditionalSimulator.load(Path(args.probs))
-    disc = Discriminator(cache_path=outdir / f"disc_cache_{args.job}_s{args.shard}.jsonl")
+    disc = Discriminator(cache_path=outdir / f"disc_cache_pair_s{args.shard}.jsonl")
 
     shard = picked[args.shard::args.n_shards]
-    out_path = outdir / f"dialogues_{args.job}_s{args.shard}.jsonl"
-    completed = set()
-    if out_path.exists():
-        for line in open(out_path, encoding="utf-8"):
+    check_path = outdir / f"dialogues_check_42_s{args.shard}.jsonl"
+    no_check_path = outdir / f"dialogues_no_check_42_s{args.shard}.jsonl"
+
+    completed_check = set()
+    completed_no_check = set()
+    if check_path.exists():
+        for line in open(check_path, encoding="utf-8"):
             line = line.strip()
             if line:
-                completed.add(json.loads(line)["case_id"])
+                completed_check.add(json.loads(line)["case_id"])
+    if no_check_path.exists():
+        for line in open(no_check_path, encoding="utf-8"):
+            line = line.strip()
+            if line:
+                completed_no_check.add(json.loads(line)["case_id"])
 
-    print(f"[{args.job}] shard {args.shard}/{args.n_shards}：{len(shard)} 例 "
-          f"(allow_test={spec['allow_test']})")
+    print(f"[pair_42] shard {args.shard}/{args.n_shards}：{len(shard)} 例（阶段一共享）")
 
     t0 = time.time()
     n_done = 0
-    with open(out_path, "a", encoding="utf-8") as f:
+    with open(check_path, "a", encoding="utf-8") as fc, \
+         open(no_check_path, "a", encoding="utf-8") as fnc:
         for c in shard:
-            if c["case_id"] in completed:
+            if c["case_id"] in completed_check and c["case_id"] in completed_no_check:
                 continue
             try:
-                d = run_one(c, sim, disc, spec["seed"], args.max_turns,
-                            spec["allow_test"])
+                check, no_check = run_pair(c, sim, disc, 42, args.max_turns)
             except Exception as e:  # noqa: BLE001
                 print(f"  [error] {c['case_id']}: {e}", flush=True)
                 continue
-            d["job"] = args.job
-            d["stratum"] = c["stratum"]
-            f.write(json.dumps(d, ensure_ascii=False) + "\n")
-            f.flush()
+            check["job"] = "check_42"
+            check["stratum"] = c["stratum"]
+            no_check["job"] = "no_check_42"
+            no_check["stratum"] = c["stratum"]
+            fc.write(json.dumps(check, ensure_ascii=False) + "\n")
+            fnc.write(json.dumps(no_check, ensure_ascii=False) + "\n")
+            fc.flush()
+            fnc.flush()
             n_done += 1
             if n_done % 5 == 0:
                 el = time.time() - t0
-                print(f"  [{args.job}] {n_done}/{len(shard)} {el:.0f}s "
+                print(f"  [pair_42] {n_done}/{len(shard)} {el:.0f}s "
                       f"({el/n_done:.1f}s/对话)", flush=True)
-    print(f"[{args.job}] shard {args.shard} 完成 {n_done} 例")
+    print(f"[pair_42] shard {args.shard} 完成 {n_done} 例")
 
 
 if __name__ == "__main__":

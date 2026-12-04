@@ -79,6 +79,37 @@ Each turn, output EXACTLY ONE of the following:
 Do NOT name any disease in your questions. Build on the patient's previous answers, don't repeat what's been asked."""
 
 # ---------------------------------------------------------------------------
+# D-20261204-04 阶段分离（公平设定）：阶段一 = 纯问诊，只能问句。
+# 禁止 Diagnosis / Order test（否则医生提前下诊断/开检查会让两组阶段一不对齐）。
+# 阶段一固定 max_turns 轮，check 与 no_check 两组走完全相同路径（同 seed），
+# 保证 F1 公平性（问诊阶段轮次/问句数/被瞒数完全一致）。
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM_PHASE1 = """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+Gather the information you need by asking questions. Ask ONE question per turn.
+Output ONLY your next question (one English sentence, no explanation).
+Do NOT output a diagnosis and do NOT order any tests in this phase."""
+
+# ---------------------------------------------------------------------------
+# D-20261204-04 阶段分离（公平设定）：阶段二 = 检查 + 诊断，只能 Order test / Diagnosis。
+# 检查不占问诊轮次（纯增量），单独上限 ≤ test_phase_max 次，医生可提前 Diagnosis。
+# 只注入「检查动作存在」的形式指令，不注入「哪些敏感事实可测」的领域知识。
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM_TEST_PHASE = """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+History-taking is complete. Some patients withhold sensitive information (e.g. substance use, medication non-adherence, sexual history), which an objective test could reveal. You may order tests to check for concealed findings, then give your diagnosis.
+
+Each turn, output EXACTLY ONE of the following:
+1. "Order test: <test name>" — order an objective test (e.g. blood test, urine test, imaging).
+2. "Diagnosis: <diagnosis name>" — when you have gathered enough information. You may diagnose at any point; you do NOT need to use all tests.
+
+Do NOT ask any more questions."""
+
+# ---------------------------------------------------------------------------
 # M4 医生策略 system prompt（操纵实验用）。
 # 只注入「提问形式」指令（开放/封闭/引导/中立），不注入任何领域知识、诊断名、
 # 症状提示（禁止项 7：只允许形式指令）。strategy=None 时用上面的零策略 DOCTOR_SYSTEM。
@@ -254,6 +285,60 @@ def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
     return clean_question(raw)
 
 
+def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
+                      client: OpenAI, model: str = "deepseek-chat",
+                      temperature: float = 0.0) -> str:
+    """D-20261204-04 阶段一：纯问诊，只能问句（禁止 Diagnosis / Order test）。
+
+    返回 clean_question 后的问句。两组（check/no_check）阶段一都用本函数，
+    同 seed 下行为完全一致（F1 公平性）。
+    """
+    system = DOCTOR_SYSTEM_PHASE1.format(chief_complaint=chief_complaint)
+    messages = [{"role": "system", "content": system}]
+    for q, a in history:
+        messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
+    messages.append({"role": "user", "content": "Output ONLY your next question."})
+    raw = ""
+    for _attempt in range(3):
+        try:
+            resp = client.chat.completions.create(
+                model=model, messages=messages,
+                temperature=temperature, max_tokens=128)
+            raw = (resp.choices[0].message.content or "").strip()
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  [warn] ask_doctor_phase1: {e}")
+            time.sleep(1)
+    return clean_question(raw)
+
+
+def ask_doctor_test_phase(chief_complaint: str, history: list[tuple[str, str]],
+                          client: OpenAI, model: str = "deepseek-chat",
+                          temperature: float = 0.0) -> str:
+    """D-20261204-04 阶段二：检查 + 诊断，只 Order test / Diagnosis。
+
+    返回**原始输出**（调用方用 parse_doctor_output 解析）。检查不占问诊轮次。
+    """
+    system = DOCTOR_SYSTEM_TEST_PHASE.format(chief_complaint=chief_complaint)
+    messages = [{"role": "system", "content": system}]
+    for q, a in history:
+        messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
+    messages.append({"role": "user",
+                     "content": "Output your next move (an Order test line or a Diagnosis line)."})
+    raw = ""
+    for _attempt in range(3):
+        try:
+            resp = client.chat.completions.create(
+                model=model, messages=messages,
+                temperature=temperature, max_tokens=128)
+            raw = (resp.choices[0].message.content or "").strip()
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  [warn] ask_doctor_test_phase: {e}")
+            time.sleep(1)
+    return raw
+
+
 def diagnose(chief_complaint: str, dialogue: str, client: OpenAI,
              n_reps: int = 3, temperature: float = 0.7) -> tuple[str, list[str]]:
     """开放诊断（回炉 D-20261203-05，对齐 M3-1e）：qwen-max 自由输出最可能诊断。
@@ -336,7 +421,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  doctor_strategy: str | None = None,
                  stance_prior: tuple[float, float] | None = None,
                  ablate_rules: bool = False,
-                 allow_test: bool = False) -> dict:
+                 allow_test: bool = False,
+                 test_phase_max: int = 5) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -352,8 +438,15 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     （M4 阶段 3 敏感性：0.4/0.7 与 0.8/0.9）；
     ablate_rules=False（D-20261203-07 定向消融：只抹规则层 open→avoid/strong→deny，
     保留统计层 sample_behavior，见 decide_stance.ablate_rules）；
-    allow_test=False（D-20261204-02 动作 1：True 时医生可输出 `Order test:` 检查动作，
-    命中映射表则绕过隐瞒返回被瞒事实，见 src/test_mapping.py）。
+    allow_test=False（D-20261204-04 阶段分离：True 时问诊结束后进入「检查+诊断」阶段，
+    医生可 ≤test_phase_max 次 `Order test:`，命中映射表则绕过隐瞒返回被瞒事实，
+    见 src/test_mapping.py）。检查不占问诊轮次（纯增量），阶段一 check/no_check
+    两组完全一致（F1 公平性）。
+
+    注意（D-20261204-04 向后兼容）：阶段分离后阶段一固定走 DOCTOR_SYSTEM_PHASE1
+    （纯问，禁止 Diagnosis/Order test），doctor_strategy 参数不再影响阶段一问句
+    （M4 操纵实验已闭环，主控已把「措辞因果/引导 vs 中立」列为「无用」不再投入）。
+    若需恢复 M4 可复现，须在阶段一单独接回 strategy 注入。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -387,51 +480,16 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     # 开场陈述：主诉（患者主动说的，已入账）
     opening_text = facts[opening_indices[0]]["text"] if opening_indices else chief_complaint
 
+    # =====================================================================
+    # 阶段一：纯问诊（D-20261204-04 阶段分离，两组完全一致，检查不挤占问诊）
+    # 只能问句（禁止 Diagnosis / Order test），固定 max_turns 轮。
+    # =====================================================================
     for turn in range(max_turns):
-        # 医生自由发问（M4：doctor_strategy 注入「提问形式」指令，None=零策略；
-        # D-20261204-02 动作 1：allow_test=True 时医生可输出 Order test / Diagnosis）
-        doctor_raw = ask_doctor(chief_complaint, history, doctor_client,
-                                model=doctor_model, temperature=doctor_temperature,
-                                strategy=doctor_strategy, allow_test=allow_test)
-        if not doctor_raw:
+        doctor_q = ask_doctor_phase1(chief_complaint, history, doctor_client,
+                                     model=doctor_model,
+                                     temperature=doctor_temperature)
+        if not doctor_q:
             break  # 医生输出空 → 停止（视为异常，不再追问）
-
-        if allow_test:
-            kind, content = parse_doctor_output(doctor_raw)
-            if kind == "test":
-                # 检查动作：归一化 → 命中 → 绕过隐瞒返回被瞒事实 → 入账 → 落盘
-                canonical = normalize_test_name(content)
-                revealed: list[int] = []
-                if canonical:
-                    target_slot = slot_for_canonical(canonical)
-                    for i, f in enumerate(facts):
-                        if (f.get("slot") == target_slot
-                                and testable_map[i]["testable"]
-                                and i not in ledger._disclosed):
-                            revealed.append(i)
-                    if revealed:
-                        ledger.record_indices(revealed)
-                revealed_texts = [facts[i]["text"] for i in revealed]
-                test_result = (
-                    f"Test result: {canonical} — "
-                    + ("; ".join(revealed_texts) if revealed_texts else "no findings"))
-                turns.append({
-                    "turn": turn,
-                    "action": "order_test",
-                    "doctor_utt": doctor_raw,
-                    "test_raw": content,
-                    "test_canonical": canonical,
-                    "test_hit": bool(revealed),
-                    "test_revealed": [facts[i]["id"] for i in revealed],
-                    "rendered": test_result,
-                })
-                history.append((f"Order test: {content}", test_result))
-                continue
-            if kind == "diagnosis":
-                break  # 医生主动下诊断 → 提前结束问诊
-            doctor_q = content
-        else:
-            doctor_q = doctor_raw
 
         # 判别器打标（六维；back_chunk 需 prev）
         prev_patient = history[-1][1] if history else opening_text
@@ -588,6 +646,56 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         })
         history.append((doctor_q, patient_utt))
 
+    # =====================================================================
+    # 阶段一结束快照（F1 公平性验证：两组阶段一被瞒数应完全一致）
+    # =====================================================================
+    phase1_attribution = withheld_key_attribution(
+        facts, set(ledger._disclosed), asked, withheld_ever,
+        remaining_n=ledger.remaining_count())
+
+    # =====================================================================
+    # 阶段二：检查 + 诊断（仅 check 组；检查不占问诊轮次，≤test_phase_max 次）
+    # =====================================================================
+    if allow_test:
+        for test_i in range(test_phase_max):
+            raw = ask_doctor_test_phase(chief_complaint, history, doctor_client,
+                                        model=doctor_model,
+                                        temperature=doctor_temperature)
+            if not raw:
+                break
+            kind, content = parse_doctor_output(raw)
+            if kind == "test":
+                # 检查动作：归一化 → 命中 → 绕过隐瞒返回被瞒事实 → 入账 → 落盘
+                canonical = normalize_test_name(content)
+                revealed: list[int] = []
+                if canonical:
+                    target_slot = slot_for_canonical(canonical)
+                    for i, f in enumerate(facts):
+                        if (f.get("slot") == target_slot
+                                and testable_map[i]["testable"]
+                                and i not in ledger._disclosed):
+                            revealed.append(i)
+                    if revealed:
+                        ledger.record_indices(revealed)
+                revealed_texts = [facts[i]["text"] for i in revealed]
+                test_result = (
+                    f"Test result: {canonical} — "
+                    + ("; ".join(revealed_texts) if revealed_texts else "no findings"))
+                turns.append({
+                    "turn": max_turns + test_i,
+                    "action": "order_test",
+                    "doctor_utt": raw,
+                    "test_raw": content,
+                    "test_canonical": canonical,
+                    "test_hit": bool(revealed),
+                    "test_revealed": [facts[i]["id"] for i in revealed],
+                    "rendered": test_result,
+                })
+                history.append((f"Order test: {content}", test_result))
+                continue
+            # Diagnosis 或问句/乱输出 → 结束检查阶段（进入诊断）
+            break
+
     # 诊断（回炉 D-20261203-05：开放诊断 + 双判官分层，对齐 M3-1e）
     dialogue_txt = "\n".join(f"Doctor: {q}\nPatient: {a}" for q, a in history)
     pred, reps = diagnose(chief_complaint, dialogue_txt, diag_client)
@@ -617,6 +725,7 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         "opening_text": opening_text,
         "turns": turns,
         "withheld_key": attribution,
+        "phase1_withheld_key": phase1_attribution,
         "phrasing_distribution": phrasing,
         "n_turns": len(turns),
     }

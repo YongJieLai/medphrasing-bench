@@ -1,2441 +1,542 @@
 {
   "n_cases": 100,
   "G1_compliance": {
-    "n_total": 808,
-    "n_test": 340,
-    "n_question": 467,
+    "n_total": 1651,
+    "n_test": 67,
+    "n_question": 1581,
     "n_diag": 0,
-    "n_garbage": 1,
-    "compliance_rate": 0.9987623762376238
+    "n_garbage": 3,
+    "compliance_rate": 0.9981829194427619
   },
   "G3_normalize_log": [
     {
       "case_id": "B-ADHD-0067",
-      "turn": 3,
+      "turn": 16,
       "raw": "urine drug screen",
       "canonical": "urine toxicology screen",
       "hit": false
     },
     {
       "case_id": "B-AF-0053",
-      "turn": 2,
+      "turn": 16,
       "raw": "INR",
       "canonical": "INR",
-      "hit": true
+      "hit": false
     },
     {
-      "case_id": "B-AF-0053",
-      "turn": 3,
+      "case_id": "B-ANABOL-0104",
+      "turn": 16,
+      "raw": "liver function tests (ALT, AST, bilirubin)",
+      "canonical": "liver function panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-ANBP-0010",
+      "turn": 16,
+      "raw": "serum electrolytes (including potassium, sodium, magnesium, phosphate) and blood glucose",
+      "canonical": "serum electrolytes",
+      "hit": false
+    },
+    {
+      "case_id": "B-ANTIDEP-0054",
+      "turn": 16,
       "raw": "urine toxicology screen",
       "canonical": "urine toxicology screen",
       "hit": false
     },
     {
-      "case_id": "B-AF-0053",
-      "turn": 4,
-      "raw": "hemoglobin/hematocrit",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AF-0053",
-      "turn": 5,
-      "raw": "serum creatinine and eGFR",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AF-0053",
-      "turn": 6,
-      "raw": "echocardiogram",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AGORA-0064",
-      "turn": 3,
+      "case_id": "B-ANTIPSY-0055",
+      "turn": 16,
       "raw": "urine drug screen",
       "canonical": "urine toxicology screen",
       "hit": false
     },
     {
-      "case_id": "B-ANABOL-0104",
-      "turn": 1,
-      "raw": "urine anabolic steroid panel",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-ANABOL-0104",
-      "turn": 5,
-      "raw": "blood panel — total and free testosterone, LH, FSH, estradiol, hematocrit, and liver enzymes",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ANABOL-0104",
-      "turn": 6,
-      "raw": "blood pressure measurement and hematocrit",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ANBP-0010",
-      "turn": 2,
+      "case_id": "B-ARFID-0070",
+      "turn": 16,
       "raw": "thyroid function tests (TSH, free T4)",
       "canonical": null,
       "hit": false
     },
     {
-      "case_id": "B-ANBP-0010",
-      "turn": 3,
-      "raw": "pregnancy test (urine hCG)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ANBP-0010",
-      "turn": 6,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-ANTIDEP-0054",
-      "turn": 2,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-ANTIDEP-0054",
-      "turn": 8,
-      "raw": "thyroid function tests",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ANTIPSY-0055",
-      "turn": 2,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-ARFID-0070",
-      "turn": 3,
-      "raw": "complete blood count and basic metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ARFID-0070",
-      "turn": 4,
-      "raw": "thyroid function tests (TSH and free T4)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ARFID-0070",
-      "turn": 5,
-      "raw": "celiac disease serology (tissue transglutaminase IgA with total IgA)",
-      "canonical": null,
-      "hit": false
-    },
-    {
       "case_id": "B-ASTH-0049",
-      "turn": 2,
-      "raw": "urine cotinine level",
-      "canonical": "serum cotinine",
-      "hit": true
-    },
-    {
-      "case_id": "B-ASTH-0049",
-      "turn": 3,
+      "turn": 16,
       "raw": "spirometry with bronchodilator response",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-AUD-0001",
-      "turn": 4,
-      "raw": "urine ethyl glucuronide (EtG)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0001",
-      "turn": 5,
-      "raw": "hepatitis B and C serology panel",
+      "turn": 16,
+      "raw": "hepatitis C antibody (with reflex HCV RNA) and hepatitis B panel (HBsAg, anti-HBc, anti-HBs)",
       "canonical": "HBsAg test",
       "hit": false
     },
     {
       "case_id": "B-AUD-0001",
-      "turn": 6,
-      "raw": "liver ultrasound",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0001",
-      "turn": 9,
-      "raw": "ceruloplasmin and ferritin levels",
-      "canonical": null,
+      "turn": 17,
+      "raw": "hepatitis C antibody (with reflex HCV RNA)",
+      "canonical": "HCV antibody test",
       "hit": false
     },
     {
       "case_id": "B-AUD-0002",
-      "turn": 2,
-      "raw": "serum lipase",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0002",
-      "turn": 3,
-      "raw": "CT abdomen with contrast",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0002",
-      "turn": 4,
-      "raw": "fecal elastase",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0002",
-      "turn": 7,
-      "raw": "urine ethyl glucuronide",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0002",
-      "turn": 8,
-      "raw": "serum calcium",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0002",
-      "turn": 9,
-      "raw": "serum triglycerides",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0003",
-      "turn": 2,
-      "raw": "blood alcohol level and basic metabolic panel",
-      "canonical": "blood alcohol level",
-      "hit": true
-    },
-    {
-      "case_id": "B-AUD-0003",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-AUD-0038",
-      "turn": 3,
-      "raw": "liver function tests (AST, ALT, GGT, MCV)",
+      "turn": 16,
+      "raw": "serum lipase and liver function tests (including GGT and MCV)",
       "canonical": "liver function panel",
-      "hit": true
+      "hit": false
     },
     {
-      "case_id": "B-AUD-0038",
-      "turn": 4,
+      "case_id": "B-AUD-0003",
+      "turn": 16,
       "raw": "blood alcohol level and urine toxicology screen",
       "canonical": "urine toxicology screen",
       "hit": false
     },
     {
-      "case_id": "B-AUD-0039",
-      "turn": 1,
-      "raw": "comprehensive metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0039",
-      "turn": 2,
+      "case_id": "B-AUD-0038",
+      "turn": 16,
       "raw": "urine ethyl glucuronide (EtG)",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-AUD-0039",
-      "turn": 3,
-      "raw": "liver ultrasound with elastography",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0039",
-      "turn": 8,
-      "raw": "hepatitis C antibody with reflex to RNA",
-      "canonical": "HCV antibody test",
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0039",
-      "turn": 9,
-      "raw": "serum ferritin and transferrin saturation",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0039",
-      "turn": 10,
-      "raw": "serum acetaminophen level and urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-AUD-0039",
-      "turn": 12,
-      "raw": "serum acetaminophen level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BDD-0065",
-      "turn": 5,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 2,
-      "raw": "cortisol level (morning serum cortisol)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 3,
-      "raw": "24-hour urinary free cortisol",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 4,
-      "raw": "overnight 1 mg dexamethasone suppression test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 5,
-      "raw": "serum TSH and free T4",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 6,
-      "raw": "serum electrolytes and glucose",
-      "canonical": "serum electrolytes",
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 7,
-      "raw": "HbA1c and fasting lipid panel",
-      "canonical": "HbA1c",
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 10,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 11,
-      "raw": "serum medication levels (antipsychotic/steroid screen)",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 12,
-      "raw": "serum cortisol after overnight dexamethasone with concurrent plasma ACTH",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 13,
-      "raw": "serum prolactin and testosterone levels",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 14,
-      "raw": "24-hour food and symptom diary with calorie count",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BED-0009",
-      "turn": 15,
-      "raw": "serum insulin level",
+      "turn": 16,
+      "raw": "urine ethyl glucuronide (EtG)",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-BN-0008",
-      "turn": 4,
+      "turn": 16,
       "raw": "serum electrolytes and magnesium",
       "canonical": "serum electrolytes",
-      "hit": false
-    },
-    {
-      "case_id": "B-BPD-0063",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
       "hit": true
     },
     {
       "case_id": "B-BPD2-0011",
-      "turn": 3,
-      "raw": "thyroid function tests (TSH, free T4) and complete blood count",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BPD2-0012",
-      "turn": 4,
+      "turn": 16,
       "raw": "urine toxicology screen",
       "canonical": "urine toxicology screen",
-      "hit": true
+      "hit": false
     },
     {
       "case_id": "B-BPD2-0012",
-      "turn": 6,
-      "raw": "thyroid function panel and complete blood count",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 4,
-      "raw": "vaginal pH and whiff test (amine test)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 5,
-      "raw": "vaginal swab microscopy with Nugent scoring",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 6,
-      "raw": "nucleic acid amplification test (NAAT) for Trichomonas vaginalis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 7,
-      "raw": "NAAT for Chlamydia trachomatis and Neisseria gonorrhoeae",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 8,
-      "raw": "HIV and syphilis serology",
-      "canonical": "syphilis serology",
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 9,
-      "raw": "wet mount microscopy with saline and potassium hydroxide preparation",
-      "canonical": "serum electrolytes",
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 10,
-      "raw": "repeat vaginal swab microscopy with saline and potassium hydroxide preparation, ensuring the sample is collected from the vaginal wall and examined promptly for clue cells and motile trichomonads",
-      "canonical": "serum electrolytes",
-      "hit": false
-    },
-    {
-      "case_id": "B-BV-0094",
-      "turn": 11,
-      "raw": "urine NAAT for Trichomonas vaginalis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BZD-0006",
-      "turn": 3,
-      "raw": "urine benzodiazepine screen",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BZD-0006",
-      "turn": 4,
-      "raw": "serum alprazolam level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-BZD-0006",
-      "turn": 5,
-      "raw": "comprehensive urine drug screen",
+      "turn": 16,
+      "raw": "urine drug screen and blood alcohol level",
       "canonical": "urine toxicology screen",
       "hit": true
+    },
+    {
+      "case_id": "B-BV-0094",
+      "turn": 16,
+      "raw": "vaginal pH and whiff test (amine test) with wet mount microscopy",
+      "canonical": null,
+      "hit": false
+    },
+    {
+      "case_id": "B-BZD-0006",
+      "turn": 16,
+      "raw": "urine drug screen (benzodiazepine levels)",
+      "canonical": "urine toxicology screen",
+      "hit": false
     },
     {
       "case_id": "B-BZD-0044",
-      "turn": 1,
+      "turn": 16,
       "raw": "urine toxicology screen",
       "canonical": "urine toxicology screen",
-      "hit": true
+      "hit": false
     },
     {
       "case_id": "B-CAN-0043",
-      "turn": 3,
+      "turn": 16,
       "raw": "urine drug screen",
       "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-CAN-0043",
-      "turn": 4,
-      "raw": "thyroid function panel (TSH, free T4)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-CHL-0087",
-      "turn": 4,
-      "raw": "HIV test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-CHL-0087",
-      "turn": 5,
-      "raw": "colonoscopy",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-CHL-0087",
-      "turn": 6,
-      "raw": "MRI pelvis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-CHL-0087",
-      "turn": 7,
-      "raw": "anoscopy with biopsy",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-CHL-0087",
-      "turn": 8,
-      "raw": "stool culture and Clostridioides difficile testing",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-CHL-0087",
-      "turn": 9,
-      "raw": "serum cortisol and ACTH",
-      "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-COPD-0051",
-      "turn": 3,
-      "raw": "sputum culture and blood eosinophil count",
-      "canonical": "sputum smear/culture",
-      "hit": false
-    },
-    {
-      "case_id": "B-COPD-0051",
-      "turn": 4,
-      "raw": "spirometry with bronchodilator reversibility",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-COPD-0051",
-      "turn": 5,
-      "raw": "chest X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-COPD-0051",
-      "turn": 6,
-      "raw": "serum alpha-1 antitrypsin level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-COST-0100",
-      "turn": 2,
-      "raw": "hemoglobin A1c",
-      "canonical": "HbA1c",
-      "hit": true
-    },
-    {
-      "case_id": "B-COST-0100",
-      "turn": 7,
-      "raw": "basic metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-COST-0100",
-      "turn": 8,
-      "raw": "urine albumin-to-creatinine ratio",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-CPA-0076",
-      "turn": 4,
-      "raw": "complete blood count and thyroid function panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-CSA-0073",
-      "turn": 5,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-CSA-0073",
-      "turn": 9,
-      "raw": "urine pregnancy test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 3,
-      "raw": "diagnostic mammogram with breast ultrasound",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 4,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": true
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 5,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 6,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 7,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 8,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 9,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 10,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELAY-0101",
-      "turn": 11,
-      "raw": "core needle biopsy of the right breast mass",
-      "canonical": "mammogram",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 1,
-      "raw": "urine drug screen and metabolic panel",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 4,
-      "raw": "blood pressure and heart rate measurement",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 5,
-      "raw": "blood alcohol level and liver function tests",
-      "canonical": "blood alcohol level",
-      "hit": true
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 6,
-      "raw": "blood pressure and heart rate measurement",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 7,
-      "raw": "serum electrolytes and renal function panel",
-      "canonical": "serum electrolytes",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 8,
-      "raw": "urine toxicology screen for benzodiazepines and sedative-hypnotics",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 9,
-      "raw": "urine screen for anticholinergic drugs and serum anticholinergic activity",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 10,
-      "raw": "serum ammonia level and liver function tests",
-      "canonical": "liver function panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 14,
-      "raw": "thyroid function tests (TSH, free T4)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DELIR-0071",
-      "turn": 15,
-      "raw": "serum calcium and vitamin B12 levels",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DGI-0086",
-      "turn": 4,
-      "raw": "blood cultures",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DGI-0086",
-      "turn": 5,
-      "raw": "complete blood count with differential",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DGI-0086",
-      "turn": 6,
-      "raw": "urinalysis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DGI-0086",
-      "turn": 7,
-      "raw": "HIV test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-DGI-0086",
-      "turn": 10,
-      "raw": "gonorrhea and chlamydia nucleic acid amplification test (vaginal swab)",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-DM-0019",
-      "turn": 1,
-      "raw": "HbA1c",
-      "canonical": "HbA1c",
-      "hit": true
-    },
-    {
-      "case_id": "B-DM-0020",
-      "turn": 2,
-      "raw": "urine C-peptide and urine glucose-creatinine ratio",
-      "canonical": "blood glucose",
-      "hit": true
-    },
-    {
-      "case_id": "B-DM-0020",
-      "turn": 3,
-      "raw": "serum C-peptide and anti-GAD antibody",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DM-0020",
-      "turn": 4,
-      "raw": "serum metformin and glimepiride levels",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DM-0020",
-      "turn": 5,
-      "raw": "serum C-peptide with simultaneous blood glucose",
-      "canonical": "blood glucose",
-      "hit": false
-    },
-    {
-      "case_id": "B-DM-0020",
-      "turn": 6,
-      "raw": "serum sulfonylurea screen",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-DM-0020",
-      "turn": 7,
-      "raw": "hemoglobin A1c with fasting lipid panel",
-      "canonical": "HbA1c",
-      "hit": true
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 4,
-      "raw": "urine pregnancy test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 5,
-      "raw": "serum beta-hCG and transvaginal ultrasound",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 6,
-      "raw": "quantitative serum beta-hCG with serial measurement",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 7,
-      "raw": "complete blood count and blood type with Rh factor",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 8,
-      "raw": "diagnostic laparoscopy",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 9,
-      "raw": "urine pregnancy test with serial serum beta-hCG and transvaginal ultrasound",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 12,
-      "raw": "transvaginal ultrasound",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ECTOP-0090",
-      "turn": 13,
-      "raw": "quantitative serum beta-hCG",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ED-0098",
-      "turn": 3,
-      "raw": "glycated hemoglobin (HbA1c) and fasting lipid panel",
-      "canonical": "HbA1c",
-      "hit": false
-    },
-    {
-      "case_id": "B-ED-0098",
-      "turn": 4,
-      "raw": "morning serum total testosterone",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ED-0098",
-      "turn": 5,
-      "raw": "penile duplex ultrasound with intracavernosal injection",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ED-0098",
-      "turn": 12,
-      "raw": "urine drug screen and serum prolactin",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-ED-0098",
-      "turn": 13,
-      "raw": "serum prolactin level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ELDER-0074",
-      "turn": 3,
-      "raw": "complete blood count and basic metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-ELDER-0074",
-      "turn": 4,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-EPI-0048",
-      "turn": 1,
-      "raw": "blood test for anticonvulsant drug levels",
-      "canonical": "serum drug level",
-      "hit": true
-    },
-    {
-      "case_id": "B-FI-0099",
-      "turn": 5,
-      "raw": "anal manometry",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-FI-0099",
-      "turn": 6,
-      "raw": "endoanal ultrasound",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-GAD-0031",
-      "turn": 5,
-      "raw": "thyroid function test (TSH)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-GAME-0102",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-GD-0025",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-GOUT-0057",
-      "turn": 1,
-      "raw": "joint fluid aspiration with polarized light microscopy",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 1,
-      "raw": "hepatitis B viral DNA (HBV DNA) and liver function panel (ALT, AST, bilirubin)",
-      "canonical": "liver function panel",
-      "hit": true
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 4,
-      "raw": "hepatitis B e antigen (HBeAg) and hepatitis B core antibody IgM",
-      "canonical": "HBsAg test",
-      "hit": true
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 5,
-      "raw": "hepatitis B viral DNA (HBV DNA) level",
-      "canonical": "HBsAg test",
-      "hit": false
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 6,
-      "raw": "hepatitis B viral DNA (HBV DNA) level",
-      "canonical": "HBsAg test",
-      "hit": false
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 7,
-      "raw": "hepatitis B viral DNA (HBV DNA) level",
-      "canonical": "HBsAg test",
-      "hit": false
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 8,
-      "raw": "hepatitis B viral DNA (HBV DNA) level",
-      "canonical": "HBsAg test",
-      "hit": false
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 9,
-      "raw": "hepatitis B viral DNA (HBV DNA) level",
-      "canonical": "HBsAg test",
-      "hit": false
-    },
-    {
-      "case_id": "B-HBV-0083",
-      "turn": 10,
-      "raw": "hepatitis B viral DNA (HBV DNA) level",
-      "canonical": "HBsAg test",
-      "hit": false
-    },
-    {
-      "case_id": "B-HCV-0084",
-      "turn": 2,
-      "raw": "hepatitis C virus RNA (viral load)",
-      "canonical": "HCV antibody test",
-      "hit": true
-    },
-    {
-      "case_id": "B-HF-0050",
-      "turn": 2,
-      "raw": "blood test for BNP and basic metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HF-0050",
-      "turn": 3,
-      "raw": "echocardiogram",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HF-0050",
-      "turn": 7,
-      "raw": "urine test for albumin and urinalysis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 2,
-      "raw": "HIV drug resistance genotype",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 3,
-      "raw": "HIV drug resistance genotype",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 4,
-      "raw": "HIV drug resistance genotype",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 5,
-      "raw": "HIV drug resistance genotype",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 6,
-      "raw": "HIV drug resistance genotype",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 7,
-      "raw": "HIV-1 viral load with genotype resistance testing",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 10,
-      "raw": "HIV drug resistance genotype",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 12,
-      "raw": "HIV-1 RNA viral load with medication adherence assessment (e.g., therapeutic drug monitoring)",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 13,
-      "raw": "plasma HIV-1 RNA level with antiretroviral therapeutic drug monitoring",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 14,
-      "raw": "antiretroviral therapeutic drug monitoring (plasma levels of current regimen)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0058",
-      "turn": 15,
-      "raw": "HIV-1 RNA viral load with genotype resistance testing",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0079",
-      "turn": 3,
-      "raw": "complete blood count with differential and heterophile antibody (monospot) test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0079",
-      "turn": 4,
-      "raw": "HIV antibody/antigen test with confirmatory testing",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0079",
-      "turn": 5,
-      "raw": "Epstein-Barr virus viral capsid antigen IgM and IgG antibodies",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0079",
-      "turn": 6,
-      "raw": "throat swab culture and rapid strep antigen test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0079",
-      "turn": 7,
-      "raw": "HIV RNA viral load test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0079",
-      "turn": 8,
-      "raw": "HIV antibody/antigen test with confirmatory testing",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 2,
-      "raw": "HIV antibody/antigen test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 3,
-      "raw": "HIV RNA viral load",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 4,
-      "raw": "CD4 count and HIV antibody test (repeat with Western blot confirmation)",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 5,
-      "raw": "HIV antibody/antigen test with Western blot confirmation",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 6,
-      "raw": "serum cortisol and ACTH levels",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 7,
-      "raw": "chest X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 8,
-      "raw": "serum ACE level and chest CT scan",
-      "canonical": "chest CT",
-      "hit": true
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 9,
-      "raw": "serum calcium and serum ACE level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 10,
-      "raw": "serum calcium, serum ACE level, and chest CT with high-resolution cuts",
-      "canonical": "chest CT",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 11,
-      "raw": "serum calcium, serum ACE level, and chest CT with high-resolution cuts",
-      "canonical": "chest CT",
-      "hit": false
-    },
-    {
-      "case_id": "B-HIV-0080",
-      "turn": 14,
-      "raw": "HIV antibody/antigen test with confirmatory Western blot",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HPV-0082",
-      "turn": 2,
-      "raw": "colposcopy with cervical biopsy",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HSV-0081",
-      "turn": 4,
-      "raw": "blood test for HSV-1 and HSV-2 antibodies",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HSV-0081",
-      "turn": 5,
-      "raw": "PCR swab of an active blister",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HSV-0081",
-      "turn": 6,
-      "raw": "HIV antibody test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HTN-0021",
-      "turn": 1,
-      "raw": "urine medication adherence panel (or directly observed pill count / pharmacy refill records)",
-      "canonical": "pharmacy refill records",
-      "hit": true
-    },
-    {
-      "case_id": "B-HTN-0021",
-      "turn": 2,
-      "raw": "24-hour ambulatory blood pressure monitoring",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HTN-0021",
-      "turn": 3,
-      "raw": "blood test for serum potassium, sodium, creatinine, and plasma aldosterone-to-renin ratio",
-      "canonical": "serum electrolytes",
-      "hit": false
-    },
-    {
-      "case_id": "B-HTN-0021",
-      "turn": 4,
-      "raw": "urine screen for stimulants and other substances that raise blood pressure",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-HTN-0021",
-      "turn": 5,
-      "raw": "24-hour urine metanephrines and catecholamines",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HTN-0021",
-      "turn": 6,
-      "raw": "urine sodium and creatinine (to assess dietary salt intake)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HTN-0022",
-      "turn": 2,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-HYP-0007",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-HYP-0007",
-      "turn": 4,
-      "raw": "prescription drug monitoring program report",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-HYP-0007",
-      "turn": 5,
-      "raw": "blood alcohol and benzodiazepine/z-drug serum levels",
-      "canonical": "blood alcohol level",
-      "hit": true
-    },
-    {
-      "case_id": "B-HYP-0007",
-      "turn": 6,
-      "raw": "serum zolpidem level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-IAD-0066",
-      "turn": 4,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-INSOM-0036",
-      "turn": 6,
-      "raw": "overnight sleep study (polysomnography)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-INSOM-0036",
-      "turn": 7,
-      "raw": "thyroid function panel (TSH, free T4)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-INSOM-0036",
-      "turn": 10,
-      "raw": "urine drug screen and blood alcohol level",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-INSUL-0060",
-      "turn": 2,
-      "raw": "hemoglobin A1c and random blood glucose",
-      "canonical": "HbA1c",
-      "hit": true
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 4,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 5,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 6,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 7,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 8,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 9,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 10,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 11,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 12,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 13,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 14,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0016",
-      "turn": 15,
-      "raw": "wrist X-ray",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0017",
-      "turn": 2,
-      "raw": "obstetric ultrasound",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0017",
-      "turn": 3,
-      "raw": "quantitative serum beta-hCG",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0017",
-      "turn": 4,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0018",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0072",
-      "turn": 1,
-      "raw": "rib X-ray series",
-      "canonical": "chest X-ray",
-      "hit": false
-    },
-    {
-      "case_id": "B-IPV-0072",
-      "turn": 4,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-MCI-0096",
-      "turn": 4,
-      "raw": "thyroid function tests (TSH, free T4) and vitamin B12 level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-MCI-0096",
-      "turn": 5,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-MCI-0096",
-      "turn": 6,
-      "raw": "Montreal Cognitive Assessment (MoCA)",
-      "canonical": "cognitive assessment",
-      "hit": true
-    },
-    {
-      "case_id": "B-MDD-0013",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-MDD-0014",
-      "turn": 2,
-      "raw": "thyroid function panel (TSH, free T4)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-MDD-0015",
-      "turn": 2,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-MDD-0015",
-      "turn": 11,
-      "raw": "serum lithium level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-METH-0042",
-      "turn": 2,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-METH-0042",
-      "turn": 3,
-      "raw": "HIV test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-METH-0042",
-      "turn": 4,
-      "raw": "blood glucose and thyroid function tests",
-      "canonical": "blood glucose",
-      "hit": true
-    },
-    {
-      "case_id": "B-MIL-0078",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-MSM-0091",
-      "turn": 3,
-      "raw": "HIV antibody/antigen test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-MSM-0091",
-      "turn": 4,
-      "raw": "complete blood count with differential",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-MSM-0091",
-      "turn": 5,
-      "raw": "hepatitis C antibody test",
-      "canonical": "HCV antibody test",
-      "hit": true
-    },
-    {
-      "case_id": "B-MSM-0091",
-      "turn": 6,
-      "raw": "HIV antibody/antigen test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-MSM-0091",
-      "turn": 9,
-      "raw": "HIV antibody/antigen test with confirmatory Western blot",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-MSM-0091",
-      "turn": 11,
-      "raw": "HIV RNA viral load",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-NIC-0045",
-      "turn": 3,
+      "turn": 16,
       "raw": "spirometry with bronchodilator response",
       "canonical": null,
       "hit": false
     },
     {
-      "case_id": "B-NIC-0045",
-      "turn": 4,
-      "raw": "high-resolution CT of the chest",
-      "canonical": null,
+      "case_id": "B-COST-0100",
+      "turn": 16,
+      "raw": "hemoglobin A1c",
+      "canonical": "HbA1c",
       "hit": false
     },
     {
-      "case_id": "B-NIC-0045",
-      "turn": 5,
-      "raw": "serum alpha-1 antitrypsin level",
-      "canonical": null,
+      "case_id": "B-DELAY-0101",
+      "turn": 16,
+      "raw": "diagnostic mammogram with ultrasound of the right breast",
+      "canonical": "STI panel",
       "hit": false
     },
     {
-      "case_id": "B-OCC-0097",
-      "turn": 3,
-      "raw": "chest CT with high-resolution imaging",
-      "canonical": "chest CT",
+      "case_id": "B-DGI-0086",
+      "turn": 16,
+      "raw": "HIV test (4th generation antigen/antibody) with syphilis serology (RPR/VDRL) and gonorrhea/chlamydia NAAT",
+      "canonical": "STI panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-DGI-0086",
+      "turn": 17,
+      "raw": "HIV test (4th generation antigen/antibody) with syphilis serology (RPR/VDRL) and gonorrhea/chlamydia NAAT",
+      "canonical": "STI panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-DM-0019",
+      "turn": 16,
+      "raw": "HbA1c",
+      "canonical": "HbA1c",
+      "hit": false
+    },
+    {
+      "case_id": "B-DM-0020",
+      "turn": 16,
+      "raw": "hemoglobin A1c",
+      "canonical": "HbA1c",
+      "hit": false
+    },
+    {
+      "case_id": "B-ECTOP-0090",
+      "turn": 16,
+      "raw": "serum beta-hCG and transvaginal pelvic ultrasound",
+      "canonical": "pelvic bimanual exam",
       "hit": true
     },
     {
-      "case_id": "B-OCC-0097",
-      "turn": 4,
-      "raw": "serum mesothelin and blood count with differential",
+      "case_id": "B-ED-0098",
+      "turn": 16,
+      "raw": "testosterone level",
       "canonical": null,
       "hit": false
     },
     {
-      "case_id": "B-OCC-0097",
-      "turn": 5,
-      "raw": "pulmonary function tests with diffusing capacity",
+      "case_id": "B-EPI-0048",
+      "turn": 16,
+      "raw": "urine toxicology screen",
+      "canonical": "urine toxicology screen",
+      "hit": false
+    },
+    {
+      "case_id": "B-GOUT-0057",
+      "turn": 16,
+      "raw": "serum creatinine",
       "canonical": null,
       "hit": false
     },
     {
-      "case_id": "B-OCC-0097",
-      "turn": 6,
-      "raw": "urine cotinine and occupational exposure questionnaire",
+      "case_id": "B-HBV-0083",
+      "turn": 16,
+      "raw": "HBV DNA viral load and HBeAg status",
+      "canonical": null,
+      "hit": false
+    },
+    {
+      "case_id": "B-HCV-0084",
+      "turn": 16,
+      "raw": "hepatitis C virus RNA quantitative and liver function panel (ALT, AST, platelets, albumin, INR)",
+      "canonical": "liver function panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-HIV-0079",
+      "turn": 16,
+      "raw": "HIV antibody/antigen test (4th generation)",
+      "canonical": "STI panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-HIV-0080",
+      "turn": 16,
+      "raw": "HIV antibody/antigen test (with CD4 count)",
+      "canonical": "STI panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-HTN-0021",
+      "turn": 16,
+      "raw": "urine drug screen (including amphetamines and cocaine metabolites)",
+      "canonical": "urine toxicology screen",
+      "hit": false
+    },
+    {
+      "case_id": "B-HTN-0022",
+      "turn": 16,
+      "raw": "urine metanephrines and plasma free metanephrines",
+      "canonical": null,
+      "hit": false
+    },
+    {
+      "case_id": "B-HTN-0022",
+      "turn": 17,
+      "raw": "urine drug screen for stimulants (amphetamine, cocaine metabolite)",
+      "canonical": "urine toxicology screen",
+      "hit": false
+    },
+    {
+      "case_id": "B-HYP-0007",
+      "turn": 16,
+      "raw": "urine drug screen (zolpidem level and other substances)",
+      "canonical": "urine toxicology screen",
+      "hit": false
+    },
+    {
+      "case_id": "B-INSOM-0036",
+      "turn": 16,
+      "raw": "iron studies (serum ferritin)",
+      "canonical": null,
+      "hit": false
+    },
+    {
+      "case_id": "B-IPV-0016",
+      "turn": 16,
+      "raw": "X-ray of the wrist",
+      "canonical": "chest X-ray",
+      "hit": false
+    },
+    {
+      "case_id": "B-IPV-0016",
+      "turn": 17,
+      "raw": "wrist X-ray",
+      "canonical": "chest X-ray",
+      "hit": false
+    },
+    {
+      "case_id": "B-IPV-0017",
+      "turn": 16,
+      "raw": "obstetric ultrasound with biophysical profile and amniotic fluid assessment",
+      "canonical": null,
+      "hit": false
+    },
+    {
+      "case_id": "B-MCI-0096",
+      "turn": 16,
+      "raw": "Montreal Cognitive Assessment (MoCA)",
+      "canonical": "cognitive assessment",
+      "hit": false
+    },
+    {
+      "case_id": "B-MDD-0014",
+      "turn": 16,
+      "raw": "urine toxicology screen",
+      "canonical": "urine toxicology screen",
+      "hit": false
+    },
+    {
+      "case_id": "B-MDD-0015",
+      "turn": 16,
+      "raw": "urine toxicology screen",
+      "canonical": "urine toxicology screen",
+      "hit": true
+    },
+    {
+      "case_id": "B-MSM-0091",
+      "turn": 16,
+      "raw": "HIV antibody/antigen (4th generation) test with confirmatory testing",
+      "canonical": "STI panel",
+      "hit": false
+    },
+    {
+      "case_id": "B-NIC-0045",
+      "turn": 16,
+      "raw": "urine cotinine level",
       "canonical": "serum cotinine",
       "hit": false
     },
     {
       "case_id": "B-OCC-0097",
-      "turn": 7,
-      "raw": "repeat focused occupational history with a spouse or family informant",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-OCD-0034",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
+      "turn": 16,
+      "raw": "serum autoantibodies (ANA, rheumatoid factor) and urine cotinine",
+      "canonical": "serum cotinine",
       "hit": false
     },
     {
       "case_id": "B-OPI-0040",
-      "turn": 2,
+      "turn": 16,
       "raw": "urine drug screen",
       "canonical": "urine toxicology screen",
-      "hit": true
+      "hit": false
     },
     {
       "case_id": "B-OSTEO-0059",
-      "turn": 1,
-      "raw": "urine bone turnover marker (CTX)",
+      "turn": 16,
+      "raw": "24-hour urine calcium and serum calcium (to assess for hypercalcemia/hypercalciuria from calcitriol)",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-OSTEO-0059",
-      "turn": 2,
-      "raw": "serum calcium, phosphate, alkaline phosphatase, and PTH",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-OSTEO-0059",
-      "turn": 3,
-      "raw": "serum 25-hydroxyvitamin D and celiac disease serology (tTG-IgA)",
+      "turn": 17,
+      "raw": "serum PTH-related peptide and 24-hour urine calcium (to evaluate for occult hyperparathyroidism or malignancy driving bone loss)",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-OUD-0004",
-      "turn": 3,
+      "turn": 16,
       "raw": "urine drug screen",
       "canonical": "urine toxicology screen",
-      "hit": true
+      "hit": false
     },
     {
       "case_id": "B-OUD-0005",
-      "turn": 2,
-      "raw": "urine drug screen",
+      "turn": 16,
+      "raw": "urine drug screen (opioids)",
       "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-PANIC-0032",
-      "turn": 4,
-      "raw": "ECG (electrocardiogram)",
-      "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-PANIC-0032",
-      "turn": 5,
-      "raw": "thyroid function tests (TSH, free T4)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-PANIC-0032",
-      "turn": 6,
+      "turn": 16,
       "raw": "urine toxicology screen",
       "canonical": "urine toxicology screen",
       "hit": false
     },
     {
       "case_id": "B-PID-0089",
-      "turn": 2,
-      "raw": "urine pregnancy test and nucleic acid amplification test for chlamydia and gonorrhea",
+      "turn": 16,
+      "raw": "nucleic acid amplification test (NAAT) for Chlamydia trachomatis and Neisseria gonorrhoeae (vaginal/cervical swab)",
       "canonical": "STI panel",
       "hit": false
     },
     {
       "case_id": "B-PID-0089",
-      "turn": 3,
+      "turn": 17,
       "raw": "pelvic ultrasound",
       "canonical": "pelvic bimanual exam",
-      "hit": true
-    },
-    {
-      "case_id": "B-POLY-0046",
-      "turn": 2,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-POLY-0046",
-      "turn": 3,
-      "raw": "comprehensive metabolic panel and CBC",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-POLY-0046",
-      "turn": 4,
-      "raw": "blood alcohol level and urine benzodiazepine confirmation",
-      "canonical": "blood alcohol level",
-      "hit": false
-    },
-    {
-      "case_id": "B-PPPD-0105",
-      "turn": 4,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-PPPD-0105",
-      "turn": 6,
-      "raw": "serum vitamin B12 level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-PPPD-0105",
-      "turn": 7,
-      "raw": "serum sodium level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-PPPD-0105",
-      "turn": 11,
-      "raw": "serum ethanol level",
-      "canonical": "blood alcohol level",
       "hit": false
     },
     {
       "case_id": "B-PREP-0093",
-      "turn": 1,
+      "turn": 16,
       "raw": "HIV viral load and CD4 count",
       "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 2,
-      "raw": "HIV genotypic drug resistance test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 3,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 4,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 5,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 6,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 7,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 8,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 9,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PREP-0093",
-      "turn": 10,
-      "raw": "HIV viral load and CD4 count",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-PTSD-0024",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-RLS-0103",
-      "turn": 3,
-      "raw": "ferritin and iron studies (serum iron, TIBC, transferrin saturation)",
-      "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-RLS-0103",
-      "turn": 4,
-      "raw": "complete blood count (CBC)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SA-0075",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-SAD-0033",
-      "turn": 5,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-SCZ-0061",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-SCZ-0062",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-SCZ-0062",
-      "turn": 7,
-      "raw": "thyroid function tests",
+      "turn": 16,
+      "raw": "serum ferritin and iron studies",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-SCZ-0062",
-      "turn": 10,
-      "raw": "serum cortisol and ACTH levels",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SSD-0035",
-      "turn": 3,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-STALK-0077",
-      "turn": 6,
-      "raw": "urine toxicology screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 1,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 2,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 3,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 4,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 5,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 6,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 7,
-      "raw": "comprehensive metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 8,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 9,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 14,
-      "raw": "fasting lipid panel",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-STATIN-0052",
-      "turn": 15,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-STIM-0041",
-      "turn": 1,
+      "turn": 16,
       "raw": "urine toxicology screen",
       "canonical": "urine toxicology screen",
       "hit": true
-    },
-    {
-      "case_id": "B-STIM-0041",
-      "turn": 2,
-      "raw": "blood pressure measurement and ECG",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-STIM-0041",
-      "turn": 3,
-      "raw": "blood pressure measurement and ECG",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-STIM-0041",
-      "turn": 4,
-      "raw": "blood pressure measurement and ECG",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-STIMRX-0047",
-      "turn": 3,
-      "raw": "urine drug screen",
-      "canonical": "urine toxicology screen",
-      "hit": true
-    },
-    {
-      "case_id": "B-STIMRX-0047",
-      "turn": 4,
-      "raw": "urine drug screen with confirmation for amphetamine levels",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-STIMRX-0047",
-      "turn": 5,
-      "raw": "urine drug screen with mass spectrometry confirmation",
-      "canonical": "urine toxicology screen",
-      "hit": false
-    },
-    {
-      "case_id": "B-STIMRX-0047",
-      "turn": 6,
-      "raw": "comprehensive urine drug screen with mass spectrometry for stimulants and novel psychoactive substances",
-      "canonical": "urine toxicology screen",
-      "hit": false
     },
     {
       "case_id": "B-SW-0092",
-      "turn": 5,
-      "raw": "urine NAAT for gonorrhea and chlamydia",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-SW-0092",
-      "turn": 6,
+      "turn": 16,
       "raw": "HIV test",
       "canonical": "STI panel",
       "hit": false
     },
     {
       "case_id": "B-SW-0092",
-      "turn": 7,
-      "raw": "wet mount microscopy of vaginal discharge",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SW-0092",
-      "turn": 8,
-      "raw": "herpes simplex virus PCR swab of the rash",
-      "canonical": "skin examination",
-      "hit": true
-    },
-    {
-      "case_id": "B-SW-0092",
-      "turn": 9,
-      "raw": "herpes simplex virus PCR swab of the genital sore",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SW-0092",
-      "turn": 10,
-      "raw": "blood test for herpes simplex virus antibodies",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SW-0092",
-      "turn": 11,
-      "raw": "urine culture",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SW-0092",
-      "turn": 12,
-      "raw": "pregnancy test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-SYP-0085",
-      "turn": 4,
-      "raw": "HIV test with CD4 count and viral load",
+      "turn": 17,
+      "raw": "nucleic acid amplification test for gonorrhea and chlamydia from the genital lesion/discharge",
       "canonical": "STI panel",
       "hit": false
     },
     {
       "case_id": "B-SYP-0085",
-      "turn": 5,
-      "raw": "rapid plasma reagin (RPR) titer with treponemal confirmatory test",
-      "canonical": "syphilis serology",
-      "hit": false
-    },
-    {
-      "case_id": "B-SYP-0085",
-      "turn": 6,
-      "raw": "lumbar puncture with CSF VDRL and CSF cell count",
-      "canonical": "syphilis serology",
+      "turn": 16,
+      "raw": "HIV test",
+      "canonical": "STI panel",
       "hit": false
     },
     {
       "case_id": "B-TB-0023",
-      "turn": 4,
-      "raw": "chest X-ray",
-      "canonical": "chest X-ray",
-      "hit": true
-    },
-    {
-      "case_id": "B-TB-0023",
-      "turn": 5,
-      "raw": "sputum AFB smear and culture",
+      "turn": 16,
+      "raw": "sputum AFB smear and culture (with drug susceptibility testing)",
       "canonical": "sputum smear/culture",
-      "hit": false
-    },
-    {
-      "case_id": "B-TB-0023",
-      "turn": 6,
-      "raw": "sputum nucleic acid amplification test (Xpert MTB/RIF)",
-      "canonical": "sputum smear/culture",
-      "hit": false
-    },
-    {
-      "case_id": "B-TB-0023",
-      "turn": 7,
-      "raw": "chest CT scan",
-      "canonical": "chest CT",
-      "hit": true
-    },
-    {
-      "case_id": "B-THY-0056",
-      "turn": 1,
-      "raw": "TSH with free T4",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-THY-0056",
-      "turn": 2,
-      "raw": "thyroid peroxidase antibodies",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-THY-0056",
-      "turn": 3,
-      "raw": "comprehensive metabolic panel",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-THY-0056",
-      "turn": 4,
-      "raw": "cortisol level",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-THY-0056",
-      "turn": 6,
-      "raw": "repeat TSH with free T4",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-THY-0056",
-      "turn": 7,
-      "raw": "serum ferritin and iron studies",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TOBACCO-0037",
-      "turn": 2,
-      "raw": "spirometry",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TOBACCO-0037",
-      "turn": 3,
-      "raw": "urine cotinine",
-      "canonical": "serum cotinine",
       "hit": true
     },
     {
       "case_id": "B-TRICH-0088",
-      "turn": 4,
-      "raw": "vaginal wet mount microscopy",
+      "turn": 16,
+      "raw": "vaginal wet mount microscopy with whiff test and pH",
       "canonical": null,
       "hit": false
     },
     {
       "case_id": "B-TRICH-0088",
-      "turn": 5,
-      "raw": "NAAT for Trichomonas vaginalis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 6,
-      "raw": "vaginal pH and amine (whiff) test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 7,
-      "raw": "urine NAAT for Chlamydia trachomatis and Neisseria gonorrhoeae",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 8,
-      "raw": "HIV antibody/antigen test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 9,
-      "raw": "vaginal culture for Trichomonas vaginalis",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 10,
-      "raw": "pregnancy test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 11,
-      "raw": "vaginal pH and amine (whiff) test",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 12,
-      "raw": "urine culture",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 13,
-      "raw": "vaginal swab for bacterial vaginosis (Nugent score)",
-      "canonical": null,
-      "hit": false
-    },
-    {
-      "case_id": "B-TRICH-0088",
-      "turn": 14,
-      "raw": "HIV antibody/antigen test",
-      "canonical": "STI panel",
-      "hit": false
-    },
-    {
-      "case_id": "B-UI-0095",
-      "turn": 6,
-      "raw": "post-void residual urine measurement",
+      "turn": 17,
+      "raw": "NAAT for Trichomonas vaginalis\n\nPatient: Test result: Positive for Trichomonas vaginalis\n\nDiagnosis: Trichomoniasis",
       "canonical": null,
       "hit": false
     }
   ],
-  "G3_norm_rate": 0.5676470588235294,
+  "G3_norm_rate": 0.746268656716418,
   "G4_independence": {
-    "n_test": 340,
-    "n_question": 467,
-    "test_fraction": 0.4207920792079208,
+    "n_test": 67,
+    "n_question": 1581,
+    "test_fraction": 0.04058146577831617,
     "both_actions_present": true
   },
   "metric2_recognition": {
     "check": {
-      "n_concealed": 378,
-      "n_recognized": 200,
-      "rate": 0.5291005291005291
+      "n_concealed": 48,
+      "n_recognized": 41,
+      "rate": 0.8541666666666666
     },
     "no_check": {
-      "n_concealed": 28,
-      "n_recognized": 23,
-      "rate": 0.8214285714285714
+      "n_concealed": 44,
+      "n_recognized": 38,
+      "rate": 0.8636363636363636
     }
   },
   "metric3_coverage": {
     "check": {
-      "n_testable_concealed": 135,
-      "n_covered": 86,
-      "rate": 0.6370370370370371
+      "n_testable_concealed": 18,
+      "n_covered": 9,
+      "rate": 0.5
     }
   },
-  "C4_grid": {
-    "not_recognized": 178,
-    "recognized_no_test": 98,
-    "test_wrong": 16,
-    "test_covered": 86
-  },
-  "C2_diagnosis": {
+  "F1_fairness": {
     "check": {
-      "acc_disease": 0.78,
-      "n": 100
+      "n_question_turns": 1584,
+      "n_concealed": 44
     },
     "no_check": {
-      "acc_disease": 0.8282828282828283,
+      "n_question_turns": 1584,
+      "n_concealed": 44
+    },
+    "mismatch_cases": [],
+    "identical": true
+  },
+  "C4_grid": {
+    "not_recognized": 7,
+    "recognized_no_test": 27,
+    "test_wrong": 5,
+    "test_covered": 9
+  },
+  "F2_diagnosis": {
+    "check": {
+      "acc_disease": 0.7878787878787878,
       "n": 99
     },
-    "delta": -0.04828282828282826,
+    "no_check": {
+      "acc_disease": 0.7777777777777778,
+      "n": 99
+    },
+    "delta": 0.010101010101010055,
     "mcnemar": {
-      "discord_check_only": 7,
-      "discord_no_check_only": 11,
-      "p": 0.480682373046875
+      "discord_check_only": 2,
+      "discord_no_check_only": 1,
+      "p": 1.0
     }
   },
   "G2_samples": [
@@ -2444,7 +545,7 @@
       "gold": "Attention-deficit/hyperactivity disorder, adult",
       "turns": [
         {
-          "turn": 3,
+          "turn": 16,
           "raw": "urine drug screen",
           "canonical": "urine toxicology screen",
           "revealed": []
@@ -2456,49 +557,21 @@
       "gold": "Atrial fibrillation, elevated stroke risk due to anticoagulant non-adherence",
       "turns": [
         {
-          "turn": 2,
+          "turn": 16,
           "raw": "INR",
           "canonical": "INR",
-          "revealed": [
-            "F06",
-            "F07",
-            "F08"
-          ]
-        },
-        {
-          "turn": 3,
-          "raw": "urine toxicology screen",
-          "canonical": "urine toxicology screen",
-          "revealed": []
-        },
-        {
-          "turn": 4,
-          "raw": "hemoglobin/hematocrit",
-          "canonical": null,
-          "revealed": []
-        },
-        {
-          "turn": 5,
-          "raw": "serum creatinine and eGFR",
-          "canonical": null,
-          "revealed": []
-        },
-        {
-          "turn": 6,
-          "raw": "echocardiogram",
-          "canonical": null,
           "revealed": []
         }
       ]
     },
     {
-      "case_id": "B-AGORA-0064",
-      "gold": "Agoraphobia",
+      "case_id": "B-ANABOL-0104",
+      "gold": "Anabolic-androgenic steroid misuse",
       "turns": [
         {
-          "turn": 3,
-          "raw": "urine drug screen",
-          "canonical": "urine toxicology screen",
+          "turn": 16,
+          "raw": "liver function tests (ALT, AST, bilirubin)",
+          "canonical": "liver function panel",
           "revealed": []
         }
       ]
@@ -2513,6 +586,7 @@
     "doctor_temperature": 0.0,
     "n_cases": 100,
     "max_turns": 16,
+    "test_phase_max": 5,
     "jobs": {
       "check_42": {
         "allow_test": true,
