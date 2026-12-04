@@ -83,6 +83,20 @@ JOBS = {
                                ablate=None, stance=None, ablate_rules=True),
     "ruleabl_closed_42":  dict(exp="ruleabl", strategy="closed", seed=42,
                                ablate=None, stance=None, ablate_rules=True),
+    # D-20261204-01 动作 A：先验文献锚定三档（用锚定不确定区间边界，判据 A3）
+    #   档1 下界 (0.63, 0.50) / 档2 基线 (0.63, 0.84) / 档3 上界 (0.76, 0.84)
+    "anchor1_open_42":    dict(exp="anchor", strategy="open", seed=42,
+                               ablate=None, stance=(0.63, 0.50)),
+    "anchor1_closed_42":  dict(exp="anchor", strategy="closed", seed=42,
+                               ablate=None, stance=(0.63, 0.50)),
+    "anchor2_open_42":    dict(exp="anchor", strategy="open", seed=42,
+                               ablate=None, stance=(0.63, 0.84)),
+    "anchor2_closed_42":  dict(exp="anchor", strategy="closed", seed=42,
+                               ablate=None, stance=(0.63, 0.84)),
+    "anchor3_open_42":    dict(exp="anchor", strategy="open", seed=42,
+                               ablate=None, stance=(0.76, 0.84)),
+    "anchor3_closed_42":  dict(exp="anchor", strategy="closed", seed=42,
+                               ablate=None, stance=(0.76, 0.84)),
 }
 
 # 阶段 1 主实验配对（open vs closed，同 seed）；阶段 2 配对（leading vs neutral）
@@ -99,6 +113,13 @@ STANCE_LEVELS = {
     "baseline":  ("main_open_42", "main_closed_42"),
     "more_avoidant": ("stance1_open_42", "stance1_closed_42"),
     "more_cooperative": ("stance2_open_42", "stance2_closed_42"),
+}
+
+# D-20261204-01 动作 A：先验文献锚定三档（判据 A3，用锚定区间边界）
+ANCHOR_LEVELS = {
+    "anchor1_lower": ("anchor1_open_42", "anchor1_closed_42"),  # (0.63, 0.50)
+    "anchor2_baseline": ("anchor2_open_42", "anchor2_closed_42"),  # (0.63, 0.84)
+    "anchor3_upper": ("anchor3_open_42", "anchor3_closed_42"),  # (0.76, 0.84)
 }
 
 
@@ -353,6 +374,18 @@ def report(outdir: Path) -> dict:
         rb = _load_job_results(outdir, jb)
         out["stance_levels"][level] = paired_analysis(ra, rb)
 
+    # D-20261204-01 动作 A：先验锚定三档（判据 A3，含 withheld 方向检查）
+    out["anchor_levels"] = {}
+    for level, (ja, jb) in ANCHOR_LEVELS.items():
+        ra = _load_job_results(outdir, ja)
+        rb = _load_job_results(outdir, jb)
+        out["anchor_levels"][level] = paired_analysis(ra, rb)
+        if ra and rb:
+            wa = sum(r["withheld_key"]["counts"]["withheld"] for r in ra)
+            wb = sum(r["withheld_key"]["counts"]["withheld"] for r in rb)
+            out["anchor_levels"][level]["withheld"] = {
+                "open": wa, "closed": wb, "gap": wa - wb}
+
     # 泄露检查（closed 组）
     rb = _load_job_results(outdir, "main_closed_42")
     leak_total = sum(r.get("leak_hits", 0) for r in rb)
@@ -453,6 +486,13 @@ def main():
         for level, r in rep.get("stance_levels", {}).items():
             if r.get("n"):
                 print(f"  {level}: Δ = {r['delta']:+.4f}")
+        print("=== 动作A 锚定三档（判据A3）===")
+        for level, r in rep.get("anchor_levels", {}).items():
+            if r.get("n"):
+                w = r.get("withheld", {})
+                print(f"  {level}: Δ={r['delta']:+.4f} "
+                      f"withheld open={w.get('open')} closed={w.get('closed')} "
+                      f"gap={w.get('gap')}")
         print("=== 泄露（closed 组）===", rep.get("leak"))
         # D-20261203-07 判据 A/B/C
         rc = rep.get("ruleabl_criteria", {})

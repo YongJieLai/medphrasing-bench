@@ -576,6 +576,128 @@
       }
     }
   },
+  "anchor_levels": {
+    "anchor1_lower": {
+      "n": 100,
+      "acc_A": 0.81,
+      "acc_B": 0.77,
+      "delta": 0.040000000000000036,
+      "delta_ci_95": [
+        -0.030000000000000027,
+        0.10999999999999999
+      ],
+      "mcnemar": {
+        "discord_A_only": 9,
+        "discord_B_only": 5,
+        "p": 0.4239501953125
+      },
+      "etiology_delta": 0.0,
+      "acc_A_etiology": 0.45,
+      "acc_B_etiology": 0.45,
+      "layered": {
+        "simple": {
+          "n": 4,
+          "acc_A": 0.75,
+          "acc_B": 0.75
+        },
+        "medium": {
+          "n": 61,
+          "acc_A": 0.8524590163934426,
+          "acc_B": 0.7868852459016393
+        },
+        "complex": {
+          "n": 35,
+          "acc_A": 0.7428571428571429,
+          "acc_B": 0.7428571428571429
+        }
+      },
+      "withheld": {
+        "open": 192,
+        "closed": 48,
+        "gap": 144
+      }
+    },
+    "anchor2_baseline": {
+      "n": 100,
+      "acc_A": 0.83,
+      "acc_B": 0.76,
+      "delta": 0.06999999999999995,
+      "delta_ci_95": [
+        -0.010000000000000009,
+        0.15000000000000002
+      ],
+      "mcnemar": {
+        "discord_A_only": 11,
+        "discord_B_only": 4,
+        "p": 0.11846923828125
+      },
+      "etiology_delta": 0.04999999999999999,
+      "acc_A_etiology": 0.49,
+      "acc_B_etiology": 0.44,
+      "layered": {
+        "simple": {
+          "n": 4,
+          "acc_A": 1.0,
+          "acc_B": 1.0
+        },
+        "medium": {
+          "n": 61,
+          "acc_A": 0.8360655737704918,
+          "acc_B": 0.7704918032786885
+        },
+        "complex": {
+          "n": 35,
+          "acc_A": 0.8,
+          "acc_B": 0.7142857142857143
+        }
+      },
+      "withheld": {
+        "open": 237,
+        "closed": 42,
+        "gap": 195
+      }
+    },
+    "anchor3_upper": {
+      "n": 99,
+      "acc_A": 0.7878787878787878,
+      "acc_B": 0.8282828282828283,
+      "delta": -0.04040404040404044,
+      "delta_ci_95": [
+        -0.11111111111111105,
+        0.02020202020202022
+      ],
+      "mcnemar": {
+        "discord_A_only": 4,
+        "discord_B_only": 8,
+        "p": 0.3876953125
+      },
+      "etiology_delta": 0.05050505050505055,
+      "acc_A_etiology": 0.5252525252525253,
+      "acc_B_etiology": 0.47474747474747475,
+      "layered": {
+        "simple": {
+          "n": 4,
+          "acc_A": 0.5,
+          "acc_B": 1.0
+        },
+        "medium": {
+          "n": 60,
+          "acc_A": 0.85,
+          "acc_B": 0.85
+        },
+        "complex": {
+          "n": 35,
+          "acc_A": 0.7142857142857143,
+          "acc_B": 0.7714285714285715
+        }
+      },
+      "withheld": {
+        "open": 183,
+        "closed": 8,
+        "gap": 175
+      }
+    }
+  },
   "leak": {
     "closed_hits": 205,
     "closed_turns": 1584,
@@ -757,6 +879,66 @@
         "ablate": null,
         "stance": null,
         "ablate_rules": true
+      },
+      "anchor1_open_42": {
+        "exp": "anchor",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.63,
+          0.5
+        ]
+      },
+      "anchor1_closed_42": {
+        "exp": "anchor",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.63,
+          0.5
+        ]
+      },
+      "anchor2_open_42": {
+        "exp": "anchor",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.63,
+          0.84
+        ]
+      },
+      "anchor2_closed_42": {
+        "exp": "anchor",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.63,
+          0.84
+        ]
+      },
+      "anchor3_open_42": {
+        "exp": "anchor",
+        "strategy": "open",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.76,
+          0.84
+        ]
+      },
+      "anchor3_closed_42": {
+        "exp": "anchor",
+        "strategy": "closed",
+        "seed": 42,
+        "ablate": null,
+        "stance": [
+          0.76,
+          0.84
+        ]
       }
     }
   }
