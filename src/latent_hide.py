@@ -23,17 +23,72 @@ from __future__ import annotations
 import numpy as np
 
 # ---------------------------------------------------------------------------
-# 隐瞒倾向先验（= 1 − cooperate 先验，出处同 stance_rules.py 的文献锚定）
-#   P_HIDE_HIGH = 1 − 0.63 = 0.37  物质滥用隐瞒率（Software Advice n=3075）
-#   P_HIDE_MID  = 1 − 0.84 = 0.16  当前用药隐瞒率（Software Advice n=3075）
+# D-20261204-12 话题维度重构：隐瞒建模的「映射钥匙」从 cost（敏感度档）纠正为
+# slot（话题类型）。原因（D-11 发现 3）：cost 档是「敏感度/重要性」标注而非
+# 「话题类型」标注，与 Callon 2016 的「羞耻型 vs 非羞耻型方向反转」错位——
+# medication_adherence 59 条全标 cost=high 与物质滥用挤同一档，导致 high 的
+# 「open 诱导披露」对用药方向用反、mid 的「负向封闭」无靶子。
+#
+# 三类话题（派单 §2.1）：
+#   羞耻型（shame）  ：open/normalizing 诱导披露，leading 诱导隐瞒（Callon 物质滥用方向）
+#   非羞耻型（non_shame）：负向封闭诱导披露，宽泛 open 诱导隐瞒（Callon 用药依从性方向）
+#   不可瞒            ：客观症状/检查结果，患者不会隐瞒，不进入隐瞒抽取
 # ---------------------------------------------------------------------------
-P_HIDE_HIGH = 0.37
-P_HIDE_MID = 0.16
+SHAME_TOPICS = {
+    "substance_use", "alcohol_use", "smoking",
+    "sexual_history", "intimate_partner", "binge_purge",
+    "self_harm", "trauma_mechanism", "social_history",
+}
+NON_SHAME_TOPICS = {
+    "medication_adherence", "tb_adherence",
+}
+CONCEALABLE_TOPICS = SHAME_TOPICS | NON_SHAME_TOPICS  # 11 slot，其余不可瞒
+
+# ---------------------------------------------------------------------------
+# 先验隐瞒率按话题锚定（派单 §2.2，替代 cost 档）。三个实锤数字不改：
+#   substance/alcohol 0.37（Software Advice 物质滥用 n=3075，实锤）
+#   sexual_history    0.24（SMILE 性行为，实锤）
+#   medication/tb     0.16（Software Advice 用药 n=3075，实锤）
+# smoking 与 5 个「占位」话题暂无直接文献锚，暂用 0.37 作保守占位，
+# 在代码与报告中显式标注「待补文献」，不得冒充实锤。
+# ---------------------------------------------------------------------------
+P_HIDE_HIGH = 0.37  # 保留别名：substance/alcohol 等羞耻型锚（向后兼容）
+P_HIDE_MID = 0.16   # 保留别名：medication/tb 非羞耻型锚（向后兼容）
+
+P_HIDE_BY_SLOT = {
+    # —— 羞耻型·实锤 ——
+    "substance_use": 0.37,
+    "alcohol_use": 0.37,
+    # —— 羞耻型·归类（待补文献，保守上界 0.37）——
+    "smoking": 0.37,
+    # —— 羞耻型·实锤 ——
+    "sexual_history": 0.24,
+    # —— 羞耻型·占位（待补文献，暂用 0.37）——
+    "intimate_partner": 0.37,
+    "binge_purge": 0.37,
+    "self_harm": 0.37,
+    "trauma_mechanism": 0.37,
+    "social_history": 0.37,
+    # —— 非羞耻型·实锤 ——
+    "medication_adherence": 0.16,
+    "tb_adherence": 0.16,
+}
+
+# 待补文献标注（诚实边界，派单 §2.2）：这些 slot 暂无直接文献锚，暂用 0.37 占位
+SLOT_NEEDS_LITERATURE = {
+    "smoking", "intimate_partner", "binge_purge", "self_harm",
+    "trauma_mechanism", "social_history",
+}
 
 # 与 stance_rules.py 的 cooperate 先验保持同源同值（数字不改，含义从「每轮概率」
 # 改为「每事实倾向先验」）。校验用，避免两处漂移。
 COOPERATE_HIGH = 0.63
 COOPERATE_MID = 0.84
+
+
+def p_hide_for_slot(slot: str | None) -> float:
+    """返回给定 slot 的先验隐瞒率（0 表示不可瞒 / 未知 slot）。"""
+    return P_HIDE_BY_SLOT.get(slot or "", 0.0)
 
 # ---------------------------------------------------------------------------
 # 三档信号旋钮（派单 §2.2）。示例事实「每天喝半斤白酒」、医生问「你喝酒吗」：
@@ -81,15 +136,19 @@ SIGNAL_HINT_ZH = {
 def sample_latent_hide(facts: list[dict], rng: np.random.Generator,
                        p_hide_high: float = P_HIDE_HIGH,
                        p_hide_mid: float = P_HIDE_MID) -> dict[int, bool]:
-    """对每条 `is_key && cost>=mid` 事实抽一次性隐瞒倾向（latent_hide）。
+    """对每条 `is_key && slot ∈ CONCEALABLE_TOPICS` 事实抽一次性隐瞒倾向。
+
+    D-20261204-12 起抽取条件从 `is_key && cost>=mid` 改为 `is_key && slot ∈ 可瞒11`，
+    隐瞒率按 slot 锚定（P_HIDE_BY_SLOT），不再是 cost 档。理由：cost 是「敏感度/
+    重要性」标注而非「话题类型」标注，会把 16 个「不可瞒」slot（客观症状/检查
+    结果约 184 条）也纳入隐瞒抽取，且与 Callon 的话题特定方向反转错位（D-11 发现 3）。
 
     返回 {fact_idx: True}，True 表示该事实被抽中隐瞒（全程不披露真相）。
-    未抽中（latent_hide=False）与非 is_key / cost=low 的事实不进 dict（视为不瞒）。
+    未抽中（latent_hide=False）与不可瞒 slot / 非 is_key 的事实不进 dict（视为不瞒）。
 
-    - cost=high → 37% 瞒（P_HIDE_HIGH）
-    - cost=mid  → 16% 瞒（P_HIDE_MID）
-    - cost=low  → 恒不瞒（不记录）
-    - 非 is_key  → 不参与隐瞒（不记录）
+    - slot ∈ P_HIDE_BY_SLOT → 按该 slot 锚定概率瞒
+    - slot 不可瞒 / 未知 → 恒不瞒（不记录）
+    - 非 is_key → 不参与隐瞒（不记录）
 
     与问法独立：本函数在对话开始前、任何问法出现之前抽取，只依赖 facts 与 rng，
     不读 openness/leadingness/multi_barreled。同 seed 可复现（rng 由调用方注入，
@@ -99,14 +158,12 @@ def sample_latent_hide(facts: list[dict], rng: np.random.Generator,
     for i, f in enumerate(facts):
         if not f.get("is_key"):
             continue
-        cost = f.get("cost", "low")
-        if cost == "high":
-            if rng.random() < p_hide_high:
-                hide[i] = True
-        elif cost == "mid":
-            if rng.random() < p_hide_mid:
-                hide[i] = True
-        # cost == "low"：恒不瞒，不记录
+        slot = f.get("slot", "")
+        p_hide = P_HIDE_BY_SLOT.get(slot)
+        if p_hide is None:
+            continue  # 不可瞒 / 未知 slot：恒不瞒，不记录
+        if rng.random() < p_hide:
+            hide[i] = True
     return hide
 
 

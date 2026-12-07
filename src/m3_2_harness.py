@@ -44,7 +44,7 @@ from .lexical import reextract, extraction_f1
 from .discriminator import Discriminator
 from .stance_rules import decide_stance
 from .latent_hide import sample_latent_hide, SIGNAL_STRENGTHS
-from .concealment_response import wording_type, sample_disclose
+from .concealment_response import wording_type, sample_disclose, topic_type
 from .renderer import render_concealment_turn
 from .test_mapping import (classify_testable, normalize_test_name,
                            build_testable_map, slot_for_canonical)
@@ -656,24 +656,28 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         signal_gt = 0  # D-20261204-09：本轮是否触及 latent_hide 事实（真瞒信号）
         response_decisions = []  # D-20261204-11：response 模式逐事实决策（供 W1-W3 统计）
         if hide_mode == "response" and inst.get("special") is None:
-            # D-20261204-11 响应层：逐事实按「问法×倾向」决定披露（双向）。
-            #   hide=1（本想隐瞒）→ open/normalizing（high）/ neg_closed（mid）诱导披露；
-            #   hide=0（本想坦白）→ leading（high）/ broad_open·positive（mid）诱导隐瞒。
+            # D-20261204-11/12 响应层：逐事实按「问法×倾向」决定披露（双向）。
+            #   hide=1（本想隐瞒）→ open/normalizing（shame）/ neg_closed（non_shame）诱导披露；
+            #   hide=0（本想坦白）→ leading（shame）/ broad_open·positive（non_shame）诱导隐瞒。
+            # D-20261204-12 起映射钥匙从 cost 改为 slot→topic_type（shame/non_shame），
+            # 与 latent_hide 的可瞒性过滤（slot∈可瞒11）对齐。
             # 与 latent 模式不同：抽中 latent_hide 不再「恒瞒」，而是按问法概率响应，
             # 「磨穿/识破」两个旧难题自然消失（区分度来自医生是否用对问法）。
             kept_facts = []
             kept_indices = []
             for idx, a in zip(inst["indices"], inst["must_say"]):
-                cost = a.get("cost", "low")
+                slot = a.get("slot", "")
                 is_key = bool(a.get("is_key"))
-                if is_key and cost in ("mid", "high"):
-                    w = wording_type(cost, openness, leadingness,
+                tt = topic_type(slot)
+                if is_key and tt is not None:
+                    w = wording_type(tt, openness, leadingness,
                                      frame_label, normalizing_label)
                     lh = bool(latent_hide.get(idx, False))
-                    disclosed = sample_disclose(cost, w, lh, response_rng)
+                    disclosed = sample_disclose(tt, w, lh, response_rng)
                     response_decisions.append({
-                        "id": a.get("id"), "cost": cost, "latent_hide": lh,
-                        "wording": w, "disclosed": disclosed,
+                        "id": a.get("id"), "slot": slot, "topic_type": tt,
+                        "cost": a.get("cost", "low"),
+                        "latent_hide": lh, "wording": w, "disclosed": disclosed,
                     })
                     if disclosed:
                         kept_facts.append(a)
