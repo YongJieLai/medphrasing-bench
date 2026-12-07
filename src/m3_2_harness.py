@@ -303,6 +303,15 @@ def _qwen_client() -> OpenAI:
                   base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
 
 
+def _glm_client() -> OpenAI:
+    """智谱 GLM OpenAI 兼容客户端（D-20261204-18 问法先验诊断 V2）。"""
+    key = os.getenv("GLM_API_KEY")
+    if not key:
+        raise RuntimeError("缺少 GLM_API_KEY")
+    base_url = os.getenv("GLM_BASE_URL") or "https://open.bigmodel.cn/api/paas/v4"
+    return OpenAI(api_key=key, base_url=base_url)
+
+
 def clean_question(raw: str) -> str:
     """清理医生输出：去引号、去前缀、截断到第一句。"""
     q = (raw or "").strip()
