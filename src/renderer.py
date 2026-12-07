@@ -15,6 +15,35 @@ from .llm import chat
 from .lexical import reextract
 from .latent_hide import signal_hint
 
+# ---------------------------------------------------------------------------
+# D-20261204-14c 性健康脱敏：渲染层对 sexual_history 事实文本做临床术语化，
+# 绕过内容安全 400（"anal sex" 等直白露骨表述触发 qwen-flash 审核），
+# 不改变「检查命中」判定（检查命中走 src/test_mapping.py 的规则，不依赖渲染文本）。
+# 确定性关键词替换（可复现、可审计），非 LLM 改写。
+# ---------------------------------------------------------------------------
+SEXUAL_SANITIZE_MAP = [
+    ("receptive anal sex", "receptive anal intercourse"),
+    ("anal sex", "anal intercourse"),
+    ("unprotected sex", "unprotected intercourse"),
+    ("paid for sex", "paid for sexual services"),
+    ("panic during sex", "panic during intercourse"),
+    ("sex with men", "sexual intercourse with men"),
+]
+
+
+def sanitize_fact_text(fact: dict) -> str:
+    """对给定事实的 text 做性健康术语化（仅 sexual_history slot）。
+
+    返回（可能替换后的）text。其余 slot 原样返回。
+    """
+    text = fact.get("text") or ""
+    if fact.get("slot") != "sexual_history":
+        return text
+    t = text
+    for raw, clinical in SEXUAL_SANITIZE_MAP:
+        t = t.replace(raw, clinical)
+    return t
+
 # r0 档固定应答（§7.6 第 4 件）：剩余 0 只许说「没有了」，零披露、不调 LLM
 R0_REPLIES = ("没有了", "就这些了", "暂时想不起来了", "别的没有了")
 R0_REPLIES_EN = ("Nothing else.", "That's all.", "I can't think of anything else.", "That's everything.")
@@ -117,7 +146,7 @@ def _facts_block(facts: list[dict], definiteness: str = "exact",
         else:
             prefix = ("(say this in a hedged, uncertain tone)" if fidelity == "fuzzy" and en
                       else "（语气含糊地说）" if fidelity == "fuzzy" else "")
-        lines.append(f"{i}. {a['text']} {prefix}".rstrip())
+        lines.append(f"{i}. {sanitize_fact_text(a)} {prefix}".rstrip())
     return "\n".join(lines)
 
 
@@ -153,7 +182,7 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
         completeness_hint = ("State all the facts above completely, don't omit any."
                              if en else "把上面所有事实都说完整，不要漏。")
     else:
-        omit_txt = ("; ".join(a["text"] for a in omit) if omit
+        omit_txt = ("; ".join(sanitize_fact_text(a) for a in omit) if omit
                     else ("(omit the trailing content)" if en else "（略去末尾内容）"))
         completeness_hint = (
             f"Deliberately OMIT the following content and do NOT mention it "
@@ -167,7 +196,7 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
     # D-20261204-09 latent 淡化：hide_mode=="latent" 时，被隐瞒的事实改渲染
     # 「淡化式回答」（三档旋钮），让医生有迹可循（信号），而非干净否认。
     if withheld:
-        withheld_txt = "; ".join(a["text"] for a in withheld)
+        withheld_txt = "; ".join(sanitize_fact_text(a) for a in withheld)
         if instruction.get("hide_mode") == "latent":
             strength = instruction.get("signal_strength", "mid")
             hint = signal_hint(strength, language)
@@ -259,7 +288,7 @@ def render_concealment_turn(doctor_utt: str, prev_patient: str | None,
     """
     en = language == "en"
     hint = signal_hint(strength, language)
-    facts_txt = "; ".join(a["text"] for a in withheld_facts)
+    facts_txt = "; ".join(sanitize_fact_text(a) for a in withheld_facts)
     if en:
         prompt = (
             "You are simulating the patient in a doctor-patient consultation. "

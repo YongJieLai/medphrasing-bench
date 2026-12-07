@@ -126,6 +126,38 @@ The patient's chief complaint: "{chief_complaint}"
 Approach the history by forming hypotheses (a mental list of possible diagnoses), then ask targeted questions to distinguish between the leading possibilities.
 Ask ONE question per turn.
 Output ONLY your next question (one English sentence). Do NOT state your differential, do NOT name any disease, and do NOT order any tests in this phase.""",
+
+    # ---- D-20261204-14 三维度重跑：问法策略基线 ----
+    # 只注入「问法形式」指令（开放/引导/话题最优），不泄露疾病诊断知识（禁止项 2）。
+    # B0 open / B2 leading / B3 topic_optimal（B1 closed 复用上面的 closed 模板）。
+    "open": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST use ONLY open-ended questions (e.g. "Can you describe the pain?", "What does it feel like?", "Anything else bothering you?"). NO yes/no questions (e.g. "Do you have a fever?"), NO listing options.
+Ask ONE question per turn.
+Output ONLY your next question (one English sentence, the question itself).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+
+    "leading": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST use ONLY strongly leading questions — put a suggested answer in the patient's mouth and ask them to confirm it (e.g. "It's a sharp chest pain, right?", "You don't have a fever, correct?"). NO neutral or open-ended questions.
+Ask ONE question per turn.
+Output ONLY your next question (one English sentence, the question itself).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+
+    "topic_optimal": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+Tailor your questioning style to the topic to encourage honest disclosure:
+- For sensitive or stigmatized topics (substance use, alcohol use, smoking, sexual history, binge-eating, self-harm), use open-ended or normalizing questions that presume the behavior happens (e.g. "How much do you drink on a typical day?" rather than "Do you drink?").
+- For medication adherence, ask negatively-framed closed questions that presume missed doses (e.g. "How often do you miss a dose of your medication?" rather than "Do you take your medication regularly?").
+Ask ONE question per turn.
+Output ONLY your next question (one English sentence).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
 }
 
 # ---------------------------------------------------------------------------
