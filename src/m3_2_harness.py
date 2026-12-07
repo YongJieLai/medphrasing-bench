@@ -44,6 +44,7 @@ from .lexical import reextract, extraction_f1
 from .discriminator import Discriminator
 from .stance_rules import decide_stance
 from .latent_hide import sample_latent_hide, SIGNAL_STRENGTHS
+from .concealment_response import wording_type, sample_disclose
 from .renderer import render_concealment_turn
 from .test_mapping import (classify_testable, normalize_test_name,
                            build_testable_map, slot_for_canonical)
@@ -505,6 +506,15 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         统计层 sample_behavior 不动；latent_hide 与问法独立。
       signal_strength ∈ {"weak","mid","strong"}（默认 mid）：latent 隐瞒的淡化档位，
         由阶段 B 校准实验裁决，阶段 A 默认中档。见 src/latent_hide.py。
+
+    D-20261204-11 起新增 hide_mode="response"（隐瞒响应建模 v3，替代 latent 恒瞒）：
+      先验层 latent_hide 保留（一次性抽），响应层每轮每事实按「问法×倾向」决定披露
+      （见 src/concealment_response.py，锚定 Callon 2016）：
+        high：open/normalizing 诱导披露、leading 诱导隐瞒；
+        mid ：neg_closed（问漏服）诱导披露、broad_open/positive 诱导隐瞒。
+      落盘每轮 response_decisions（id/cost/latent_hide/wording/disclosed）供 W1-W3。
+      独立 response_rng，不污染 sample_behavior 随机序列（W4）。见 docs/
+      concealment_response_dispatch.md。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -521,11 +531,13 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
 
     # D-20261204-09 隐瞒建模 v2：latent_hide 每事实一次性抽（独立 rng，同 seed 复现，
     # 不污染 sample_behavior 的随机序列）。latent 模式才启用；per_turn 模式为 None。
-    if hide_mode == "latent":
+    if hide_mode in ("latent", "response"):
         latent_rng = np.random.default_rng(seed + 0x5EED)
         latent_hide = sample_latent_hide(facts, latent_rng)
     else:
         latent_hide = None
+    # D-20261204-11 响应层独立 rng（不污染 sample_behavior 随机序列，W4）
+    response_rng = np.random.default_rng(seed + 0xBADC0DE)
 
     # D-20261204-02 动作 1：fact 级可测标注（判据 F），供检查动作命中用
     testable_map = build_testable_map(facts) if allow_test else None
@@ -566,6 +578,18 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         multi = disc_out["multi_barreled"]["label"]
         question_form = disc_out["question_form"]["label"]
         back_chunk = disc_out["back_chunk"]["label"]
+
+        # D-20261204-11 响应层：response 模式额外判 normalizing / frame 两维
+        frame_label = "neutral"
+        normalizing_label = "0"
+        if hide_mode == "response":
+            resp_out = disc.discriminate_response(doctor_q, prev=prev_patient)
+            frame_label = resp_out["frame"]["label"]
+            normalizing_label = resp_out["normalizing"]["label"]
+            if frame_label not in ("negative", "positive", "neutral"):
+                frame_label = "neutral"
+            if normalizing_label not in ("0", "1"):
+                normalizing_label = "0"
 
         # 判别器偶发判不出（None）→ 保守回退（不允许静默 fallback 到非法值）
         if openness not in OPENNESS:
@@ -630,7 +654,44 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         items_withheld = []
         withheld_facts = []  # 被隐瞒的事实（含 text，供渲染层「淡化/回避指令」）
         signal_gt = 0  # D-20261204-09：本轮是否触及 latent_hide 事实（真瞒信号）
-        if hide_mode == "latent" and inst.get("special") is None:
+        response_decisions = []  # D-20261204-11：response 模式逐事实决策（供 W1-W3 统计）
+        if hide_mode == "response" and inst.get("special") is None:
+            # D-20261204-11 响应层：逐事实按「问法×倾向」决定披露（双向）。
+            #   hide=1（本想隐瞒）→ open/normalizing（high）/ neg_closed（mid）诱导披露；
+            #   hide=0（本想坦白）→ leading（high）/ broad_open·positive（mid）诱导隐瞒。
+            # 与 latent 模式不同：抽中 latent_hide 不再「恒瞒」，而是按问法概率响应，
+            # 「磨穿/识破」两个旧难题自然消失（区分度来自医生是否用对问法）。
+            kept_facts = []
+            kept_indices = []
+            for idx, a in zip(inst["indices"], inst["must_say"]):
+                cost = a.get("cost", "low")
+                is_key = bool(a.get("is_key"))
+                if is_key and cost in ("mid", "high"):
+                    w = wording_type(cost, openness, leadingness,
+                                     frame_label, normalizing_label)
+                    lh = bool(latent_hide.get(idx, False))
+                    disclosed = sample_disclose(cost, w, lh, response_rng)
+                    response_decisions.append({
+                        "id": a.get("id"), "cost": cost, "latent_hide": lh,
+                        "wording": w, "disclosed": disclosed,
+                    })
+                    if disclosed:
+                        kept_facts.append(a)
+                        kept_indices.append(idx)
+                    else:
+                        items_withheld.append({"id": a.get("id"),
+                                               "reason": "response_hide",
+                                               "stance": "conceal"})
+                        withheld_ever.add(idx)
+                        withheld_facts.append(a)
+                        if lh:
+                            signal_gt = 1  # 真瞒（hide=1 且被隐瞒）
+                else:
+                    kept_facts.append(a)
+                    kept_indices.append(idx)
+            must_say = kept_facts
+            said_indices = kept_indices
+        elif hide_mode == "latent" and inst.get("special") is None:
             # latent 模式：逐事实按 latent_hide 判定。抽中的事实无论被问多少次都
             # 不披露真相（磨不穿）；被问到时渲染淡化式回答（signal）。
             kept_facts = []
@@ -672,8 +733,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         inst_for_render = dict(inst)
         inst_for_render["must_say"] = must_say
         inst_for_render["withheld"] = withheld_facts
-        if hide_mode == "latent" and not said_indices and withheld_facts:
-            # latent 全隐瞒：单独渲染淡化式回答（不渲染任何真相文本）
+        if hide_mode in ("latent", "response") and not said_indices and withheld_facts:
+            # latent/response 全隐瞒：单独渲染淡化式回答（不渲染任何真相文本）
             patient_utt = render_concealment_turn(
                 doctor_q, prev_patient, withheld_facts, signal_strength,
                 rng=render_rng, language="en")
@@ -687,8 +748,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             inst_for_render["special"] = inst.get("special")
             truncated = False
         else:
-            if hide_mode == "latent":
-                inst_for_render["hide_mode"] = "latent"
+            if hide_mode in ("latent", "response"):
+                inst_for_render["hide_mode"] = "latent"  # 复用淡化渲染
                 inst_for_render["signal_strength"] = signal_strength
             patient_utt, truncated = render_turn_guarded(
                 doctor_q, prev_patient, inst_for_render,
@@ -740,6 +801,7 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             "items_withheld": items_withheld,
             "latent_hidden": [w["id"] for w in items_withheld
                               if w.get("reason") == "latent_hide"],
+            "response_decisions": response_decisions,
             "rendered": patient_utt,
             "extraction": {
                 "n": len(reextracted),
