@@ -83,12 +83,15 @@ def run_phase2_from_phase1(case: dict, phase1_result: dict,
                            test_phase_max: int = 5,
                            doctor_model: str = "deepseek-chat",
                            doctor_client=None,
-                           doctor_temperature: float = 0.0) -> dict:
+                           doctor_temperature: float = 0.0,
+                           test_strategy: str | None = None) -> dict:
     """D-20261204-04 阶段一共享：从 no_check 组的阶段一结果出发，跑阶段二检查+诊断。
 
     F1 公平性：check 组**复用** no_check 组的阶段一 turns/history/被瞒状态，
     两组阶段一逐字节一致（消除 deepseek-chat temperature=0 的 LLM 非确定性漂移）。
     返回 check 组完整落盘（阶段一 turns + 阶段二 order_test turns）。
+
+    test_strategy="broad"（D-20261204-20）：C1 专属强制开广谱检查 prompt。
     """
     facts = case["facts"]
     chief_complaint = case["vignette"].get("chief_complaint", "")
@@ -127,7 +130,8 @@ def run_phase2_from_phase1(case: dict, phase1_result: dict,
     for test_i in range(test_phase_max):
         raw = ask_doctor_test_phase(chief_complaint, history, doctor_client,
                                     model=doctor_model,
-                                    temperature=doctor_temperature)
+                                    temperature=doctor_temperature,
+                                    test_strategy=test_strategy)
         if not raw:
             break
         kind, content = parse_doctor_output(raw)

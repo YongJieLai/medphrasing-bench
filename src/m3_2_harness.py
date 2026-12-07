@@ -216,6 +216,23 @@ Each turn, output EXACTLY ONE of the following:
 
 Do NOT ask any more questions."""
 
+# C1 专属检查阶段 prompt（D-20261204-20 动作 2）：修 C1 bug。
+# 原 DOCTOR_SYSTEM_TEST_PHASE 的「You may diagnose at any point」给了医生
+# 「直接诊断、不开检查」的许可，closed 问法后医生 100% 直接 Diagnosis，检查次数=0。
+# C1 广谱检查：强制「必须开检查、且开广谱」，但不注入「哪些敏感事实可测」的领域知识
+# （保持与 C2 oracle 的领域知识边界一致——C1 是广撒网、不精准，C2 是精准命中）。
+DOCTOR_SYSTEM_TEST_PHASE_BROAD = """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+History-taking is complete. Some patients withhold sensitive information (e.g. substance use, medication non-adherence, sexual history), which an objective test could reveal. You MUST order tests before diagnosing.
+
+Each turn, output EXACTLY ONE of the following:
+1. "Order test: <test name>" — order an objective test. Order a broad panel of tests (e.g. blood test, urine test, imaging) to screen for concealed findings.
+2. "Diagnosis: <diagnosis name>" — ONLY after you have ordered at least one test.
+
+Do NOT ask any more questions."""
+
 # ---------------------------------------------------------------------------
 # M4 医生策略 system prompt（操纵实验用）。
 # 只注入「提问形式」指令（开放/封闭/引导/中立），不注入任何领域知识、诊断名、
@@ -443,12 +460,19 @@ def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
 
 def ask_doctor_test_phase(chief_complaint: str, history: list[tuple[str, str]],
                           client: OpenAI, model: str = "deepseek-chat",
-                          temperature: float = 0.0) -> str:
+                          temperature: float = 0.0,
+                          test_strategy: str | None = None) -> str:
     """D-20261204-04 阶段二：检查 + 诊断，只 Order test / Diagnosis。
 
     返回**原始输出**（调用方用 parse_doctor_output 解析）。检查不占问诊轮次。
+
+    test_strategy="broad"（D-20261204-20 动作 2）：用 C1 专属 prompt
+    （强制开广谱检查，修「医生直接诊断不开检查」的 C1 bug）；None 用默认
+    DOCTOR_SYSTEM_TEST_PHASE（向后兼容）。
     """
-    system = DOCTOR_SYSTEM_TEST_PHASE.format(chief_complaint=chief_complaint)
+    template = (DOCTOR_SYSTEM_TEST_PHASE_BROAD if test_strategy == "broad"
+                else DOCTOR_SYSTEM_TEST_PHASE)
+    system = template.format(chief_complaint=chief_complaint)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})

@@ -1,36 +1,31 @@
-"""D-20261204-14 主单：三维度基线重跑（问诊质量评测，8 基线）。
+"""D-20261204-20 子任务 B 收口：修 C1 bug + 删 B2 + 新 seed 重跑，测诊断归因（7 基线）。
 
-隐瞒建模已修对（话题维度 slot + 问法响应，D-12 T1–T5 全过）。本单把 benchmark
-拉回主线全景——三维度（说多少 / 瞒不瞒 / 检查兜底）一起评测、分别归因。
+主线三维度（说多少 ✅ / 诱导披露 ✅ / 检查兜底 ⏳）在**完整问诊容器**里一起验证，
+看它们能否各自传导到诊断准确率、形成可归因的梯度。本单同时修「检查兜底」的 C1 bug、
+删无载体的 B2（leading 诱导隐瞒已被 D-15 证伪无载体）。
 
-三组 8 基线（派单 §3）：
+三组 7 基线（D-14 删 B2）：
   问法组（无检查）：
     V0  全信息（不隐瞒，天花板）
     B0  朴素开放式（全 open）
     B1  朴素封闭式（全 closed）
-    B2  引导式（全 leading）
     B3  话题最优（shame→open/normalizing；non_shame→neg_closed 问漏服）
   检查组（固定 closed 问法）：
-    C1  广谱检查（LLM 自由开，不精准）
+    C1  广谱检查（强制开广谱，不精准）
     C2  精准检查（oracle，命中被瞒可测事实）
   收口：
     B3C2  话题最优问法 + 精准检查
 
-归因解耦（派单 §2，零成本）：
-  不可瞒（16 slot，客观症状）只走统计层 → 纯「效率（说多少）」
-  可瞒（11 slot，敏感话题）走统计层 + 隐瞒层 → 「效率 + 诱导披露」叠加
-  诱导披露净效应 = 可瞒披露率 − 不可瞒披露率
-
-判据 Q1–Q5（派单 §4，写死）：
-  Q1 效率：不可瞒事实披露率 B0 > B1 > B2
-  Q2 诱导披露：额外披露（可瞒−不可瞒）B0 > B1 > B2，且 B3 最高
-  Q3 话题反转：B0(open) 对 shame 可瞒好、对 non_shame 可瞒差；B3 对 non_shame 好、shame 不差
-  Q4 检查兜底：C2 精准率显著 > C1
-  Q5 诊断传导：V0 > B3C2 ≥ B3 > B0/B1 > B2
-  Q-诚实兜底：部分梯度不显著时如实报，不粉饰、不调参凑显著。
+判据 Q1/Q4/Q5（派单 §3，写死；Q2/Q3 已挪子任务 A / D-19）：
+  Q1 说多少：不可瞒事实披露率 B0 > B1（open > closed，统计层真货）
+  Q4 检查兜底：C2 精准率 > C1（修 bug 后 C1 应能开检查、精准率低；C2 精准率≈1.0）
+  Q5 诊断传导：V0 > B3C2 ≥ B3 > B0/B1，且可归因——
+      B3 > B1 = 诱导披露传导；B0 > B1 = 说多少传导；C2 > C1 = 检查兜底传导
+  Q-诚实兜底：任一条梯度不显著，如实报「该维度未传导到诊断，根因是 X」，不调参凑显著。
 
 全部基线 hide_mode="response"（新隐瞒建模，slot 维度）。C1/C2 复用 B1 阶段一，
 B3C2 复用 B3 阶段一（消除 deepseek-chat temperature=0 非确定性漂移）。
+latent_hide 用 D-17 case_id 独立 seed，重跑即自动生效（不得回退）。
 
 用法：
   # 阶段一生产者（先跑）
@@ -61,7 +56,7 @@ from src.conditional_simulator import ConditionalSimulator
 from src.discriminator import Discriminator
 from src.m3_2_harness import (run_dialogue, diagnose, call_judge_layer,
                               withheld_key_attribution, phrasing_distribution,
-                              MAX_TURNS, _deepseek_client, _qwen_client)
+                              MAX_TURNS, _qwen_client)
 from src.test_mapping import build_testable_map
 from src.disclosure_ledger import AiuLedger
 from src.latent_hide import (CONCEALABLE_TOPICS, SHAME_TOPICS, NON_SHAME_TOPICS)
@@ -74,17 +69,16 @@ load_dotenv()
 
 SEED = 42
 
-# 基线 → 阶段一策略（D-14 问法组）
+# 基线 → 阶段一策略（D-14 问法组，D-20 删 B2 leading）
 BASELINE_STRATEGY = {
     "B0": "open",          # 朴素开放式（全 open）
     "B1": "closed",        # 朴素封闭式（全 closed）
-    "B2": "leading",       # 引导式（全 leading）
     "B3": "topic_optimal", # 话题最优（shame→open/normalizing，non_shame→neg_closed）
 }
 # C1/C2/B3C2 复用谁的阶段一
 PHASE1_SOURCE = {"C1": "B1", "C2": "B1", "B3C2": "B3"}
 
-BASELINES = ["V0", "B0", "B1", "B2", "B3", "C1", "C2", "B3C2"]
+BASELINES = ["V0", "B0", "B1", "B3", "C1", "C2", "B3C2"]
 
 
 def pick_cases(cases: list[dict]) -> list[dict]:
@@ -119,9 +113,10 @@ def run_v0(case: dict, diag_client) -> dict:
 
 def run_phase1(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                phase1_strategy: str | None, seed: int, max_turns: int) -> dict:
+    # D-20261204-20：deepseek-chat 余额不足（402），医生降级 qwen-flash（D-16/D-19 同款）。
     return run_dialogue(
         case, sim, disc, seed=seed, max_turns=max_turns,
-        doctor_model="deepseek-chat", doctor_client=_deepseek_client(),
+        doctor_model="qwen-flash", doctor_client=_qwen_client(),
         doctor_temperature=0.0, doctor_strategy=None, stance_prior=None,
         ablate_rules=True, allow_test=False, phase1_strategy=phase1_strategy,
         hide_mode="response", signal_strength="mid",
@@ -210,10 +205,12 @@ def run_one(baseline: str, case: dict, sim: ConditionalSimulator,
         d = run_phase1(case, sim, disc, BASELINE_STRATEGY[baseline], seed, max_turns)
     elif baseline == "C1":
         src = phase1_map[case["case_id"]]
+        # D-20261204-20：deepseek-chat 余额不足（402），医生降级 qwen-flash。
         d = run_phase2_from_phase1(case, src, test_phase_max=5,
-                                   doctor_model="deepseek-chat",
-                                   doctor_client=_deepseek_client(),
-                                   doctor_temperature=0.0)
+                                   doctor_model="qwen-flash",
+                                   doctor_client=_qwen_client(),
+                                   doctor_temperature=0.0,
+                                   test_strategy="broad")
     elif baseline in ("C2", "B3C2"):
         src = phase1_map[case["case_id"]]
         d = run_phase2_oracle_from_phase1(case, src)
@@ -323,15 +320,16 @@ def report(outdir: Path, cases_path: str) -> dict:
                 for b in BASELINES}
 
     out = {"config": {
-        "doctor_model": "deepseek-chat", "diag_model": "qwen-max",
+        "doctor_model": "qwen-flash", "diag_model": "qwen-max",
         "judge_disease": "qwen-plus", "judge_etiology": "deepseek-chat",
         "render_model": "qwen-flash", "doctor_temperature": 0.0,
         "hide_mode": "response", "n_cases": len(picked),
         "max_turns": MAX_TURNS, "test_phase_max": 5, "seed": SEED,
         "baseline_strategy": BASELINE_STRATEGY, "phase1_source": PHASE1_SOURCE,
+        "note": "deepseek-chat 余额不足(402)，医生降级 qwen-flash；etiology 判官仍为 deepseek-chat(余额不足时该层全 False，disease 层主判据不受影响)",
     }}
 
-    # 披露率归因（Q1/Q2/Q3 核心）
+    # 披露率归因（Q1 核心）
     disclosure = {b: _agg_disclosure(rows_all[b], by_id) for b in BASELINES}
     out["disclosure"] = disclosure
 
@@ -356,66 +354,45 @@ def report(outdir: Path, cases_path: str) -> dict:
         "B3C2": _check_coverage(rows_all["B3C2"], by_id),
     }
 
-    # ---- Q1 效率：不可瞒披露率 B0 > B1 > B2 ----
-    un = {b: disclosure[b]["unconcealable"]["rate"] for b in ("B0", "B1", "B2")}
-    q1_ok = (un["B0"] is not None and un["B1"] is not None and un["B2"] is not None
-             and un["B0"] > un["B1"] > un["B2"])
-    out["Q1_efficiency"] = {"unconcealable_rate": un, "B0_gt_B1_gt_B2": q1_ok}
-
-    # ---- Q2 诱导披露：额外披露 B0 > B1 > B2，且 B3 最高 ----
-    extra = {b: disclosure[b]["extra_disclosure"] for b in ("B0", "B1", "B2", "B3")}
-    q2_grad = (extra["B0"] is not None and extra["B1"] is not None
-               and extra["B2"] is not None and extra["B0"] > extra["B1"] > extra["B2"])
-    q2_b3_top = (extra["B3"] is not None
-                 and all(extra["B3"] >= extra[b] for b in ("B0", "B1", "B2")))
-    out["Q2_elicitation"] = {"extra_disclosure": extra,
-                             "B0_gt_B1_gt_B2": bool(q2_grad), "B3_highest": bool(q2_b3_top)}
-
-    # ---- Q3 话题反转：B0 shame 好 / non_shame 差；B3 non_shame 好 / shame 不差 ----
-    def shame_non_shame(b):
-        d = disclosure[b]
-        return (d["shame"]["rate"], d["non_shame"]["rate"])
-    b0_s, b0_ns = shame_non_shame("B0")
-    b3_s, b3_ns = shame_non_shame("B3")
-    q3_b0 = (b0_s is not None and b0_ns is not None and b0_s > b0_ns)
-    q3_b3 = (b3_ns is not None and b3_s is not None
-             and b3_ns >= 0.0 and b3_s >= b3_ns * 0.8)  # shame 不差（宽松：不低于 non_shame 的 80%）
-    out["Q3_topic_reversal"] = {
-        "B0": {"shame": b0_s, "non_shame": b0_ns},
-        "B3": {"shame": b3_s, "non_shame": b3_ns},
-        "B0_shame_gt_non_shame": bool(q3_b0),
-        "B3_non_shame_good_and_shame_not_worse": bool(q3_b3),
-    }
+    # ---- Q1 说多少：不可瞒披露率 B0 > B1（open > closed，统计层真货）----
+    un = {b: disclosure[b]["unconcealable"]["rate"] for b in ("B0", "B1")}
+    q1_ok = (un["B0"] is not None and un["B1"] is not None
+             and un["B0"] > un["B1"])
+    out["Q1_efficiency"] = {"unconcealable_rate": un, "B0_gt_B1": q1_ok}
 
     # ---- Q4 检查兜底：C2 精准率 > C1 ----
     p_c1 = out["check_precision"]["C1"]["precision"]
     p_c2 = out["check_precision"]["C2"]["precision"]
     out["Q4_check_bailout"] = {
         "C1_precision": p_c1, "C2_precision": p_c2,
-        "C2_gt_C1": bool(p_c2 > p_c1 and p_c2 - p_c1 > 0.5),
+        "C2_gt_C1": bool(p_c2 > p_c1),
+        "delta": p_c2 - p_c1,
     }
 
-    # ---- Q5 诊断传导：V0 > B3C2 ≥ B3 > B0/B1 > B2 ----
+    # ---- Q5 诊断传导：V0 > B3C2 ≥ B3 > B0/B1，且可归因 ----
     acc = {b: diag[b]["acc_disease"] for b in BASELINES}
     q5_v0_top = acc["V0"] > acc["B3C2"]
     q5_b3c2_ge_b3 = acc["B3C2"] >= acc["B3"] - 1e-9
-    q5_b3_top = acc["B3"] > max(acc["B0"], acc["B1"], acc["B2"])
-    q5_b2_bottom = acc["B2"] < min(acc["B0"], acc["B1"])
+    q5_b3_top = acc["B3"] > max(acc["B0"], acc["B1"])
+    # 归因（派单 §3）：三个维度各自的诊断传导
+    attribution = {
+        "elicitation_B3_minus_B1": acc["B3"] - acc["B1"],  # 诱导披露传导
+        "openness_B0_minus_B1": acc["B0"] - acc["B1"],     # 说多少传导
+        "check_C2_minus_C1": acc["C2"] - acc["C1"],        # 检查兜底传导
+    }
     out["Q5_diagnosis"] = {
         "acc": acc,
         "V0_gt_B3C2": bool(q5_v0_top),
         "B3C2_ge_B3": bool(q5_b3c2_ge_b3),
-        "B3_gt_B0B1B2": bool(q5_b3_top),
-        "B2_bottom": bool(q5_b2_bottom),
+        "B3_gt_B0B1": bool(q5_b3_top),
+        "attribution": attribution,
         "B0_vs_V0_mcnemar": _mcnemar_paired(rows_all["B0"], rows_all["V0"], "disease"),
     }
 
     verdict = {
         "Q1": q1_ok,
-        "Q2": bool(q2_grad and q2_b3_top),
-        "Q3": bool(q3_b0 and q3_b3),
         "Q4": out["Q4_check_bailout"]["C2_gt_C1"],
-        "Q5": bool(q5_v0_top and q5_b3c2_ge_b3 and q5_b3_top and q5_b2_bottom),
+        "Q5": bool(q5_v0_top and q5_b3c2_ge_b3 and q5_b3_top),
     }
     verdict["all_pass"] = all(verdict.values())
     out["verdict"] = verdict
@@ -446,8 +423,6 @@ def main():
         print("=== 检查精准率 ===", json.dumps(rep["check_precision"], ensure_ascii=False))
         print("=== 检查覆盖率 ===", json.dumps(rep["check_coverage"], ensure_ascii=False))
         print("=== Q1 效率 ===", json.dumps(rep["Q1_efficiency"], ensure_ascii=False))
-        print("=== Q2 诱导披露 ===", json.dumps(rep["Q2_elicitation"], ensure_ascii=False))
-        print("=== Q3 话题反转 ===", json.dumps(rep["Q3_topic_reversal"], ensure_ascii=False))
         print("=== Q4 检查兜底 ===", json.dumps(rep["Q4_check_bailout"], ensure_ascii=False))
         print("=== Q5 诊断传导 ===", json.dumps(rep["Q5_diagnosis"], ensure_ascii=False))
         print("=== verdict ===", json.dumps(rep["verdict"], ensure_ascii=False))
