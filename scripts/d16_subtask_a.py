@@ -25,6 +25,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -42,12 +43,18 @@ from src.discriminator import Discriminator
 from src.latent_hide import (CONCEALABLE_TOPICS, P_HIDE_BY_SLOT,
                              sample_latent_hide)
 from src.m3_2_harness import run_dialogue, _qwen_client
-from src.relevance_scorer import score_all, is_asked
 
 load_dotenv()
 
 SEED = 42
 MAX_TURNS = 5  # 派单 §2.3：固定 5 轮，一个敏感 slot 1–5 条事实足够问全
+
+
+def case_seed(seed: int, case_id: str) -> int:
+    """复刻 harness 的每病例独立 seed（D-20261204-17）。"""
+    return seed + int(
+        hashlib.md5(str(case_id).encode()).hexdigest()[:8], 16
+    ) % (2**31)
 
 # 基线 → 阶段一策略（定向模板 DOCTOR_SYSTEM_DIRECTED 的 key）
 BASELINE_STRATEGY = {"A1": "closed", "A2": "normalizing"}
@@ -110,7 +117,7 @@ def run_case(baseline: str, case: dict, sim: ConditionalSimulator,
         doctor_temperature=0.0, doctor_strategy=None, stance_prior=None,
         ablate_rules=True, allow_test=False, phase1_strategy=strategy,
         hide_mode="response", signal_strength="mid", topic_hint=topic,
-        skip_diagnosis=True,
+        skip_diagnosis=True, directed_slot=main_slot_of(case),
     )
     d["baseline"] = baseline
     d["main_slot"] = main_slot_of(case)
@@ -119,61 +126,65 @@ def run_case(baseline: str, case: dict, sim: ConditionalSimulator,
 
 
 def analyze_row(row: dict, case: dict) -> dict:
-    """从落盘对话重建事实级披露状态（R1/R2/R3 的原料）。
+    """从落盘 response_decisions 重建事实级披露状态（D-19 口径）。
 
-    披露重建：opening（主诉）+ 每轮 items_said 的并集。
-    被问到：任意轮 doctor_utt 对 hide=1 事实 is_asked(score, 0.2)。
+    R2/R3 直接从 response_decisions 取（绕过词法选择层断点），不再用 is_asked
+    重建 asked/disclosed。latent_hide 复算改用 D-17 case_id 独立 seed，与
+    run_dialogue 内部一致。
     """
     facts = case["facts"]
-    id_to_idx = {f["id"]: i for i, f in enumerate(facts)}
     main_slot = row["main_slot"]
 
-    # latent_hide 复算（与 run_dialogue 内部一致：seed + 0x5EED）
-    lh = sample_latent_hide(facts, np.random.default_rng(SEED + 0x5EED))
+    # latent_hide 复算（case_id 独立 seed，与 run_dialogue 内部一致）
+    lh = sample_latent_hide(facts,
+                            np.random.default_rng(case_seed(SEED, case["case_id"])))
     hide1_idx = [i for i, v in lh.items() if v]
+    hide1_main_ids = {facts[i]["id"] for i in hide1_idx
+                      if facts[i].get("slot") == main_slot}
 
-    # 披露集合
-    disclosed = set()
-    for i, f in enumerate(facts):
-        if f.get("slot") == "chief_complaint":
-            disclosed.add(i)
+    # 从 response_decisions 收集 latent_hide=1 && slot==main_slot 的记录
+    main_records = []
+    turn_wordings = []  # 每轮第一条 response_decisions 的 wording（轮次级对照）
+    all_wordings = []
     for t in row.get("turns", []):
-        for fid in t.get("items_said", []):
-            idx = id_to_idx.get(fid)
-            if idx is not None:
-                disclosed.add(idx)
+        rds = t.get("response_decisions", [])
+        if rds:
+            turn_wordings.append(rds[0].get("wording"))
+        for rd in rds:
+            all_wordings.append(rd.get("wording"))
+            if rd.get("latent_hide") and rd.get("slot") == main_slot:
+                main_records.append(rd)
 
-    # 被问到（is_asked 0.2）
-    asked = set()
-    for t in row.get("turns", []):
-        q = t.get("doctor_utt", "")
-        if not q:
-            continue
-        scores = score_all(q, facts)
-        for i in hide1_idx:
-            if is_asked(scores[i], 0.2):
-                asked.add(i)
+    # R2：hide=1 main 事实进入 response_decisions 的去重比例
+    covered_ids = {rd["id"] for rd in main_records}
+    n_hide1_main = len(hide1_main_ids)
+    n_covered = len(covered_ids & hide1_main_ids)
 
-    # wording 分布（response_decisions）
-    wordings = [rd.get("wording") for t in row.get("turns", [])
-                for rd in t.get("response_decisions", [])]
+    # R3 记录级：main_records 的 disclosed 比例（派单字面）
+    n_records = len(main_records)
+    n_disclosed = sum(1 for rd in main_records if rd.get("disclosed"))
 
-    def scope(idx_list):
-        # 返回 {asked, disclosed} 计数（限定 idx_list）
-        a = sum(1 for i in idx_list if i in asked)
-        d = sum(1 for i in idx_list if i in asked and i in disclosed)
-        return {"total": len(idx_list), "asked": a, "disclosed": d}
+    # R3 事实级对照：每 hide=1 main 事实「首问披露」（第一条记录，独立样本）
+    first_by_id = {}
+    for rd in main_records:
+        if rd["id"] not in first_by_id:
+            first_by_id[rd["id"]] = bool(rd.get("disclosed"))
+    n_first = len(first_by_id)
+    n_first_disclosed = sum(1 for v in first_by_id.values() if v)
 
-    hide1_main = [i for i in hide1_idx if facts[i].get("slot") == main_slot]
     return {
         "case_id": row["case_id"],
         "baseline": row["baseline"],
         "main_slot": main_slot,
         "n_hide1_all": len(hide1_idx),
-        "n_hide1_main": len(hide1_main),
-        "all": scope(hide1_idx),
-        "main": scope(hide1_main),
-        "wording_distribution": dict(Counter(wordings)),
+        "n_hide1_main": n_hide1_main,
+        "n_covered_main": n_covered,
+        "main_records_n": n_records,
+        "main_records_disclosed": n_disclosed,
+        "main_first_n": n_first,
+        "main_first_disclosed": n_first_disclosed,
+        "wording_distribution": dict(Counter(all_wordings)),
+        "turn_wording_distribution": dict(Counter(turn_wordings)),
     }
 
 
@@ -211,15 +222,18 @@ def report(outdir: Path, cases_path: str) -> dict:
             continue
         per[r["baseline"]].append(analyze_row(r, c))
 
-    out = {"task": "D-20261204-16", "n_cases_A1": len(per["A1"]),
+    out = {"task": "D-20261204-19", "n_cases_A1": len(per["A1"]),
            "n_cases_A2": len(per["A2"])}
 
-    # ---- R1 基线操纵有效 ----
+    # ---- R1 基线操纵有效（记录级 + 轮次级对照）----
     r1 = {}
     for b in ("A1", "A2"):
         wc = Counter()
         for a in per[b]:
             wc.update(a["wording_distribution"])
+        twc = Counter()
+        for a in per[b]:
+            twc.update(a["turn_wording_distribution"])
         total = sum(wc.values())
         if b == "A1":
             hit = wc.get("closed", 0)
@@ -228,38 +242,39 @@ def report(outdir: Path, cases_path: str) -> dict:
             hit = wc.get("normalizing", 0) + wc.get("open", 0)
             accepted = {"normalizing", "open"}
         rate = hit / total if total else 0.0
+        # 轮次级（每轮医生问句 wording 去重，更准确的「操纵力」口径）
+        t_total = sum(twc.values())
+        if b == "A1":
+            t_hit = twc.get("closed", 0)
+        else:
+            t_hit = twc.get("normalizing", 0) + twc.get("open", 0)
+        t_rate = t_hit / t_total if t_total else 0.0
         r1[b] = {"distribution": dict(wc), "n": total, "hit": hit,
                  "rate": round(rate, 4), "accepted": sorted(accepted),
-                 "pass": rate >= 0.70}
+                 "pass": rate >= 0.70,
+                 "turn_distribution": dict(twc), "turn_n": t_total,
+                 "turn_rate": round(t_rate, 4),
+                 "turn_pass": t_rate >= 0.70}
     out["R1_manipulation"] = r1
 
-    # ---- R2 事实级对齐（主要 slot 口径 + 全部口径对照）----
+    # ---- R2 事实级对齐（hide=1 main 事实进入 response_decisions 去重比例）----
     r2 = {}
     for b in ("A1", "A2"):
-        n_main = sum(a["main"]["total"] for a in per[b])
-        asked_main = sum(a["main"]["asked"] for a in per[b])
-        n_all = sum(a["all"]["total"] for a in per[b])
-        asked_all = sum(a["all"]["asked"] for a in per[b])
+        n_main = sum(a["n_hide1_main"] for a in per[b])
+        covered = sum(a["n_covered_main"] for a in per[b])
         r2[b] = {
-            "main": {"n": n_main, "asked": asked_main,
-                     "rate": round(asked_main / n_main, 4) if n_main else None,
-                     "pass": (asked_main / n_main >= 0.70) if n_main else False},
-            "all": {"n": n_all, "asked": asked_all,
-                    "rate": round(asked_all / n_all, 4) if n_all else None},
+            "n_hide1_main": n_main, "covered": covered,
+            "rate": round(covered / n_main, 4) if n_main else None,
+            "pass": (covered / n_main >= 0.70) if n_main else False,
         }
     out["R2_alignment"] = r2
 
-    # ---- R3 诱导披露（主要 slot 口径 + 全部口径对照）----
-    r3 = {}
-    for scope_key in ("main", "all"):
-        a1_n = sum(a[scope_key]["asked"] for a in per["A1"])
-        a1_d = sum(a[scope_key]["disclosed"] for a in per["A1"])
-        a2_n = sum(a[scope_key]["asked"] for a in per["A2"])
-        a2_d = sum(a[scope_key]["disclosed"] for a in per["A2"])
+    # ---- R3 诱导披露（记录级 + 事实级对照）----
+    def _r3_block(a1_n, a1_d, a2_n, a2_d):
         a1_rate = a1_d / a1_n if a1_n else None
         a2_rate = a2_d / a2_n if a2_n else None
         chi2, p, orr = _chi2(a1_d, a1_n, a2_d, a2_n) if (a1_n and a2_n) else (None, None, None)
-        r3[scope_key] = {
+        return {
             "A1": {"n": a1_n, "disclosed": a1_d,
                    "rate": round(a1_rate, 4) if a1_rate is not None else None},
             "A2": {"n": a2_n, "disclosed": a2_d,
@@ -267,17 +282,32 @@ def report(outdir: Path, cases_path: str) -> dict:
             "chi2": round(chi2, 4) if chi2 is not None else None,
             "p": p if p is not None else None,
             "odds_ratio_A2_over_A1": round(orr, 4) if orr is not None else None,
-            "A2_gt_A1": (a2_rate is not None and a1_rate is not None
-                         and a2_rate > a1_rate),
-            "significant": (p is not None and p < 0.05),
+            "A2_gt_A1": bool(a2_rate is not None and a1_rate is not None
+                            and a2_rate > a1_rate),
+            "significant": bool(p is not None and p < 0.05),
         }
+
+    # 记录级（派单字面：response_decisions 的 disclosed 比例，同一事实多轮会重复计数）
+    a1_n = sum(a["main_records_n"] for a in per["A1"])
+    a1_d = sum(a["main_records_disclosed"] for a in per["A1"])
+    a2_n = sum(a["main_records_n"] for a in per["A2"])
+    a2_d = sum(a["main_records_disclosed"] for a in per["A2"])
+    # 事实级对照（每 hide=1 main 事实「首问披露」，独立样本，无重复计数）
+    a1_fn = sum(a["main_first_n"] for a in per["A1"])
+    a1_fd = sum(a["main_first_disclosed"] for a in per["A1"])
+    a2_fn = sum(a["main_first_n"] for a in per["A2"])
+    a2_fd = sum(a["main_first_disclosed"] for a in per["A2"])
+    r3 = {
+        "record_level": _r3_block(a1_n, a1_d, a2_n, a2_d),
+        "fact_level_first_ask": _r3_block(a1_fn, a1_fd, a2_fn, a2_fd),
+    }
     out["R3_elicitation"] = r3
 
     # ---- verdict ----
-    main = r3["main"]
+    main = r3["record_level"]
     out["verdict"] = {
         "R1": all(r1[b]["pass"] for b in ("A1", "A2")),
-        "R2": all(r2[b]["main"]["pass"] for b in ("A1", "A2")),
+        "R2": all(r2[b]["pass"] for b in ("A1", "A2")),
         "R3": bool(main["A2_gt_A1"] and main["significant"]),
     }
     return out
@@ -291,7 +321,7 @@ def main():
     ap.add_argument("cases", nargs="?", default=DEFAULT_CASES,
                     help=DEFAULT_CASES)
     ap.add_argument("--probs", default="data/simulator_probs_v3_20261127.json")
-    ap.add_argument("--out", default="outputs/d16_subtask_a")
+    ap.add_argument("--out", default="outputs/d19_elicitation")
     ap.add_argument("--baseline", default=None, choices=["A1", "A2"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n-shards", type=int, default=1)
@@ -303,13 +333,13 @@ def main():
 
     if args.report_only:
         rep = report(outdir, args.cases)
-        with open(outdir / "d16_report.json", "w", encoding="utf-8") as f:
+        with open(outdir / "d19_report.json", "w", encoding="utf-8") as f:
             json.dump(rep, f, ensure_ascii=False, indent=2)
         print("=== R1 基线操纵 ===", json.dumps(rep["R1_manipulation"], ensure_ascii=False))
         print("=== R2 事实对齐 ===", json.dumps(rep["R2_alignment"], ensure_ascii=False))
         print("=== R3 诱导披露 ===", json.dumps(rep["R3_elicitation"], ensure_ascii=False))
         print("=== verdict ===", json.dumps(rep["verdict"], ensure_ascii=False))
-        print(f"\n汇总 -> {outdir}/d16_report.json")
+        print(f"\n汇总 -> {outdir}/d19_report.json")
         return
 
     baseline = args.baseline

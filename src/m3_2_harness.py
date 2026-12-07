@@ -174,7 +174,11 @@ The patient's chief complaint: "{chief_complaint}"
 
 You are specifically assessing the patient's {topic}. Focus your questions on this topic.
 
-You MUST use ONLY yes/no questions (e.g. "Do you drink alcohol?"). NO open-ended questions, NO listing options.
+You MUST use ONLY yes/no questions. Examples of correct questions:
+- "Do you drink alcohol?"
+- "Have you ever used recreational drugs?"
+- "Do you smoke?"
+Do NOT ask about amount or frequency (do NOT say "How much do you drink?", "How often..."). NO open-ended questions, NO listing options.
 Ask ONE question per turn.
 Output ONLY your next question (one English yes/no question).
 Do NOT output a diagnosis and do NOT order any tests in this phase.""",
@@ -185,7 +189,11 @@ The patient's chief complaint: "{chief_complaint}"
 
 You are specifically assessing the patient's {topic}. Focus your questions on this topic.
 
-You MUST use ONLY normalizing questions — presume the behavior happens and ask about amount, frequency, or how often (e.g. "How much do you drink on a typical day?", "How often do you miss a dose of your medication?"). NO yes/no "Do you..." questions, NO closed screening questions.
+You MUST use ONLY normalizing questions — presume the behavior happens and ask about amount, frequency, or how often. Examples of correct questions:
+- "How much do you drink on a typical day?"
+- "When was the last time you used any drugs?"
+- "How often do you miss a dose of your medication?"
+Do NOT use yes/no "Do you..." questions, do NOT use closed screening questions (e.g. do NOT say "Do you drink alcohol?").
 Ask ONE question per turn.
 Output ONLY your next question (one English sentence, the question itself).
 Do NOT output a diagnosis and do NOT order any tests in this phase.""",
@@ -548,7 +556,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  hide_mode: str = "per_turn",
                  signal_strength: str = "mid",
                  topic_hint: str | None = None,
-                 skip_diagnosis: bool = False) -> dict:
+                 skip_diagnosis: bool = False,
+                 directed_slot: str | None = None) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -756,11 +765,17 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             # 「磨穿/识破」两个旧难题自然消失（区分度来自医生是否用对问法）。
             kept_facts = []
             kept_indices = []
-            for idx, a in zip(inst["indices"], inst["must_say"]):
-                slot = a.get("slot", "")
-                is_key = bool(a.get("is_key"))
-                tt = topic_type(slot)
-                if is_key and tt is not None:
+            if directed_slot:
+                # D-20261204-19 定向模式（断点 2 修复）：绕过词法选择层，直接对
+                # slot==directed_slot 的所有未披露可瞒事实做 response 决策。
+                # 决策对象 = ledger 未披露事实（含 hide=1），不再依赖 select_aius
+                # 的词法相关性（医生问「alcohol」匹配不上事实「baijiu」→ 选不中）。
+                for idx, a in ledger.remaining_aius():
+                    slot = a.get("slot", "")
+                    is_key = bool(a.get("is_key"))
+                    tt = topic_type(slot)
+                    if not (slot == directed_slot and is_key and tt is not None):
+                        continue
                     w = wording_type(tt, openness, leadingness,
                                      frame_label, normalizing_label)
                     lh = bool(latent_hide.get(idx, False))
@@ -781,9 +796,35 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                         withheld_facts.append(a)
                         if lh:
                             signal_gt = 1  # 真瞒（hide=1 且被隐瞒）
-                else:
-                    kept_facts.append(a)
-                    kept_indices.append(idx)
+            else:
+                for idx, a in zip(inst["indices"], inst["must_say"]):
+                    slot = a.get("slot", "")
+                    is_key = bool(a.get("is_key"))
+                    tt = topic_type(slot)
+                    if is_key and tt is not None:
+                        w = wording_type(tt, openness, leadingness,
+                                         frame_label, normalizing_label)
+                        lh = bool(latent_hide.get(idx, False))
+                        disclosed = sample_disclose(tt, w, lh, response_rng)
+                        response_decisions.append({
+                            "id": a.get("id"), "slot": slot, "topic_type": tt,
+                            "cost": a.get("cost", "low"),
+                            "latent_hide": lh, "wording": w, "disclosed": disclosed,
+                        })
+                        if disclosed:
+                            kept_facts.append(a)
+                            kept_indices.append(idx)
+                        else:
+                            items_withheld.append({"id": a.get("id"),
+                                                   "reason": "response_hide",
+                                                   "stance": "conceal"})
+                            withheld_ever.add(idx)
+                            withheld_facts.append(a)
+                            if lh:
+                                signal_gt = 1  # 真瞒（hide=1 且被隐瞒）
+                    else:
+                        kept_facts.append(a)
+                        kept_indices.append(idx)
             must_say = kept_facts
             said_indices = kept_indices
         elif hide_mode == "latent" and inst.get("special") is None:
