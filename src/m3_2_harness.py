@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -605,7 +606,14 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     # D-20261204-09 隐瞒建模 v2：latent_hide 每事实一次性抽（独立 rng，同 seed 复现，
     # 不污染 sample_behavior 的随机序列）。latent 模式才启用；per_turn 模式为 None。
     if hide_mode in ("latent", "response"):
-        latent_rng = np.random.default_rng(seed + 0x5EED)
+        # D-20261204-17 修 latent_rng 复用 bug：原 `default_rng(seed + 0x5EED)` 让所有
+        # 病例共用同一随机序列（第 k 个可瞒事实在所有病例面对同一随机数），导致
+        # hide=1 样本从期望 ~84 条缩水到 17 条。改为每病例独立 seed（case_id 哈希），
+        # 同一 case_id 同 seed 可复现、不同 case_id 相互独立。
+        case_seed = seed + int(
+            hashlib.md5(str(case.get("case_id", "")).encode()).hexdigest()[:8], 16
+        ) % (2**31)
+        latent_rng = np.random.default_rng(case_seed)
         latent_hide = sample_latent_hide(facts, latent_rng)
     else:
         latent_hide = None
