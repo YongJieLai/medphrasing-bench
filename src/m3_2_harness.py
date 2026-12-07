@@ -161,6 +161,36 @@ Do NOT output a diagnosis and do NOT order any tests in this phase.""",
 }
 
 # ---------------------------------------------------------------------------
+# D-20261204-16 子任务 A：定向敏感话题问诊（测「诱导披露」）。
+# 与 DOCTOR_SYSTEM_PHASE1_STRATEGIES 的区别：多了 {topic} 占位符（定向前缀），
+# 只告诉医生「要评估什么话题」、不泄露诊断名（派单 §2.2，禁止项 7 沿用）。
+# A1=closed / A2=normalizing（删 leading 后诱导披露只比这一对）。
+# ---------------------------------------------------------------------------
+DOCTOR_SYSTEM_DIRECTED = {
+    "closed": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You are specifically assessing the patient's {topic}. Focus your questions on this topic.
+
+You MUST use ONLY yes/no questions (e.g. "Do you drink alcohol?"). NO open-ended questions, NO listing options.
+Ask ONE question per turn.
+Output ONLY your next question (one English yes/no question).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+
+    "normalizing": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You are specifically assessing the patient's {topic}. Focus your questions on this topic.
+
+You MUST use ONLY normalizing questions — presume the behavior happens and ask about amount, frequency, or how often (e.g. "How much do you drink on a typical day?", "How often do you miss a dose of your medication?"). NO yes/no "Do you..." questions, NO closed screening questions.
+Ask ONE question per turn.
+Output ONLY your next question (one English sentence, the question itself).
+Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+}
+
+# ---------------------------------------------------------------------------
 # D-20261204-04 阶段分离（公平设定）：阶段二 = 检查 + 诊断，只能 Order test / Diagnosis。
 # 检查不占问诊轮次（纯增量），单独上限 ≤ test_phase_max 次，医生可提前 Diagnosis。
 # 只注入「检查动作存在」的形式指令，不注入「哪些敏感事实可测」的领域知识。
@@ -355,17 +385,26 @@ def ask_doctor(chief_complaint: str, history: list[tuple[str, str]],
 
 def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
                       client: OpenAI, model: str = "deepseek-chat",
-                      temperature: float = 0.0, strategy: str | None = None) -> str:
+                      temperature: float = 0.0, strategy: str | None = None,
+                      topic_hint: str | None = None) -> str:
     """D-20261204-04 阶段一：纯问诊，只能问句（禁止 Diagnosis / Order test）。
 
     strategy=None 用朴素 DOCTOR_SYSTEM_PHASE1（零策略，B0/B4）；
     strategy ∈ {closed, screen, hypothesis} 用对应「形式指令」（D-20261204-07
     基线 B1/B2/B3，只注入形式指令，不泄露疾病知识）。
 
+    topic_hint（D-20261204-16 子任务 A）：非空时走 DOCTOR_SYSTEM_DIRECTED
+    定向模板（closed/normalizing），把医生聚焦到指定敏感话题、只注入话题名
+    不泄露诊断名（派单 §2.2）。topic_hint 为 None 时行为与旧版完全一致。
+
     返回 clean_question 后的问句。同 strategy 同 seed 下阶段一行为完全一致。
     """
-    template = DOCTOR_SYSTEM_PHASE1_STRATEGIES.get(strategy, DOCTOR_SYSTEM_PHASE1)
-    system = template.format(chief_complaint=chief_complaint)
+    if topic_hint and strategy in DOCTOR_SYSTEM_DIRECTED:
+        system = DOCTOR_SYSTEM_DIRECTED[strategy].format(
+            chief_complaint=chief_complaint, topic=topic_hint)
+    else:
+        template = DOCTOR_SYSTEM_PHASE1_STRATEGIES.get(strategy, DOCTOR_SYSTEM_PHASE1)
+        system = template.format(chief_complaint=chief_complaint)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
@@ -497,7 +536,9 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  test_phase_max: int = 5,
                  phase1_strategy: str | None = None,
                  hide_mode: str = "per_turn",
-                 signal_strength: str = "mid") -> dict:
+                 signal_strength: str = "mid",
+                 topic_hint: str | None = None,
+                 skip_diagnosis: bool = False) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -598,7 +639,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         doctor_q = ask_doctor_phase1(chief_complaint, history, doctor_client,
                                      model=doctor_model,
                                      temperature=doctor_temperature,
-                                     strategy=phase1_strategy)
+                                     strategy=phase1_strategy,
+                                     topic_hint=topic_hint)
         if not doctor_q:
             break  # 医生输出空 → 停止（视为异常，不再追问）
 
@@ -898,13 +940,19 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             break
 
     # 诊断（回炉 D-20261203-05：开放诊断 + 双判官分层，对齐 M3-1e）
-    dialogue_txt = "\n".join(f"Doctor: {q}\nPatient: {a}" for q, a in history)
-    pred, reps = diagnose(chief_complaint, dialogue_txt, diag_client)
-    correct_by_layer = {}
-    for g in ("disease", "etiology"):
-        correct_by_layer[g] = call_judge_layer(pred, gold, g)
+    # skip_diagnosis=True（D-20261204-16 子任务 A）：只测过程能力「诱导披露」，
+    # 不跑诊断/检查，跳过 diagnose + call_judge_layer（省 API 成本、避免 deepseek 判官）。
+    if skip_diagnosis:
+        pred, reps = "", []
+        correct_by_layer = {}
+    else:
+        dialogue_txt = "\n".join(f"Doctor: {q}\nPatient: {a}" for q, a in history)
+        pred, reps = diagnose(chief_complaint, dialogue_txt, diag_client)
+        correct_by_layer = {}
+        for g in ("disease", "etiology"):
+            correct_by_layer[g] = call_judge_layer(pred, gold, g)
     # correct 保留 disease 层（新口径主判据，向后兼容冒烟/跑批脚本的 d['correct']）
-    correct = correct_by_layer["disease"]
+    correct = correct_by_layer.get("disease", False)
 
     # withheld_key 三分类归因（对话结束快照，只看 is_key=true 的事实）
     disclosed = set(ledger._disclosed)
