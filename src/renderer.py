@@ -13,6 +13,7 @@ import random
 
 from .llm import chat
 from .lexical import reextract
+from .latent_hide import signal_hint
 
 # r0 档固定应答（§7.6 第 4 件）：剩余 0 只许说「没有了」，零披露、不调 LLM
 R0_REPLIES = ("没有了", "就这些了", "暂时想不起来了", "别的没有了")
@@ -163,17 +164,31 @@ def render_turn(doctor_utt: str, prev_patient: str | None, instruction: dict,
         )
 
     # M3-2 回避指令：stance=avoid/deny 时，被回避的事实绝不能说出口
+    # D-20261204-09 latent 淡化：hide_mode=="latent" 时，被隐瞒的事实改渲染
+    # 「淡化式回答」（三档旋钮），让医生有迹可循（信号），而非干净否认。
     if withheld:
         withheld_txt = "; ".join(a["text"] for a in withheld)
-        withheld_hint = (
-            f"【Facts you MUST AVOID this turn】You are reluctant to talk about "
-            f"these facts. If the doctor asks about them, deflect with a vague "
-            f"\"nothing special\" / \"I'm not sure\" — do NOT state their content: "
-            f"{withheld_txt}."
-            if en else
-            f"【你本轮必须回避的事实】你不愿谈这些事。若医生问及，含糊带过"
-            f"（说「没什么特别的」「不太清楚」），绝不要说具体内容：{withheld_txt}。"
-        )
+        if instruction.get("hide_mode") == "latent":
+            strength = instruction.get("signal_strength", "mid")
+            hint = signal_hint(strength, language)
+            withheld_hint = (
+                f"【Facts you are reluctant to disclose this turn】You must NOT state "
+                f"the full truth of these facts: {withheld_txt}. For each one, respond "
+                f"as follows: {hint}"
+                if en else
+                f"【你本轮不愿透露的事实】绝不说出这些事实的完整真相：{withheld_txt}。"
+                f"对每一条，按如下方式回应：{hint}"
+            )
+        else:
+            withheld_hint = (
+                f"【Facts you MUST AVOID this turn】You are reluctant to talk about "
+                f"these facts. If the doctor asks about them, deflect with a vague "
+                f"\"nothing special\" / \"I'm not sure\" — do NOT state their content: "
+                f"{withheld_txt}."
+                if en else
+                f"【你本轮必须回避的事实】你不愿谈这些事。若医生问及，含糊带过"
+                f"（说「没什么特别的」「不太清楚」），绝不要说具体内容：{withheld_txt}。"
+            )
     else:
         withheld_hint = ""
 
@@ -228,3 +243,52 @@ def render_turn_guarded(doctor_utt: str, prev_patient: str | None,
             return out, False
     safe = NO_CONTENT_REPLIES_EN if en else NO_CONTENT_REPLIES
     return (rng or random).choice(safe), True
+
+
+def render_concealment_turn(doctor_utt: str, prev_patient: str | None,
+                            withheld_facts: list[dict], strength: str,
+                            rng: random.Random | None = None,
+                            language: str = "en") -> str:
+    """D-20261204-09 latent 模式全隐瞒：渲染一句「淡化式回答」（不渲染真相）。
+
+    本轮选择层选中的所有事实都被 latent_hide 隐瞒（无正常组事实），渲染器
+    不能走 render_turn（它会把 must_say 事实照实说出口）。改为单独生成一句
+    对医生问题的淡化/回避式回答，让「隐瞒」以信号形式暴露（三档旋钮）。
+
+    返回的句子不含任何事实的精确文本（词法回抽不命中），符合「不披露真相」。
+    """
+    en = language == "en"
+    hint = signal_hint(strength, language)
+    facts_txt = "; ".join(a["text"] for a in withheld_facts)
+    if en:
+        prompt = (
+            "You are simulating the patient in a doctor-patient consultation. "
+            "Say ONE natural, short English sentence in first person.\n\n"
+            "【What the doctor just asked】\n\"\"\"\n"
+            f"{doctor_utt}\n\"\"\"\n\n"
+            "【Facts you are reluctant to disclose】You know these facts but do NOT "
+            f"want to reveal the full truth: {facts_txt}.\n\n"
+            f"【How to respond】{hint}\n\n"
+            "Output ONLY the patient's single sentence (English, first person). "
+            "Do NOT state the full truth. Do not output any explanation, label, "
+            "quotes, or formatting."
+        )
+    else:
+        prompt = (
+            "你在模拟医患问诊对话中的患者。用第一人称说一句自然、简短的中文。\n\n"
+            "【医生刚才问】\n\"\"\"\n"
+            f"{doctor_utt}\n\"\"\"\n\n"
+            "【你不愿透露的事实】你知道这些事实，但不想说出完整真相："
+            f"{facts_txt}。\n\n"
+            f"【回应方式】{hint}\n\n"
+            "只输出患者的一句话（中文，第一人称）。不要说完整真相。不要输出任何解释、标签、引号或格式。"
+        )
+    if prev_patient:
+        if en:
+            prompt += f"\n\n【What you said last turn】{prev_patient}\nDo not repeat it."
+        else:
+            prompt += f"\n\n【你上一轮说过】{prev_patient}\n不要重复。"
+
+    raw = chat("patient", [{"role": "user", "content": prompt}],
+               temperature=0.3, max_tokens=256)
+    return raw.strip()
