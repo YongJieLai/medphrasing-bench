@@ -36,12 +36,10 @@ def mcnemar_p(a: int, b: int) -> float:
     n = a + b
     if n == 0:
         return 1.0
-    p = 0.0
-    for k in range(a, n + 1):
-        p += math.comb(n, k) * (0.5 ** n)
-    for k in range(0, a):
-        p += math.comb(n, k) * (0.5 ** n)
-    return min(1.0, p)
+    # 单侧：P(X >= a)，X ~ Binomial(n, 0.5)
+    p_one = sum(math.comb(n, k) for k in range(a, n + 1)) * (0.5 ** n)
+    # 双侧 = 2 * 单侧
+    return min(1.0, 2 * p_one)
 
 
 def summarize(case_map, B0, B1):
