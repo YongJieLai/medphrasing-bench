@@ -1,5 +1,7 @@
 # MedPhrasingBench
 
+> **本仓库在论文中称为 CoBench。**（MedPhrasingBench 是仓库名，CoBench 是 benchmark 名，同一物。）
+
 > **同一个信息点，换一种问法，患者说出来的东西会不会不一样？**
 > 本仓库测量这件事、复现它，并把它做成可评测的场景。
 
@@ -46,14 +48,16 @@
 | P4 | 节奏 | 一问一答 / 连珠炮 | 🔶 与 F3 重叠 | 完整性 |
 | **P5** | **时机** | **opening / body / closing** | ⛔ **必须补** | **混杂变量，M1 核心** |
 
-### L3 关系层：患者愿不愿意说（**全部空白**）
+### L3 关系层：患者愿不愿意说（已实现）
+
+L3 的实现走的是**文献锚定的统计层**，不是 prompt 规则：`src/latent_hide.py`（P_HIDE_BY_SLOT：substance/alcohol 0.37、sexual 0.24、medication 0.16，状态性一次性隐瞒）+ `src/concealment_response.py`（DISCLOSE_TABLE，Callon 2016 锚定：羞耻话题 open/normalizing 诱导披露、非羞耻话题 neg_closed 诱导披露）。
 
 | # | 维度 | 取值 | 状态 | 主要作用于 |
 |---|---|---|---|---|
-| R1 | 共情标记 | none / weak / strong | ⬜ 待补 | 披露意愿、披露量 |
-| R2 | 面子威胁 | low / mid / high | ⬜ 待补 | 敏感信息（性史、用药、心理） |
-| R3 | 正常化 | yes / no | ⬜ 待补 | 披露意愿 |
-| R4 | 安抚 / 保证 | yes / no | ⬜ 待补 | 披露意愿 |
+| R1 | 共情标记 | none / weak / strong | 🔶 已由 latent_hide + concealment_response 覆盖（非四维逐一实现） | 披露意愿、披露量 |
+| R2 | 面子威胁 | low / mid / high | 🔶 已由 latent_hide + concealment_response 覆盖（非四维逐一实现） | 敏感信息（性史、用药、心理） |
+| R3 | 正常化 | yes / no | 🔶 已由 latent_hide + concealment_response 覆盖（非四维逐一实现） | 披露意愿 |
+| R4 | 安抚 / 保证 | yes / no | 🔶 已由 latent_hide + concealment_response 覆盖（非四维逐一实现） | 披露意愿 |
 
 ### L4 内容层：问什么（**控制变量，不是自变量**）
 
@@ -65,11 +69,7 @@
 
 ### 现有覆盖的问题
 
-**四维全部落在 L1 与 L2，L3 一维未做。** 换句话说，我们目前只测了「信息怎么被取出」，没测「患者愿不愿意给」。
-
-这不是小事：在真实问诊里，最影响披露的往往不是问句形式，而是关系——敏感信息（性史、药物滥用、家暴、心理症状）几乎不因开放式提问而出现，却会因一句共情、一句正常化而出现。只做 L1/L2，测出来的是**信息提取效率**；补上 L3 才是**问诊能力**。
-
-L3 也是与现有工作拉开距离最干净的地方——目前没有任何 LLM 患者模拟器建模「共情 → 披露」。
+原 step1 阶段只做了 L1/L2，L3 曾空白。M2 起已补上 L3（文献锚定隐瞒率 + 问法诱导披露），并据此测出诱导披露效应 OR 11.5–17（p=6.4e-23，见 `docs/d19_elicitation_gradient_results.md`）。L3 是「问法→披露」评测的核心承重层。
 
 ---
 
@@ -82,6 +82,8 @@ L3 也是与现有工作拉开距离最干净的地方——目前没有任何 L
 | **H3** | 复合性 ↑ → 漏答率 ↑（信息丢失） | **核心发现** | 否 |
 | **H4** | 追问深度 ↑ → 回答精确度 ↑ | **核心发现** | 部分（deepen 本就要求具体化） |
 | **H5** | 开放度 ↑ → 溢出率 ↑（说了没被问的） | **核心发现** | 否，但需控制回答长度 |
+
+> 说明：H1 是 **step1 真实语料测量的操纵检查**（证明标注有效），不是论文的核心发现。CoBench 的「说多少」轴是**问法→披露→诊断的传导设计**（配对、每例自为对照），与 H1 不是一回事，见 `docs/BENCHMARK_FINAL_CONCLUSION.md`。
 
 > 关键区别：H1 说「问得开放，答得长」，这是同义反复；H2/H3 说的是「问得歪，信息被改写了 / 被丢掉了」，这才是临床上有代价的事。**项目的重量应该压在 H2、H3 上，而不是 H1。**
 
@@ -100,7 +102,7 @@ L3 也是与现有工作拉开距离最干净的地方——目前没有任何 L
 
 ### 4.1 真实语料测量（E1，主力证据）
 
-MTS-Dialog（1501 段真实英文医患对话，逐轮对齐）→ 5425 个「医生提问 → 患者回答」对，规则过滤后 **5325 条**。qwen-flash 主标，8 维 AC1 ≥ 0.77。
+MTS-Dialog（EACL 2023，1501 段由医学注释员与临床医生合作撰写的模拟医患对话，逐轮对齐）→ 5425 个「医生提问 → 患者回答」对，规则过滤后 **5325 条**。qwen-flash 主标，8 维 AC1 ≥ 0.77。
 
 | 假设 | 结果 | 显著性 | 定性 |
 |---|---|---|---|
@@ -114,11 +116,13 @@ MTS-Dialog（1501 段真实英文医患对话，逐轮对齐）→ 5425 个「�
 
 > ⚠️ **这批结果目前没有控制对话阶段（P5）。** 开场问题天然更开放，开场时患者本来也说得多——「措辞效应」里有多少是「时机效应」，尚未分离。这是 M1 的任务，在它完成前，对外只能写「观测到关联」。
 
+> 注意：此限制仅针对 **step1 的真实语料测量**。CoBench（M3/M4，D-14→D-23）用的是**配对设计**（同一病例自为对照），时机天然控制，不适用本条限制。
+
 ### 4.2 模拟器对照（E3，管线自检）
 
 DDxPlus 50 例 × 6 信息点 × 2 措辞，n=289 配对：开放式溢出 6.997 vs 封闭式 3.630，t=12.02。
 
-> ⚠️ **这是循环论证**：`src/patient.py` 的 system prompt 里直接写了「开放式要多展开、封闭式要简短」。它只证明管线能跑通，不能作为学术证据。保留它是为了说明「如果不做真实数据校准，模拟器实验会长什么样」。
+> 说明：该对照是 M2 改造**之前**的管线自检（system prompt 硬编码规则）。M2 起 `src/patient.py` 已改为从 `ConditionalSimulator`（3 维条件概率表 + Laplace 平滑）采样行为，system prompt 只留中立约束，循环规则已删除。此表仅作历史记录保留。
 
 ---
 
@@ -130,7 +134,7 @@ DDxPlus 50 例 × 6 信息点 × 2 措辞，n=289 配对：开放式溢出 6.997
 | 患者模型 | 门控：问 A 只答 A | 措辞敏感的响应函数 |
 | 信息量来源 | 问题数量的函数 | 提问质量的函数 |
 | 措辞维度 | 无（或只有 open/closed 二分） | L1–L3 分层体系 |
-| 关系维度 | 无 | L3（规划中） |
+| 关系维度 | 无（门控） | L3 文献锚定隐瞒率 + 问法诱导披露（已实现） |
 | 隐瞒建模 | 开关（说 / 不说），或按患者行为 severity 分档 | **由措辞驱动的连续函数**，带代价分档与误诊路径 |
 | 自变量方向 | 操纵患者行为，医生是被测对象（MedDialBench / REVEAL） | **操纵医生措辞，患者反应是被测对象** |
 
@@ -162,6 +166,21 @@ python3 scripts/analyze_effects.py data/annot_all_flash.jsonl
 python experiments/phaseA_phrasing.py --data data/ddxplus_50.json --repeat 1
 ```
 
+### CoBench 复现（论文数字）
+
+```bash
+# 完整 benchmark（7 基线 × B 类病例，Q1/Q4/Q5 判据）
+python3 scripts/d14_rerun.py --cases data/p2self_formal140_20261203.json --outdir outputs/d20_subtask_b
+# 扩样本（说多少传导 +7.33pp p=0.0347）
+python3 scripts/d23_expand_cases.py   # 用 data/p2self_expand_20261208.json
+python3 scripts/d23_summarize.py
+# 诊断错误归因 / 功效分析（离线，复用落盘）
+python3 scripts/d21_error_attribution.py
+python3 scripts/d22_power_analysis.py
+```
+
+> 完整复现说明与声明↔文件映射见 `docs/REPO_PAPER_MAPPING.md`。
+
 ## 7. 目录
 
 ```
@@ -174,17 +193,29 @@ scripts/analyze_effects.py      # 混合效应 + 卡方
 src/patient.py                  # 患者模拟器（当前为 prompt 硬编码，待替换）
 src/metrics.py                  # AIU 抽取与溢出测量
 experiments/phaseA_phrasing.py  # 模拟器对照（自检用）
+
+# CoBench（M3/M4，D-14→D-23）
+scripts/d14_rerun.py            # 7 基线 harness + Q1/Q4/Q5 判据
+scripts/d23_expand_cases.py     # 新造病例扩样（+54 例）
+scripts/d23_summarize.py        # 扩样汇总 + McNemar
+scripts/d21_error_attribution.py # 诊断错误归因（E1/E2/E3）
+scripts/d22_power_analysis.py   # 功效分析
+scripts/m4_check.py             # 检查兜底（Q4）
+data/p2self_formal140_20261203.json   # 正式池 140（B 100 / A 40）
+data/p2self_expand_20261208.json      # 扩样池 +54
+docs/BENCHMARK_FINAL_CONCLUSION.md    # benchmark 最终结论
+docs/REPO_PAPER_MAPPING.md            # 论文声明 ↔ 仓库文件映射
 ```
 
 ## 8. 下一步
 
-- [ ] **M1** 补 P5（时机）协变量，重跑 H2–H5，报告控制前后系数变化 ← 最高优先
-- [ ] **M2** 用测得的条件概率替换 `patient.py` 的 prompt 规则，做分布回放校准
-- [ ] **M3** 自由问诊 harness（去掉策略注入），测模型**自己**怎么问
-- [ ] L3 维度：先做 R1 共情标记的标注 rubric
-- [ ] 补 F4 预设负载、F6 否定形式
-- [ ] 人工盲标 200 条，替代 LLM 双标
-- [ ] 换第三方模型做 AIU 抽取（现在抽取器与患者同源）
+- [x] M1 补 P5（时机）协变量 → 已过（H2 0.982 / H3 1.214 / H4 0.685 / H5 0.649）
+- [x] M2 条件概率表替换 prompt 规则 → 已完成（ConditionalSimulator）
+- [x] M3 自由问诊 harness → 已完成（d14_rerun.py + m4_check.py）
+- [x] L3 隐瞒建模 → 已完成（latent_hide + concealment_response，OR 11.5–17）
+- [ ] L1 的 F4 预设负载 / F6 否定形式 → 仍待补（非主线）
+- [ ] 人工盲标 200 条 → 仍待补（非主线）
+- [ ] 换第三方模型做 AIU 抽取 → 仍待补（非主线）
 
 ## 9. 参考
 
