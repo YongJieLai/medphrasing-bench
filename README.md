@@ -162,7 +162,7 @@ cp .env.example .env        # 填入 API key
 python3 scripts/annotate_mtsdialog.py --role annotator --out data/annot_all_flash.jsonl
 python3 scripts/analyze_effects.py data/annot_all_flash.jsonl
 
-# 模拟器对照（循环论证版，仅作管线自检）
+# 模拟器对照（step1 管线自检；M2 前为 prompt 硬编码循环版，现 Patient 已走 ConditionalSimulator 采样）
 python experiments/phaseA_phrasing.py --data data/ddxplus_50.json --repeat 1
 ```
 
@@ -190,7 +190,7 @@ docs/step1_measurement_design.md # 四维标注设计
 docs/step1_results_full.md      # 真实语料全量结果
 scripts/annotate_mtsdialog.py   # 八字段标注
 scripts/analyze_effects.py      # 混合效应 + 卡方
-src/patient.py                  # 患者模拟器（当前为 prompt 硬编码，待替换）
+src/patient.py                  # 患者模拟器（M2 起由 ConditionalSimulator 采样行为）
 src/metrics.py                  # AIU 抽取与溢出测量
 experiments/phaseA_phrasing.py  # 模拟器对照（自检用）
 
