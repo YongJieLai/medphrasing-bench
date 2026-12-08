@@ -1,12 +1,12 @@
 # Interactive Questioning Evaluation: How Clinicians Ask Shapes Disclosure and Diagnosis
 
-> **Draft for internal review.** Headline figures trace to the project's audit records and the benchmark final conclusion (v73). Author/affiliation placeholders to be completed.
+> **Draft for internal review (v2, post-review).** Headline figures trace to the project's audit records and the benchmark final conclusion. Revisions follow `docs/paper_revision_guide_v2.md` (reviewer responses W1–W7). Author/affiliation placeholders to be completed.
 
 ---
 
 ## Abstract
 
-Existing medical-LLM evaluation scores only the endpoint—whether the diagnosis is right—and never whether the patient would speak, nor how the clinician asked. We formalize **interactive questioning evaluation (IQE)**, a task that turns *how* a clinician asks into the object of measurement, and build a three-axis ruler for it: **Volume** (whether open questions surface more than closed ones—**0.989 vs. 0.950** on unobstructable facts), **Veracity** (whether normalizing questions pry out facts the patient has already decided to hide—odds ratio **11.5–17**, p = 6.4×10⁻²³), and **Backstop** (whether precisely targeted tests recover what broad screening misses—precision **1.000 vs. 0.028**). All three axes run on a phrasing-calibrated patient simulator (**PhrSim**) whose disclosure function is *estimated* from 5,325 real physician-question/patient-answer pairs, not hand-written into a prompt. We then verify the ruler is not vacuous with a counterfactual benchmark (**CoBench**): removing the key evidence that *only asking* can obtain drops diagnostic accuracy by **−17.33pp** (disease) and **−20.67pp** (etiology), against a negative control that does not drop. The three axes push toward diagnosis in the right direction yet fall short of significance—and we read this insensitivity as the point: diagnostic accuracy is too coarse to be the sole metric, and a process-level ruler is the missing instrument.
+Existing medical-LLM evaluation scores only the endpoint—whether the diagnosis is right—and never whether the patient would speak, nor how the clinician asked. We formalize **interactive questioning evaluation (IQE)**, a task that turns *how* a clinician asks into an object of measurement in its own right, and build a ruler over the process dimensions that a single diagnostic-accuracy scalar cannot distinguish: **Volume** (whether open questions surface more than closed ones—**0.989 vs. 0.950** on unobstructable facts), **Veracity** (whether normalizing questions pry out facts the patient has already decided to hide—odds ratio **11.5–17**, p = 6.4×10⁻²³), and **Backstop** (whether precisely targeted tests recover what broad screening misses—precision **1.000 vs. 0.028**). The two questioning axes run on a phrasing-calibrated patient simulator (**PhrSim**) whose disclosure function is *estimated* from 5,325 real physician-question/patient-answer pairs (MTS-Dialog; encoder agreement AC1 ≥ 0.77), not hand-written into a prompt. We then verify the ruler measures something that matters with a counterfactual benchmark (**CoBench**): removing the key evidence that *only asking* can obtain drops disease-level diagnostic accuracy by **−17.33pp** [−24.67, −10.67], against a negative control that does not drop and a monotone dose–response curve. The end-to-end transfer to diagnostic accuracy is directional but not significant (+9.2 / +5.1 / +2.0pp), which we report as a measurement of effect size, not as an argument—the axes are independent process-level evaluation targets, not predictors of the endpoint.
 
 ---
 
@@ -20,13 +20,13 @@ Yet this indifference to phrasing holds nowhere in real clinical practice. Ask "
 
 The consequence is a double blind spot: existing evaluation models neither whether the patient will speak, nor how the clinician asks. It watches only whether the diagnosis is right.
 
-In this paper we make *how* a clinician asks the independent variable, rather than a nuisance to be controlled away. We formalize the task of **interactive questioning evaluation (IQE)** and build a three-axis ruler for it: **Volume**, whether open questions surface more than closed ones; **Veracity**, whether normalizing questions pry out facts the patient has already decided to hide; **Backstop**, whether precisely targeted tests recover what broad screening misses. All three axes run on a phrasing-calibrated patient simulator (**PhrSim**), whose disclosure function is *estimated* from real dialogue rather than hand-written into a prompt—the difference between a measured function and a circular assumption.
+In this paper we make *how* a clinician asks the independent variable, rather than a nuisance to be controlled away. We formalize the task of **interactive questioning evaluation (IQE)** and build a ruler over the process dimensions of questioning: **Volume**, whether open questions surface more than closed ones; **Veracity**, whether normalizing questions pry out facts the patient has already decided to hide; and **Backstop**, whether precisely targeted tests recover what broad screening misses. The two questioning axes run on a phrasing-calibrated patient simulator (**PhrSim**), whose disclosure function is *estimated* from real dialogue rather than hand-written into a prompt—the difference between a measured function and a circular assumption.
 
-Each axis rests on its own hard, computed criterion, not an assertion. Volume is pinned to the disclosure of unobstructable facts (**0.989 vs. 0.950**); Veracity to the disclosure of already-hidden facts (odds ratio **11.5–17**, p = 6.4×10⁻²³); Backstop to test-regime precision (**1.000 vs. 0.028**). Each is measured at the process layer—on disclosure and test precision—rather than on the terminal diagnosis, for a reason we make explicit next.
+Each axis rests on its own hard, computed criterion, not an assertion. Volume is pinned to the disclosure of unobstructable facts (**0.989 vs. 0.950**); Veracity to the disclosure of already-hidden facts (odds ratio **11.5–17**, p = 6.4×10⁻²³); Backstop to test-regime precision (**1.000 vs. 0.028**). These axes decompose questioning quality into process dimensions that a single diagnostic-accuracy scalar cannot distinguish—much as reading-comprehension evaluation scores reasoning steps and citation quality in addition to the final answer.
 
-We then show the ruler measures something that matters. Counterfactually removing the key evidence that *only asking* can obtain—what we call **ask-only evidence (AOE)**—drops diagnostic accuracy by **−17.33pp** [−24.67, −10.67] at the disease layer and **−20.67pp** [−27.67, −14.00] at the etiology layer, against a negative control that does not drop. And, in a finding we treat as the point rather than a limitation: the three axes push toward diagnosis in the right direction (+9.2 / +5.1 / +2.0pp) yet fall short of significance, because diagnostic accuracy itself is too coarse to see process quality. That insensitivity is precisely why a process-level ruler is needed.
+We then show the ruler measures something that matters. Counterfactually removing the key evidence that *only asking* can obtain—what we call **ask-only evidence (AOE)**—drops disease-level diagnostic accuracy by **−17.33pp** [−24.67, −10.67], against a negative control that does not drop. The end-to-end transfer to diagnostic accuracy is directional but not significant (+9.2 / +5.1 / +2.0pp); we report these effect sizes as measurements, and note that the axes are process-level evaluation targets in their own right, not predictors of the endpoint.
 
-In sum, our contribution is threefold. (i) We formalize the IQE task, repositioning "how a clinician asks" from a nuisance to the object of measurement. (ii) We build a three-axis ruler—Volume, Veracity, Backstop—calibrated on real dialogue through PhrSim. (iii) We construct a counterfactual benchmark showing that withholding ask-only evidence breaks the diagnosis by 17–21 points, together with the methodological finding that the endpoint is too coarse to be the sole metric.
+In sum, our contribution is threefold. (i) We formalize the IQE task, repositioning "how a clinician asks" from a nuisance to the object of measurement. (ii) We build a process-level ruler—Volume, Veracity, and Backstop—calibrated on real dialogue through PhrSim. (iii) We construct a counterfactual benchmark showing that withholding ask-only evidence breaks the disease-level diagnosis by 17.33 points, with a negative control and a dose–response curve that make the effect attributable rather than a number of unknown provenance.
 
 ---
 
@@ -47,7 +47,7 @@ A second line of work builds the patient itself. Four recent simulators illustra
 | **MAQuE** (arXiv 2509.24958) | Gated disclosure of at most 3 AIUs per turn | None | Absent (however well asked, the number released is fixed) |
 | **Patients With Personality** (arXiv 2606.17441) | "What is asked + HEXACO personality" decides selective disclosure | None | Absent (the function has only the query field plus personality) |
 
-In other words, the phrasing variable appears in *none* of the four—whether as post-hoc scoring, a binary switch, a fixed gate, or a query-plus-personality function. We are the only work that makes phrasing a *first-class, continuous* variable, calibrated on real dialogue, and that traces it through withheld key evidence to the diagnosis.
+In other words, the phrasing variable appears in *none* of the four—whether as post-hoc scoring, a binary switch, a fixed gate, or a query-plus-personality function. We are the only work that calibrates a *continuous* phrasing→disclosure function on real dialogue and traces it through withheld key evidence to the diagnosis.
 
 ### 2.3 Phrasing as Signal, Not Confound
 
@@ -57,13 +57,13 @@ A long clinical-communication literature (e.g., Beckman & Frankel 1984) document
 
 ## 3. Methods
 
-We instantiate the IQE task as three chained artifacts: a **phrasing-calibrated patient simulator (PhrSim)** that makes phrasing enter the disclosure function, a **three-axis scoring framework** that turns *how* a clinician asks into a measurable quantity, and a **counterfactual benchmark (CoBench)** that verifies the score is not vacuous. The order matters: without PhrSim there is no environment in which questioning can be scored; without the three axes, "asking well" remains unobservable; without CoBench, the axes are numbers with no demonstrated link to diagnosis.
+We instantiate the IQE task as three chained artifacts: a **phrasing-calibrated patient simulator (PhrSim)** that makes phrasing enter the disclosure function, a **process-level scoring framework** that turns *how* a clinician asks into measurable quantities, and a **counterfactual benchmark (CoBench)** that verifies the scores are not vacuous. The order matters: without PhrSim there is no environment in which questioning can be scored; without the framework, "asking well" remains unobservable; without CoBench, the scores are numbers with no demonstrated link to diagnosis.
 
 ### 3.1 PhrSim: The Phrasing-Calibrated Patient Simulator
 
 **PhrSim** aims to make phrasing enter the patient's disclosure function, by *estimating* disclosure statistics from real clinical dialogue instead of hand-writing an "open-ended = verbose" rule into a prompt. Prior simulators hardcode that rule, which is circular: a rule written into the system cannot serve as evidence about it. PhrSim removes the circularity at its root.
 
-Concretely, the disclosure statistics are estimated from **5,325** real physician-question/patient-answer pairs (**5,167** after filtering) through a corpus meter (**PhrMeter**), as three conditional distributions:
+**Calibration corpus.** The disclosure statistics are estimated from **5,325** real physician-question/patient-answer pairs (**5,167** after filtering), sourced from **MTS-Dialog**, a corpus of genuine clinician–patient conversations. Each pair is coded for three properties—openness, leadingness, and multi-barreledness—under a written protocol, with encoder agreement **AC1 ≥ 0.77** (this is the *corpus-meter* agreement, distinct from the diagnostic-judge κ reported in §4.5). The three conditional distributions that drive disclosure are:
 
 | Conditional distribution | Drives | Estimated value |
 |---|---|---|
@@ -77,23 +77,23 @@ The design is guarded against a known degeneracy: the selection layer is **forbi
 
 *PhrSim gives us an environment in which phrasing matters. But an environment alone does not tell us how to score questioning—it only makes the score possible. We next define what exactly the score is.*
 
-### 3.2 The Three-Axis Scoring Framework
+### 3.2 The Process-Level Scoring Framework: Two Questioning Axes and One Backstop Axis
 
-The **three-axis framework** aims to turn *how* a clinician asks into three orthogonal, independently-falsifiable scores, by fixing the case and its ground truth and manipulating only the phrasing dimension under test. We name the axes by what they measure: **Volume** (how much the patient says), **Veracity** (whether she tells the truth), and **Backstop** (whether testing recovers what concealment hides). Each axis is scored at the **process layer**—on disclosure and test precision—rather than on the terminal diagnosis, for a reason we make explicit at the end.
+The **scoring framework** aims to turn *how* a clinician asks into independently-falsifiable scores, by fixing the case and its ground truth and manipulating only the dimension under test. We report three distinct axes, measured in three distinct containers and mechanisms—they are **not** a decomposition of a single latent dimension, and we do not claim orthogonality. The first two are *questioning* axes; the third is a *testing* axis kept separate because it measures a test-strategy property rather than a phrasing property:
 
-**Volume — how much.** This axis isolates whether open questions surface more than closed ones. It is measured on *unobstructable* facts, which pass only through the statistical layer and are therefore uncontaminated by any concealment mechanism. The criterion is a pure process-level contrast: the all-open baseline discloses **0.989** of unobstructable facts versus **0.950** for all-closed.
+**Volume — how much (questioning axis).** This axis isolates whether open questions surface more than closed ones. It is measured on *unobstructable* facts, which pass only through the statistical layer and are therefore uncontaminated by any concealment mechanism. The criterion is a pure process-level contrast: the all-open baseline discloses **0.989** of unobstructable facts versus **0.950** for all-closed.
 
-**Veracity — whether truthfully.** This axis isolates whether normalizing questions pry out facts the patient has *already decided to hide*. It is measured on `hide=1` facts—facts the patient was assigned to conceal—so the contrast is a pure phrasing-induced disclosure, cleaner than the original clinical anchoring. The criterion: normalizing questions elicit **63–69%** of these facts against **12–13%** for closed questions, an odds ratio of **11.5–17** (p = 6.4×10⁻²³).
+**Veracity — whether truthfully (questioning axis).** This axis isolates whether normalizing questions pry out facts the patient has *already decided to hide*. It is measured on `hide=1` facts—facts the patient was assigned to conceal—so the contrast is a pure phrasing-induced disclosure, cleaner than the original clinical anchoring. The criterion: normalizing questions elicit **63–69%** of these facts against **12–13%** for closed questions, an odds ratio of **11.5–17** (p = 6.4×10⁻²³).
 
-**Backstop — whether tests recover.** This axis isolates whether precisely targeted tests recover what broad screening misses. The criterion is test-regime precision: an oracle targeting the concealed facts achieves **1.000** precision, while broad screening achieves **0.028** (Δ = 0.97)—a sharp separation between asking precisely and casting a wide net.
+**Backstop — whether tests recover (testing axis).** This axis isolates whether precisely targeted tests recover what broad screening misses. We keep it explicitly separate from the questioning axes: its criterion, test-regime precision (oracle **1.000** vs. broad screening **0.028**, Δ = 0.97), is partly definitional of the test strategy itself, so it is reported as a testing-axis check rather than a claim about phrasing.
 
-As such, every axis rests on a hard, mechanism-grounded criterion at the process layer, none of which depends on the terminal diagnosis. This is deliberate: as we show next, the terminal diagnosis is too coarse to serve as the sole metric.
+As such, every axis rests on a hard, mechanism-grounded criterion at the process layer, none of which depends on the terminal diagnosis. This is deliberate: the axes are evaluation targets in their own right.
 
-*The three axes make questioning scoreable. But a score is only worth reporting if it demonstrably matters for what we ultimately care about—the diagnosis. That is the role of the counterfactual benchmark.*
+*The framework makes questioning scoreable. But a score is only worth reporting if it demonstrably matters for what we ultimately care about—the diagnosis. That is the role of the counterfactual benchmark.*
 
 ### 3.3 CoBench: The Counterfactual Diagnostic Benchmark
 
-**CoBench** aims to verify that the ruler measures something that matters, by counterfactually removing the evidence obtainable only by asking and measuring the resulting diagnostic cost. Throughout, we denote **Ask-Only Evidence (AOE)** as facts obtainable only by asking, and **Findings-Only Evidence (FOE)** as facts independently determinable by exam, lab, or imaging. This opposition is not decorative: **it is the negative control.**
+**CoBench** aims to verify that the ruler measures something that matters, by counterfactually removing the evidence obtainable only by asking and measuring the resulting diagnostic cost. Throughout, we denote **Ask-Only Evidence (AOE)** as facts obtainable only by asking, and **Findings-Only Evidence (FOE)** as facts independently determinable by exam, lab, or imaging. This opposition is not decorative: **it is the negative control.** CoBench establishes the *disclosure → diagnosis* link (removing ask-only evidence → the diagnosis drops), which—together with the *questioning → disclosure* link established by the axes—forms the complete questioning → disclosure → diagnosis chain.
 
 **Case pool.** We construct **135** structured cases, each with a gold diagnosis, 15–25 ground-truth facts, and a per-fact mapping to (a) its disclosure cost and (b) whether it is a *key* component of the gold. Cases span 12 diseases across six categories: substance use, medication non-adherence, psychiatric, violence/trauma, sexual-history/STI, and other somatic high-cost conditions.
 
@@ -123,21 +123,21 @@ The benchmark is guarded against contamination: `V3` checks whether a model can 
 
 ### 3.4 Judge Protocol and Reliability
 
-We use a **dual-judge, layer-specific protocol**: one judge scores the disease layer and another the etiology layer, so the two label chains are produced independently. Two known failure modes are handled: (i) empty or whitespace answers are judged incorrect without entering the judge; and (ii) the disease judge's *modifier sensitivity*—a false negative that fires when prediction and gold are the *same disease* differing only in presentation/subtype/site—is corrected by manual re-adjudication. The correction screen (core-word overlap ≥ 0.40) yields **FN 75 / TN 109 / OPP 22**, zero unresolved, and the corrected labels are used to recompute the disease-layer headline.
+We use a **dual-judge, layer-specific protocol**: one judge scores the disease layer and another the etiology layer, so the two label chains are produced independently. The disease-layer judge is the load-bearing one for the headline result; the etiology judge ran out of balance during execution and was **not re-verified this round**, so etiology-layer figures are reported in Appendix B as early, un-re-verified data and do not enter the main result. Two known failure modes of the disease judge are handled: (i) empty or whitespace answers are judged incorrect without entering the judge; and (ii) the disease judge's *modifier sensitivity*—a false negative that fires when prediction and gold are the *same disease* differing only in presentation/subtype/site—is corrected by manual re-adjudication. The correction screen flags a prediction for re-judgment when its core-word overlap with the gold reaches **0.40**—defined as the intersection over the minimum of the two word sets, after removing parentheses, lowercasing, dropping stop-words (due/to/of/the/with, etc.) and tokens of length ≤ 2; the 0.40 gate selects "same disease, different modifier" candidates while excluding unrelated diagnoses. The screen yields **FN 75 / TN 109 / OPP 22**, zero unresolved, and the corrected labels are used to recompute the disease-layer headline.
 
 ---
 
 ## 4. Experiments
 
-Our experiments answer one question, not win a race: *does the ruler measure, and does what it measures matter?* We therefore report evidence in a fixed order—first that the three axes are grounded (§4.2), then that withholding ask-only evidence breaks the diagnosis (§4.3), and finally, honestly, that the axes do not push through to diagnostic accuracy at significance (§4.4). The third finding is not a failure; it is the reason the first two matter.
+Our experiments answer one question, not win a race: *does the ruler measure, and does what it measures matter?* We therefore report evidence in a fixed order—first that the axes are grounded (§4.2), then that withholding ask-only evidence breaks the diagnosis (§4.3), and finally, honestly, the end-to-end transfer to diagnostic accuracy (§4.4). The third result is reported as an effect-size measurement, not as an argument.
 
 ### 4.1 Experimental Settings
 
-**Data and models.** The counterfactual benchmark (§4.3) runs on **135** structured cases (class B 100, class A 35) at seven variants × 3 clinician models × 3 sampling repetitions = **8,505** diagnostic calls. The three-axis scoring (§4.2, §4.4) runs in a full-interview container over 100 disease-layer cases, 7 baselines × 16 rounds, plus a directed container (A1 vs. A2) for the Veracity axis. The clinician model is qwen-flash (deepseek-chat was out of balance); diagnosis uses qwen-max; the disease judge is qwen-plus; the etiology judge is deepseek-chat, which was out of balance and left `acc_etiology` empty—**the disease-layer headline is unaffected**.
+**Data and models.** The counterfactual benchmark (§4.3) runs on **135** structured cases (class B 100, class A 35) at seven variants × 3 clinician models × 3 sampling repetitions = **8,505** diagnostic calls. The process-level scoring (§4.2, §4.4) runs in a full-interview container over 100 disease-layer cases, 7 baselines × 16 rounds, plus a directed container (A1 vs. A2) for the Veracity axis. The clinician model is qwen-flash (deepseek-chat was out of balance); diagnosis uses qwen-max; the disease judge is qwen-plus. The etiology judge (deepseek-chat) ran out of balance and its labels are not re-verified this round; etiology figures are reported in Appendix B and **do not enter the main result**. The main result is the disease layer throughout.
 
 **Comparison methods.** Because no prior benchmark models "phrasing → disclosure" as a continuous, calibrated function, there is no fair external baseline. We therefore derive the reference *from within*: the A/B negative control, the V1′/V0 volume control, and the dose–response curve jointly serve as the benchmark against which the headline effect is read, rather than a single number of unknown provenance.
 
-### 4.2 The Three Axes Are Grounded (P3)
+### 4.2 The Axes Are Grounded
 
 We first establish the ruler itself: each axis is grounded at the process layer, independent of the terminal diagnosis.
 
@@ -145,17 +145,17 @@ We first establish the ruler itself: each axis is grounded at the process layer,
 
 **Veracity — whether truthfully (OR 11.5–17).** In the directed container, a normalizing question (A2) elicits **63–69%** of facts the patient was assigned to hide (`hide=1`), against **12–13%** for a closed question (A1): odds ratio **11.5–17**, p = 6.4×10⁻²³. Because the facts are already-concealed, this is a pure phrasing-induced disclosure, measured in the cleanest possible setting.
 
-**Backstop — whether tests recover (1.000 vs. 0.028).** The oracle test regime targeting the concealed facts achieves **1.000** precision, while broad screening achieves **0.028** (Δ = 0.97)—a sharp separation between asking precisely and casting a wide net.
+**Backstop — whether tests recover (1.000 vs. 0.028, testing axis).** The oracle test regime targeting the concealed facts achieves **1.000** precision, while broad screening achieves **0.028** (Δ = 0.97). This is reported as a testing-axis check, kept separate from the questioning axes.
 
-As such, the three axes are not asserted but computed, each pinned to a hard, mechanism-grounded criterion.
+As such, the axes are not asserted but computed, each pinned to a hard, mechanism-grounded criterion.
 
-### 4.3 The Causal Chain: What the Ruler Measures Matters (P4)
+### 4.3 The Causal Chain: What the Ruler Measures Matters
 
-The axes make questioning scoreable. We now show that the score is not vacuous: withholding the evidence that *only asking* can obtain measurably breaks the diagnosis. We report the negative control and the dose–response curve **before** the headline, because the effect is credible only if the ruler is first shown not to fail everywhere and not to break at the first cut.
+The axes make questioning scoreable. We now show that the score is not vacuous: withholding the evidence that *only asking* can obtain measurably breaks the diagnosis. We report the negative control and the dose–response curve **before** the headline, because the effect is credible only if the ruler is first shown not to fail everywhere and not to break at the first cut. All figures in this section are the **disease layer**.
 
 #### 4.3.1 The Negative Control Holds
 
-Class **A** cases are those whose gold diagnosis is fully recoverable from objective findings (FOE); removing their oral evidence should not hurt. It does not: the net change is **−0.95pp** [−2.86, 0.00] at the disease layer and **+0.95pp** at the etiology layer (n = 35). Every one of the 35 A-class cases has `n_oral_key > 0`, so this is not a degenerate control diluted by cases with nothing to remove.
+Class **A** cases are those whose gold diagnosis is fully recoverable from objective findings (FOE); removing their oral evidence should not hurt. It does not: the net change is **−0.95pp** [−2.86, 0.00] (n = 35). Every one of the 35 A-class cases has `n_oral_key > 0`, so this is not a degenerate control diluted by cases with nothing to remove. Because each case is its own control in the paired design, the A/B baseline difference in absolute difficulty (class-A V0 0.990 vs. class-B V0 0.907) does not bias the within-case contrast.
 
 #### 4.3.2 The Dose–Response Curve
 
@@ -164,9 +164,8 @@ Withholding more key evidence degrades accuracy in a strictly monotonic, gradual
 | Layer | V0 | V1@1 | V1@half | V1@all | First-step ratio |
 |---|---|---|---|---|---|
 | Disease | 0.907 | 0.877 | 0.820 | 0.743 | 0.184 |
-| Etiology | 0.603 | 0.573 | 0.493 | 0.410 | 0.155 |
 
-The first cut accounts for only ~18% (disease) of the total drop, so the effect is cumulative rather than a one-step collapse.
+The first cut accounts for only ~18% of the total drop, so the effect is cumulative rather than a one-step collapse. (The etiology-layer dose curve is reported in Appendix B.)
 
 #### 4.3.3 The Main Effect and the Volume Control
 
@@ -175,21 +174,18 @@ For class **B** cases, removing all oral key evidence while holding information 
 | Layer | Net effect (V1@all − V1′) | 95% CI (paired bootstrap) | n |
 |---|---|---|---|
 | **Disease** | **−17.33pp** | [−24.67, −10.67] | 100 |
-| **Etiology** | **−20.67pp** | [−27.67, −14.00] | 100 |
 
-Removing an equal *volume* of filler leaves accuracy essentially unchanged—the subtrahend V1′ is statistically indistinguishable from V0 (disease +1.0pp, etiology +1.3pp)—so the net effect isolates information **value** from mere **volume**. The harm comes from *which* facts are withheld, not how many.
+Removing an equal *volume* of filler leaves accuracy essentially unchanged—the subtrahend V1′ is statistically indistinguishable from V0 (+1.0pp)—so the net effect isolates information **value** from mere **volume**. The harm comes from *which* facts are withheld, not how many. (The etiology-layer net effect is reported in Appendix B as early, un-re-verified data.)
 
-### 4.4 The End-to-End Validity: The Diagnosis Is Too Coarse (P5)
+### 4.4 End-to-End Transfer to Diagnostic Accuracy
 
-Finally, we ask the harshest question: do the three axes push through to diagnostic accuracy? The point estimates all point the right way yet none reaches significance: **+9.2pp** (Volume, B0−B1, p = 0.077, marginal), **+5.1pp** (Veracity, B3−B1, p = 0.424), and **+2.0pp** (Backstop, C2−C1, p = 0.688). The accuracy ordering is V0 (0.890) > B0 (0.867) > B3 (0.827) > B3C2 (0.816) > B1 = C2 (0.776) > C1 (0.755).
+Finally, we record the end-to-end transfer: do the process differences measured by the axes move diagnostic accuracy? The point estimates all point the right way yet none reaches significance: **+9.2pp** (Volume, B0−B1, p = 0.077, marginal), **+5.1pp** (Veracity, B3−B1, p = 0.424), and **+2.0pp** (Backstop, C2−C1, p = 0.688). The accuracy ordering is V0 (0.890) > B0 (0.867) > B3 (0.827) > B3C2 (0.816) > B1 = C2 (0.776) > C1 (0.755).
 
-An error attribution explains *why*: the diagnostic judge carries **~11% irreducible noise** (E1 = 1 − acc(V0) = 0.110—even under full information it misjudges 11/100). Under the strongest questioning (B0, all-open), every one of its 3 incremental errors is a "evidence-complete, still wrong" case (E2 = 0.000)—direct evidence that the noise, not the phrasing, dominates. The noise magnitude (11%) is on the same scale as the phrasing effect (2–9pp), so the terminal diagnosis simply cannot resolve process differences.
-
-**This insensitivity is itself the point.** It is why endpoint-only evaluation is blind to process quality, and why a process-level ruler—the three axes—is needed in the first place. Diagnostic accuracy is too coarse to be the sole metric.
+We report these as effect-size measurements, not as an argument. The diminishing magnitudes are consistent with the axes' placement: Volume carries the strongest process signal, and Veracity/Backstop carry smaller ones. An error attribution offers an explanatory observation: the diagnostic judge carries **~11% irreducible error** (E1 = 1 − acc(V0) = 0.110—even under full information it misjudges 11/100), and under the strongest questioning (B0) every incremental error is an "evidence-complete, still wrong" case (E2 = 0.000). The axes remain process-level evaluation targets in their own right; they are not required to predict the endpoint.
 
 ### 4.5 Judge Reliability and False-Negative Sensitivity
 
-The dual-judge protocol is reliable: κ = 0.919 (disease) and 0.791 (etiology) over a 2,310-label re-judgment. The false-negative correction produced a direction reversal: the judge's "modifier sensitivity" does *not* inflate the effect—it *underestimates* it by 0.67pp (−16.67 → −17.33). The corrected CI upper bound, −10.67pp, remains below zero.
+The disease-layer judge is reliable: κ = 0.919 over a 2,310-label re-judgment. The false-negative correction produced a direction reversal: the judge's "modifier sensitivity" does *not* inflate the effect—it *underestimates* it by 0.67pp (−16.67 → −17.33). The corrected CI upper bound, −10.67pp, remains below zero. (Etiology-layer κ is reported in Appendix B.)
 
 ---
 
@@ -197,11 +193,11 @@ The dual-judge protocol is reliable: κ = 0.919 (disease) and 0.791 (etiology) o
 
 ### 5.1 What the Result Does and Does Not Say
 
-The contribution is neither "we built a simulator" nor "open-ended questions are better." It is a ruler for *how* a clinician asks, plus evidence that the ruler is not vacuous. The three axes are computed at the process layer, each pinned to a mechanism-grounded criterion, so that "asking well" becomes observable. The counterfactual benchmark then shows the ruler measures something that matters: in diagnoses whose key evidence is hard to voice, *how* the clinician asks changes whether that evidence emerges, and removing the evidence only speech can provide breaks the diagnosis by 17–21 points. The negative control (class A does not drop) rules out "the ruler fails everywhere," and the dose–response curve rules out "anything removed collapses the diagnosis." With those two, the −17.33pp is trustworthy; without them, it would be a single large number of unknown provenance.
+The contribution is neither "we built a simulator" nor "open-ended questions are better." It is a ruler for *how* a clinician asks, plus evidence that the ruler is not vacuous. The axes are computed at the process layer, each pinned to a mechanism-grounded criterion, so that "asking well" becomes observable. CoBench then shows the ruler measures something that matters: in diagnoses whose key evidence is hard to voice, *how* the clinician asks changes whether that evidence emerges, and removing the evidence only speech can provide breaks the disease-level diagnosis by 17.33 points. The negative control (class A does not drop) rules out "the ruler fails everywhere," and the dose–response curve rules out "anything removed collapses the diagnosis." With those two, the −17.33pp is trustworthy; without them, it would be a single large number of unknown provenance.
 
-### 5.2 The Insensitivity Is the Point
+### 5.2 The Axes Are Process-Level Evaluation Targets
 
-The harshest question we asked is whether the three axes push through to diagnostic accuracy. The point estimates all point the right way (+9.2 / +5.1 / +2.0pp) yet none reaches significance. We do not bury this; we read it. The diagnostic judge carries ~11% irreducible error even under full information, on the same scale as the phrasing effect (2–9pp)—so the terminal diagnosis cannot resolve process differences. This insensitivity is itself the argument for the paper: an evaluation that scores only the endpoint is structurally blind to process quality, and a process-level ruler is needed precisely because the endpoint is too coarse.
+We are explicit about what the end-to-end result does and does not establish. The axes do not need to predict diagnostic accuracy to be legitimate: they decompose questioning quality into process dimensions that a single endpoint scalar cannot distinguish, in the same way a reading-comprehension benchmark scores reasoning steps and citation quality alongside the final answer. The measured transfers (+9.2 / +5.1 / +2.0pp) record the effect sizes—Volume strongest, Veracity and Backstop smaller—and their diminishing magnitude is itself informative: small process differences are exactly the kind the endpoint cannot resolve. We therefore position the axes as independent evaluation targets, not as predictors of the terminal score.
 
 ### 5.3 The Spectrum Correction
 
@@ -211,15 +207,16 @@ A second-order finding is the spectrum correction. An earlier pilot on a psychia
 
 1. **The CI upper bound sits on the threshold.** Disease-level −10.67pp is a *threshold-touching* pass, not a comfortable one; we report it as such rather than overselling.
 2. **A/B baseline imbalance (+8.38pp).** Class-A V0 (0.990) and class-B V0 (0.907) differ in absolute difficulty. The within-case paired design is unaffected (each case is its own control), but cross-group extrapolation must note it.
-3. **Sample size.** B = 100 gives a half-width of ±8.7pp—adequate to pass, not adequate for a top venue. Power back-calculation from observed variance indicates ~119 B cases for 8pp sensitivity.
+3. **Sample size.** B = 100 gives a half-width of ±8.7pp—adequate to pass, not adequate for a top venue. Power back-calculation from observed variance indicates ~119 B cases for 8pp sensitivity; an expansion study is under way to resolve whether the +9.2pp Volume transfer is a real effect masked by power or a null effect.
 4. **Self-constructed pool, unknown real-world coverage.** We cannot yet say what fraction of real diagnostic encounters resemble this pool; that requires external validation, not yet done.
 5. **Withholding is intrinsically a small effect.** Prior work (MedDialBench) measures fabrication-induced loss at 1.7–3.4× withholding-induced loss, so the effect may attenuate when connected end-to-end through the simulator.
 6. **The `cost` rules are judgments.** κ proves two annotators agree, not that they are right. Every high-tier rule is anchored to an external instrument (AUDIT-C, PHQ-9 item 9, DSM-5, Morisky, CDC 5P, SCOFF, RADAR, WHO TB adherence); rules that could not be anchored (2 of them) are downgraded to mid-cost and counted.
-7. **The false-negative correction's "hypernym = FN" convention is the loosest.** The resulting −17.33pp is therefore an upper bound of the false-negative influence; tightening the convention only strengthens the conclusion.
+7. **The false-negative correction's "hypernym = FN" convention is the loosest.** The resulting −17.33pp is therefore an upper bound of the false-negative influence; tightening the convention only strengthens the conclusion. The 0.40 overlap threshold has not yet been swept across 0.30–0.45 for robustness.
+8. **Generated responses lack clinician-realism review.** Unlike PWP/MedConceal, our generated patient replies have not yet undergone a clinician realism review; this is a declared gap to be closed.
 
 ### 5.5 Boundaries Not Crossed
 
-Four claims we deliberately do **not** make. (i) We do **not** claim open-ended questioning is universally better—the three axes are orthogonal and cannot be collapsed into one. (ii) We do **not** claim the diagnostic transfer is significant—it is directional but marginal or insignificant. (iii) We do **not** present Backstop as a diagnostic gain—it is a process-level precision, not a terminal outcome. (iv) We do **not** claim to have trained any model—we build a ruler, not an athlete. The claim is scoped to *diagnoses whose key evidence is hard to voice*.
+Four claims we deliberately do **not** make. (i) We do **not** claim open-ended questioning is universally better—the axes are distinct and cannot be collapsed into one. (ii) We do **not** claim the diagnostic transfer is significant—it is directional but marginal or insignificant. (iii) We do **not** present Backstop as a diagnostic gain or as a phrasing axis—it is a testing-axis, process-level precision. (iv) We do **not** claim to have trained any model—we build a ruler, not an athlete. The claim is scoped to *diagnoses whose key evidence is hard to voice*.
 
 ### 5.6 Sensitivity Analyses
 
@@ -227,20 +224,33 @@ Four sensitivity analyses accompany the result:
 
 1. **Spectrum correction** (old B32 −26.0pp vs. new B68 −12.3pp vs. merged −17.33pp): the −29 → −17.33 shrinkage is a spectrum correction, not a bug—the effect concentrates in high-disclosure-cost conditions, and we report it positively.
 2. **False-negative correction** (−16.67 vs. −17.33): the judge's false negatives do not threaten the conclusion; they underestimate it, and the correction is bounded.
-3. **Dual-judge, layer-specific assignment with κ** (0.919 / 0.791): the judge is reliable, and the disease-layer headline is insensitive to judge choice.
+3. **Judge reliability** (disease-layer κ = 0.919): the judge is reliable, and the disease-layer headline is insensitive to judge choice.
 4. **A-class manipulable subset** (all 35 A cases have `n_oral_key > 0`): the negative control is not diluted by zero-removal cases whose Δ is identically zero.
 
 ---
 
 ## 6. Conclusion
 
-In this paper we introduce **interactive questioning evaluation (IQE)**, a task that makes *how* a clinician asks the object of measurement rather than a nuisance to be controlled away. We contribute a three-axis ruler—**Volume**, **Veracity**, **Backstop**—calibrated on real clinical dialogue through **PhrSim**, and a counterfactual benchmark **CoBench** that verifies the ruler measures something that matters: withholding the evidence only asking can obtain drops diagnostic accuracy by 17–21 points, with a negative control that does not drop and a dose–response curve that degrades monotonically. The finding that the three axes do not push through to diagnostic significance is itself the methodological point: the endpoint is too coarse to serve as the sole metric, and process-level evaluation is the missing instrument. Future work will extend the ruler beyond medicine and close the end-to-end loop through the calibrated simulator.
+In this paper we introduce **interactive questioning evaluation (IQE)**, a task that makes *how* a clinician asks an object of measurement in its own right rather than a nuisance to be controlled away. We contribute a process-level ruler—**Volume**, **Veracity**, and **Backstop**—calibrated on real clinical dialogue through **PhrSim**, and a counterfactual benchmark **CoBench** that verifies the ruler measures something that matters: withholding the evidence only asking can obtain drops disease-level diagnostic accuracy by 17.33 points, with a negative control that does not drop and a dose–response curve that degrades monotonically. The end-to-end transfer to the endpoint is directional but not significant—which we report as an effect-size measurement and a statement about the axes' placement, not as a claim about the endpoint. Future work will extend the ruler beyond medicine, close the end-to-end loop through the calibrated simulator, and complete the Volume-transfer expansion study now under way.
 
 ---
 
 ## Appendix A. Pilot Study (4i)
 
 An earlier pilot on 55 cases (32 psychiatric-heavy B cases, 23 A cases) measured a **−29.2pp** disease-layer and **−43.8pp** etiology-layer net effect. This pilot is reported here for completeness and is **not** part of the main result: its disease spectrum was two-thirds psychiatric/substance-use, and its effect is the "psychiatric interview" effect, not the "full-spectrum interview" effect. The main result (§4.3) supersedes it.
+
+---
+
+## Appendix B. Etiology-Layer Results (Early, Judge Not Re-verified)
+
+The etiology-layer judge (deepseek-chat) ran out of balance during execution and its labels were **not re-verified this round**; the following figures are early, trustworthy-prior data that **do not enter the main result** and are reported for completeness only:
+
+- **Negative control:** +0.95pp at the etiology layer (n = 35).
+- **Dose–response curve:** V0 0.603 → V1@1 0.573 → V1@half 0.493 → V1@all 0.410 (first-step ratio 0.155).
+- **Net effect:** −20.67pp [−27.67, −14.00] (n = 100), with the volume-control subtrahend statistically indistinguishable from V0 (+1.3pp).
+- **Judge reliability:** κ = 0.791 over the re-judgment.
+
+These numbers are consistent in sign with the disease layer; they await a re-verified etiology judge before they can re-enter the main text.
 
 ---
 
@@ -259,3 +269,4 @@ An earlier pilot on 55 cases (32 psychiatric-heavy B cases, 23 A cases) measured
 11. *Interactive diagnosis and the Liebig's-law view of questioning.* arXiv:2501.09484.
 12. *MAI-DxO / SDBench.* arXiv:2506.22405.
 13. Beckman, H. B. & Frankel, R. M. (1984). The effect of physician behavior on the collection of data. *Annals of Internal Medicine*.
+14. MTS-Dialog: a corpus of genuine clinician–patient conversations (source of the 5,325 calibration pairs).
