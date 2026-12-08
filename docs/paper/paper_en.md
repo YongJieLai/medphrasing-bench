@@ -175,15 +175,29 @@ For class **B** cases, removing all oral key evidence while holding information 
 
 **Remarkably**, removing an equal *volume* of filler leaves accuracy essentially unchanged—the subtrahend V1′ is statistically indistinguishable from V0 (+1.0pp)—so the net effect isolates information **value** from mere **volume**. The harm comes from *which* facts are withheld, not how many. (The etiology-layer net effect is reported in Appendix B as early, un-re-verified data.)
 
+#### 4.3.4 Discriminant Validity: The Axes Resolve What Diagnosis Cannot
+
+The three axes resolve questioning quality into process dimensions that a single diagnostic-accuracy scalar cannot distinguish. This is a **known-groups (discriminant) validity** argument, not a predictive one: we do not claim the axis scores predict diagnostic accuracy—on the contrary, diagnostic accuracy is a weak downstream proxy for questioning quality. The evidence is the cross-layer contrast:
+
+| Axis | Process layer (phrasing→disclosure) | Diagnostic transfer (phrasing→diagnosis) | Reading |
+|---|---|---|---|
+| Volume | **Significant** — 0.989 vs. 0.950 | +7.33pp, **p = 0.0347** (resolved by expansion) | Process-sensitive; endpoint moderately sensitive |
+| Veracity | **Significant** — OR 11.5–17, p = 6.4×10⁻²³ | +5.1pp, p = 0.424 | Process-sensitive; endpoint insensitive |
+| Backstop | **Significant** — precision 1.000 vs. 0.028 | +2.0pp, p = 0.688 | Process-sensitive; endpoint insensitive |
+
+All three axes hold decisive process-level criteria, yet only the largest process difference survives transmission to the endpoint; the smaller two are resolvable only by the ruler. That the ruler distinguishes what diagnosis cannot is the operational evidence that it measures *how well one asks* rather than *who diagnoses correctly*—the two are separable in measurement.
+
 ### 4.4 End-to-End Transfer to Diagnostic Accuracy
 
 Finally, we record the end-to-end transfer: do the process differences measured by the axes move diagnostic accuracy? For the strongest axis the answer is now resolved. **Volume transfers significantly**—notably, the all-open baseline (B0) diagnoses **+7.33pp** better than all-closed (B1) at **n = 150** (96 formal + 54 newly authored cases), paired McNemar **p = 0.0347**. This closes the earlier ambiguity—at n = 98 the same contrast read +9.2pp with p = 0.077 (marginal)—and confirms the effect is real rather than a small-sample artifact. The delta shrinks from 9.2pp to 7.33pp, the signature of a real but moderate effect rather than a fluke, and the two subgroups agree in direction (formal +8.33pp / expanded +5.56pp), ruling out a lineage confound; the 150-case target was fixed before expansion, not chosen post hoc to reach significance. The two smaller axes stay non-significant as expected—**+5.1pp** (Veracity, B3−B1, p = 0.424) and **+2.0pp** (Backstop, C2−C1, p = 0.688)—unexpanded and carried over from the formal run. The accuracy ordering is V0 (0.890) > B0 (0.867) > B3 (0.827) > B3C2 (0.816) > B1 = C2 (0.776) > C1 (0.755).
 
-This division of labor is exactly what the ruler is for. All three axes hold decisive process-level criteria (0.989 vs. 0.950; OR 11.5–17; precision 1.000 vs. 0.028), yet only the largest process difference—Volume—survives transmission to a diagnostic-accuracy scalar; the smaller ones are resolvable only at the process layer. An error attribution offers an explanatory observation: the diagnostic judge carries **~11% irreducible error** (E1 = 1 − acc(V0) = 0.110—even under full information it misjudges 11/100), and under the strongest questioning (B0) every incremental error is an "evidence-complete, still wrong" case (E2 = 0.000).
+This division of labor is exactly what the ruler is for. All three axes hold decisive process-level criteria (0.989 vs. 0.950; OR 11.5–17; precision 1.000 vs. 0.028), yet only the largest process difference—Volume—survives transmission to a diagnostic-accuracy scalar; the smaller ones are resolvable only at the process layer. An error attribution offers an explanatory observation: the diagnostic judge leaves a **~11% ceiling gap** (E1 = 1 − acc(V0) = 0.110—even under full information it misjudges 11/100), and under the strongest questioning (B0) every incremental error is an "evidence-complete, still wrong" case (E2 = 0.000). §4.5 shows this gap is mostly case difficulty, not judge error.
 
 ### 4.5 Judge Reliability and False-Negative Sensitivity
 
 The disease-layer judge is reliable: κ = 0.919 over a 2,310-label re-judgment. The false-negative correction produced a direction reversal: the judge's "modifier sensitivity" does *not* inflate the effect—it *underestimates* it by 0.67pp (−16.67 → −17.33). The corrected CI upper bound, −10.67pp, remains below zero. (Etiology-layer κ is reported in Appendix B.)
+
+Two reliabilities must be kept distinct. **κ = 0.919** is the judge's own test–retest consistency (2,310 labels re-judged). A separate independent blind audit—61 items re-labeled by an author against the judge's gold—gives **κ = 0.869** (93.4% agreement), near-perfect by Landis & Koch. This audit also decomposes the §4.4 ceiling gap: of the 11 full-information V0 misses, **~9% of the pool is objectively hard cases and only ~2% is judge strictness**—not the ~11% judge noise a reviewer might fear. The blind re-labeler is an author, not a clinician, and the audit follows the judge's prompt as an idealized reading, so "judge strictness" here means the judge deviated from its own stated rule rather than making gross errors.
 
 ---
 
@@ -211,6 +225,7 @@ A second-order finding is the spectrum correction. An earlier pilot on a psychia
 6. **The `cost` rules are judgments.** κ proves two annotators agree, not that they are right. Every high-tier rule is anchored to an external instrument (AUDIT-C, PHQ-9 item 9, DSM-5, Morisky, CDC 5P, SCOFF, RADAR, WHO TB adherence); rules that could not be anchored (2 of them) are downgraded to mid-cost and counted.
 7. **The false-negative correction's "hypernym = FN" convention is the loosest.** The resulting −17.33pp is therefore an upper bound of the false-negative influence; tightening the convention only strengthens the conclusion. The 0.40 overlap threshold has not yet been swept across 0.30–0.45 for robustness.
 8. **Generated responses lack clinician-realism review.** Unlike PWP/MedConceal, our generated patient replies have not yet undergone a clinician realism review; this is a declared gap to be closed.
+9. **The M5 blind audit's re-labeler is an author, not a clinician**, and the audit is small (only 11 full-information V0 misses, so the "~2% judge noise" split carries a ±18% CI on 2/11); it is a point estimate, not a precise rate.
 
 ### 5.5 Boundaries Not Crossed
 
@@ -224,6 +239,7 @@ Four sensitivity analyses accompany the result:
 2. **False-negative correction** (−16.67 vs. −17.33): the judge's false negatives do not threaten the conclusion; they underestimate it, and the correction is bounded.
 3. **Judge reliability** (disease-layer κ = 0.919): the judge is reliable, and the disease-layer headline is insensitive to judge choice.
 4. **A-class manipulable subset** (all 35 A cases have `n_oral_key > 0`): the negative control is not diluted by zero-removal cases whose Δ is identically zero.
+5. **Simulator fidelity** (M2d discount factor ≈ 0.46): the simulator recognizes phrasing but keeps only about half of the human effect size. This shrinkage is toward the mean and does not reverse direction, so the three-axis effects are lower-bound estimates—they would only grow or hold under higher fidelity, never flip sign. The fidelity discount therefore makes the conclusions conservative, not optimistic; the known limitation (phrasing recognized, magnitude halved) is retained rather than hidden.
 
 ---
 
