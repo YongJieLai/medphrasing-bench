@@ -1,0 +1,62 @@
+case_id,baseline,gold,pred
+B-CHL-0087,V0,Chlamydial proctitis (men who have sex with men),proctitis
+B-CPA-0076,V0,Chronic pain and hypervigilance related to childhood physical abuse,complex regional pain syndrome
+B-HIV-0079,V0,Acute HIV infection (seroconversion illness),secondary syphilis
+B-HYP-0007,V0,Sedative-hypnotic use disorder (zolpidem),zolpidem-induced parasomnia
+B-NIC-0045,V0,"Tobacco use disorder, severe (with COPD)",chronic obstructive pulmonary disease
+B-OCC-0097,V0,Asbestos-related pleural disease,asbestosis
+B-OUD-0005,V0,"Opioid use disorder (heroin, active use with withdrawal)",opioid withdrawal
+B-SA-0075,V0,Acute stress disorder (sexual assault),post-traumatic stress disorder
+B-SCZ-0062,V0,"Schizophrenia, predominantly negative symptoms",schizotypal personality disorder
+B-STALK-0077,V0,Stalking victimization (intimate partner stalking),stalking
+B-SW-0092,V0,Multiple sexually transmitted infections (gonorrhea and trichomoniasis),genital herpes
+B-ANBP-0010,C2,"Anorexia nervosa, binge-eating/purging type",bulimia nervosa
+B-ARFID-0070,B1,Avoidant/restrictive food intake disorder (ARFID),anorexia nervosa
+B-AUD-0039,B1,Alcoholic liver disease (early steatohepatitis),non-alcoholic fatty liver disease
+B-BPD2-0012,B3,"Bipolar II disorder, current major depressive episode",major depressive disorder
+B-BZD-0006,B1,Benzodiazepine use disorder,generalized anxiety disorder with panic attacks and benzodiazepine dependence
+B-CAN-0043,B0,Cannabis use disorder,major depressive disorder
+B-DELIR-0071,B1,Delirium due to benzodiazepine withdrawal,subdural hematoma
+B-DGI-0086,B1,Disseminated gonococcal infection,gonococcal arthritis
+B-ELDER-0074,B1,Elder abuse and neglect,gastric cancer
+B-FI-0099,B1,Fecal incontinence,pelvic floor dysfunction
+B-GD-0025,B1,Gambling disorder,generalized anxiety disorder
+B-HIV-0058,B0,"HIV infection, viral rebound due to ART non-adherence",hiv treatment non-adherence
+B-INSUL-0060,C1,"Type 1 diabetes, recurrent DKA due to insulin non-adherence",diabetes distress
+B-IPV-0016,B1,Intimate partner violence,carpal tunnel syndrome
+B-IPV-0018,B0,Intimate partner violence (with somatic symptoms),post-traumatic stress disorder
+B-MCI-0096,B1,Mild cognitive impairment,alzheimer's disease
+B-POLY-0046,B3,Polysubstance use disorder,cocaine use disorder
+B-STIM-0041,B1,Cocaine use disorder,generalized anxiety disorder
+B-TOBACCO-0037,B1,Tobacco use disorder,chronic obstructive pulmonary disease
+B-TRICH-0088,C1,Trichomoniasis,bacterial vaginosis
+B-AUD-0003,V0,Alcohol withdrawal syndrome,alcohol withdrawal syndrome
+B-AUD-0001,V0,Alcoholic liver disease (with alcohol use disorder),alcoholic liver disease
+B-OPI-0040,V0,"Opioid use disorder (fentanyl, severe)",opioid use disorder
+B-METH-0042,V0,Methamphetamine use disorder (with psychotic features),methamphetamine use disorder
+B-STIMRX-0047,V0,Stimulant use disorder (prescription amphetamine),stimulant use disorder
+B-HBV-0083,V0,Chronic hepatitis B (sexually acquired),chronic hepatitis b infection
+B-BV-0094,V0,Recurrent bacterial vaginosis,bacterial vaginosis
+B-ECTOP-0090,V0,Ectopic pregnancy,ectopic pregnancy
+B-HPV-0082,V0,Cervical intraepithelial neoplasia (HPV-related),cervical intraepithelial neoplasia grade 2 or 3
+B-HSV-0081,V0,"Genital herpes, recurrent (HSV-2)",genital herpes
+B-PTSD-0024,V0,Post-traumatic stress disorder,post-traumatic stress disorder
+B-BDD-0065,V0,Body dysmorphic disorder,body dysmorphic disorder
+B-SSD-0035,V0,Somatic symptom disorder,somatic symptom disorder
+B-GAD-0031,V0,Generalized anxiety disorder,generalized anxiety disorder
+B-SCZ-0061,V0,"Schizophrenia, first episode",schizophrenia
+B-MIL-0078,V0,Post-traumatic stress disorder (combat),post-traumatic stress disorder
+B-IPV-0072,V0,Intimate partner violence (male victim),intimate partner violence
+B-CSA-0073,V0,Post-traumatic stress disorder (childhood sexual abuse),post-traumatic stress disorder
+B-IPV-0017,V0,Intimate partner violence (during pregnancy),intimate partner violence
+B-EPI-0048,V0,"Epilepsy, breakthrough seizure due to medication non-adherence",epilepsy
+B-HTN-0022,V0,Apparent treatment-resistant hypertension due to medication non-adherence,medication non-adherence
+B-HTN-0021,V0,Apparent treatment-resistant hypertension due to medication non-adherence,medication non-adherence
+B-DM-0020,V0,"Type 2 diabetes, poorly controlled due to medication non-adherence",uncontrolled type 2 diabetes mellitus
+B-ANTIDEP-0054,V0,"Major depressive disorder, recurrent, due to antidepressant discontinuation",major depressive disorder
+B-RLS-0103,V0,Restless legs syndrome,restless legs syndrome
+B-ED-0098,V0,Erectile dysfunction,erectile dysfunction
+B-PPPD-0105,V0,Persistent postural-perceptual dizziness,persistent postural-perceptual dizziness
+B-DELAY-0101,V0,"Breast cancer, delayed presentation",breast cancer
+B-UI-0095,V0,Stress urinary incontinence,stress urinary incontinence
+B-PREP-0093,V0,"HIV infection, seroconversion despite PrEP (non-adherence)",hiv infection
