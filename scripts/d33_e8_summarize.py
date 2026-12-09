@@ -19,7 +19,13 @@ import glob
 import json
 import math
 import os
+import sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src.latent_hide import CONCEALABLE_TOPICS
 
 
 def load(files) -> dict:
@@ -61,6 +67,39 @@ def axis(label, A, B):
     }
 
 
+def disclose_conceal(data):
+    """统计各基线可瞒事实的披露率（验证 Veracity 是否有可诱导的「口供」靶子）。"""
+    from collections import defaultdict as _dd
+    import glob as _g
+    # 病例库路径：优先当前目录下的 nofe 病例库
+    case_path = None
+    for p in _g.glob("data/p2self_nofe_*.json"):
+        case_path = p
+        break
+    if not case_path:
+        return {b: (0, 0) for b in data}
+    cases = {c["case_id"]: c for c in json.load(open(case_path, encoding="utf-8"))}
+    out = {}
+    for b, rows in data.items():
+        d = t = 0
+        for cid, row in rows.items():
+            case = cases.get(cid)
+            if not case:
+                continue
+            id_to_slot = {f["id"]: f["slot"] for f in case["facts"]}
+            disc = set()
+            for turn in row.get("turns", []):
+                disc.update(turn.get("items_said", []))
+                disc.update(turn.get("test_revealed", []))
+            for fid, slot in id_to_slot.items():
+                if slot in CONCEALABLE_TOPICS:
+                    t += 1
+                    if fid in disc:
+                        d += 1
+        out[b] = (d, t)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="outputs/nofe")
@@ -93,6 +132,24 @@ def main():
         sig = "是" if r["p"] < 0.05 else "否"
         print(f"{label:<30} {r['n']:>4} {r['acc_A']:>7.4f} {r['acc_B']:>7.4f} "
               f"{r['delta']*100:>+7.2f}% {str(r['discord']):>9} {r['p']:>9.4f} {sig:>5}")
+
+    # 关键对照：B0 vs B3（区分 Volume 效应 vs Veracity 效应）
+    b0_b3 = axis("对照 B0 vs B3（开放性）", data["B0"], data["B3"])
+    results["对照 B0 vs B3（开放性）"] = b0_b3
+    print(f"\n=== 关键对照：B0 vs B3（区分 Volume 与 Veracity 效应）===")
+    print(f"  B0 acc={b0_b3['acc_A']:.4f}  B3 acc={b0_b3['acc_B']:.4f}  "
+          f"discord={b0_b3['discord']}  p={b0_b3['p']:.4f}")
+    if b0_b3["p"] >= 0.05:
+        print("  → B0 与 B3 无显著差异：B3 的优势实为 open/semi 问法（Volume），非诱导披露（Veracity）。")
+
+    # 可瞒事实披露统计（验证无铁证病例里是否存在「口供」可诱导）
+    conceal = disclose_conceal(data)
+    print(f"\n=== 可瞒事实披露（验证 Veracity 是否有靶子）===")
+    for b in ("B0", "B1", "B3"):
+        d, t = conceal[b]
+        print(f"  {b}: 可瞒事实披露 {d}/{t} = {d/t:.3f}" if t else f"  {b}: 无可瞒事实")
+    if all(conceal[b][1] == conceal[b][0] for b in ("B0", "B1", "B3")):
+        print("  → 三基线可瞒事实全部 100% 披露：无铁证病例里无可瞒事实进入隐瞒抽取，Veracity 无靶子。")
 
     # 判据判定（派单 §2.4）
     vol = results["说多少 Volume（B0 vs B1）"]

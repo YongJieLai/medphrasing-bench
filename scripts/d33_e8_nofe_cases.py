@@ -374,17 +374,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-per", type=int, default=11)
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--only", default=None, help="只生成指定疾病（逗号分隔的 key），供并行分片")
     ap.add_argument("--out", default="data/p2self_nofe_20261209.json")
     args = ap.parse_args()
 
     n = 2 if args.pilot else args.n_per
     keys = list(DISEASES)
+    if args.only:
+        keys = [k.strip() for k in args.only.split(",") if k.strip() in DISEASES]
     # 目标病例数：每类 n-per（略超 50，建议 60-80）
     target_per = {k: n for k in keys}
     if not args.pilot:
-        # 按派单建议 60-80：偏头痛/IBS 12，MDD/GAD 14，TTH/纤维肌痛 10，CFS 8
-        target_per = {"migraine": 12, "ibs": 12, "mdd": 8, "gad": 6,
-                      "tth": 10, "fibro": 10, "cfs": 8}
+        # 按派单建议 60-80：偏头痛/IBS 12，MDD 8，GAD 6，TTH/纤维肌痛 10，CFS 8
+        full = {"migraine": 12, "ibs": 12, "mdd": 8, "gad": 6,
+                "tth": 10, "fibro": 10, "cfs": 8}
+        target_per = {k: full[k] for k in keys}
 
     all_cases = []
     seen_ids = set()
