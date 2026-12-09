@@ -177,14 +177,16 @@ M5  论文              ✅  定稿 v4，已推送 GitHub main @ a6b7c97
 
 ### 端到端表述
 
-> **D-33 口径升级（上层主控已拍板）**：「端到端」一律拆成**两个终点分开陈述**，不得混用——
-> **诊断准确率终点**：只有 Volume 名义显著（+7.33pp, p=0.0347, Bonferroni×3→0.104）；Veracity +6.62pp 名义显著（p=0.0414，校正后 0.124）；Backstop 不显著（+0.66pp, p=1.0）。
-> **信息完整性终点（IC=|D_d|/|T_d|，新增，E-9 坐实）**：三轴是否都有效，待 E-9 结果。
-> **严禁用「信息完整性显著」洗白「诊断终点不显著」。**
+> **D-37 主线重构（上层主控已拍板）**：旧「三维度（Volume/Veracity/Backstop）」框架废弃。
+> - **主线 = 问法 8 维打分 + 归因**（openness/leadingness/multi_barreled/follow_up/question_form/back_chunk/normalizing/frame）。
+> - **Backstop（开检查）降级为设定**：真实门诊医生本来就有开检查的权利，它是模拟器背景设定（铁证开单返回），**不是评测维度**，不再宣称端到端贡献。
+> - **主证据 = 信息获取完整性（IC=|D_d|/|T_d|）**：问法 → 问出多少关键信息，效应天然敏感。
+> - **次证据 = 诊断准确率端到端**：问法 → 诊断，效应真实但被稀释，如实报方向、不硬拗。
+> - **严禁用「IC 显著」洗白「诊断不显著」；诊断不显著就写不显著。**
 
-- ❌ 不写 "transfers significantly" / "closed loop" / "resolved" → ✅ "nominally significant but uncorrected evidence (p = 0.0347, Bonferroni ×3 → 0.104)"
-- ❌ 不写"Volume 端到端已坐实" → ✅ "directionally consistent, does not survive multiple-comparison correction"
-- ❌ 不写"Veracity/Backstop 端到端显著" → ✅ 诊断终点如实：Veracity +6.62pp（p=0.0414 名义，校正后 0.124）、Backstop +0.66pp（p=1.0）；过程层 Veracity OR 11.5–17、Backstop 1.000 vs 0.028
+- ❌ 不写 "transfers significantly" / "closed loop" / "resolved" → ✅ "nominally significant but uncorrected evidence"
+- ❌ 不写"某维度端到端已坐实" → ✅ "directionally consistent, does not survive multiple-comparison correction"
+- ❌ 不把 Backstop 当评测维度写 → ✅ 它是设定；只保留「铁证开单返回」作为机制完整性检查
 
 ### 隐瞒机制
 
@@ -202,7 +204,7 @@ M5  论文              ✅  定稿 v4，已推送 GitHub main @ a6b7c97
 
 1. 不声称开放式问法普遍更好
 2. 不声称每轴都传导到端到端
-3. Backstop 是检查轴不是问法轴
+3. **Backstop 是设定，非评测维度**（开检查是医生本就有的权利，铁证开单返回是模拟器忠实性设定）
 4. 不声称训了模型（只做尺子不做运动员）
 
 ---
