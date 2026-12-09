@@ -1,0 +1,596 @@
+[
+  {
+    "case_id": "B-ANTIPSY-0055",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My drug screen was negative"
+  },
+  {
+    "case_id": "B-ANTIPSY-0055",
+    "fact_id": "F16",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My blood work and thyroid were normal"
+  },
+  {
+    "case_id": "B-AUD-0001",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "liver function tests",
+    "text": "The lab showed ALT 120 and AST 90, about three times normal"
+  },
+  {
+    "case_id": "B-AUD-0002",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "serum lipase/amylase",
+    "text": "My lipase came back very high"
+  },
+  {
+    "case_id": "B-AUD-0002",
+    "fact_id": "F06",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "ultrasound",
+    "text": "My gallbladder ultrasound showed no stones"
+  },
+  {
+    "case_id": "B-BDD-0065",
+    "fact_id": "F05",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "physical examination",
+    "text": "On exam my nose appears unremarkable"
+  },
+  {
+    "case_id": "B-BED-0009",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My thyroid and blood sugar tests were normal"
+  },
+  {
+    "case_id": "B-BN-0008",
+    "fact_id": "F05",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My dentist said the enamel on my teeth is wearing away"
+  },
+  {
+    "case_id": "B-BN-0008",
+    "fact_id": "F06",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My cheeks look puffy and swollen"
+  },
+  {
+    "case_id": "B-BPD-0063",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My labs and thyroid were normal"
+  },
+  {
+    "case_id": "B-BZD-0044",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My thyroid and ECG were normal"
+  },
+  {
+    "case_id": "B-CAN-0043",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My thyroid and blood work were normal"
+  },
+  {
+    "case_id": "B-COST-0100",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "liver function tests",
+    "text": "My last A1c was 11"
+  },
+  {
+    "case_id": "B-COST-0100",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "blood glucose",
+    "text": "My sugars have been running in the 200s"
+  },
+  {
+    "case_id": "B-DELIR-0071",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "urinalysis",
+    "text": "His temperature is normal and his urine is clear"
+  },
+  {
+    "case_id": "B-DELIR-0071",
+    "fact_id": "F05",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "X-ray / skeletal survey",
+    "text": "His head CT and chest X-ray were normal"
+  },
+  {
+    "case_id": "B-DELIR-0071",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "complete blood count",
+    "text": "His blood count and chemistries were normal"
+  },
+  {
+    "case_id": "B-DELIR-0071",
+    "fact_id": "F13",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "His heart races and he's sweating and shaky"
+  },
+  {
+    "case_id": "B-DELIR-0071",
+    "fact_id": "F19",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "His oxygen level is normal"
+  },
+  {
+    "case_id": "B-DELIR-0071",
+    "fact_id": "F20",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "He's oriented to person but not to time or place"
+  },
+  {
+    "case_id": "B-DM-0020",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "blood glucose",
+    "text": "My HbA1c went from 7 to 12 in a year"
+  },
+  {
+    "case_id": "B-DM-0020",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "renal function tests",
+    "text": "My kidney function and other labs are fine"
+  },
+  {
+    "case_id": "B-EPI-0048",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "serum drug level",
+    "text": "My valproate blood level came back below the therapeutic range"
+  },
+  {
+    "case_id": "B-EPI-0048",
+    "fact_id": "F10",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "MRI",
+    "text": "My MRI from years ago was normal"
+  },
+  {
+    "case_id": "B-HBV-0083",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HBsAg test",
+    "text": "My hepatitis B surface antigen came back positive"
+  },
+  {
+    "case_id": "B-HBV-0083",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "liver function tests",
+    "text": "My ALT is about three times normal"
+  },
+  {
+    "case_id": "B-HBV-0083",
+    "fact_id": "F12",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "liver function tests",
+    "text": "My ultrasound showed no fatty liver"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My CD4 count is still okay"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HIV viral load",
+    "text": "My viral load had been undetectable for three years"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My genotype test is pending"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F12",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HIV viral load",
+    "text": "My viral load is now 50,000 copies"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F18",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My physical exam is normal"
+  },
+  {
+    "case_id": "B-HIV-0080",
+    "fact_id": "F03",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "physical examination",
+    "text": "The white patches scrape off and leave a red base"
+  },
+  {
+    "case_id": "B-HIV-0080",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "blood glucose",
+    "text": "My blood sugar was normal"
+  },
+  {
+    "case_id": "B-HIV-0080",
+    "fact_id": "F16",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My lymph nodes feel slightly enlarged"
+  },
+  {
+    "case_id": "B-HIV-0080",
+    "fact_id": "F19",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "X-ray / skeletal survey",
+    "text": "My chest X-ray was normal"
+  },
+  {
+    "case_id": "B-HPV-0082",
+    "fact_id": "F03",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "The report said high-grade squamous intraepithelial lesion"
+  },
+  {
+    "case_id": "B-HPV-0082",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HPV DNA test",
+    "text": "My HPV test was positive for a high-risk type"
+  },
+  {
+    "case_id": "B-HPV-0082",
+    "fact_id": "F07",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HPV DNA test",
+    "text": "It was type 16"
+  },
+  {
+    "case_id": "B-IPV-0016",
+    "fact_id": "F07",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I bruise easily, I always have marks in different places"
+  },
+  {
+    "case_id": "B-IPV-0016",
+    "fact_id": "F12",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "liver function tests",
+    "text": "My clotting tests were normal last time"
+  },
+  {
+    "case_id": "B-IPV-0018",
+    "fact_id": "F05",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I have an old bruise on my upper arm and one on my ribs"
+  },
+  {
+    "case_id": "B-IPV-0018",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My head CT and blood work were normal"
+  },
+  {
+    "case_id": "B-MSM-0091",
+    "fact_id": "F07",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "syphilis serology",
+    "text": "My HIV and syphilis tests were ordered and are pending"
+  },
+  {
+    "case_id": "B-MSM-0091",
+    "fact_id": "F09",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "skin examination",
+    "text": "The rash is coppery-red and includes my palms, which is odd"
+  },
+  {
+    "case_id": "B-NIC-0045",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My breathing test showed obstruction that doesn't fully reverse"
+  },
+  {
+    "case_id": "B-NIC-0045",
+    "fact_id": "F05",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "X-ray / skeletal survey",
+    "text": "My chest X-ray was clear"
+  },
+  {
+    "case_id": "B-OPI-0040",
+    "fact_id": "F07",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I'm sweating and my pupils are small"
+  },
+  {
+    "case_id": "B-OPI-0040",
+    "fact_id": "F08",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "MRI",
+    "text": "My MRI showed some disc bulging but nothing that needed surgery"
+  },
+  {
+    "case_id": "B-OPI-0040",
+    "fact_id": "F16",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My reflexes and strength are normal on exam"
+  },
+  {
+    "case_id": "B-OPI-0040",
+    "fact_id": "F17",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "I have no fever and my blood work is normal"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F04",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant serology",
+    "text": "My confirmatory test was also positive"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F05",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant serology",
+    "text": "I had a negative test three months ago"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My CD4 count is still normal"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F12",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant serology",
+    "text": "The positive test came from a routine check"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F18",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My physical exam is normal"
+  },
+  {
+    "case_id": "B-SW-0092",
+    "fact_id": "F04",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I have a small sore near my genitals"
+  },
+  {
+    "case_id": "B-SW-0092",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "urinalysis",
+    "text": "My urine showed white cells"
+  },
+  {
+    "case_id": "B-SW-0092",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "renal function tests",
+    "text": "My kidney function is normal"
+  },
+  {
+    "case_id": "B-SYP-0085",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "syphilis serology",
+    "text": "Both my treponemal and nontreponemal tests are positive"
+  },
+  {
+    "case_id": "B-SYP-0085",
+    "fact_id": "F12",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant serology",
+    "text": "My HIV test was negative"
+  },
+  {
+    "case_id": "B-TB-0023",
+    "fact_id": "F06",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "X-ray / skeletal survey",
+    "text": "My chest X-ray shows some shadowing in my upper lung"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "thyroid function tests",
+    "text": "My TSH came back at 25"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "thyroid function tests",
+    "text": "My free T4 was low"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "complete blood count",
+    "text": "My hemoglobin was normal"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F11",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "lipid panel",
+    "text": "My cholesterol is a little high"
+  }
+]
