@@ -702,6 +702,7 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         multi = disc_out["multi_barreled"]["label"]
         question_form = disc_out["question_form"]["label"]
         back_chunk = disc_out["back_chunk"]["label"]
+        follow_up_label = disc_out["follow_up"]["label"]
 
         # D-20261204-11 响应层：response 模式额外判 normalizing / frame 两维
         frame_label = "neutral"
@@ -724,6 +725,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             multi = "single"
         if question_form not in ("yesno", "wh", "option", "imperative"):
             question_form = "yesno" if openness == "closed" else "wh"
+        if follow_up_label not in ("surface", "deepen", "new", "n/a"):
+            follow_up_label = "n/a"
         back_chunk_flag = (back_chunk == "1")
 
         # 统计层采样披露行为
@@ -942,7 +945,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
             "tags": {
                 "openness": openness, "leadingness": leadingness,
                 "multi_barreled": multi, "question_form": question_form,
-                "back_chunk": back_chunk_flag,
+                "back_chunk": back_chunk_flag, "follow_up": follow_up_label,
+                "normalizing": normalizing_label, "frame": frame_label,
             },
             "state_before": {
                 "n_remaining": remaining_n,

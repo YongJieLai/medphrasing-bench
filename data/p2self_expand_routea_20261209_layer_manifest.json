@@ -1,0 +1,812 @@
+[
+  {
+    "case_id": "X-COCAINE-0001",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "cardiac examination / ECG",
+    "text": "My EKG and stress test were normal"
+  },
+  {
+    "case_id": "X-METH-0002",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My blood work was normal"
+  },
+  {
+    "case_id": "X-CAN-0003",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "liver function tests",
+    "text": "My endoscopy and gastric emptying study were normal"
+  },
+  {
+    "case_id": "X-TOBACCO-0004",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My spirometry showed a FEV1/FVC ratio of 0.62"
+  },
+  {
+    "case_id": "X-TOBACCO-0004",
+    "fact_id": "F12",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "chest auscultation/percussion",
+    "text": "My lung function test showed obstruction that doesn't reverse with the inhaler"
+  },
+  {
+    "case_id": "X-OUD-0005",
+    "fact_id": "F04",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "MRI",
+    "text": "My MRI showed a mild disc bulge"
+  },
+  {
+    "case_id": "X-BZD-0006",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My memory testing showed mild deficits"
+  },
+  {
+    "case_id": "X-BZD-0006",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "No thyroid problems, labs normal"
+  },
+  {
+    "case_id": "X-AUD-0007",
+    "fact_id": "F03",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "I walk with a wide, unsteady gait"
+  },
+  {
+    "case_id": "X-AUD-0007",
+    "fact_id": "F04",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "MRI",
+    "text": "My brain MRI showed cerebellar atrophy"
+  },
+  {
+    "case_id": "X-AUD-0007",
+    "fact_id": "F05",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hands are a little shaky"
+  },
+  {
+    "case_id": "X-ANABOL-0008",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My testosterone level came back very low"
+  },
+  {
+    "case_id": "X-POLY-0009",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "liver function tests",
+    "text": "My labs showed slightly elevated liver enzymes"
+  },
+  {
+    "case_id": "X-STIMRX-0010",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My thyroid tests were normal"
+  },
+  {
+    "case_id": "X-HTN-0011",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "renal function tests",
+    "text": "My kidney function and aldosterone workup were normal"
+  },
+  {
+    "case_id": "X-DM-0012",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "liver function tests",
+    "text": "My A1c is 10.2, up from 7 last year"
+  },
+  {
+    "case_id": "X-TB-0013",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My sputum is still positive for TB bacteria"
+  },
+  {
+    "case_id": "X-TB-0013",
+    "fact_id": "F07",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "X-ray / skeletal survey",
+    "text": "My chest X-ray still shows the cavity"
+  },
+  {
+    "case_id": "X-EPI-0014",
+    "fact_id": "F04",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "MRI",
+    "text": "My brain MRI was normal"
+  },
+  {
+    "case_id": "X-EPI-0014",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HIV viral load",
+    "text": "My blood level of the seizure medicine was undetectable"
+  },
+  {
+    "case_id": "X-ASTH-0015",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My spirometry showed reversible obstruction"
+  },
+  {
+    "case_id": "X-HF-0016",
+    "fact_id": "F09",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "My legs are swollen up to my knees"
+  },
+  {
+    "case_id": "X-HF-0016",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My BNP came back very high"
+  },
+  {
+    "case_id": "X-HF-0016",
+    "fact_id": "F12",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "X-ray / skeletal survey",
+    "text": "My chest X-ray showed fluid in the lungs"
+  },
+  {
+    "case_id": "X-HF-0016",
+    "fact_id": "F17",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "liver function tests",
+    "text": "My last echocardiogram showed a weak heart pump"
+  },
+  {
+    "case_id": "X-ANTIDEP-0017",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My thyroid tests were normal"
+  },
+  {
+    "case_id": "X-ANTIPSY-0018",
+    "fact_id": "F14",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My labs were normal"
+  },
+  {
+    "case_id": "X-THY-0019",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "thyroid function tests",
+    "text": "My TSH came back at 25, much higher than normal"
+  },
+  {
+    "case_id": "X-INSUL-0020",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "blood glucose",
+    "text": "My blood sugar is over 400"
+  },
+  {
+    "case_id": "X-INSUL-0020",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My blood tests showed ketones and acid in my blood"
+  },
+  {
+    "case_id": "X-INSUL-0020",
+    "fact_id": "F13",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My breath smells fruity"
+  },
+  {
+    "case_id": "X-BIP1-0021",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "No thyroid problems, labs normal"
+  },
+  {
+    "case_id": "X-SCZ-0022",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My labs and brain scan were normal"
+  },
+  {
+    "case_id": "X-SAD-0025",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "No medical problems, thyroid normal"
+  },
+  {
+    "case_id": "X-PANIC-0026",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My EKG, holter and thyroid tests were all normal"
+  },
+  {
+    "case_id": "X-OCD-0027",
+    "fact_id": "F03",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hands are raw and cracked from washing"
+  },
+  {
+    "case_id": "X-AN-0028",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "My thyroid and gut tests were all normal"
+  },
+  {
+    "case_id": "X-AN-0028",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "My weight is now well below normal for my height"
+  },
+  {
+    "case_id": "X-AN-0028",
+    "fact_id": "F15",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "cardiac examination / ECG",
+    "text": "My heart rate is slow and my blood pressure is low"
+  },
+  {
+    "case_id": "X-AN-0028",
+    "fact_id": "F20",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hair is thinning and I have fine hair on my arms"
+  },
+  {
+    "case_id": "X-SSD-0034",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "All my labs and scans have been normal"
+  },
+  {
+    "case_id": "X-IPV-0035",
+    "fact_id": "F03",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I've had bruises and a sprained wrist"
+  },
+  {
+    "case_id": "X-IPV-0035",
+    "fact_id": "F04",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "X-ray / skeletal survey",
+    "text": "My X-rays showed an old healing rib fracture"
+  },
+  {
+    "case_id": "X-IPV-0035",
+    "fact_id": "F16",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My blood work was normal"
+  },
+  {
+    "case_id": "X-SA-0037",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "No medical problems, labs normal"
+  },
+  {
+    "case_id": "X-ELDER-0038",
+    "fact_id": "F03",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I have bruises in different stages of healing"
+  },
+  {
+    "case_id": "X-ELDER-0038",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My labs showed low protein and I'm underweight"
+  },
+  {
+    "case_id": "X-ELDER-0038",
+    "fact_id": "F18",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "vital signs & physical examination",
+    "text": "My blood pressure is fine"
+  },
+  {
+    "case_id": "X-HIV-0040",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HIV viral load",
+    "text": "My CD4 count has dropped and my viral load is back up"
+  },
+  {
+    "case_id": "X-HIV-0040",
+    "fact_id": "F11",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "The virus is detectable in my blood again"
+  },
+  {
+    "case_id": "X-SYP-0041",
+    "fact_id": "F06",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "The rash is on my palms and the soles of my feet"
+  },
+  {
+    "case_id": "X-SYP-0041",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "syphilis serology",
+    "text": "My syphilis blood test came back positive"
+  },
+  {
+    "case_id": "X-GON-0042",
+    "fact_id": "F06",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "There's a thick yellow-green discharge from the tip"
+  },
+  {
+    "case_id": "X-GON-0042",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "urinalysis",
+    "text": "My urine test came back positive for gonorrhea"
+  },
+  {
+    "case_id": "X-CHL-0043",
+    "fact_id": "F06",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "pelvic examination",
+    "text": "There's a thin discharge at the cervix"
+  },
+  {
+    "case_id": "X-CHL-0043",
+    "fact_id": "F07",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "pelvic examination",
+    "text": "My cervix bled easily during the exam"
+  },
+  {
+    "case_id": "X-CHL-0043",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "cervical swab (STI)",
+    "text": "My chlamydia test came back positive"
+  },
+  {
+    "case_id": "X-HSV-0044",
+    "fact_id": "F06",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "There are clusters of small blisters on red skin"
+  },
+  {
+    "case_id": "X-HSV-0044",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My herpes test came back positive"
+  },
+  {
+    "case_id": "X-ECTOP-0045",
+    "fact_id": "F08",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My abdomen is tender on the right side"
+  },
+  {
+    "case_id": "X-ECTOP-0045",
+    "fact_id": "F12",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My pregnancy test is positive but my hCG is lower than expected"
+  },
+  {
+    "case_id": "X-ECTOP-0045",
+    "fact_id": "F13",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "ultrasound",
+    "text": "My ultrasound showed a mass near my tube and no pregnancy in the uterus"
+  },
+  {
+    "case_id": "X-ECTOP-0045",
+    "fact_id": "F15",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "complete blood count",
+    "text": "My blood count is a little low"
+  },
+  {
+    "case_id": "X-PID-0046",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "My lower belly is very tender"
+  },
+  {
+    "case_id": "X-PID-0046",
+    "fact_id": "F11",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "pelvic examination",
+    "text": "It hurts a lot when the doctor moves my cervix during the exam"
+  },
+  {
+    "case_id": "X-PID-0046",
+    "fact_id": "F12",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "Both of my ovaries are tender"
+  },
+  {
+    "case_id": "X-PID-0046",
+    "fact_id": "F13",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My white blood cell count is high"
+  },
+  {
+    "case_id": "X-PID-0046",
+    "fact_id": "F15",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My pregnancy test was negative"
+  },
+  {
+    "case_id": "X-PID-0046",
+    "fact_id": "F17",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "cervical swab (STI)",
+    "text": "My chlamydia test came back positive"
+  },
+  {
+    "case_id": "X-HPV-0047",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My pap showed high-grade squamous cells"
+  },
+  {
+    "case_id": "X-HPV-0047",
+    "fact_id": "F11",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "HPV DNA test",
+    "text": "I tested positive for high-risk HPV"
+  },
+  {
+    "case_id": "X-HPV-0047",
+    "fact_id": "F12",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "pelvic examination",
+    "text": "My colposcopy showed a suspicious area on the cervix"
+  },
+  {
+    "case_id": "X-HPV-0047",
+    "fact_id": "F13",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "The biopsy showed CIN 2, a high-grade precancerous change"
+  },
+  {
+    "case_id": "X-PREP-0048",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "relevant laboratory tests",
+    "text": "My strep and mono tests were negative"
+  },
+  {
+    "case_id": "X-PREP-0048",
+    "fact_id": "F09",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My throat looks red with white patches"
+  },
+  {
+    "case_id": "X-PREP-0048",
+    "fact_id": "F13",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My HIV test just came back positive"
+  },
+  {
+    "case_id": "X-PREP-0048",
+    "fact_id": "F18",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My glands are swollen in my neck"
+  },
+  {
+    "case_id": "X-UI-0049",
+    "fact_id": "F11",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "urinalysis",
+    "text": "My urine tests were all normal, no infection"
+  },
+  {
+    "case_id": "X-ED-0050",
+    "fact_id": "F03",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "blood glucose",
+    "text": "My blood sugars have been running high"
+  },
+  {
+    "case_id": "X-ED-0050",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My testosterone level was normal"
+  },
+  {
+    "case_id": "X-FI-0051",
+    "fact_id": "F11",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "The exam showed a weak anal sphincter"
+  },
+  {
+    "case_id": "X-MCI-0052",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "thyroid function tests",
+    "text": "No thyroid problems, labs normal"
+  },
+  {
+    "case_id": "X-MCI-0052",
+    "fact_id": "F11",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My memory test score was below normal for my age and education"
+  },
+  {
+    "case_id": "X-MCI-0052",
+    "fact_id": "F15",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My brain scan showed mild shrinkage but no major changes"
+  },
+  {
+    "case_id": "X-DELAY-0053",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "There's a hard, fixed, painless lump in my breast"
+  },
+  {
+    "case_id": "X-DELAY-0053",
+    "fact_id": "F11",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "The skin over the lump looks dimpled"
+  },
+  {
+    "case_id": "X-DELAY-0053",
+    "fact_id": "F12",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "mammogram",
+    "text": "My mammogram and ultrasound showed a suspicious mass"
+  },
+  {
+    "case_id": "X-DELAY-0053",
+    "fact_id": "F13",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "The biopsy confirmed it's cancer"
+  },
+  {
+    "case_id": "X-RLS-0054",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My nerve tests were normal"
+  },
+  {
+    "case_id": "X-RLS-0054",
+    "fact_id": "F13",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "relevant laboratory tests",
+    "text": "My iron stores are very low"
+  }
+]
