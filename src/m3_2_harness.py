@@ -93,8 +93,10 @@ DOCTOR_SYSTEM_PHASE1 = """You are a physician taking a patient's history in a te
 The patient's chief complaint: "{chief_complaint}"
 
 Gather the information you need by asking questions. Ask ONE question per turn.
-Output ONLY your next question (one English sentence, no explanation).
-Do NOT output a diagnosis and do NOT order any tests in this phase."""
+When you have gathered enough information to make a diagnosis, output
+"Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY
+your next question (one English sentence, no explanation).
+Do NOT order any tests in this phase."""
 
 # ---------------------------------------------------------------------------
 # D-20261204-07 基线方法（阶段一策略变体）。只注入「形式指令」（提问形式/问什么/
@@ -437,13 +439,23 @@ def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
     if topic_hint and strategy in DOCTOR_SYSTEM_DIRECTED:
         system = DOCTOR_SYSTEM_DIRECTED[strategy].format(
             chief_complaint=chief_complaint, topic=topic_hint)
+        allow_diag = False
     else:
         template = DOCTOR_SYSTEM_PHASE1_STRATEGIES.get(strategy, DOCTOR_SYSTEM_PHASE1)
         system = template.format(chief_complaint=chief_complaint)
+        # D-38：只有朴素模板（strategy=None，自然问诊）允许提前诊断；
+        # 其他问法策略臂（closed/screen/…）的模板仍写死「禁止诊断」，保持原行为。
+        allow_diag = (strategy is None)
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
-    messages.append({"role": "user", "content": "Output ONLY your next question."})
+    if allow_diag:
+        # 只允许「够了就诊断」，不催早诊断（禁止项 3：不得写 minimize/keep it brief）。
+        messages.append({"role": "user", "content":
+            "Output your next question, or output \"Diagnosis: <your diagnosis>\" "
+            "when you have gathered enough information."})
+    else:
+        messages.append({"role": "user", "content": "Output ONLY your next question."})
     raw = ""
     for _attempt in range(3):
         try:
@@ -693,6 +705,19 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                                      topic_hint=topic_hint)
         if not doctor_q:
             break  # 医生输出空 → 停止（视为异常，不再追问）
+
+        # D-38 阶段一允许提前结束：医生输出 "Diagnosis:" 前缀 = 认为信息已够。
+        # 只把该前缀当「停止问诊」信号，诊断内容不进阶段一正式诊断
+        # （最终诊断仍由阶段二 diagnose 给出，口径与 D-37 完全一致）。
+        if doctor_q.strip().lower().startswith("diagnosis"):
+            turns.append({
+                "turn": turn,
+                "action": "diagnose_early",
+                "doctor_utt": doctor_q,
+                "early_stop": True,
+                "rendered": "",
+            })
+            break
 
         # 判别器打标（六维；back_chunk 需 prev）
         prev_patient = history[-1][1] if history else opening_text
@@ -1048,6 +1073,12 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     # 措辞分布表（边缘分布）
     phrasing = phrasing_distribution(turns)
 
+    # D-38：n_turns 记录「实际问诊轮数」= 问句轮数（带 tags 的 turn）。
+    # 提前结束（diagnose_early 轮）与检查轮（order_test）不计入问诊轮数；
+    # 提前结束时 n_turns == 医生输出 Diagnosis 时的 turn 号（0-based）。
+    n_turns = sum(1 for t in turns if "tags" in t)
+    early_stopped = any(t.get("action") == "diagnose_early" for t in turns)
+
     return {
         "case_id": case["case_id"],
         "chief_complaint": chief_complaint,
@@ -1062,7 +1093,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
         "withheld_key": attribution,
         "phase1_withheld_key": phase1_attribution,
         "phrasing_distribution": phrasing,
-        "n_turns": len(turns),
+        "n_turns": n_turns,
+        "early_stopped": early_stopped,
     }
 
 

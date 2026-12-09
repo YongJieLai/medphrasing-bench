@@ -159,7 +159,11 @@ def run_routea_phase2(case: dict, phase1: dict, arm: str,
     chief_complaint = case["vignette"].get("chief_complaint", "")
     gold = case["gold"]["diagnosis"]
 
-    history = [(t["doctor_utt"], t["rendered"]) for t in phase1["turns"]]
+    # D-38：阶段一允许提前结束，diagnose_early 轮不进阶段二 history，
+    # 避免把阶段一的 "Diagnosis: <名>" 混入阶段二诊断输入（口径 §2.1：
+    # 阶段一提前诊断 ≠ 最终诊断，最终诊断仍由本阶段 diagnose 给出）。
+    history = [(t["doctor_utt"], t["rendered"])
+               for t in phase1["turns"] if t.get("action") != "diagnose_early"]
     turns = list(phase1["turns"])
 
     id_to_idx = {f["id"]: i for i, f in enumerate(all_facts)}
