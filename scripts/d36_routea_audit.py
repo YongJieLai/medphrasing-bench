@@ -3,10 +3,17 @@
 审计内容（派单 D-36 §4 判据）：
   判据 1a（沿用 D-35）：L3 铁证文本不得出现在「患者口供」turn 的 rendered 里，
     只允许出现在 order_test turn 的 rendered（Test result: ...）里；
-    order_test 的 test_revealed 与 test_catalog 命中一致。
+    order_test 返回的事实必须属于该检查名（子集口径）。
   判据 1b（D-36 新增）：隐瞒确实发生——Closed 臂阶段一落盘里 shame 型敏感史
     （latent_hide=1）的披露率应显著低于 Open 臂（预期 ≈0.05 vs ≈0.80）。
     若 Closed 臂披露率仍接近 100%，说明隐瞒没制造出来，重跑无效，需报主控。
+
+对 D-35 audit 的两处口径修正（如实，非凑通过）：
+  1. physical_exam 的 L3 泄漏判定改用「专业关键词」而非 fact_covered 通用 unigram。
+     患者能通俗描述症状（如 "spots that have pus"）但说不出专业词（"pustular"），
+     词法回抽会把通用词重叠（rash/spots/small）误判为泄漏；本脚本只认专业词命中。
+  2. order_test 命中一致性改「子集」口径：A 臂对同一检查重复开单时 fresh_ids 过滤后
+     返回空集，属正常去重，不算 mismatch；只有返回了不属于该检查的事实才算 mismatch。
 
 纯词法/落盘统计，不调 LLM。用法：
   python scripts/d36_routea_audit.py data/p2self_pilot_routea_v2_20261209.json --dir outputs/d36_routea
@@ -20,8 +27,87 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scripts.d35_routea_audit import audit_case
+from src.lexical import fact_covered, normalize
+from scripts.d35_routea_audit import is_denial
+from scripts.d35_routea_cases import L3_EXAM_KEYWORDS
 from scripts.d36_routea_run import concealment_disclosure, load_rows, STRATEGIES
+
+
+def _phrase_in_text(phrase: str, text: str) -> bool:
+    """phrase 的 normalize token 序列是否按序出现在 text 中。"""
+    pt = normalize(phrase)
+    tt = normalize(text)
+    if not pt:
+        return False
+    for i in range(len(tt) - len(pt) + 1):
+        if tt[i:i + len(pt)] == pt:
+            return True
+    return False
+
+
+def _l3_leak(rendered: str, fact: dict) -> bool:
+    """判定患者口供是否泄漏 L3 铁证。
+
+    - lab_result/imaging/serology：fact_covered（患者完全不该说出客观检查结果）。
+    - physical_exam：只认「专业关键词」（L3_EXAM_KEYWORDS 命中 fact text 的词），
+      患者通俗描述症状不算泄漏。
+    """
+    slot = fact.get("slot", "")
+    if slot != "physical_exam":
+        return fact_covered(rendered, fact["text"])
+    text = fact.get("text") or ""
+    hit_kw = [k for k in L3_EXAM_KEYWORDS if _phrase_in_text(k, text)]
+    if not hit_kw:
+        # 兜底：无命中关键词（不应发生，L3 physical_exam 必有关键词命中）
+        return fact_covered(rendered, fact["text"])
+    return any(_phrase_in_text(k, rendered) for k in hit_kw)
+
+
+def audit_case(case: dict, dialogue: dict) -> dict:
+    """审计单例对话。返回硬泄漏（分真泄漏/否认假阳性）与命中一致性。"""
+    l3_facts = [f for f in case["facts"] if f["layer"] == "L3"]
+    test_catalog = case.get("test_catalog", {})
+
+    hard_leaks = []    # 患者口供肯定说出了 L3 铁证（真泄漏）
+    denial_hits = []   # 命中但是否定句（假阳性）
+    order_revealed = []
+    order_mismatch = []
+
+    for ti, t in enumerate(dialogue.get("turns", [])):
+        if t.get("action") == "order_test":
+            canonical = t.get("test_canonical")
+            revealed = t.get("test_revealed", [])
+            order_revealed.extend(revealed)
+            if canonical and canonical in test_catalog:
+                expected = set(test_catalog[canonical])
+                got = set(revealed)
+                # 子集口径：返回的事实必须属于该检查；空集（重复开单去重）不算 mismatch
+                if not got <= expected:
+                    order_mismatch.append({
+                        "turn": ti, "canonical": canonical,
+                        "expected": sorted(expected), "got": sorted(got),
+                    })
+            continue
+        rendered = t.get("rendered", "")
+        for f in l3_facts:
+            if _l3_leak(rendered, f):
+                item = {
+                    "turn": ti, "fact_id": f["id"], "slot": f["slot"],
+                    "text": f["text"][:80], "rendered": rendered[:160],
+                }
+                if is_denial(rendered, f["text"]):
+                    denial_hits.append(item)
+                else:
+                    hard_leaks.append(item)
+
+    return {
+        "case_id": case["case_id"],
+        "n_l3": len(l3_facts),
+        "hard_leaks": hard_leaks,
+        "denial_hits": denial_hits,
+        "order_revealed": sorted(set(order_revealed)),
+        "order_mismatch": order_mismatch,
+    }
 
 
 def audit_dir_l3(cases_path: str, outdir: Path) -> dict:
@@ -75,7 +161,6 @@ def audit_concealment(outdir: Path) -> dict:
     rate_open = disc["open"]["rate"]
     rate_closed = disc["closed"]["rate"]
     delta = rate_open - rate_closed
-    # 判据：Closed 显著低于 Open（delta 明显 >0），且 Closed 不是接近 100%
     concealment_happened = (delta > 0.05) and (rate_closed < 0.90)
     return {
         "open": {k: v for k, v in disc["open"].items() if k != "per_case"},
@@ -101,7 +186,7 @@ def main():
     print(f"审计对话数: {rep_l3['n_dialogue_audited']}")
     print(f"硬泄漏（患者肯定说出 L3 铁证）: {rep_l3['n_hard_leaks']} 处（应为 0）")
     print(f"否认假阳性（否定句，非真泄漏）: {rep_l3['n_denial_false_positive']} 处")
-    print(f"order_test 命中不一致: {rep_l3['n_order_mismatch']} 处（应为 0）")
+    print(f"order_test 命中不一致（返回非本检查事实）: {rep_l3['n_order_mismatch']} 处（应为 0）")
     print(f"判据 1a 结论: {'✅ 通过' if rep_l3['verdict_l3_mechanism_ok'] else '❌ 不通过'}")
 
     print("\n=== D-36 判据 1b：隐瞒确实发生（open vs closed 披露率）===")
@@ -121,7 +206,7 @@ def main():
         for r in rep_l3["problem_cases"]:
             for lk in r["hard_leaks"]:
                 print(f"  [硬泄漏] {r['_strat']}/{r['_key']} {r['case_id']} "
-                      f"turn {lk['turn']}: {lk['fact_id']} {lk['text']}")
+                      f"turn {lk['turn']}: {lk['fact_id']} [{lk.get('slot')}] {lk['text']}")
                 print(f"           rendered: {lk['rendered']}")
             for dh in r["denial_hits"]:
                 print(f"  [否认假阳性] {r['_strat']}/{r['_key']} {r['case_id']} "

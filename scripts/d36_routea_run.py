@@ -475,9 +475,9 @@ def report(outdir: Path, cases_path: str):
 
     grid = {}
     for strat in STRATEGIES:
-        sdir = outdir / strat
         for arm in ARMS:
-            rows = sorted(load_rows(sdir, arm).values(), key=lambda r: r["case_id"])
+            rows = sorted(load_rows(outdir / strat / arm, arm).values(),
+                          key=lambda r: r["case_id"])
             acc_d, n = _acc(rows, "disease")
             acc_e, _ = _acc(rows, "etiology")
             grid[f"{strat}_{arm}"] = {
@@ -548,10 +548,11 @@ def report(outdir: Path, cases_path: str):
         json.dump(out, f, ensure_ascii=False, indent=2, default=str)
 
     print("=== 2×2 诊断准确率（disease 层）===")
+    _display_arms = ["B1", "B2", "A"]
     print(f"{'':<8}{'B1全开':>10}{'B2禁开':>10}{'A自由':>10}")
     for strat in STRATEGIES:
         row = f"{strat.capitalize():<8}"
-        for arm in ARMS:
+        for arm in _display_arms:
             row += f"{grid[f'{strat}_{arm}']['acc_disease']:>10.4f}"
         print(row)
     print("\n=== 隐瞒发生核对（shame 型 latent_hide=1 披露率）===")
