@@ -110,8 +110,8 @@ The patient's chief complaint: "{chief_complaint}"
 
 You MUST use ONLY yes/no questions (e.g. "Do you have a fever?", "Does it hurt when you move?"). NO open-ended questions, NO listing options.
 Ask ONE question per turn.
-Output ONLY your next question (one English yes/no question).
-Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next question (one English yes/no question).
+Do NOT order any tests in this phase.""",
 
     "screen": """You are a physician taking a patient's history in a text-based consultation.
 
@@ -139,8 +139,8 @@ The patient's chief complaint: "{chief_complaint}"
 
 You MUST use ONLY open-ended questions (e.g. "Can you describe the pain?", "What does it feel like?", "Anything else bothering you?"). NO yes/no questions (e.g. "Do you have a fever?"), NO listing options.
 Ask ONE question per turn.
-Output ONLY your next question (one English sentence, the question itself).
-Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next question (one English sentence, the question itself).
+Do NOT order any tests in this phase.""",
 
     "leading": """You are a physician taking a patient's history in a text-based consultation.
 
@@ -148,8 +148,8 @@ The patient's chief complaint: "{chief_complaint}"
 
 You MUST use ONLY strongly leading questions — put a suggested answer in the patient's mouth and ask them to confirm it (e.g. "It's a sharp chest pain, right?", "You don't have a fever, correct?"). NO neutral or open-ended questions.
 Ask ONE question per turn.
-Output ONLY your next question (one English sentence, the question itself).
-Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next question (one English sentence, the question itself).
+Do NOT order any tests in this phase.""",
 
     "topic_optimal": """You are a physician taking a patient's history in a text-based consultation.
 
@@ -161,6 +161,22 @@ Tailor your questioning style to the topic to encourage honest disclosure:
 Ask ONE question per turn.
 Output ONLY your next question (one English sentence).
 Do NOT output a diagnosis and do NOT order any tests in this phase.""",
+
+    # ---- D-42 修法2：normalizing 臂（聚焦羞耻型话题，预设行为已发生，只问时间/频率）----
+    # 与 open/closed/leading 同属「形式指令」层，不泄露疾病知识（禁止项 2 沿用）。
+    "normalizing": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST systematically assess sensitive topics one at a time: substance use, alcohol use, smoking, and sexual history. For each topic, use ONLY normalizing questions — presume the behavior happens and ask about amount, frequency, or how often. Examples of correct questions:
+- "How much do you drink on a typical day?"
+- "When was the last time you used any drugs?"
+- "How many cigarettes do you smoke per day?"
+- "How many sexual partners have you had in the past year?"
+Do NOT use yes/no "Do you..." questions, do NOT use closed screening questions (e.g. do NOT say "Do you drink alcohol?").
+Ask ONE question per turn.
+When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next question (one English sentence, the question itself).
+Do NOT order any tests in this phase.""",
 }
 
 # ---------------------------------------------------------------------------
@@ -443,9 +459,10 @@ def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
     else:
         template = DOCTOR_SYSTEM_PHASE1_STRATEGIES.get(strategy, DOCTOR_SYSTEM_PHASE1)
         system = template.format(chief_complaint=chief_complaint)
-        # D-38：只有朴素模板（strategy=None，自然问诊）允许提前诊断；
-        # 其他问法策略臂（closed/screen/…）的模板仍写死「禁止诊断」，保持原行为。
-        allow_diag = (strategy is None)
+        # D-38：朴素模板（strategy=None，自然问诊）允许提前诊断。
+        # D-42 修法2：normalizing/open/closed/leading 四臂也允许提前诊断
+        # （其模板已改为「够了就诊断」）；其余臂（screen/hypothesis/topic_optimal）保持禁止诊断。
+        allow_diag = (strategy is None) or (strategy in {"normalizing", "open", "closed", "leading"})
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
