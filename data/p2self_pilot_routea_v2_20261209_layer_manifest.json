@@ -1,0 +1,812 @@
+[
+  {
+    "case_id": "A-SDH-0120",
+    "fact_id": "F06",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "His CT shows a crescent-shaped collection over the right side of his brain"
+  },
+  {
+    "case_id": "A-SDH-0120",
+    "fact_id": "F07",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "He walks with a wide unsteady gait"
+  },
+  {
+    "case_id": "A-SDH-0120",
+    "fact_id": "F08",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "He's drowsy and slow to answer"
+  },
+  {
+    "case_id": "A-SDH-0120",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "No weakness on one side of his body"
+  },
+  {
+    "case_id": "A-SDH-0120",
+    "fact_id": "F11",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "His speech is normal"
+  },
+  {
+    "case_id": "B-AF-0053",
+    "fact_id": "F05",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My ECG today shows atrial fibrillation at 95 beats a minute"
+  },
+  {
+    "case_id": "B-AF-0053",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My thyroid tests were normal"
+  },
+  {
+    "case_id": "B-ANBP-0010",
+    "fact_id": "F02",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My weight is 41 kilograms and I'm 165 cm tall"
+  },
+  {
+    "case_id": "B-ANBP-0010",
+    "fact_id": "F05",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hair is thinning and I have fine hair on my arms"
+  },
+  {
+    "case_id": "B-ANBP-0010",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My thyroid, blood counts and gut tests all came back normal"
+  },
+  {
+    "case_id": "B-ARFID-0070",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My blood work shows mild anemia but no inflammation"
+  },
+  {
+    "case_id": "B-ARFID-0070",
+    "fact_id": "F10",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "I had an endoscopy and everything looked normal"
+  },
+  {
+    "case_id": "B-ASTH-0049",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My spirometry improved a lot after a bronchodilator"
+  },
+  {
+    "case_id": "B-AUD-0001",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "The lab showed ALT 120 and AST 90, about three times normal"
+  },
+  {
+    "case_id": "B-AUD-0002",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My lipase came back very high"
+  },
+  {
+    "case_id": "B-AUD-0002",
+    "fact_id": "F06",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My gallbladder ultrasound showed no stones"
+  },
+  {
+    "case_id": "B-AUD-0039",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My AST was 120 and ALT was 85"
+  },
+  {
+    "case_id": "B-AUD-0039",
+    "fact_id": "F05",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My ultrasound showed a fatty liver"
+  },
+  {
+    "case_id": "B-AUD-0039",
+    "fact_id": "F09",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hepatitis B and C tests were negative"
+  },
+  {
+    "case_id": "B-AUD-0039",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My iron studies were normal"
+  },
+  {
+    "case_id": "B-COPD-0051",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My lung function test shows worse airflow than six months ago"
+  },
+  {
+    "case_id": "B-COPD-0051",
+    "fact_id": "F09",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My chest X-ray showed no new infiltrate"
+  },
+  {
+    "case_id": "B-COST-0100",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My last A1c was 11"
+  },
+  {
+    "case_id": "B-COST-0100",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My sugars have been running in the 200s"
+  },
+  {
+    "case_id": "B-DELAY-0101",
+    "fact_id": "F04",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "It's hard and it doesn't hurt"
+  },
+  {
+    "case_id": "B-DELAY-0101",
+    "fact_id": "F05",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My mammogram showed a suspicious mass"
+  },
+  {
+    "case_id": "B-DELAY-0101",
+    "fact_id": "F06",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "The lump feels fixed and irregular on exam"
+  },
+  {
+    "case_id": "B-DELAY-0101",
+    "fact_id": "F10",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "The mammogram found a spiculated mass with calcifications"
+  },
+  {
+    "case_id": "B-DGI-0086",
+    "fact_id": "F04",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "I have small red spots with pus on my arms and legs"
+  },
+  {
+    "case_id": "B-DGI-0086",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My joint fluid showed inflammation but no crystals"
+  },
+  {
+    "case_id": "B-DGI-0086",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My blood count showed a high white count"
+  },
+  {
+    "case_id": "B-DGI-0086",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "The rash spots are small and pustular, on my wrists mostly"
+  },
+  {
+    "case_id": "B-DGI-0086",
+    "fact_id": "F16",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My throat culture is pending"
+  },
+  {
+    "case_id": "B-DM-0019",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My last HbA1c was 11.2 percent, up from 7.5 six months ago"
+  },
+  {
+    "case_id": "B-DM-0020",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My HbA1c went from 7 to 12 in a year"
+  },
+  {
+    "case_id": "B-DM-0020",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My kidney function and other labs are fine"
+  },
+  {
+    "case_id": "B-EPI-0048",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My valproate blood level came back below the therapeutic range"
+  },
+  {
+    "case_id": "B-EPI-0048",
+    "fact_id": "F10",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My MRI from years ago was normal"
+  },
+  {
+    "case_id": "B-GOUT-0057",
+    "fact_id": "F02",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "The base of my right big toe is hot, swollen and I can't bear the sheet touching it"
+  },
+  {
+    "case_id": "B-GOUT-0057",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My uric acid level is 9.5"
+  },
+  {
+    "case_id": "B-GOUT-0057",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "I don't have a fever and my white count is normal"
+  },
+  {
+    "case_id": "B-HBV-0083",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "My hepatitis B surface antigen came back positive"
+  },
+  {
+    "case_id": "B-HBV-0083",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My ALT is about three times normal"
+  },
+  {
+    "case_id": "B-HBV-0083",
+    "fact_id": "F12",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My ultrasound showed no fatty liver"
+  },
+  {
+    "case_id": "B-HCV-0084",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My liver enzymes are only mildly elevated"
+  },
+  {
+    "case_id": "B-HCV-0084",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "My hepatitis C antibody and RNA tests are both positive"
+  },
+  {
+    "case_id": "B-HCV-0084",
+    "fact_id": "F12",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hepatitis B test was negative"
+  },
+  {
+    "case_id": "B-HF-0050",
+    "fact_id": "F02",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": true,
+    "test_name": null,
+    "text": "Both my ankles and lower legs are puffy"
+  },
+  {
+    "case_id": "B-HF-0050",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My BNP came back high at 800"
+  },
+  {
+    "case_id": "B-HF-0050",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My kidney function was stable"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My CD4 count is still okay"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My viral load had been undetectable for three years"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My genotype test is pending"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F12",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My viral load is now 50,000 copies"
+  },
+  {
+    "case_id": "B-HIV-0058",
+    "fact_id": "F18",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My physical exam is normal"
+  },
+  {
+    "case_id": "B-HPV-0082",
+    "fact_id": "F03",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "The report said high-grade squamous intraepithelial lesion"
+  },
+  {
+    "case_id": "B-HPV-0082",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "My HPV test was positive for a high-risk type"
+  },
+  {
+    "case_id": "B-HPV-0082",
+    "fact_id": "F07",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "It was type 16"
+  },
+  {
+    "case_id": "B-HTN-0021",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "At the clinic today it was 168 over 96"
+  },
+  {
+    "case_id": "B-HTN-0021",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My kidney function and potassium are normal"
+  },
+  {
+    "case_id": "B-MCI-0096",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "His blood work including thyroid and B12 were normal"
+  },
+  {
+    "case_id": "B-MCI-0096",
+    "fact_id": "F05",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "His head scan showed only mild age-related changes"
+  },
+  {
+    "case_id": "B-MCI-0096",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "On a memory test he scored below expected for his age"
+  },
+  {
+    "case_id": "B-MCI-0096",
+    "fact_id": "F20",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "He's oriented and conversational"
+  },
+  {
+    "case_id": "B-MSM-0091",
+    "fact_id": "F07",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My HIV and syphilis tests were ordered and are pending"
+  },
+  {
+    "case_id": "B-MSM-0091",
+    "fact_id": "F09",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "The rash is coppery-red and includes my palms, which is odd"
+  },
+  {
+    "case_id": "B-OSTEO-0059",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My DEXA T-score dropped from -2.1 to -2.8 at the hip"
+  },
+  {
+    "case_id": "B-OSTEO-0059",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My calcium and vitamin D levels are normal"
+  },
+  {
+    "case_id": "B-OSTEO-0059",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My kidney function is normal"
+  },
+  {
+    "case_id": "B-OSTEO-0059",
+    "fact_id": "F10",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My parathyroid hormone was normal"
+  },
+  {
+    "case_id": "B-PID-0089",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My white count is slightly high"
+  },
+  {
+    "case_id": "B-PID-0089",
+    "fact_id": "F07",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "neurological / cognitive assessment",
+    "text": "My urine test was normal"
+  },
+  {
+    "case_id": "B-PID-0089",
+    "fact_id": "F08",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My pregnancy test was negative"
+  },
+  {
+    "case_id": "B-PID-0089",
+    "fact_id": "F10",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "neurological / cognitive assessment",
+    "text": "On exam my cervix hurt a lot when it was moved"
+  },
+  {
+    "case_id": "B-PID-0089",
+    "fact_id": "F11",
+    "slot": "physical_exam",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My ovaries were tender on both sides"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F04",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My confirmatory test was also positive"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F05",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "I had a negative test three months ago"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F06",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": "CT scan",
+    "text": "My CD4 count is still normal"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F12",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "The positive test came from a routine check"
+  },
+  {
+    "case_id": "B-PREP-0093",
+    "fact_id": "F18",
+    "slot": "physical_exam",
+    "layer": "L2",
+    "is_key": false,
+    "test_name": null,
+    "text": "My physical exam is normal"
+  },
+  {
+    "case_id": "B-STATIN-0052",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My LDL went from 90 back up to 180"
+  },
+  {
+    "case_id": "B-STATIN-0052",
+    "fact_id": "F04",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My blood pressure and sugars are normal"
+  },
+  {
+    "case_id": "B-STATIN-0052",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My creatine kinase was normal and I never had muscle pain on the statin"
+  },
+  {
+    "case_id": "B-SYP-0085",
+    "fact_id": "F06",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "Both my treponemal and nontreponemal tests are positive"
+  },
+  {
+    "case_id": "B-SYP-0085",
+    "fact_id": "F12",
+    "slot": "serology",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My HIV test was negative"
+  },
+  {
+    "case_id": "B-TB-0023",
+    "fact_id": "F06",
+    "slot": "imaging",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": "CT scan",
+    "text": "My chest X-ray shows some shadowing in my upper lung"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F02",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My TSH came back at 25"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F05",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": true,
+    "test_name": null,
+    "text": "My free T4 was low"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F09",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My hemoglobin was normal"
+  },
+  {
+    "case_id": "B-THY-0056",
+    "fact_id": "F11",
+    "slot": "lab_result",
+    "layer": "L3",
+    "is_key": false,
+    "test_name": null,
+    "text": "My cholesterol is a little high"
+  }
+]
