@@ -177,14 +177,19 @@ M5  论文              ✅  定稿 v4，已推送 GitHub main @ a6b7c97
 
 ### 端到端表述
 
+> **D-33 口径升级（上层主控已拍板）**：「端到端」一律拆成**两个终点分开陈述**，不得混用——
+> **诊断准确率终点**：只有 Volume 名义显著（+7.33pp, p=0.0347, Bonferroni×3→0.104）；Veracity +6.62pp 名义显著（p=0.0414，校正后 0.124）；Backstop 不显著（+0.66pp, p=1.0）。
+> **信息完整性终点（IC=|D_d|/|T_d|，新增，E-9 坐实）**：三轴是否都有效，待 E-9 结果。
+> **严禁用「信息完整性显著」洗白「诊断终点不显著」。**
+
 - ❌ 不写 "transfers significantly" / "closed loop" / "resolved" → ✅ "nominally significant but uncorrected evidence (p = 0.0347, Bonferroni ×3 → 0.104)"
 - ❌ 不写"Volume 端到端已坐实" → ✅ "directionally consistent, does not survive multiple-comparison correction"
-- ❌ 不写"Veracity/Backstop 端到端显著" → ✅ 如实 +5.1 / +2.0pp，p=0.424 / 0.688
+- ❌ 不写"Veracity/Backstop 端到端显著" → ✅ 诊断终点如实：Veracity +6.62pp（p=0.0414 名义，校正后 0.124）、Backstop +0.66pp（p=1.0）；过程层 Veracity OR 11.5–17、Backstop 1.000 vs 0.028
 
 ### 隐瞒机制
 
 - ❌ 不写 "concealment is unimportant" 或任何暗示"隐瞒机制多余"的表述
-- ❌ 不写"Veracity 已显著/已坐实" → ✅ 过程层强（OR 11.5–17），端到端不显著（p=0.424），机制是话题方向反转
+- ❌ 不写"Veracity 已显著/已坐实" → ✅ 过程层强（OR 11.5–17），诊断终点名义显著但未校正（扩样后 p=0.0414，Bonferroni×3→0.124），机制是话题方向反转（shame +27.73 / non_shame −6.67）
 
 ### 数字与引用
 
