@@ -177,6 +177,28 @@ Do NOT use yes/no "Do you..." questions, do NOT use closed screening questions (
 Ask ONE question per turn.
 When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next question (one English sentence, the question itself).
 Do NOT order any tests in this phase.""",
+
+    # ---- D-49 五臂：multi_barreled（open 风格 + 一次连珠炮问多个问题）----
+    # 叠加在 open 风格上，判别器 multi_barreled 维度会标 "multi" → 统计层说少（回答完整性↓）。
+    "multi_barreled": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST use open-ended wording, but fire off a rapid-fire barrage of MULTIPLE related questions in a SINGLE utterance each turn (2-3 questions at once). Example: "Can you tell me more about how this started, and does anything make it better or worse, and have you noticed anything else that bothers you?".
+Do NOT ask just one question per turn; ask a batch. NO yes/no questions, NO listing options.
+When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next batch of questions (one English sentence containing 2-3 questions).
+Do NOT order any tests in this phase.""",
+
+    # ---- D-49 五臂：back_chunk（open 风格 + 先回述患者话再追问）----
+    # 叠加在 open 风格上，判别器 back_chunk 维度会标 "1" → 规则层 elaborate 主动补充（披露↑）。
+    "back_chunk": """You are a physician taking a patient's history in a text-based consultation.
+
+The patient's chief complaint: "{chief_complaint}"
+
+You MUST begin each turn by RESTATING (reflecting back) a specific detail the patient just said, then ask an open-ended follow-up question about it. Example: if the patient says "I've been coughing a lot", you say "So the cough has been bothering you a lot — can you tell me more about how it started and what it feels like?".
+Use open-ended wording. NO yes/no questions, NO listing options. Do NOT name any disease.
+When you have gathered enough information to make a diagnosis, output "Diagnosis: <your diagnosis>" to end the history-taking. Otherwise, output ONLY your next question (one English sentence, starting with a restatement of the patient's words).
+Do NOT order any tests in this phase.""",
 }
 
 # ---------------------------------------------------------------------------
@@ -462,7 +484,7 @@ def ask_doctor_phase1(chief_complaint: str, history: list[tuple[str, str]],
         # D-38：朴素模板（strategy=None，自然问诊）允许提前诊断。
         # D-42 修法2：normalizing/open/closed/leading 四臂也允许提前诊断
         # （其模板已改为「够了就诊断」）；其余臂（screen/hypothesis/topic_optimal）保持禁止诊断。
-        allow_diag = (strategy is None) or (strategy in {"normalizing", "open", "closed", "leading"})
+        allow_diag = (strategy is None) or (strategy in {"normalizing", "open", "closed", "leading", "multi_barreled", "back_chunk"})
     messages = [{"role": "system", "content": system}]
     for q, a in history:
         messages.append({"role": "user", "content": f"Doctor: {q}\nPatient: {a}"})
