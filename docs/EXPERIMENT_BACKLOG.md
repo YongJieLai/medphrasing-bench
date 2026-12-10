@@ -1,6 +1,6 @@
 # 待做实验清单（Backlog）
 
-> 更新时间：2026-12-10（审稿 v9 意见 Borderline Accept 6/10，派 D-55/D-56 返修）。
+> 更新时间：2026-12-10（主线两段式重构拍板：问法→信息收集→条件性诊断，派 D-57 补 closed 臂 + 过程层落盘）。
 > 排序原则：按「审稿人一句话能否架空结论」的致命程度 + 主线方向决策的紧迫性排。
 > 每项标注：证明什么 / 为什么重要 / 状态。
 
@@ -131,12 +131,27 @@
 
 ---
 
-## P0：D-56 —— 审稿返修（论文侧）：整合五臂/实验设置/降调门（依赖 D-55）
+## P0：D-57 —— 主线两段式重构：补 closed 臂 + 过程层落盘（当前最优先，8 维各归其位）
+
+- **证明什么**：把主线从「问法→诊断」重构为「问法→信息收集→条件性诊断」两段式。补两样东西让 8 维全部有下游出口：① 补 closed 臂，把问法梯度补成 open ≈ normalizing > closed > leading 单调四点（正面回应审稿 W4「草人对比」）；② 重跑对话落盘完整 turns，提取 multi_barreled 的 completeness 效应、back_chunk 的 spillover 效应（验证它们作用在过程层而非诊断层）。
+- **为什么最关键**：D-55「再定标」是消极降级（承认五臂里三臂没用），本单是正面解法——「五臂差距小」的真相不是「模拟器坏/三臂空转」，是「**效应出口特定**」：multi/back 作用在信息完整性/补充，不传导到诊断。这是第一段「问法→信息收集」的结构性证据，把 8 维从「挤向诊断终点」解放成「各归其位」。
+- **主控已锁口径**：主数字（+12.56/−0.62/+13.50/0.125628）一律不改，open/leading/normalizing/multi/back 五臂诊断复用 D-49 落盘 p_correct；closed 是新臂需新跑判官。
+- **做法**：
+  - Task A：重跑 G1 深度池（398）全 6 臂对话（open/normalizing/closed/leading/multi_barreled/back_chunk），落盘完整 turns（含 tags/behavior/response_decisions），供过程指标提取；closed 臂额外跑 blind 判官。
+  - Task B：重跑 G2 器质对照（150）全 6 臂对话 + closed 判官。
+  - Task C：过程层汇总——分臂 completeness 率（multi vs open）、spillover 率（back_chunk vs open）、披露率梯度（open/normalizing/closed/leading）。
+  - Task D：四点梯度诊断汇总（open ≈ normalizing > closed > leading）。
+- **判据**：P1 closed 披露率显著低于 open、高于 leading（中间档）；P2 closed 诊断准确率介于 open 与 leading 之间（单调四点）；P3 multi_barreled 的 completeness 率显著低于 open；P4 back_chunk 的 spillover 率显著高于 open；P5 G2 器质型六臂诊断全不显著（边界对照稳健）。
+- **状态**：**已派（D-57）**。交付 `docs/d57_two_stage_reframe_results.md` + `outputs/d57_*`。
+
+---
+
+## P0：D-56 —— 审稿返修（论文侧）：整合五臂/实验设置/降调门（依赖 D-55、D-57）
 
 - **证明什么**：把审稿 v9 的 P0/P1/P2 写作侧返修落地——W3 恢复实验设置节、W4 报告五臂（数据已锁死）、W2 降「counterintuitive」调门正面承认阈值翻转近乎定义性、W6 etiology 澄清 + class-A 术语 + 0.83 量纲 + 病例设计说明。
 - **为什么最关键**：实验侧证据补齐后，论文侧必须同步改写，否则「实验做了论文没反映」。
 - **主控已锁数字**（论文侧不得改值）：五臂 G1 open .9849 / leading .8593 / normalizing .9765 / multi .9799 / back .9874；G2 open .9244 / leading .9306 / normalizing .9284 / multi .9333 / back .9289。
-- **状态**：待派（依赖 D-55 的 Callon 结果决定 §4.1 改写方向 + 实验设置清单写回附录）。
+- **状态**：待派（依赖 D-55 的 Callon 结果 + D-57 的 closed 臂与过程层落盘，确定 §4 两段式叙事的写法）。
 
 ---
 

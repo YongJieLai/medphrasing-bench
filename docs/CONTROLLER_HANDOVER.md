@@ -201,6 +201,18 @@ M5  论文              ✅  定稿 v4，已推送 GitHub main @ a6b7c97
 > - **红线 2（经验载荷归属）**：主效应三段论中，(b) 计数标准 + (c) 阈值翻译是 DSM-5 定义性导出的，真正的经验载荷全在 (a)「leading 少披露」。论文必须正面承认这一还原，贡献重心压到「**测量协议（PhrSim + blind 判官）+ 疾病本体论边界 + 阈值机制**」，降「counterintuitive / phrasing flips the diagnosis」的修辞调门。
 > - **红线 3（外部效度）**：§4.1 不得再用「Patient Fidelity / behaves like a patient」标题——openness→披露的正相关是统计层写入参数，replay 消融跳不出构造循环。真正的外部效度证据 = 在训练语料外定量复现 Callon 锚数字（shame 100/58/22%、非 shame 3.8× 反转），由 D-55 执行。
 
+> **D-57 主线两段式重构（2026-12-10 主控拍板，替代 D-55「再定标」的消极降级）**：
+> - **主线从「问法→诊断」重构为「问法→信息收集→条件性诊断」两段式**。这是对「五臂差距小」的正面解法，不是降级：
+> - **第一段「问法→信息收集」全体成立、分维度**（8 维各归其位，不再都挤向诊断终点）：
+>   - openness / leadingness / normalizing → 敏感史**披露率**（说不说，Callon 锚定）；
+>   - multi_barreled → 信息**完整性**（答全率，NICHD 锚定）；
+>   - back_chunk → **主动补充**量（spillover，动机性访谈锚定）；
+>   - question_form / follow_up / frame → 纯观测，描述性刻画。
+> - **第二段「信息收集→诊断」条件性传导**（主线真正的发现，D-46/D-49/D-51 已坐实）：只在「行为定义型疾病 × 敏感史=区分性证据」时，披露缺失跌破诊断阈值；器质型靠客观检查兜底不传导。
+> - **「五臂差距小」的定性反转**：不是「三臂空转/模拟器坏了」，是「**效应出口特定**」——multi_barreled/back_chunk 作用在过程层（完整性/补充），不传导到诊断（诊断只对披露敏感）。这是第一段的结构性证据，本身是发现。
+> - **补 closed 臂（D-57）**：把问法梯度补成 open ≈ normalizing > closed > leading 的单调四点，正面回应审稿 W4「草人对比」。
+> - **红线**：① 不得再把 multi_barreled/back_chunk 与 open 比「诊断准确率」然后写「无效」——它们的过程层效应（completeness/spillover）才是其下游出口；② 不得把「过程层效应」偷换成「诊断效应」（诊断不显著就写不显著）；③ closed 是「中性基线档」（Callon 58% 的锚点），不是被淘汰的旧臂。
+
 - ❌ 不写 "transfers significantly" / "closed loop" / "resolved" → ✅ "nominally significant but uncorrected evidence"
 - ❌ 不写"某维度端到端已坐实" → ✅ "directionally consistent, does not survive multiple-comparison correction"
 - ❌ 不把 Backstop 当评测维度写 → ✅ 它是设定；只保留「铁证开单返回」作为机制完整性检查
