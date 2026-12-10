@@ -155,8 +155,8 @@
 - **证明什么**：把审稿 v9 的 P0/P1/P2 写作侧返修落地，核心是「问法→诊断」改写为「问法→信息收集→条件性诊断」两段式，报告 closed 臂四点梯度 + multi/back 过程层出口 + G2 六臂全不显著。
 - **为什么最关键**：实验侧证据（D-57）已坐实两段式，论文侧必须同步改写，否则「实验做了论文没反映」。
 - **主控已锁数字**（论文侧不得改值）：五臂 G1 open .9849 / leading .8593 / normalizing .9765 / multi .9799 / back .9874；G2 open .9244 / leading .9306 / normalizing .9284 / multi .9333 / back .9289。**D-57 新增锁值**：G1 closed .9615、G2 closed .9279（closed 臂判官）；P1 披露率梯度（1.0000/.9962/.9458/.7929）；P3 completeness（G1 multi .9002 vs open .9214、G2 .9017 vs .9172）；P4 spillover（G1 back .3037 vs open .0219、G2 .3983 vs .0966）。
-- **分期**：分期一（已派 D-56，`d56_paper_two_stage_dispatch.md`）= 两段式叙事 + closed 臂 + 过程层证据整合，§4.1 外部效度留白；分期二（D-55 完成后另派）= Callon 复现结果重写 §4.1 + 实验设置清单写回附录。
-- **状态**：**分期一已派（D-56）**，交付 `paper_en/zh_v10_two_stage.md` + latex 更新。
+- **分期**：分期一（已派 D-56，`d56_paper_two_stage_dispatch.md`）= 两段式叙事 + closed 臂 + 过程层证据整合，§4.1 外部效度留白；分期二原定「Callon 复现重写 §4.1 + 实验设置写回附录」——**已被 D-59 v11 吸收**（§4.1 走 T7 诚实定位、实验设置走 T3 Setup 段写回），不再单独立项。**剩余增量 = D-58 多判官结果写回论文（见 D-60）**。
+- **状态**：**分期一已派（D-56）**，交付 `paper_en/zh_v10_two_stage.md` + latex 更新；分期二由 D-59 覆盖，遗留 D-58 结果整合归 D-60。
 
 ---
 
@@ -204,7 +204,12 @@
 - **为什么现在做**：v10 两份独立审稿人**都**要求「多 judge 复现边界与阈值曲线 + 换 backbone 复核主结果」——单 backbone 是真风险，不是偏好。之前 D-50 被主控后置（「稳健性显然成立」），现被两份审稿意见交叉证伪，重新激活并升级。
 - **做法**：复用 D-49/D-57 `evidence_text` + D-53 R1 删 fact 清单，只重跑判官（Task A 换判官复现边界 / Task B 换判官复现阈值曲线 / Task C 医生 backbone 说明+复核）。
 - **判据**：P1 主效应跨判官方向一致 p<0.05；P2 幅度稳定 8–16pp；P3 G2 跨判官等价；P4 阈值曲线跨判官断崖一致；P5 判官失效如实报。
-- **状态**：**已派（D-58）**。交付 `docs/d58_multijudge_results.md` + `outputs/d58_*`。
+- **状态**：✅ **验收通过（D-58），主控逐例从落盘 jsonl 重算对齐**。交付 `docs/d58_multijudge_results.md` + `scripts/d58_multijudge.py` + `data/d58_multijudge.tar.gz`。
+  - **Task A（多判官复现主效应）通过**：qwen-plus G1 open .9631/leading .8576 = **+10.55pp**（McNemar 43:3, p=4.6e-10）、deepseek-chat G1 .9481/.8417 = **+10.64pp**（47:5, p=1.3e-09），跨模型+跨厂商方向一致、幅度稳在 8–16pp；G2 器质型 qwen-plus +0.54pp（1:1, p=1.0）、deepseek +0.72pp（3:1, p=0.63），均 <1pp 等价。主结果「非单判官 artifact」坐实。
+  - **Task B（阈值曲线跨判官）通过（整体）**：全体 150 例 qwen-plus 0.000/0.362/0.747/0.956/0.996、deepseek 0.007/0.533/0.876/0.953/0.952，与基准同形状非线性断崖。「阈值断裂非 qwen-max 机械执行」坐实。
+  - **Task C（换医生 backbone）通过**：qwen-flash→qwen-plus 后 G1 +14.07pp（55:3, p=2.3e-13），披露率 0.996/0.687，方向一致、幅度稳定；医生侧「模板驱动、对 backbone 敏感度低」坐实。
+  - **P5（glm-4-plus 失效如实报）通过**：g1/open 348 例正常 + 50 __ERR__，其余 747 例（g1/leading 398 + g2 150+149）全 __ERR__（429 余额耗尽），如实报不硬凑；跨厂商判官由 deepseek 覆盖。
+  - ⚠️ **瑕疵（主控指出）**：§2.2「按类别断崖位置」标注不精确——eating 标「k2→k3」实为 **k1→k2**（qwen-plus 0.00→0.89，AND 合取需 2 条故断在 1→2）；behavioral 标「k1→k2」但 qwen-plus 最大跳变在 **k0→k1**（+0.53），k1→k2 仅 +0.11。执行侧把「DSM-5 理论阈值位置」直接写成「数据断崖位置」，未核对实际跳变。**核心 P4（全体阈值曲线跨判官非线性断崖）成立，但论文引用时应降级为「跨判官阈值曲线形状一致」，不得声称「每个类别断崖位置精确一致」**。
 
 ---
 
@@ -213,7 +218,24 @@
 - **证明什么**：把两份审稿意见里「改论文就能解决」的真问题全部落地——①「校准自真实对话」overclaim 改诚实（M2）②补齐相关工作 + 收窄 first/only 声明（M5）③池构造协议公开 + 亚组 CI + 多重比较（M6）④内部决策编码清理（M7）⑤量级对账写作部分（M1）⑥全部 Minor。
 - **为什么现在做**：纯写作、不依赖执行侧实验，与 D-55/D-58 并行，堵真审稿人第一轮就能抓的写作漏洞。
 - **主数字零改动**：+12.56/−0.62/+13.50/0.125628/披露率梯度/四点诊断梯度一律不改。
-- **状态**：**已派（D-59）**。交付 `paper_en/zh_v11_review_hardening.md` + `d59_review_hardening_changelog.md` + latex 同步。
+- **状态**：✅ **验收通过（D-59），主控核查 v11 落地质量**。交付 `paper_en/zh_v11_review_hardening.md` + `d59_review_hardening_changelog.md` + latex 同步（commit d3cd0f9）。
+  - **T1（overclaim 修正）通过**：全文 "calibrated/estimated from real dialogue" 清零，残留 "real dialogue" 均为否定/论证语境。
+  - **T4（内部编码清理）通过**：markdown + latex 正文 D-4x/D-5x/G1/G2/P1c/R1 零残留（"Doctor-R1" 为文献名非编码）。
+  - **T7（诚实定位 + 三层论证）通过**：§4.1 标题改为 "The Disclosure Function Is Literature-Anchored, Not Learned"；三层论证（披露率不可观测 / 问法内生混杂不可识别 / 含 gold+受控问法数据无真实隐瞒）完整；收尾句把「弱点」翻转为「受控模拟+文献锚定是唯一可行路径」。
+  - **T5（校准误差表 + 下界声明）通过**：0.8945/0.6170/0.3965 vs Callon 100/58/22% 三点对照就位；量级弱三因诚实解释 + "+12.56 是下界、不声称外推"声明。
+  - **T2（相关工作 + 收窄）通过（文献抽查核实）**：Liu et al. arXiv:2501.09484 标题✓、PatientSim（Kyung et al., NeurIPS 2025 Spotlight, arXiv:2505.17818）✓、VeriSim（Mansouri et al., arXiv:2604.10441，内容 6 维噪声含污名非披露✓）；delta 收窄为「首个把措辞作连续校准变量 + 盲法判官追踪到诊断终点」。
+  - ⚠️ **两处待核实（camera-ready 前）**：① VeriSim 会议归属 "EMNLP 2026 Findings" 检索未证实（arXiv 预印本确认，会议归属待核）；② SMILE 性史 0.24 出处仍悬案（v11 已临时写 "SMILE n=2349"，但正确出处未定，见 SUBMISSION_CHECKLIST #3）。
+
+---
+
+## P0：D-60 —— 论文整合 D-58 多判官复现结果（回应审稿 B M3「Judge 即真理」+ M4「单 backbone」）
+
+- **证明什么**：把 D-58 的多判官复现（qwen-plus +10.55pp、deepseek +10.64pp、换医生 backbone +14.07pp、阈值曲线跨判官同形状、glm-4-plus 失效如实报）写进论文 Methods/Results/Robustness，把主结果从「单判官」升级为「跨模型+跨厂商复现」，封死「+12.56pp 是单判官 artifact」与「阈值断裂是 qwen-max 对 DSM-5 的机械执行」两个质疑。
+- **为什么现在做**：D-58 执行侧已完成并通过验收（数字重算对齐），但论文 v11 仍只有单判官口径（qwen-max）；「实验做了论文没反映」是审稿人第一轮就能抓的漏洞。
+- **做法**：① Methods 判官协议补「诊断判官 qwen-max 为主判官，qwen-plus/deepseek-chat 为复现判官，判等统一 qwen-plus」；② Results/Robustness 补「主效应跨判官 +10.55/+10.64/+12.56pp，方向一致幅度稳在 8–16pp；G2 器质型跨判官等价（+0.54/+0.72pp）」；③ 阈值曲线跨判官同形状断崖；④ 换医生 backbone qwen-flash→qwen-plus 仍 +14.07pp（医生侧模板驱动、对 backbone 敏感度低）；⑤ glm-4-plus 余额耗尽（P5）如实写进 limitation。
+- **判据**：主数字 +12.56/−0.62/+13.50/0.125628/披露率梯度/四点梯度**零改动**，多判官数字只作 robustness 不进 headline；多判官复现表述与 D-58 结果文档逐字对齐。
+- **禁止**：① 不得把 §2.2「按类别断崖位置精确一致」写进论文——只写「跨判官阈值曲线形状一致（非线性断崖）」（D-58 §2.2 标注瑕疵，见上）；② 不得把 deepseek 疾病层 acc 略低（smoke 0.911）写成判官失效；③ 不得声称 glm-4-plus 是「第三判官复现成功」——它 429 失效，跨厂商只靠 deepseek。
+- **状态**：**待派**。
 
 ---
 
