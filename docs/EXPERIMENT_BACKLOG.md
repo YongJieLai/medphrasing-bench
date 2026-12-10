@@ -127,7 +127,10 @@
 - **为什么最关键**：审稿人明确「补完 P0 两项（W1+W3）上调到 Accept」；当前 Borderline Accept 6/10。这是返修期唯一需要新做实验的一单。
 - **主控拍板（2026-12-10）**：① 做 Callon 复现（成败都落盘，不调参凑锚）；② 主线接受再定标——五臂数据（主控重算：open .9849 / leading .8593 / normalizing .9765 / multi .9799 / back .9874，除 leading 掉 12.56pp 外其余三维 vs open 均 <1pp）证明 +12.56pp 是「open vs 羞辱式 leading」的草人对比，贡献重心压到「测量协议+边界+阈值机制」，12.56pp 标注上界。
 - **做法**：Task A Callon 复现（shame 100/58/22%、non-shame 3.8×，held-out 不调参）+ 零模拟下界；Task B 实验设置 ledger（模型/裁判/κ/种子/病例构建全溯源）；Task C cluster bootstrap + 亚组 CI + 广度池多种子（seed 123/2024）。
-- **状态**：**已派（D-55）**。交付 `docs/d55_callon_heldout_results.md` + `docs/experiment_setup_ledger.md` + `outputs/d55_*`。
+- **状态**：✅ **验收完成（D-55），主控重算对齐，但 Task A 定性被主控推翻**。交付 `docs/d55_review_rebuttal_results.md` + `docs/experiment_setup_ledger.md` + `outputs/d55_*`。
+  - **Task B（设置清单）通过**：补 W3，判官 κ=92.78%（reps 间一致率，非 vs 人类，已诚实标注）。
+  - **Task C（统计稳健性）通过**：cluster bootstrap CI [+0.0884,+0.1583] 全正、三亚组 CI 全正（eating n=33 也全正）、G3 三种子 +13.5/+13.8/+14.3pp 稳健——补 W5 有效。
+  - **Task A（Callon 复现）定性被推翻**：数字全对（解析解自洽），但「held-out 复现」是**循环论证**——DISCLOSE_TABLE 参数本就是「锚定 Callon 2016」手工设的（`concealment_response.py` 注释白纸黑字），复现 = 把这些参数乘先验算一遍，算出「接近 Callon」是必然。**未跳出构造循环，未解决 W1 的外部效度**。主控裁定：W1 改用**诚实定位（路线 A）**——承认 PhrSim 是手工参数化模型、参数值锚定文献、不声称从真实对话学习，并补论文论证「为什么不能从真实数据学」（见 D-59 T7）。
 
 ---
 
