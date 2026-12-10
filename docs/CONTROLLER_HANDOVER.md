@@ -195,6 +195,12 @@ M5  论文              ✅  定稿 v4，已推送 GitHub main @ a6b7c97
 > - **D-51 机制 = 证据链阈值断裂**（原「选择性压制区分性 fact」假设已证伪，p=0.906）：单条敏感史对诊断冗余（84% 单 fact 边际 Δ=0），但多条累积缺失跌破 DSM-5 诊断阈值（SUD 计数式 ≥2 条 / 贪食 AND 合取式）→ leading 均匀压制 → 14% 漏 3–4 条断链翻车。剂量分解 Σ/398 = 0.125628 = **精确闭合 12.56pp**。
 > - **红线：机制叙事必须写「问法诱导多条敏感史累积缺失 → 跌破诊断阈值」，不得写「问法选择性压制区分性证据」**（后者已被 D-51 证伪）。诊断端到端在行为定义型子集内已是强证据（+12.56pp），但幅度是「定向合成池把敏感史区分性做满」的理想上限，不外推现实混合病例池。
 
+> **D-55 主线再定标（2026-12-10 审稿意见 v9 + 主控拍板）**：
+> - **审稿五臂数据揭示（主控重算 D-49 落盘）**：G1 五臂 open 0.9849 / leading 0.8593 / normalizing 0.9765 / multi_barreled 0.9799 / back_chunk 0.9874。除羞辱式 leading 掉 12.56pp 外，其余三个「起因果」维度 vs open 差距全部 <1pp。
+> - **红线 1（草人对比）**：不得把 +12.56pp 写成「问法普遍影响诊断」——它是「开放式 vs 羞辱式诱导」这一临床上几乎不发生的极端对比。真实医生在 open/normalizing/closed 间选择，这些之间的诊断差异 <1pp。主效应必须在「行为定义型疾病 × 强引导式问法」两个条件同时满足的语境下声称。
+> - **红线 2（经验载荷归属）**：主效应三段论中，(b) 计数标准 + (c) 阈值翻译是 DSM-5 定义性导出的，真正的经验载荷全在 (a)「leading 少披露」。论文必须正面承认这一还原，贡献重心压到「**测量协议（PhrSim + blind 判官）+ 疾病本体论边界 + 阈值机制**」，降「counterintuitive / phrasing flips the diagnosis」的修辞调门。
+> - **红线 3（外部效度）**：§4.1 不得再用「Patient Fidelity / behaves like a patient」标题——openness→披露的正相关是统计层写入参数，replay 消融跳不出构造循环。真正的外部效度证据 = 在训练语料外定量复现 Callon 锚数字（shame 100/58/22%、非 shame 3.8× 反转），由 D-55 执行。
+
 - ❌ 不写 "transfers significantly" / "closed loop" / "resolved" → ✅ "nominally significant but uncorrected evidence"
 - ❌ 不写"某维度端到端已坐实" → ✅ "directionally consistent, does not survive multiple-comparison correction"
 - ❌ 不把 Backstop 当评测维度写 → ✅ 它是设定；只保留「铁证开单返回」作为机制完整性检查
