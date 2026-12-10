@@ -1,0 +1,32 @@
+\section{Related Work}
+
+\subsection{Interactive Diagnostic Evaluation}
+
+Medical LLM evaluation has moved from single-turn question answering to multi-turn diagnostic interviews in which the model must actively elicit information. Representative systems train clinicians that both diagnose and communicate: \textbf{Doctor-R1}~\cite{doctorr1} couples POMDP planning with GRPO and multi-agent reinforcement learning, rewarded on both a hard diagnostic skill and a soft communication skill; \textbf{MedConceal}~\cite{medconceal} and \textbf{MedDialBench}~\cite{meddialbench} evaluate concealment-aware and dialogue-grounded diagnosis respectively. What these works share is the placement of the evaluator: communication is graded \emph{after the fact} by an LLM judge, never \emph{inside} the patient's response. The patient is the stage, not the instrument. Unlike these works, we move the evaluator \emph{into} the patient's disclosure function.
+
+\subsection{Patient Simulators and the Missing Phrasing}
+
+A second line of work builds the patient itself. Four recent simulators illustrate the four ways in which clinician phrasing is absent from the disclosure function---and together they mark the gap this paper occupies:
+
+\begin{table*}[t]
+\caption{Four patient simulators and where the ``how-asked'' effect is absent.}
+\label{tab:simulators}
+\centering
+\small
+\begin{tabular}{@{}p{3.2cm}p{6.5cm}p{4.5cm}@{}}
+\toprule
+\textbf{Simulator} & \textbf{How the patient decides what to say} & \textbf{Phrasing in the disclosure function} \\
+\midrule
+Doctor-R1~\cite{doctorr1} & Responses generated in the patient environment; communication scored post-hoc by an LLM judge & Absent (does not change what the patient says) \\
+DeepMind psychiatry~\cite{deepmind} & Prompt-hardcoded binary gate (trust / no trust) & Binary switch (not continuous, not data-calibrated) \\
+MAQuE~\cite{maque} & Gated disclosure of at most 3 AIUs per turn & Absent (the release count is fixed) \\
+Patients With Personality~\cite{pwp} & ``What is asked + HEXACO personality'' decides selective disclosure & Absent (query field + personality only) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+In other words, the phrasing variable appears in \emph{none} of the four. We are the only work that calibrates a \emph{continuous} phrasing$\rightarrow$disclosure function on clinician--patient dialogue and traces it through withheld key evidence to the diagnosis.
+
+\subsection{Phrasing as Signal, Not Confound}
+
+Beckman and Frankel (1984) showed that how a physician questions changes the data collected, and Callon et al.\ (2016) quantified how much, and in which direction, for sensitive topics~\cite{beckman1984,callon2016jgim}. This literature reads phrasing sensitivity as a \emph{bias to be corrected}. We flip that reading: the same sensitivity that is a confound in measurement is the signal itself. The patient's response to phrasing is not noise to be averaged away; it is the very object the simulator exists to measure.

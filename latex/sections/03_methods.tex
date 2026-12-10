@@ -1,0 +1,45 @@
+\section{Methods}
+
+We instantiate the IQE task as three chained artifacts: a \textbf{phrasing-calibrated patient simulator (PhrSim)} that makes phrasing enter the disclosure function, an \textbf{eight-dimensional scoring framework} that turns \emph{how} a clinician asks into measurable quantities, and a \textbf{counterfactual benchmark (CoBench)} that verifies diagnosis depends on what only asking can obtain. A \textbf{blind judge} reads the final link---the evidence-to-diagnosis step---so the chain is measured cleanly from end to end.
+
+\subsection{PhrSim: The Phrasing-Calibrated Patient Simulator}
+
+\textbf{PhrSim} makes phrasing enter the patient's disclosure function by \emph{estimating} disclosure statistics from a clinician--patient dialogue corpus instead of hand-writing an ``open-ended = verbose'' rule into a prompt. The gated simulators of Section~2.2 hardcode that rule, which is circular: a rule written into the system cannot serve as evidence about it. PhrSim removes the circularity at its root.
+
+\textbf{Calibration corpus.} The disclosure statistics are estimated from \textbf{5,325} physician-question / patient-answer pairs (\textbf{5,425} before rule-based filtering), sourced from \textbf{MTS-Dialog}, a corpus of 1,501 simulated clinician--patient conversations co-authored by medical annotators and clinicians~\cite{mtsdialog}. Each pair is coded for openness, leadingness, and multi-barreledness under a written protocol, with encoder agreement $\mathrm{AC1} \ge 0.77$. The three conditional distributions that drive disclosure are:
+
+\begin{table}[h]
+\caption{The three conditional distributions that drive PhrSim's disclosure.}
+\label{tab:distributions}
+\centering
+\small
+\begin{tabular}{@{}p{2.6cm}p{1.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Distribution} & \textbf{Drives} & \textbf{Value} \\
+\midrule
+$P(\text{relevance} \mid \text{openness})$ & Spillover rate & closed 4.9\% / semi 8.1\% / open 13.2\% \\
+$P(\text{definiteness} \mid \text{leadingness})$ & Agreement rate & neutral 14.2\% / mild 36.1\% / strong 51.6\% \\
+$P(\text{completeness} \mid \text{multi-barreled})$ & Missing-answer rate & single 2.8\% / multi 8.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Real-data anchoring.} The concealment layer is not invented; it is anchored to real-world statistics. Prior concealment rates are drawn from population surveys---\textbf{Software Advice} ($n = 3{,}075$) for substance use (\textbf{0.37}) and medication non-adherence (\textbf{0.16}), and \textbf{SMILE} ($n = 2{,}349$) for sexual history (\textbf{0.24})~\cite{softwareadvice2014,abidi2018}. The \emph{direction} of the phrasing effect is anchored to two independent audio-recorded studies by Callon and colleagues: for shame topics, open and normalizing questions elicit disclosure and leading questions suppress it~\cite{callon2016jgim}; for non-shame topics the direction reverses, with negatively-framed questions \textbf{3.8$\times$} more likely to elicit accurate disclosure of antiretroviral non-adherence~\cite{callon2016aids}. Six of the eleven concealable topic slots lack a direct literature anchor and use \textbf{0.37 as a conservative upper bound}, stated explicitly.
+
+The simulator is organized in three layers. The \textbf{statistical layer} decides how many items to disclose, how definite, and how complete, by sampling from the tables above; the \textbf{rule layer} encodes the patient's stance from disclosure-cost and phrasing priors; and the \textbf{selection layer} picks \emph{which} facts to say. The selection layer is \textbf{forbidden from reading the \texttt{is\_key} flag}, so the patient never volunteers the most diagnostic fact first---this keeps PhrSim from collapsing into a ``textbook patient.''
+
+\subsection{The Eight-Dimensional Scoring Framework}
+
+The \textbf{scoring framework} turns \emph{how} a clinician asks into eight independently-coded dimensions, scored turn-by-turn by a written protocol: \textbf{openness, leadingness, multi-barreledness, follow-up, question form, back-chunking, normalizing, and framing}. Five of the eight are \textbf{causal dimensions}---they can be manipulated by a controlled clinician template and are the five arms of the main experiment (Section~4.4): \emph{openness} (open single questions), \emph{leadingness} (leading / shaming wording), \emph{normalizing} (de-stigmatizing framing), \emph{multi-barreledness} (open style plus multiple questions per turn), and \emph{back-chunking} (open style plus a summary before the next question). The remaining three---\emph{follow-up, question form, framing}---are \textbf{observational dimensions}: they are scored in natural questioning but are not independently manipulated in this paper's experiments.
+
+The framework is a \emph{measurement layer}, not a claim about diagnosis: it makes ``how the clinician asked'' observable, so that downstream effects can be attributed to a specific phrasing dimension rather than to ``asking well'' as an undifferentiated property.
+
+\subsection{CoBench: The Counterfactual Diagnostic Benchmark}
+
+\textbf{CoBench} establishes that diagnosis depends on what only asking can obtain, by counterfactually removing the evidence obtainable only by asking and measuring the diagnostic cost. We denote \textbf{Ask-Only Evidence (AOE)} as facts obtainable only by asking, and \textbf{Findings-Only Evidence (FOE)} as facts independently determinable by exam, lab, or imaging. This opposition is the negative control: a case is \textbf{class A} if every gold component is recoverable from objective findings, \textbf{class B} if at least one gold component is obtainable only by asking. Removing oral evidence should break B but not A; if it breaks both, the drop is not specific to asking.
+
+The benchmark renders each case in counterfactual variants that remove oral keys, filler oral facts, and everything but the chief complaint, and its headline net effect separates the \emph{value} of withheld information from its mere \emph{volume}. The runner derives the removable set only from the criterion map, with a hard assertion that objective slots are never removed.
+
+\subsection{Closing the Chain: A Judge That Reads Only the Evidence}
+
+The chain's last link---disclosed evidence to diagnosis---must be read cleanly, or the whole chain is measured wrong. We use a \textbf{layer-specific judge}: one judge scores the disease layer (the headline), another the etiology layer. The disease-layer judge receives a \emph{clean evidence list} (age, sex, occupation, chief complaint, and the history facts that were actually disclosed) and \textbf{never sees the clinician's question wording}. The reason is not stylistic: when the same judge was shown the questions, $\sim$91\% of the measured diagnostic effect was the judge reacting to the wording rather than to the disclosed evidence (Section~4.3). Every headline number in Sections~4.4--4.6 is produced under this protocol, so the disclosed-evidence-to-diagnosis link is read as it actually is.

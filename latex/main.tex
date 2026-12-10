@@ -1,0 +1,57 @@
+% ICML 2026 submission (anonymous). Compile with pdflatex (or tectonic) + bibtex.
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{icml2026}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\icmltitlerunning{Questioning Changes the Diagnosis Only Where the Criteria Count Behaviors}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Where Questioning Changes the Diagnosis: \\ A Patient-Simulator Study of a Disease-Ontology Boundary}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+
+  \icmlcorrespondingauthor{Anonymous Authors}{anon.email@domain.com}
+
+  \icmlkeywords{Machine Learning, ICML, Healthcare, LLM Evaluation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A \textbf{phrasing-calibrated patient simulator (PhrSim)} turns \emph{how} a clinician asks into \emph{what} the patient discloses, making the chain from question phrasing to disclosed evidence to diagnosis a measurable object. We find that this chain does not act uniformly: it is modulated by a sharply bounded \textbf{disease ontology}. For \textbf{behavior-defined disorders}---substance use, bulimic compensatory behaviors, behavioral addictions---phrasing flips the diagnosis by \textbf{breaking the evidence-chain threshold}, inducing the cumulative loss of behavior facts until the count falls below the DSM-5 criterion line; for \textbf{organic disorders}, whose criteria are pathophysiological, phrasing shifts etiology attribution but not the diagnosis itself. The boundary is set from both sides: on a 398-case behavior-defined pool, open versus leading questioning moves disease-level accuracy by \textbf{$+12.56$ points} (McNemar $p = 1.5\times10^{-12}$), whereas on a 150-case organic control the same contrast moves \textbf{$-0.62$ points} ($p = 1.0$). A dose decomposition attributes the entire $+12.56$ points to the patients who lose 2--4 behavior facts and fall below the threshold, closing the number exactly.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methods}
+\input{sections/04_experiments}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\section*{Impact Statement}
+
+This paper measures \emph{how} a clinician's questioning is phrased and traces it to the diagnosis, using a patient simulator calibrated from real dialogue and a judge that reads only the disclosed evidence. The work has no direct path to real clinical deployment and does not advise any patient treatment; its findings are bounded to synthetic case pools, and the headline effect is explicitly reported as an upper-bound estimate rather than a field prevalence. The main societal consideration is positive---the instrument makes visible a failure mode (phrasing-dependent diagnosis) that is otherwise invisible to endpoint-only evaluation---but we stress that it must not be read as a recommendation to interrogate patients in any particular way.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\end{document}
