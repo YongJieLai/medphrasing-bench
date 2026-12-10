@@ -19,7 +19,7 @@
 | 6 | **§4.1 外部效度** | ✅ 已解决：D-55 Task A 定性循环论证 → D-59 T7 改「文献锚定参数化模型」诚实定位 + 三层论证，§4.1 标题 "Literature-Anchored, Not Learned" | D-55/D-59 |
 | 7 | **实验设置恢复（模型/裁判/调用/κ/病例构建）** | ✅ 已解决：D-55 Task B 产 `experiment_setup_ledger.md`（判官 κ=92.78%），D-59 T3 写回 §4 开头 Setup 段 | D-55/D-59 |
 | 8 | **D-58 多判官结果写回论文** | ✅ 已完成（D-60，v12）：§3.4 判官协议 + §4.7 多判官/跨 backbone 稳健性 + §5.4 局限，主数字零改动 | D-58/D-60 |
-| 11 | **v12 复审意见返修（N1/N2/N4 必修 + N5/N3 讨论 + 次要）** | 已派 D-61：修 N1「different model family」事实错误、N2 补 majority-vote 聚合规则 + temp 0.7 辩护、N4 改 correlational attribution、N5 外推边界一句、N3 补一句 trade-off、次要 1/2/4/5；不采纳补回归/第三模型敏感性/医生子样本三项 | v12 复审（Weak Accept 6/10） |
+| 11 | **v12 复审意见返修（N1/N2/N4 必修 + N5/N3 讨论 + 次要）** | ✅ 已完成（D-61，v13）：N1 同厂商判官身份修正、N2 majority-vote + temp 0.7 辩护、N4 相关归因、N5 外推边界 + future work、N3 trade-off、次要 1/2/4/5；不采纳补回归/第三模型敏感性/医生子样本 | v12 复审（Weak Accept 6/10） |
 
 ## 低优先级（camera-ready 可处理）
 
