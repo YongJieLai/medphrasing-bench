@@ -142,7 +142,8 @@
   - Task C：过程层汇总——分臂 completeness 率（multi vs open）、spillover 率（back_chunk vs open）、披露率梯度（open/normalizing/closed/leading）。
   - Task D：四点梯度诊断汇总（open ≈ normalizing > closed > leading）。
 - **判据**：P1 closed 披露率显著低于 open、高于 leading（中间档）；P2 closed 诊断准确率介于 open 与 leading 之间（单调四点）；P3 multi_barreled 的 completeness 率显著低于 open；P4 back_chunk 的 spillover 率显著高于 open；P5 G2 器质型六臂诊断全不显著（边界对照稳健）。
-- **状态**：**已派（D-57）**。交付 `docs/d57_two_stage_reframe_results.md` + `outputs/d57_*`。
+- **状态**：✅ **验收通过（D-57）**。主控逐项从落盘 turns 重算对齐：P1 披露率 open 1.0000/normalizing 0.9962/closed 0.9458/leading 0.7929（per-case mean，D-49 口径）；P2 四点梯度 open 0.9849/normalizing 0.9765/closed 0.9615/leading 0.8593，closed vs leading McNemar 50:7 p=4.2e-9、open vs closed 9:3 p=0.146；主证据 open vs leading 52:3 p=1.5e-12 复核未变；P3 multi 完整性 0.9002<0.9214（G1）、P4 back spillover 0.3037>0.0219（G1）；P5 G2 六臂全不显著（<1pp，全 p=1.0）；诚实边界 leading 逐例披露 182/398 不一致、均值稳健（0.7906 vs 0.7929）复核一致。
+  - **口径瑕疵（主控指出）**：P3/P4 的 p 值脚本用正态近似（erfc）而非精确 t 分布，尾部偏小；P4 spillover 的 p 下溢到 0 被写成「<1e-300」，真实 ≈2e-172（G1）、≈2e-42（G2）。结论（极显著）不变，论文写保守表述（如 p<1e-20）即可，不得写「<1e-300」。
 
 ---
 
@@ -150,7 +151,7 @@
 
 - **证明什么**：把审稿 v9 的 P0/P1/P2 写作侧返修落地——W3 恢复实验设置节、W4 报告五臂（数据已锁死）、W2 降「counterintuitive」调门正面承认阈值翻转近乎定义性、W6 etiology 澄清 + class-A 术语 + 0.83 量纲 + 病例设计说明。
 - **为什么最关键**：实验侧证据补齐后，论文侧必须同步改写，否则「实验做了论文没反映」。
-- **主控已锁数字**（论文侧不得改值）：五臂 G1 open .9849 / leading .8593 / normalizing .9765 / multi .9799 / back .9874；G2 open .9244 / leading .9306 / normalizing .9284 / multi .9333 / back .9289。
+- **主控已锁数字**（论文侧不得改值）：五臂 G1 open .9849 / leading .8593 / normalizing .9765 / multi .9799 / back .9874；G2 open .9244 / leading .9306 / normalizing .9284 / multi .9333 / back .9289。**D-57 新增锁值**：G1 closed .9615、G2 closed .9279（closed 臂判官）；P1 披露率梯度（1.0000/.9962/.9458/.7929）；P3 completeness（G1 multi .9002 vs open .9214、G2 .9017 vs .9172）；P4 spillover（G1 back .3037 vs open .0219、G2 .3983 vs .0966）。
 - **状态**：待派（依赖 D-55 的 Callon 结果 + D-57 的 closed 臂与过程层落盘，确定 §4 两段式叙事的写法）。
 
 ---
