@@ -41,7 +41,7 @@ latex/
 - **匿名**：投稿版作者区为 `Anonymous Authors`，投稿前**不要**填真实姓名
 - **页数**：正文 ≤ 8 页（当前 8 页），camera-ready 可加 1 页
 - **影响声明**：已含 `Impact Statement`（main.tex 末尾）
-- **利益冲突披露**：ICML 2026 新要求，需在 Introduction 末尾加 `Conflict of Interest Disclosure` 段（当前待补）
+- **利益冲突披露**：ICML 2026 新要求，已按官方规范在 Introduction 末尾加 `Conflict of Interest Disclosure` 段（匿名版按「无相关财务冲突」占位；具体 funding 仅 camera-ready 才加）
 - **GitHub 链接**：匿名投稿版已移除，camera-ready 版加回
 - **camera-ready**：把 `\usepackage{icml2026}` 改为 `\usepackage[accepted]{icml2026}`
 
