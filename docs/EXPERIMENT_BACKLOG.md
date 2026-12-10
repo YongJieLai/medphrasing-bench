@@ -97,6 +97,15 @@
 
 ---
 
+## P0：D-54 —— 论文整合 D-53 四新证据（当前最优先）
+
+- **证明什么**：把 D-53 补上的四处证据（R1 机制独立复现 / R2 TOST 等价 / R3 主池 blind 铁律 / R4 四点剂量曲线）整合进论文 v7，替换「机制 self-reconstruction / TOST deferred / blind 只在 188 池 / 边界两点」的旧口径，产出 v8。
+- **为什么最关键**：证据链已完整，但论文 v7 的 limitations 还写着两处"deferred"——实验做了论文没反映，审稿人必抓。
+- **主控裁定（随单收口）**：8 维起因果/纯观测划分确认（openness/leadingness/normalizing/multi_barreled/back_chunk 起因果，follow_up/question_form/frame 纯观测）；中心论点英文微调为"independently replicated threshold mechanism"；单 fact 冗余统一 84%（严格 Δ=0，455/540）。标题沿用候选 1 工作标题、待主控最终拍板。
+- **状态**：**已派（D-54）**，交付 `paper_en/zh_v8_complete.md` + `d54_paper_integration_changelog.md`。
+
+---
+
 ## P0：D-53 —— 证据链补强（当前最优先，堵三大贡献的断裂点）
 
 - **证明什么**：三大贡献 + 方法论贡献的证据链各有一处断裂，用「复用已落盘 + 判官重跑」低成本补上——R1 前瞻性阈值操纵（机制独立复现，堵「fit 出来的」）、R2 G2 全 150 例裁定 + TOST（null 侧效度，堵「检测力不足」）、R3 398 主池 blind vs 非blind（堵「主池尺子脏」）、R4 混合池剂量曲线（补边界中间测点，堵「两点拟合」）。
