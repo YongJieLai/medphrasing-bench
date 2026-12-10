@@ -24,7 +24,7 @@ latex/
 │   ├── 04_experiments.tex
 │   ├── 05_discussion.tex
 │   └── 06_conclusion.tex
-├── references.bib      # BibTeX 文献库（19 条）
+├── references.bib      # BibTeX 文献库（23 条）
 ├── icml2026.sty        # ICML 2026 官方样式（勿改）
 ├── icml2026.bst        # ICML 2026 参考文献样式
 ├── algorithm.sty / algorithmic.sty / fancyhdr.sty  # 模板依赖
@@ -49,6 +49,6 @@ latex/
 
 | 文件 | 说明 |
 |---|---|
-| `docs/paper/paper_en_v9_icml.md` | 本项目的英文 Markdown 源 |
-| `docs/paper/paper_zh_v9_icml.md` | 中文版 Markdown |
+| `docs/paper/paper_en_v11_review_hardening.md` | 本项目的英文 Markdown 源 |
+| `docs/paper/paper_zh_v11_review_hardening.md` | 中文版 Markdown |
 | `latex/` | 英文 LaTeX（本目录） |

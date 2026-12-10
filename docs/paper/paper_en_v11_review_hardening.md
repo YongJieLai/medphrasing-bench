@@ -1,0 +1,255 @@
+# Where Questioning Changes the Diagnosis: A Patient-Simulator Study of a Disease-Ontology Boundary
+
+> **Draft for internal review (v11, targeting ICML 2026).** Review-hardening rewrite per the second review (Weak Reject → Borderline, 5/10): overclaim correction, related-work completion, internal-encoding cleanup, and an honest external-validity positioning. Headline numbers unchanged (+12.56 / −0.62 / +13.50 / 0.125628). TODO for camera-ready: ICML double-blind anonymization, Impact Statement, Conflict-of-Interest Disclosure, icml2026.sty.
+>
+> **Title candidates (for controller decision):**
+> 1. *Where Questioning Changes the Diagnosis: A Patient-Simulator Study of a Disease-Ontology Boundary* (working title)
+> 2. *When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary*
+> 3. *The Patient Simulator That Shows Questioning Works Only Where the Criteria Count Behaviors*
+
+---
+
+## Abstract
+
+A **phrasing-calibrated patient simulator (PhrSim)** turns *how* a clinician asks into *what* the patient discloses, making the chain from question phrasing to disclosed evidence to diagnosis a measurable object. PhrSim's disclosure function is calibrated from a **clinician-authored simulated dialogue corpus**, with marginal concealment rates and effect directions anchored to population surveys and audio-recorded studies; a **blind judge** reads only the disclosed evidence, never the wording. We find that this chain does not act uniformly: it is modulated by a sharply bounded **disease ontology**. For **behavior-defined disorders** — substance use, bulimic compensatory behaviors, behavioral addictions — phrasing flips the diagnosis by an **evidence-chain threshold**: the cumulative loss of behavior facts drops the count below the DSM-5 criterion line, the point where diagnosis breaks. For **organic disorders**, whose criteria are pathophysiological, phrasing shifts etiology attribution but not the diagnosis itself. The boundary is set from both sides: on a 398-case behavior-defined pool, open versus leading questioning moves disease-level accuracy by **+12.56 points** (McNemar p = 1.5×10⁻¹²), whereas on a 150-case organic control the same contrast moves **−0.62 points** (p = 1.0, TOST-equivalent within ±2pp). A dose decomposition attributes the entire +12.56 points to the patients who lose 2–4 behavior facts and fall below the threshold, closing the number exactly.
+
+---
+
+## 1. Introduction
+
+Existing patient simulators are gated: they answer, but they do not respond to *how* the question is asked. DeepMind's patient sits behind a hardcoded binary trust gate that ignores phrasing (arXiv 2610.40476); MAQuE's patient releases at most three facts per turn, no matter how well it is asked (arXiv 2509.24958). The one variable a clinician spends a career refining — how to phrase a question — never enters the patient's answer.
+
+Real patients are not like this. Beckman and Frankel recorded 74 office visits and found physicians interrupting their patients with closed-ended questions in 69% of them, steering the discourse and losing information as a direct consequence [13]. Callon and colleagues quantified the effect in audio of 162 HIV patients: open-ended and normalizing questions elicited accurate disclosure 100% of the time, closed-ended 58%, and leading only 22% [15]. *How* the question is asked changes *what* the patient discloses — and therefore what the clinician can diagnose.
+
+These simulators do not merely lack a feature; they share one structural flaw. Each writes the patient's answer into a rule — a binary gate, a fixed release count, an "open-ended = verbose" prompt — and a rule written into the system cannot serve as evidence about the system. It is circular. What is missing is a patient whose disclosure is a *measured* function of the question asked, calibrated from a clinician-authored simulated corpus with its margins anchored to population surveys, rather than asserted by the author.
+
+We build that patient. **PhrSim** is a phrasing-calibrated patient simulator whose disclosure function is estimated from 5,325 physician-question / patient-answer pairs in a clinician-authored simulated dialogue corpus [14]. It makes the variable these gated simulators hardcode — how the question is phrased — enter the disclosure function as a continuous, data-calibrated quantity. Once that object exists, the chain becomes measurable: *how the clinician asks → what the patient discloses → the diagnostic result*. We formalize this as **interactive questioning evaluation (IQE)** and close the chain with a judge that reads only the disclosed evidence, never the wording, so the last link is not contaminated by the phrasing that produced it.
+
+Once the chain is measurable, a counterintuitive finding surfaces — stated here only as a claim, with the evidence in §4.4. The chain does not act uniformly: its effect is modulated by *what kind of disease is being diagnosed*. For **behavior-defined disorders** — substance use, bulimic compensatory behaviors, behavioral addictions — phrasing moves the diagnosis by **+12.56 points** (p = 1.5×10⁻¹²); for **organic disorders** whose criteria are pathophysiological, the same contrast moves it by **−0.62 points** (p = 1.0). An evidence-chain threshold explains why: one behavior fact is redundant, but the cumulative loss of several drops the count below the DSM-5 criterion line, and that is exactly where the flip concentrates.
+
+Our contribution is threefold. **(i)** A **phrasing-calibrated patient simulator (PhrSim)** — the first to make how a clinician asks a measured function of disclosure, calibrated from a clinician-authored simulated corpus rather than hardcoded. **(ii)** An **interactive questioning evaluation (IQE)** task that turns the question–disclosure–diagnosis chain into a measurable object, closed cleanly by a judge reading only the evidence. **(iii)** A **disease-ontology boundary** and its quantitative **evidence-chain threshold mechanism** — an account of where, and why, this chain reaches the diagnosis. We clarify that our goal is not to build a model that diagnoses better; it is to build the instrument that lets us measure, for the first time, where questioning matters.
+
+---
+
+## 2. Related Work
+
+### 2.1 Interactive Diagnostic Evaluation
+
+Medical LLM evaluation has moved from single-turn question answering to multi-turn diagnostic interviews in which the model must actively elicit information. Representative systems train clinicians that both diagnose and communicate: **Doctor-R1** (arXiv 2510.04284) couples POMDP planning with GRPO and multi-agent reinforcement learning, rewarded on both a hard diagnostic skill and a soft communication skill; **AgentClinic** (Schmidgall et al., NeurIPS 2024) [20] casts the clinician as an agent that must uncover the diagnosis through dialogue and active data collection, embedding cognitive and implicit biases in both patient and doctor; **MedDialBench** (NeurIPS 2026) [3] evaluates diagnosis under parameterized adversarial patient behaviors. What these works share is the placement of the evaluator: communication is graded *after the fact* by an LLM judge, never *inside* the patient's response. The patient is the stage, not the instrument. Unlike these works, we move the evaluator *into* the patient's disclosure function.
+
+### 2.2 Patient Simulators and Where Phrasing Enters (or Does Not)
+
+A second line of work builds the patient itself. Recent simulators split into three designs, and each places the phrasing variable differently.
+
+**Prompt-engineered patient agents.** **AgentClinic** [20] and **Doctor-R1** [5] both place the patient behind a prompt; in AgentClinic the doctor interrogates a biased prompt-based agent, in Doctor-R1 the patient responses are generated inside the environment and communication is rewarded post-hoc. In both, *how* the clinician asks changes at most a post-hoc reward, never what the patient discloses.
+
+**Persona-driven simulators grounded in real records.** **PatientSim** (Kyung et al., NeurIPS 2025 D&B Spotlight) [21] grounds 170 MIMIC-derived emergency profiles in four persona axes — personality, language proficiency, recall, and cognitive confusion — yielding 37 persona combinations. Its disclosure varies with the persona, not with the question's phrasing.
+
+**Controllable-disclosure and state-aware simulators.** **SAPS** (Liao et al., arXiv 2403.08495) [9] tracks a patient state and conditions disclosure on whether the inquiry is effective. **Liu et al.** (arXiv 2501.09484) [11] train a simulator on dialogue strategies extracted from real conversations and find the inquiry–diagnosis relationship follows **Liebig's law** — poor inquiry caps diagnostic accuracy regardless of the doctor's skill. **Patients With Personality** (arXiv 2606.17441) [10] makes selective disclosure a function of the query plus HEXACO personality. **VeriSim** (arXiv 2604.10441) [22] injects six clinically grounded noise dimensions — including stigma-driven non-disclosure — at five severity levels while a UMLS-backed verifier preserves truth. **MedDialBench** [3] parametrizes five adversarial patient behaviors with graded severity and reads out dose–response curves. **MoBayes** (NeurIPS 2026) [23] separates reasoning from language, planning inquiries by expected information gain in a Bayesian engine.
+
+| Simulator | How the patient decides what to say | Role of the question's phrasing |
+|---|---|---|
+| AgentClinic [20] | Prompt-based agent with embedded biases | Absent (post-hoc judge reward) |
+| PatientSim [21] | MIMIC profile + four persona axes | Absent (varies with persona, not phrasing) |
+| SAPS [9] | State-aware disclosure conditioned on inquiry effectiveness | Binary (effective / ineffective inquiry) |
+| Liu et al. [11] | Dialogue-strategy-trained; inquiry–diagnosis via Liebig's law | Implicit (inquiry quality, not per-dimension phrasing) |
+| Patients With Personality [10] | Query field + HEXACO personality | Query content only |
+| VeriSim [22] | Six noise dimensions incl. stigma non-disclosure | Absent (severity levels, not phrasing) |
+| MedDialBench [3] | Five graded adversarial behaviors | Absent (withholding is a parameter, not phrasing) |
+| MoBayes [23] | Bayesian expected-information-gain question planning | Absent (planner selects features, not phrasing) |
+
+In other words, the phrasing variable — openness, leadingness, normalizing — as a *continuous, calibrated dimension* of the disclosure function appears in none of these. What several of them do have is a form of controllable or parameterized disclosure: SAPS conditions on inquiry effectiveness, Liu et al. measure inquiry quality, VeriSim and MedDialBench dial a concealment parameter. Our delta is therefore **not** "the first to connect questioning to disclosure" — Liu et al. established that, as a monotone Liebig relation across the pool. It is the first to make phrasing a *continuous calibrated variable* in the disclosure function and to trace it, under a **blind judge that never sees the wording**, to the diagnostic endpoint — where we find the Liebig relation holds **only for behavior-defined disorders** and is flat for organic ones (§4.4).
+
+### 2.3 Phrasing as Signal, Not Confound
+
+Beckman and Frankel (1984) showed that how a physician questions changes the data collected, and Callon et al. (2016) quantified how much, and in which direction, for sensitive topics. This literature reads phrasing sensitivity as a *bias to be corrected*. We flip that reading: the same sensitivity that is a confound in measurement is the signal itself. The patient's response to phrasing is not noise to be averaged away; it is the very object the simulator exists to measure.
+
+---
+
+## 3. Methods
+
+We instantiate the IQE task as three chained artifacts: a **phrasing-calibrated patient simulator (PhrSim)** that makes phrasing enter the disclosure function, an **eight-dimensional scoring framework** that turns *how* a clinician asks into measurable quantities, and a **counterfactual benchmark (CoBench)** that verifies diagnosis depends on what only asking can obtain. A **blind judge** reads the final link — the evidence-to-diagnosis step — so the chain is measured cleanly from end to end.
+
+### 3.1 PhrSim: The Phrasing-Calibrated Patient Simulator
+
+**PhrSim** makes phrasing enter the patient's disclosure function by *estimating* disclosure statistics from a clinician-authored simulated dialogue corpus instead of hand-writing an "open-ended = verbose" rule into a prompt. The gated simulators of §2.2 hardcode that rule, which is circular: a rule written into the system cannot serve as evidence about it. PhrSim removes the circularity at its root.
+
+**Calibration corpus.** The disclosure statistics are estimated from **5,325** physician-question/patient-answer pairs (**5,425** before rule-based filtering), sourced from **MTS-Dialog**, a corpus of 1,501 simulated clinician–patient conversations co-authored by medical annotators and clinicians [14]. Each pair is coded for openness, leadingness, and multi-barreledness under a written protocol, with encoder agreement **AC1 ≥ 0.77**. The three conditional distributions that drive disclosure are:
+
+| Conditional distribution | Drives | Estimated value |
+|---|---|---|
+| P(relevance \| openness) | Spillover rate | closed 4.9% / semi 8.1% / open 13.2% |
+| P(definiteness \| leadingness) | Agreement rate | neutral 14.2% / mild 36.1% / strong 51.6% |
+| P(completeness \| multi-barreled) | Missing-answer rate | single 2.8% / multi 8.0% |
+
+**Literature anchoring, stated precisely.** PhrSim's disclosure function is a **literature-anchored parametric model**, not a distribution estimated from real dialogue. Its *joint structure* (how openness, leadingness, and multi-barreledness combine) comes from the simulated corpus above; its *marginal concealment rates* are anchored to population surveys — **Software Advice (n = 3,075)** for substance use (**0.37**) and medication non-adherence (**0.16**), and **SMILE (n = 2,349)** for sexual history (**0.24**) [18, 17]. Its *effect directions* are anchored to two audio-recorded studies by Callon and colleagues: for shame topics, open and normalizing questions elicit disclosure and leading questions suppress it (*Journal of General Internal Medicine*, substance use in HIV care) [15]; for non-shame topics the direction reverses, with negatively-framed questions **3.8×** more likely to elicit accurate disclosure of antiretroviral non-adherence (*AIDS and Behavior*) [16]. Six of the eleven concealable topic slots lack a direct literature anchor and use **0.37 as a conservative upper bound**, stated explicitly.
+
+The simulator is organized in three layers. The **statistical layer** decides how many items to disclose, how definite, and how complete, by sampling from the tables above; the **rule layer** encodes the patient's stance from disclosure-cost and phrasing priors; and the **selection layer** picks *which* facts to say. The selection layer is **forbidden from reading the `is_key` flag**, so the patient never volunteers the most diagnostic fact first — this keeps PhrSim from collapsing into a "textbook patient."
+
+### 3.2 The Eight-Dimensional Scoring Framework
+
+The **scoring framework** turns *how* a clinician asks into eight independently-coded dimensions, scored turn-by-turn by a written protocol: **openness, leadingness, multi-barreledness, follow-up, question form, back-chunking, normalizing, and framing**. Five are **manipulated** as controlled clinician-template arms — *openness* (open single questions), *leadingness* (leading / shaming wording), *normalizing* (de-stigmatizing framing), *multi-barreledness* (open style plus multiple questions per turn), and *back-chunking* (open style plus a summary before the next question); the remaining three — *follow-up, question form, framing* — are **purely observational**, scored in natural questioning but not independently manipulated, and reserved for a natural-questioning regression attribution of the disclosure gradient (§4.1). The manipulated dimensions do **not** all funnel into one endpoint: each has its own measured outlet. **Openness, leadingness, and normalizing** act on the *disclosure rate* of sensitive history; **multi-barreledness** acts on *completeness* (the fraction of asked facts the patient actually answers); **back-chunking** acts on *spillover* (patient-initiated supplement). §4.2 measures each outlet, and §4.4 shows only the disclosure outlet reaches the diagnosis.
+
+The framework is a *measurement layer*, not a claim about diagnosis: it makes "how the clinician asked" observable, so that downstream effects can be attributed to a specific phrasing dimension rather than to "asking well" as an undifferentiated property.
+
+### 3.3 CoBench: The Counterfactual Diagnostic Benchmark
+
+**CoBench** establishes that diagnosis depends on what only asking can obtain, by counterfactually removing the evidence obtainable only by asking and measuring the diagnostic cost. We denote **Ask-Only Evidence (AOE)** as facts obtainable only by asking, and **Findings-Only Evidence (FOE)** as facts independently determinable by exam, lab, or imaging. This opposition is the negative control: a case is **class A** if every gold component is recoverable from objective findings, **class B** if at least one gold component is obtainable only by asking. Removing oral evidence should break B but not A; if it breaks both, the drop is not specific to asking.
+
+The benchmark renders each case in counterfactual variants that remove oral keys, filler oral facts, and everything but the chief complaint, and its headline net effect separates the *value* of withheld information from its mere *volume*. The runner derives the removable set only from the criterion map, with a hard assertion that objective slots are never removed.
+
+### 3.4 Closing the Chain: A Judge That Reads Only the Evidence
+
+The chain's last link — disclosed evidence to diagnosis — must be read cleanly, or the whole chain is measured wrong. We use a **layer-specific judge**: one judge scores the disease layer (the headline), another the etiology layer. The disease-layer judge receives a *clean evidence list* (age, sex, occupation, chief complaint, and the history facts that were actually disclosed) and **never sees the clinician's question wording**. The reason is not stylistic: when the same judge was shown the questions, ~91% of the measured diagnostic effect was the judge reacting to the wording rather than to the disclosed evidence (§4.3). Every headline number in §4.4–4.6 is produced under this protocol, so the disclosed-evidence-to-diagnosis link is read as it actually is.
+
+---
+
+## 4. Experiments
+
+The experiments trace the chain from end to end. Each subsection answers one branch of the central claim and closes with what alternative explanation it rules out. **Setup.** All dialogue is generated with a single model as patient and clinician (qwen-flash), with phrasing scored by a separate discriminator (qwen-plus) and diagnosis judged by a third model (qwen-max, temperature 0.7, three repetitions; agreement across repetitions 92.78%, full agreement 89.75%), all under seed 42; the disease-layer judge is a different model family from the patient/clinician. Pool construction is described in §4.4 and the appendix.
+
+### 4.1 The Disclosure Function Is Literature-Anchored, Not Learned
+
+PhrSim's disclosure function is a **literature-anchored parametric model**, not a distribution estimated from dialogue data. This is not an incidental compromise of data availability; it is forced by three constraints on what the disclosure rate *could* be learned from.
+
+**(i) The disclosure rate is unobservable.** In a real consultation, what a patient withholds is precisely what the clinician is trying and failing to elicit; there is no annotation of "what should have been said" — the clinician does not know it either. The event that defines the disclosure rate ("this fact existed and was not disclosed") is therefore not observable in any dialogue record, so the labels a supervised estimator would need are structurally missing.
+
+**(ii) In real dialogue, phrasing is endogenously confounded.** A real clinician does not assign question wording at random: she reaches for leading wording with patients who seem evasive and open wording with those who talk freely. The observed correlation between phrasing and disclosure therefore mixes the causal effect of wording with the clinician's *reaction to the patient type* — the causal effect is not identified in observational data. This, and not a reluctance to use real data, is why the intervention must run inside a controlled simulator.
+
+**(iii) Data that has both gold sensitive history and controlled wording lacks real concealment behavior.** Only structured cases with controlled questioning (exam items, synthetic cases, patient actors) contain both a gold sensitive history and a controlled question stream — and those contain no distribution of real concealment behavior. The disclosure-rate *magnitude* can therefore only be taken as point estimates from the dedicated concealment-behavior literature (Callon's 100/58/22% [15]; Software Advice's 0.37/0.16 [17]), hand-parameterized with minimal noise (0.05/0.95 rather than 0/1).
+
+Consequently, this section reports what the parameters are anchored to, verifies that the simulator reproduces the anchored directions internally, and treats calibration *accuracy* as a limitation rather than a selling point.
+
+**The anchored direction is reproduced internally.** Under natural questioning over 188 cases, the openness dimension correlates with information completeness (IC) — the fraction of key facts obtained — at **rho = +0.367** (p < 0.0001), a result that sits 5.0 standard deviations above a shuffled-label null (p < 10⁻⁴, 10,000 permutations). Two counterfactual replays test whether this correlation is an artifact of the simulator's spillover machinery. Removing patient-initiated spillover leaves the correlation at **+0.334**; additionally degrading concealed-history disclosure to its most conservative bound leaves it at **+0.163** (p = 0.026) — weakened but still significant. *So what: the phrasing→disclosure signal is not manufactured by the simulator's convenience features; it survives the conservative replay. This rules out "the ruler is measuring its own machinery."*
+
+**Calibration accuracy, reported honestly.** The table compares the simulator's per-turn analytic disclosure rate and its 16-turn cumulative rate against the Callon anchors it is parameterized from:
+
+| Wording | Per-turn analytic rate | 16-turn cumulative rate | Callon anchor |
+|---|---|---|---|
+| open | 0.8945 | 1.0000 | 100% |
+| closed | 0.6170 | 0.9458 | 58% |
+| leading | 0.3965 | 0.7929 | 22% |
+
+The direction is monotone and matches the anchor order; the *magnitude* is weaker at both extremes. Three causes, none of them spun as a virtue: **(a)** the 16-turn cumulative rate stacks per-turn disclosure, so the headline 1.0000/0.9458/0.7929 *understates* the real-world gap that a single opportunity would show; **(b)** the six of eleven unanchored topic slots use 0.37 as a conservative upper bound, which flattens the gradient toward the open end; **(c)** the joint structure is a simulated corpus, not real encounters. The honest reading is therefore that the **+12.56 points below is a lower bound** — a weak disclosure difference passed through a threshold amplifier — whose *direction* is anchored and whose *magnitude* is not claimed to extrapolate.
+
+### 4.2 How Phrasing Shapes Information Collection, and When It Reaches the Diagnosis
+
+The chain has two stages, each with its own evidence. Stage one — *how the clinician asks → what information is collected* — holds across the board. Stage two — *whether that information reaches the diagnosis* — is conditional, and is the main finding of §4.4.
+
+**Stage one: phrasing moves information collection at three distinct outlets.** Three of the manipulated dimensions change what the patient discloses, each through its own outlet. **(i) Disclosure of sensitive history.** Open, normalizing, closed, and leading questioning order the sensitive-history disclosure rate monotonically — **1.0000 (open) ≈ 0.9962 (normalizing) > 0.9458 (closed) > 0.7929 (leading)** — the same direction as the Callon anchor (open 100% > closed 58% > leading 22%). **(ii) Completeness.** Multi-barreled questions — several questions stacked into one turn — lower the rate at which the patient answers everything asked: **0.9002 versus open 0.9214** (behavior-defined pool, p < 10⁻²⁰; organic control 0.9017 vs. 0.9172). **(iii) Spillover.** Back-chunking — summarizing before the next question — raises the rate of patient-initiated supplement: **0.3037 versus open 0.0219** (behavior-defined pool, p < 10⁻²⁰; organic control 0.3983 vs. 0.0966). The key qualitative point: the completeness and spillover outlets do **not** reach the diagnosis — multi-barreled and back-chunking differ from open by under 1 point on diagnosis (§4.4). This is **effect-outlet specificity**, not a simulator defect: these dimensions act on the process layer (completeness, supplement), while the diagnosis is sensitive only to disclosure. *So what: phrasing measurably changes information collection, and the eight dimensions do not funnel into a single endpoint — each manipulated dimension has its own outlet, and only the disclosure outlet carries diagnostic weight.*
+
+**Stage two's premise: the diagnosis genuinely rests on what only asking can obtain.** CoBench establishes this by counterfactual removal. Removing all oral key evidence drops disease-level accuracy by **−17.33 points** [−24.67, −10.67] on 100 class-B cases, while removing an equal *volume* of filler oral facts leaves accuracy unchanged — the harm is about *which* facts are withheld, not how many. The negative control holds: on 35 class-A cases whose diagnosis is fully recoverable from objective findings, the same removal costs **−0.95 points** [−2.86, 0.00]. A leakage check confirms class-A diagnoses cannot be guessed from the chief complaint alone (accuracy 0.257 against a 0.40 gate). *So what: withheld ask-only evidence is the load-bearing channel to diagnosis — the premise that stage two builds on, and it rules out "asking does not matter at all."*
+
+### 4.3 The Chain Must Be Read Blind
+
+Before locating the real effect, one control is required: the chain's last link must not leak the phrasing. The natural first experiment — does phrasing transfer to diagnosis across the whole pool — produces a deceivingly clean monotone. Over 188 mixed cases, four controlled arms (open > normalizing > closed > leading) order disease accuracy monotonically, with open versus leading at **+11.7 points** (p = 0.0002). The monotone vanishes when the judge reads only the evidence: stripping the question wording collapses the open-versus-leading gap to **+1.1 points** (p = 0.81). Decomposing the effect, only **~9%** is transmitted through what the patient actually disclosed; the remaining **~91%** is the judge reacting to the question wording itself. A case-level reading makes the mechanism concrete: 23 leading-arm and 15 closed-arm cases "improve" once the wording is hidden, because the judge stops being pushed toward the wrong answer by the leading phrasing.
+
+**The judge-side effect is confirmed on the main pool, not just the old pool.** The 188-case artifact is not a small-pool curiosity. Rerunning the 398-case behavior-defined main pool (§4.4) with a **non-blind judge** — one that reads the conversation including the wording — inflates the open-versus-leading gap to **+29.4 points** (open 0.9121 vs. leading 0.6181), **2.34×** the blind gap of +12.56 points. Decomposing the inflation: the dialogue format itself costs −7.3 points (the open arm drops from 0.985 to 0.912), and the leading phrasing contamination adds a net **−16.8 points** on top. *So what: the blind protocol is not a nicety confined to the old pool — it is a hard requirement on the main pool, where a non-blind judge would manufacture an extra 16.8 points of spurious effect. This rules out "phrasing transfers uniformly across the pool" and clears the way to the next question — where, if anywhere, the real effect lives.*
+
+### 4.4 The Disease-Ontology Boundary (Main Finding)
+
+The real effect is confined by what kind of disease is being diagnosed — that is, by *where the simulator's disclosure actually feeds the diagnosis*. Two lines of evidence set the boundary from both sides, and a third shows it is a continuous curve rather than two points.
+
+**The boundary, established by judge counterfactual.** On 77 sensitive-history cases, we counterfactually delete the sensitive-history facts and re-judge. Only **24 cases (31%)** lose accuracy when the sensitive history is removed — these are precisely the **behavior-defined disorders** (substance use, bulimia, behavioral addictions, and related), whose diagnostic criteria *are* the behaviors; the 24 lose on average **0.83** accuracy. In **39 cases (51%)** the judge still diagnoses correctly from objective findings — these are **organic disorders** (STIs, hepatitis, pancreatitis, COPD), whose criteria are pathophysiological; the remaining cases are floor cases (7, never diagnosed even in full), anomalous (4, better without the history), or structurally non-concealable (3). The sensitive history is disease evidence in the first group and only etiology in the second.
+
+**The boundary, measured end-to-end as a four-point gradient.** On a 398-case behavior-defined pool (substance 297 / eating 33 / behavioral 68), disease-level accuracy orders monotonically across the four disclosure-relevant arms — **open 0.9849 > normalizing 0.9765 > closed 0.9615 > leading 0.8593** (all blind-judged). The extreme contrast, open versus leading, moves accuracy by **+12.56 points** (McNemar 52:3, **p = 1.5×10⁻¹²**; cluster-bootstrap over the 12 diagnostic templates gives 95% CI [+8.8, +15.8], p < 10⁻⁴). The three behavior-defined subgroups agree in direction — substance +11.0, eating +23.3, behavioral +14.2 points — but only the direction generalizes across them: the subgroup confidence intervals are all-positive yet widen sharply as the sample shrinks (eating, n = 33, spans [+6.1, +39.4] points on the paired-difference metric), so we weight the n = 33 subgroup least. Two within-gradient contrasts sharpen the reading: **closed versus leading** is a large, highly significant drop (**50:7, p = 4.2×10⁻⁹**), while **open versus closed** is directional but not significant (**9:3, p = 0.146**) — a marginal contrast that we report but do not claim as evidence — closed sits mid-gradient, its disclosure only 5.4pp below open and not yet below the diagnostic threshold (§5.3).
+
+**The organic side is flat across all six arms.** On a 150-case organic control, disease-level accuracy stays within 1 point of open for every arm, and no arm differs from open (all McNemar **p = 1.0**): open 0.9244, normalizing 0.9284, closed 0.9279, leading 0.9306, multi-barreled 0.9333, back-chunking 0.9289. The leading arm even suppresses disclosure (0.45 versus 0.67), yet accuracy barely moves, because objective findings carry the diagnosis. The etiology layer confirms the reverse direction: conditional on a correct diagnosis, open versus leading etiology accuracy is even *reversed* (−0.0169), so phrasing re-attributes etiology without moving the diagnosis.
+
+**The null side is true equivalence, not a detection-power failure.** A case-by-case adjudication of the organic control rules out the objection that 150 cases were simply too few. Of 111 non-sensitive-history cases, only **one** (X-MCI-0052, a mild-cognitive-impairment case whose "cognitive decline" complaint was mislabeled as concealable social history under a label leftover) actually lost accuracy when its sensitive history was deleted; the rest held their diagnosis from objective findings. Removing this non-behavior-defined case and re-reporting on the cleaned **n = 148** gives **Δ = −0.68 points** (2:1) — directionally identical to the original −0.62. A **TOST equivalence test** passes even the strict **±2pp** bound (90% CI [−0.0189, +0.0055]): the organic side is *equivalent*, not merely "not significant."
+
+**The boundary is a continuous dose curve.** Ordered by the share of behavior-defined cases, the open-versus-leading effect climbs monotonically: **0% behavior-defined (−0.62, the 150-case organic control) → ~13% (+1.1, the 188 mixed pool, blind-judged) → 50% (+6.17, a directed 100/100 mix) → 100% (+12.56, the 398-case behavior-defined pool)**. The 50% point (+6.17) sits within 0.2 points of the weighted average of the two ends (0.5×(−0.62) + 0.5×12.56 = +5.97), confirming that the effect dilutes near-linearly with the share of organic cases. *So what: the disease-ontology boundary is set from both sides and is continuous in between — significant on the behavior-defined side, equivalent on the organic side, and near-linearly diluted in the mixed middle. This rules out "phrasing affects diagnosis everywhere" and "the boundary is a single-pool artifact" at once, and turns the null into evidence about the kind of disease for which the simulator matters.*
+
+### 4.5 The Mechanism: Evidence-Chain Threshold Breaking
+
+Why does a disclosure gap of only 0.21 (open 0.998 vs. leading 0.79) translate into a 12.56-point diagnostic gap? The answer is **threshold breaking, not selective suppression** — and it is now a *measured* property of the judge, not merely a fitted curve.
+
+**The selective-suppression alternative is falsified.** If leading questions selectively suppressed the *discriminative* facts while leaving the rest, the suppressed facts should carry above-average diagnostic weight. They do not: the marginal diagnostic weight of leading-concealed facts is *no higher* — indeed slightly *lower* — than the population mean, with a permutation test at **p = 0.906**. The suppression is approximately uniform, not targeted.
+
+**The threshold account closes the number exactly.** A dose decomposition groups the 398 cases by how many behavior facts the leading arm loses (k = 0–4) and reads the diagnostic drop at each dose:
+
+| Concealed facts (k) | Cases | Open accuracy | Leading accuracy | Drop |
+|---|---|---|---|---|
+| 0 | 245 | 0.984 | 0.984 | 0.000 |
+| 1 | 62 | 0.984 | 0.952 | 0.032 |
+| 2 | 35 | 1.000 | 0.790 | 0.210 |
+| 3 | 39 | 0.983 | 0.368 | 0.615 |
+| 4 | 17 | 0.980 | 0.000 | 0.980 |
+
+The dose-weighted sum Σ(drop × cases)/398 = **+0.125628**, closing the 12.56 points exactly (error < 0.001). The curve is sharply non-linear: **84%** of single facts have strictly zero marginal effect (455/540; 86.1% if near-zero-with-negative facts are included) — one fact is redundant — but losing 3–4 facts breaks the diagnosis.
+
+**The mechanism is measured, not just fitted.** The dose decomposition recounts the observational data; to show the threshold is a property of the judge's behavior rather than of question phrasing, we reproduce it *prospectively*: on a 150-case sample we delete facts directly — with **no question phrasing involved** — down to k retained sensitive-history facts (k = 0–4) and re-judge. The accuracy climbs **0.000 → 0.400 → 0.631 → 0.938 → 0.967** as facts are retained, with the same non-linear break at the threshold that the observational side showed. Per-disorder, the break aligns with the DSM-5 criterion structure: substance-use disorders (count-based ≥2/11) hold at ≥2 facts (0.817) and collapse at 1 (0.506); behavioral addictions (count-based ≥3) hold at ≥3 (0.994) and collapse at 2 (0.789); bulimia (conjunctive: binge *and* compensatory behaviors) requires all three — at 2 retained facts accuracy is 0.020, at 3 it is 0.960. The threshold break is therefore a measured property of the judge, not an artifact of how questions induce concealment.
+
+*So what: the mechanism is uniform suppression × a diagnostic threshold, now independently reproduced by direct fact deletion — not selective suppression, and not a question-phrasing artifact. This rules out the "smart concealment" account and explains, quantitatively, why a 0.21 disclosure gap becomes a 12.56-point diagnostic gap.*
+
+### 4.6 Breadth-Pool Robustness
+
+The direction reproduces on a broad pool. On a 1,000-case sample of the 5,049-case breadth pool (seed 42), open versus leading moves disease accuracy by **+13.50 points** (McNemar 144:9, p = 1.9×10⁻³²), consistent with the depth-pool +12.56; two further sampling seeds give +13.8 and +14.3 points. *So what: the behavior-defined effect is not an artifact of the depth pool's construction; it is reproduced in a separate, larger sample and across sampling seeds.*
+
+---
+
+## 5. Discussion
+
+### 5.1 What the Finding Is
+
+The contribution is not "open-ended questions are better." It is a **patient simulator** that makes the question–disclosure–diagnosis chain measurable, and a **boundary** on where that chain acts: question phrasing flips the diagnosis *only where the diagnostic criteria are the behaviors themselves*, and it does so through a **threshold mechanism** that is quantitative, closed, and independently reproduced. Where the criteria are pathophysiological, phrasing re-attributes etiology but does not touch the diagnosis — and this null is now *true equivalence*, not a power failure. The chain is trustworthy only because its last link — evidence to diagnosis — is read by a judge that never sees the wording.
+
+### 5.2 The Boundary, Read Carefully
+
+The +12.56 points is measured on a *directed synthetic pool* in which the sensitive history is made the sole discriminative evidence (class-A rate 98.8%). It is therefore an **upper-bound estimate of the effect size** in the sense of being a *directed-pool* estimate, not a field estimate of how often real mixed-case pools will show this magnitude; on the disclosure side it is a **lower bound** (the 16-turn cumulative rate understates a single-opportunity gap, §4.1). What generalizes is the *boundary and the mechanism*, not the number. The breadth pool (§4.6) shows the direction holds, and the four-point dose curve (§4.4) shows the boundary is continuous; neither licenses a point estimate for real-world mixed populations.
+
+### 5.3 The Mechanism, Read Carefully
+
+The dose decomposition closes 12.56 points by recounting the same observational data, but the mechanism no longer rests on that single recount: a prospective threshold manipulation (§4.5) deletes facts directly and reproduces the same non-linear break at the DSM-5 threshold line, with per-disorder breaks aligned to the criterion structure. The "≥2 criteria" threshold remains a DSM-5 logical inference, not a psychological measurement of the judge — the judge's behavior shows a continuous dose–response consistent with a threshold, not a strict step. One caveat carries over: the prospective manipulation inherits a fact-deletion priority table to set which facts to delete, so it is not *fully* independent — but its threshold-line alignment depends only on "delete down to k facts," not on that table.
+
+Two further observations confirm the reading from the middle and the margins of the gradient. The closed arm sits only 5.4pp below open in disclosure (0.9458 vs. 1.0000), not yet below the diagnostic threshold, and its diagnostic drop versus open is correspondingly directional but not significant (9:3, p = 0.146) — the same "losing 1–2 facts does not lose the diagnosis" logic as the dose curve. And the process-layer outlets stay on the process layer: multi-barreledness and back-chunking move completeness and spillover strongly (§4.2) but differ from open by under 1 point on diagnosis — effect-outlet specificity, not a simulator defect.
+
+### 5.4 Limitations
+
+1. **Directed synthetic pool.** The depth pool maximizes the sensitive history's discriminative role; the +12.56 points does not extrapolate to real mixed-case pools (§5.2). The pool is built from 12 behavior-defined diagnostic templates (9 substance subtypes, bulimia, gambling disorder, gaming disorder), each instantiated into 29–34 rendered variants whose sensitive-history facts name the specific substance or behavior while non-sensitive facts and objective findings are kept non-specific; a blind judge counterfactual screens every case, retaining only the 98.8% that lose accuracy when the sensitive history is removed.
+2. **The organic-control re-report.** The cleaned organic control (n = 148, Δ = −0.68) is a faithful re-report after removing one label-leftover case (X-MCI-0052); it is directionally identical to the original 150-case −0.62, not a changed headline number.
+3. **Prospective replication inherits the deletion-priority table.** The fact-deletion priority uses a table derived from the observational dose decomposition, so the replication is not *fully* independent; its threshold-line alignment, however, depends only on "delete down to k facts," not on that table, so the conclusion is robust.
+4. **The 50% mixing point is constructed.** The mixed pool is a directed 100/100 construction, not a real population; it demonstrates boundary continuity, not a real-world prevalence point estimate.
+5. **Literature-anchored, not learned.** PhrSim's conditional distributions are estimated from MTS-Dialog, a corpus of *simulated* conversations co-authored by medical annotators and clinicians — not verbatim transcripts of real encounters. The marginal concealment rates and the phrasing-direction effect are anchored to real-world statistics (Software Advice, SMILE, the two Callon et al. 2016 studies), so the synthetic corpus supplies the joint structure while the margins are pinned to real data. The *magnitude* of the disclosure function is therefore a parameterized model, and its calibration accuracy is a limitation (§4.1), not an external-validity claim.
+6. **The "uniform suppression" claim is directional.** The concealment-rate contrast between discriminative and secondary facts (permutation p = 0.906) is not a strict uniformity test; the conclusion that suppression is *not selective* is robust, but "perfectly uniform" is an approximation.
+7. **Single judge and backbone.** The headline numbers are produced by one disease-layer judge (qwen-max) on dialogue generated by one patient/clinician model (qwen-flash); cross-judge and cross-backbone replication is reported in a companion experiment and is not claimed here.
+8. **Judge-level threshold is inferred.** The threshold logic is a DSM-5 reading of the dose curve, not a measured mental mechanism of the judge.
+9. **Content-safety losses.** Two organic-control cases (one leading, one normalizing) triggered a content filter and were dropped (0.7% of the control arm), recorded as such.
+
+### 5.5 Boundaries Not Crossed
+
+We do **not** claim phrasing affects diagnosis for organic disorders — the organic side is null by design (−0.62 on the original 150 cases; −0.68 after removing one label-leftover case), and the TOST test confirms equivalence, not merely non-significance. We do **not** claim a field estimate of effect size — +12.56 is a directed-pool estimate, and the four-point curve shows boundary continuity, not a prevalence point estimate. We do **not** claim the disclosure function is *learned from real dialogue* — it is a literature-anchored parametric model whose margins are pinned to surveys and audio studies. We do **not** claim selective suppression of discriminative facts — that hypothesis is falsified (p = 0.906). We do **not** claim the prospective threshold replication is *fully* independent — it inherits a deletion-priority table, though its threshold alignment does not. And we do **not** claim any diagnostic endpoint is "washed over" by an information-completeness proxy.
+
+---
+
+## 6. Conclusion
+
+We build a **phrasing-calibrated patient simulator (PhrSim)** that makes the chain from *how a clinician asks* to *what the patient discloses* to *the diagnosis* measurable, and we find that this chain acts along a sharply bounded disease ontology. For behavior-defined disorders — substance use, bulimic compensatory behaviors, behavioral addictions — phrasing breaks the evidence-chain threshold, inducing the cumulative loss of behavior facts until the count falls below the DSM-5 criterion line; for organic disorders it leaves the diagnosis untouched, and that null is now *true equivalence*. The mechanism is quantitative, closes exactly, and is independently reproduced: a 0.21 disclosure gap becomes a 12.56-point diagnostic gap through uniform suppression × threshold breaking, not through selective concealment. The practical consequence is direct: any claim about how questioning shapes diagnosis must state *for which diseases* the claim holds — and a patient simulator whose disclosure is a measured, literature-anchored function of phrasing is the instrument that lets such a claim be measured in the first place.
+
+---
+
+## References
+
+1. Li, J. et al. *Agent Hospital: A Simulacrum of Hospital with Evolvable Medical Agents.* arXiv:2405.02957.
+2. *MedConceal.* arXiv:2604.08788 (COLM 2026).
+3. *MedDialBench: Benchmarking LLM Diagnostic Robustness under Parametric Adversarial Patient Behaviors.* arXiv:2604.06846 (NeurIPS 2026 Datasets & Benchmarks, under review).
+4. *REVEAL* (ICLR 2027, withdrawn).
+5. *DOCTOR-R1* (ICLR 2026, arXiv:2510.04284).
+6. *ProMed* (ACL 2026).
+7. *MedClarify*.
+8. *MAQuE.* arXiv:2509.24958.
+9. Liao, Y., Meng, Y., Wang, Y., Liu, H., Wang, Y., & Wang, Y. (2024). *Automatic Interactive Evaluation for Large Language Models with State Aware Patient Simulator.* arXiv:2403.08495.
+10. *PWP (Patients With Personality).* arXiv:2606.17441.
+11. Liu, Z., Tu, Q., Ye, W., Xiao, Y., Zhang, Z., Cui, H., Zhu, Y., Ju, Q., Li, S., & Xie, J. (2025). *Exploring the Inquiry-Diagnosis Relationship with Advanced Patient Simulators.* arXiv:2501.09484.
+12. *MAI-DxO / SDBench.* arXiv:2506.22405.
+13. Beckman, H. B. & Frankel, R. M. (1984). The effect of physician behavior on the collection of data. *Annals of Internal Medicine*.
+14. MTS-Dialog: a corpus of simulated clinician–patient conversations co-authored by medical annotators and clinicians (source of the 5,325 calibration pairs).
+15. Callon, W., Beach, M. C., Saha, S., et al. (2016). Assessing problematic substance use in HIV care: which questions elicit accurate patient disclosures? *Journal of General Internal Medicine*, 31(10), 1141–1147.
+16. Callon, W., Saha, S., Korthuis, P. T., et al. (2016). Which clinician questions elicit accurate disclosure of antiretroviral non-adherence when talking to patients? *AIDS and Behavior*, 20(5), 1108–1115.
+17. Abidi, L., Oenema, A., van den Akker, M., & van de Mheen, D. (2018). Do general practitioners record alcohol abuse in the electronic medical records? *Current Medical Research and Opinion*, 34(4), 567–572. (SMILE cohort, n = 2,349.)
+18. Software Advice. (2014). *Patient Deception Report 2014* (patient honesty survey, n = 3,075).
+19. *DeepMind psychiatry.* arXiv:2610.40476.
+20. Schmidgall, S., Ziaei, R., Harris, C., Reis, E., Jopling, J., & Moor, M. (2024). *AgentClinic: A multimodal agent benchmark to evaluate AI in simulated clinical environments.* NeurIPS 2024 Datasets & Benchmarks, arXiv:2405.07960.
+21. Kyung, D., Chung, H., Bae, S., Kim, J., Sohn, J. H., Kim, T., Kim, S. K., & Choi, E. (2025). *PatientSim: A Persona-Driven Simulator for Realistic Doctor-Patient Interactions.* NeurIPS 2025 Datasets & Benchmarks Spotlight, arXiv:2505.17818.
+22. Mansouri, S., et al. (2026). *VeriSim: A Configurable Framework for Stress-Testing Medical AI Under Patient Communication Noise.* Findings of EMNLP 2026, arXiv:2604.10441.
+23. Kesmen, Y., Elhassan, F. M., Ma, J., et al. (2026). *MoBayes: A Modular Bayesian Framework for Separating Reasoning from Language in Conversational Clinical Decision Support.* NeurIPS 2026, arXiv:2604.20022.

@@ -2,30 +2,40 @@
 
 \subsection{Interactive Diagnostic Evaluation}
 
-Medical LLM evaluation has moved from single-turn question answering to multi-turn diagnostic interviews in which the model must actively elicit information. Representative systems train clinicians that both diagnose and communicate: \textbf{Doctor-R1}~\cite{doctorr1} couples POMDP planning with GRPO and multi-agent reinforcement learning, rewarded on both a hard diagnostic skill and a soft communication skill; \textbf{MedConceal}~\cite{medconceal} and \textbf{MedDialBench}~\cite{meddialbench} evaluate concealment-aware and dialogue-grounded diagnosis respectively. What these works share is the placement of the evaluator: communication is graded \emph{after the fact} by an LLM judge, never \emph{inside} the patient's response. The patient is the stage, not the instrument. Unlike these works, we move the evaluator \emph{into} the patient's disclosure function.
+Medical LLM evaluation has moved from single-turn question answering to multi-turn diagnostic interviews in which the model must actively elicit information. Representative systems train clinicians that both diagnose and communicate: \textbf{Doctor-R1}~\cite{doctorr1} couples POMDP planning with GRPO and multi-agent reinforcement learning, rewarded on both a hard diagnostic skill and a soft communication skill; \textbf{AgentClinic}~\cite{agentclinic} casts the clinician as an agent that must uncover the diagnosis through dialogue and active data collection, embedding cognitive and implicit biases in both patient and doctor; \textbf{MedDialBench}~\cite{meddialbench} evaluates diagnosis under parameterized adversarial patient behaviors. What these works share is the placement of the evaluator: communication is graded \emph{after the fact} by an LLM judge, never \emph{inside} the patient's response. The patient is the stage, not the instrument. Unlike these works, we move the evaluator \emph{into} the patient's disclosure function.
 
-\subsection{Patient Simulators and the Missing Phrasing}
+\subsection{Patient Simulators and Where Phrasing Enters (or Does Not)}
 
-A second line of work builds the patient itself. Four recent simulators illustrate the four ways in which clinician phrasing is absent from the disclosure function---and together they mark the gap this paper occupies:
+A second line of work builds the patient itself. Recent simulators split into three designs, and each places the phrasing variable differently.
+
+\textbf{Prompt-engineered patient agents.} \textbf{AgentClinic}~\cite{agentclinic} and \textbf{Doctor-R1}~\cite{doctorr1} both place the patient behind a prompt; in AgentClinic the doctor interrogates a biased prompt-based agent, in Doctor-R1 the patient responses are generated inside the environment and communication is rewarded post-hoc. In both, \emph{how} the clinician asks changes at most a post-hoc reward, never what the patient discloses.
+
+\textbf{Persona-driven simulators grounded in real records.} \textbf{PatientSim}~\cite{patientsim} grounds 170 MIMIC-derived emergency profiles in four persona axes---personality, language proficiency, recall, and cognitive confusion---yielding 37 persona combinations. Its disclosure varies with the persona, not with the question's phrasing.
+
+\textbf{Controllable-disclosure and state-aware simulators.} \textbf{SAPS}~\cite{saps} tracks a patient state and conditions disclosure on whether the inquiry is effective. \textbf{Liu et al.}~\cite{liebig} train a simulator on dialogue strategies extracted from real conversations and find the inquiry--diagnosis relationship follows \textbf{Liebig's law}---poor inquiry caps diagnostic accuracy regardless of the doctor's skill. \textbf{Patients With Personality}~\cite{pwp} makes selective disclosure a function of the query plus HEXACO personality. \textbf{VeriSim}~\cite{verisim} injects six clinically grounded noise dimensions---including stigma-driven non-disclosure---at five severity levels while a UMLS-backed verifier preserves truth. \textbf{MedDialBench}~\cite{meddialbench} parametrizes five adversarial patient behaviors with graded severity and reads out dose--response curves. \textbf{MoBayes}~\cite{mobayes} separates reasoning from language, planning inquiries by expected information gain in a Bayesian engine.
 
 \begin{table*}[t]
-\caption{Four patient simulators and where the ``how-asked'' effect is absent.}
+\caption{Patient simulators and where the ``how-asked'' effect is absent.}
 \label{tab:simulators}
 \centering
 \small
-\begin{tabular}{@{}p{3.2cm}p{6.5cm}p{4.5cm}@{}}
+\begin{tabular}{@{}p{3.6cm}p{6.4cm}p{4.6cm}@{}}
 \toprule
-\textbf{Simulator} & \textbf{How the patient decides what to say} & \textbf{Phrasing in the disclosure function} \\
+\textbf{Simulator} & \textbf{How the patient decides what to say} & \textbf{Role of the question's phrasing} \\
 \midrule
-Doctor-R1~\cite{doctorr1} & Responses generated in the patient environment; communication scored post-hoc by an LLM judge & Absent (does not change what the patient says) \\
-DeepMind psychiatry~\cite{deepmind} & Prompt-hardcoded binary gate (trust / no trust) & Binary switch (not continuous, not data-calibrated) \\
-MAQuE~\cite{maque} & Gated disclosure of at most 3 AIUs per turn & Absent (the release count is fixed) \\
-Patients With Personality~\cite{pwp} & ``What is asked + HEXACO personality'' decides selective disclosure & Absent (query field + personality only) \\
+AgentClinic~\cite{agentclinic} & Prompt-based agent with embedded biases & Absent (post-hoc judge reward) \\
+PatientSim~\cite{patientsim} & MIMIC profile + four persona axes & Absent (varies with persona, not phrasing) \\
+SAPS~\cite{saps} & State-aware disclosure conditioned on inquiry effectiveness & Binary (effective / ineffective inquiry) \\
+Liu et al.~\cite{liebig} & Dialogue-strategy-trained; inquiry--diagnosis via Liebig's law & Implicit (inquiry quality, not per-dimension phrasing) \\
+Patients With Personality~\cite{pwp} & Query field + HEXACO personality & Query content only \\
+VeriSim~\cite{verisim} & Six noise dimensions incl.\ stigma non-disclosure & Absent (severity levels, not phrasing) \\
+MedDialBench~\cite{meddialbench} & Five graded adversarial behaviors & Absent (withholding is a parameter, not phrasing) \\
+MoBayes~\cite{mobayes} & Bayesian expected-information-gain question planning & Absent (planner selects features, not phrasing) \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-In other words, the phrasing variable appears in \emph{none} of the four. We are the only work that calibrates a \emph{continuous} phrasing$\rightarrow$disclosure function on clinician--patient dialogue and traces it through withheld key evidence to the diagnosis.
+In other words, the phrasing variable---openness, leadingness, normalizing---as a \emph{continuous, calibrated dimension} of the disclosure function appears in none of these. What several of them do have is a form of controllable or parameterized disclosure: SAPS conditions on inquiry effectiveness, Liu et al.\ measure inquiry quality, VeriSim and MedDialBench dial a concealment parameter. Our delta is therefore \textbf{not} ``the first to connect questioning to disclosure''---Liu et al.\ established that, as a monotone Liebig relation across the pool. It is the first to make phrasing a \emph{continuous calibrated variable} in the disclosure function and to trace it, under a \textbf{blind judge that never sees the wording}, to the diagnostic endpoint---where we find the Liebig relation holds \textbf{only for behavior-defined disorders} and is flat for organic ones (Section~4.4).
 
 \subsection{Phrasing as Signal, Not Confound}
 
