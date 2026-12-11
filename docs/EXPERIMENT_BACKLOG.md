@@ -258,7 +258,7 @@
 - **零成本写作必修**：class-A 术语改名、伦理声明、补引 DIPSY/ClinVerse/US Triage Bench + 弱化 first/continuous、§4.6 breadth 池筛选状态一句话拆 W3、删 closing exactly + 多重比较声明、CoBench 口径区分、3.8× 出处核实、写清披露函数「查表」机制。
 - **明确不做（进 D-63 等拍板）**：M1 病史依赖非行为定义对照 / M2 对话层增量 / M3 规则化 DSM 计数器 / M4 披露率参数敏感性 / M7+W2 医生重判子样本 / W4 非 qwen 生成端单臂——六项均为新实验，禁止在 D-62 擅自补做。
 - **做法**：见 `docs/d62_numerical_ledger_dispatch.md`（数字底账锚点 + 术语/伦理/文献/写作 + 判据 + 交付物）。
-- **状态**：**已派（D-62）+ 返工中（D-62R）**。v14 主体已通过验收，但三点尾巴返工：①TOST 等价界 ±2pp→±3pp（主控重算证实 majority 口径下 ±2pp 不通过、±3pp 通过）；②补附录逐模板剂量明细；③§4.3 非盲对照 +29.4/−7.3/−16.8 重算到 majority 口径并标注。见 `docs/d62_rework_dispatch.md`。
+- **状态**：**✅ 验收通过（D-62 + D-62R）**。v14 主体 + 三点返工全部通过主控重算：①TOST 等价界 ±2pp→±3pp（重算 CI [−1.245,+2.588]，±3pp 通过、±2pp 不通过）；②附录逐模板剂量明细（12 模板 52:3→净 49→+12.31pp）；③§4.3 非盲 +28.14/−7.54/−15.83（倍数 2.3×）。主数字零改动。
 
 ---
 
@@ -271,7 +271,9 @@
 - **与 D-62R 的关系（可并行）**：D-63 依赖的是 D-62 **主体**已定死的 majority 口径 + 基线数字，D-62R 三点（TOST 界/剂量明细/§4.3 重算）**不改这些基线**，故两者**无阻塞依赖、可并行**。唯一交叉点已同步：M1 的 TOST 等价界从 ±2pp 改为 **±3pp**（与 G2 返工后的新标准一致）。
 - **明确不做**：M2 对话层增量（审稿人理解偏差，查表是受控优势）、M7/W2 医生重判子样本（真实医生+周期+伦理，future work）、W4 非 qwen 生成端单臂（另行评估）。
 - **做法**：见 `docs/d63_decisive_experiments_dispatch.md`（三项实验的做法/判据/做不做的后果 + 前置口径 + 禁止项 + 交付物）。
-- **状态**：**已派（D-63）**。交付 `docs/d63_decisive_experiments_results.md` + `outputs/d63_*` + `data/d63_decisive_experiments.tar.gz`。
+- **状态**：**部分验收通过 + M4 返工**。M1/M3 数字自洽通过（含两处表述修正，见下）；**M4 硬伤返工**：扰动根本没生效——`apply_config` 改 `DISCLOSE_TABLE["shame"]["closed"]` 行，但 closed 臂披露率由判别器 openness/leadingness/normalizing 标签决定（baseline closed disc=0.9458 远高于 closed 行边际 0.617 的累积预期，说明 closed 臂实际走 open/normalizing 行），patch 无效；三组「扰动」落盘 disc 0.9975/0.9962/0.9466 只是随机重跑抖动，**核心风险点「closed 降到 0.58 后是否变显著」没测**，结论 2「closed 不显著对参数敏感」不成立。
+- **M1 表述修正**：结论「改写为 criteria structure（DSM 判据可计数/合取）」不准确——M1 四类疾病判据非 DSM、非可计数；正确边界是「诊断证据的可隐瞒性（concealable history vs objective findings）」，非「可计数性」。另 +22.50 与主效应 +12.31 量级不可比（M1 仅 2 条关键病史、翻转更陡）。
+- **M3 表述修正**：派单判据「断崖位置与 LLM 定性一致」未严格满足（规则断崖 k=1→2、LLM 断崖 k=0→1），需诚实降级为「断崖形状一致、位置有差异；规则断崖精确落在判据阈值上，反而强化阈值=判据结构性质」。
 
 ---
 
