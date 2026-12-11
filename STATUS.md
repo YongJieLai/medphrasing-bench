@@ -1,8 +1,10 @@
 # 现在在做什么
 
-> 更新 2026-12-08 · 一页纸版本。技术细节见 [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md)，研究定位见 [README.md](README.md)，**换人接手时先读 [CONTROLLER_HANDOVER.md](docs/CONTROLLER_HANDOVER.md)**。
+> 更新 2026-12-11 · 一页纸版本。技术细节见 [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md)，研究定位见 [README.md](README.md)，**换人接手时先读 [CONTROLLER_HANDOVER.md](docs/CONTROLLER_HANDOVER.md)**。
 
 > ⚠️ 本页记录到 M3-2 为止的进展。M3/M4 完整 benchmark（CoBench，D-14→D-23）的最终结论见 [BENCHMARK_FINAL_CONCLUSION.md](docs/BENCHMARK_FINAL_CONCLUSION.md) 与 [REPO_PAPER_MAPPING.md](docs/REPO_PAPER_MAPPING.md)。
+>
+> 📌 **最新主结果（论文 v14）**：G1 深度池 **+35.93**（144:1）／ G2 器质对照 **+1.46**（p=0.625）／ G3 广度池 **+39.00**（398:8）。见 [paper_en_v14_numerical_ledger.md](docs/paper/paper_en_v14_numerical_ledger.md)。
 
 ## 一句话
 
@@ -39,6 +41,7 @@
 | M3/M4 主结果 | 挖掉「只能靠问」的关键证据，诊断掉 −17.33pp；阴性对照 0.0 | ✅（`docs/m4_results.md`） |
 | CoBench 三维度 | 说多少 0.989>0.950 / 诱导披露 OR 11.5–17 / 检查兜底 1.0 vs 0.028 | ✅（`docs/BENCHMARK_FINAL_CONCLUSION.md`） |
 | 端到端 A→C | 说多少传导 +7.33pp p=0.0347（扩样 150 例坐实）；检查兜底传导 2.0pp 未坐实 | ⚠️ 方向全正、部分坐实 |
+| **主结果（论文 v14）** | G1 深度池 +35.93pp（144:1）／ G2 器质对照 +1.46pp（3:1，137 例）／ G3 广度池 +39.00pp（398:8） | ✅（`docs/paper/paper_en_v14_numerical_ledger.md`） |
 
 ## 距离能跑通一次端到端实验，还差四步
 

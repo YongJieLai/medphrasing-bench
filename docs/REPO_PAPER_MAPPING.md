@@ -4,29 +4,30 @@
 
 ## 口径说明
 
-> 论文的 benchmark 名 = CoBench；仓库名 = MedPhrasingBench，同一物。主结果分两段叙事：① 旧主结果 B→C「挖关键证据→诊断掉 −17.33pp」（M3/M4）；② 新评测框架「三维度给问法打分」（说多少 / 诱导披露 / 检查兜底，D-14→D-23）。诊断层（A→C 端到端）是方向性效度证据，非主判据——V0 全信息天花板仅 0.89，诊断判官自带 ~11% 噪声，效应 2–9pp 被其淹没（D-21 坐实）。
+> 论文的 benchmark 名 = CoBench；仓库名 = MedPhrasingBench，同一物。当前主结果 = **论文 v14 三池边界**（G1 深度池 +35.93 / G2 器质对照 +1.46 / G3 广度池 +39.00，majority 二值口径、盲判），由 D-64→D-69 主线实验与 D-68 四组复现承载。
+>
+> **背景（已降级，非当前主结果）**：早期阶段二前提 B→C「挖关键证据→诊断掉 −17.33pp」是 *counterfactual removal*（直接删关键证据），与主效应 +35.93pp（*between-arm difference*，open vs leading 问法差异）是**不同量纲、不可直接比**。此处仅作历史背景保留，不参与主结果对比。
 
 ## 映射表
 
 | 论文声明 | 数值 | 承载脚本 | 数据文件 | 落盘报告 |
 |---|---|---|---|---|
-| 说多少：不可瞒披露率 open > closed | 0.989 vs 0.950 | `scripts/d14_rerun.py`（Q1_efficiency） | `data/p2self_formal140_20261203.json` | `docs/d20_subtask_b_close_results.md` |
-| 诱导披露 normalizing vs closed | OR 11.5–17.0，p=6.4e-23 | `scripts/d14_rerun.py`（R3，directed_slot 定向模式） | `data/p2self_formal140_20261203.json` | `docs/d19_elicitation_gradient_results.md` |
-| 检查兜底：精准 vs 广谱 | 1.000 vs 0.028 | `scripts/d14_rerun.py`（Q4_check_bailout）+ `scripts/m4_check.py` | `data/p2self_formal140_20261203.json` | `docs/d20_subtask_b_close_results.md` |
-| 说多少传导（扩样后） | +7.33pp，p=0.0347，n=150 | `scripts/d23_expand_cases.py` + `scripts/d23_summarize.py` | `data/p2self_expand_20261208.json` | `docs/d23_expand_results.md` |
-| 披露→诊断净效应（旧主结果） | 疾病 −17.33pp / 病因 −20.67pp | `scripts/m4_run.py` + `scripts/m4_check.py` + `scripts/verify_m3_1e.py` | `data/p2self_formal140_20261203.json` | `docs/m4_results.md`、`docs/m3_1e_results.md` |
-| 诊断层噪声上限（E1） | 1−acc(V0)=0.110 | `scripts/d21_error_attribution.py` | D-20 落盘 `outputs/d20_subtask_b/` | `docs/d21_error_attribution_results.md` |
-| 功效分析（说多少传导） | 0.405 < 80%（n=98） | `scripts/d22_power_analysis.py` | —（纯计算） | `docs/d22_elicitation_transfer_power_results.md` |
+| G1 深度池主效应 | +35.93pp（144:1，p=6.5×10⁻⁴²） | `scripts/d64_main_rerun.py` + `scripts/d65_leading_rerun.py` | `data/p2self_d48_deep.json`（398 例） | `docs/d65_leading_rerun_results.md` |
+| G2 器质对照 | +1.46pp（3:1，p=0.625，137 例） | `scripts/d67_g2_audit.py` + `scripts/d69_g2_cleanup.py`（黑名单过滤） | `data/d69_g2_cleaned.tar.gz`（137 例）+ `data/d67_g2_audit.tar.gz`（150 例标注版） | `docs/d69_g2_cleanup_backfill_results.md` |
+| G3 广度池 | +39.00pp（398:8，p=2.1×10⁻¹⁰⁶） | `scripts/d64_main_rerun.py`（breadth 分支） | `data/p2self_d48_broad.json`（5049 池） | `docs/d64_main_rerun_results.md` |
+| M1 病史依赖对照 | +22.50（36:0） | `scripts/d63_m1_history_dependent.py` | `data/d63_decisive_experiments.tar.gz` | `docs/d63_decisive_experiments_results.md` |
+| M3 规则化 DSM 复现 | +19.35（77:0） | `scripts/d63_m3_rule_counter.py` | 同上 | 同上 |
+| M4 披露率敏感性 | p1 0.05→0 单调降 | `scripts/d64_m4_sensitivity.py` | `data/d64_main_rerun.tar.gz` | `docs/d64_main_rerun_results.md` |
+| D-68 复现四组 | 非盲 +47.24（189:1）/ 多种子 +17.10、+11.20 / 多判官 +34.92、+32.91 / backbone +40.95（165:2） | `scripts/d68_replication_rerun.py` | `data/d68_replication_rerun.tar.gz` | `docs/d68_replication_rerun_results.md` |
 
 ## 复现入口
 
 ```bash
-# 完整 benchmark（7 基线 × B 类病例，Q1/Q4/Q5 判据）
-python3 scripts/d14_rerun.py --cases data/p2self_formal140_20261203.json --outdir outputs/d20_subtask_b
-# 扩样本（说多少传导 +7.33pp p=0.0347）
-python3 scripts/d23_expand_cases.py   # 用 data/p2self_expand_20261208.json
-python3 scripts/d23_summarize.py
-# 诊断错误归因 / 功效分析（离线，复用落盘）
-python3 scripts/d21_error_attribution.py
-python3 scripts/d22_power_analysis.py
+# 主实验：398 例深度池，三臂 open/closed/leading（盲判，response_rng 已修复）
+bash scripts/run_d64_main_rerun.sh
+bash scripts/run_d65_leading_rerun.sh      # leading 臂 force_wording 重跑（修复 normalizing 污染）
+# 复现四组：非盲判官 / 多种子 / 多判官 / backbone
+bash scripts/run_d68_replication_rerun.sh
+# G2 器质池清洗（150→137，剔 13 例行为定义）
+# 见 docs/d69_g2_cleanup_backfill_dispatch.md
 ```

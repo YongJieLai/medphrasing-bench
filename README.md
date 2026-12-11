@@ -124,6 +124,13 @@ DDxPlus 50 例 × 6 信息点 × 2 措辞，n=289 配对：开放式溢出 6.997
 
 > 说明：该对照是 M2 改造**之前**的管线自检（system prompt 硬编码规则）。M2 起 `src/patient.py` 已改为从 `ConditionalSimulator`（3 维条件概率表 + Laplace 平滑）采样行为，system prompt 只留中立约束，循环规则已删除。此表仅作历史记录保留。
 
+### 4.3 CoBench 主结果（论文 v14）
+
+- **行为定义病（398 例深度池）**：open vs leading 使疾病级准确率移动 **+35.93pp**（McNemar 144:1，p=6.5×10⁻⁴²）；三臂单调 open 0.9950 > closed 0.9271 > leading 0.6357。
+- **器质对照（137 例）**：同一对比移动 **+1.46pp**（3:1，p=0.625，small and non-significant）——效应被疾病本体边界锋利地调制。
+- **广度池（5049 池抽 1000，seed 42）**：方向复现 **+39.00pp**（398:8，p=2.1×10⁻¹⁰⁶）。
+- 机制：0.56 的披露差经「均匀压制 × 阈值断裂」放大为 35.93pp 诊断差；三项决定性实验（M1 病史依赖 +22.50、M3 规则化 DSM +19.35、M4 披露率单调）+ 四组复现（非盲/多种子/多判官/backbone）全部闭环。
+
 ---
 
 ## 5. 与现有工作的分野
@@ -169,14 +176,13 @@ python experiments/phaseA_phrasing.py --data data/ddxplus_50.json --repeat 1
 ### CoBench 复现（论文数字）
 
 ```bash
-# 完整 benchmark（7 基线 × B 类病例，Q1/Q4/Q5 判据）
-python3 scripts/d14_rerun.py --cases data/p2self_formal140_20261203.json --outdir outputs/d20_subtask_b
-# 扩样本（说多少传导 +7.33pp p=0.0347）
-python3 scripts/d23_expand_cases.py   # 用 data/p2self_expand_20261208.json
-python3 scripts/d23_summarize.py
-# 诊断错误归因 / 功效分析（离线，复用落盘）
-python3 scripts/d21_error_attribution.py
-python3 scripts/d22_power_analysis.py
+# 主实验：398 例深度池，三臂 open/closed/leading（盲判，response_rng 已修复）
+bash scripts/run_d64_main_rerun.sh
+bash scripts/run_d65_leading_rerun.sh      # leading 臂 force_wording 重跑（修复 normalizing 污染）
+# 复现四组：非盲判官 / 多种子 / 多判官 / backbone
+bash scripts/run_d68_replication_rerun.sh
+# G2 器质池清洗（150→137，剔 13 例行为定义）
+# 见 docs/d69_g2_cleanup_backfill_dispatch.md
 ```
 
 > 完整复现说明与声明↔文件映射见 `docs/REPO_PAPER_MAPPING.md`。
@@ -205,17 +211,27 @@ data/p2self_formal140_20261203.json   # 正式池 140（B 100 / A 40）
 data/p2self_expand_20261208.json      # 扩样池 +54
 docs/BENCHMARK_FINAL_CONCLUSION.md    # benchmark 最终结论
 docs/REPO_PAPER_MAPPING.md            # 论文声明 ↔ 仓库文件映射
+
+# CoBench 主实验（论文 v14，D-64→D-69）
+scripts/d64_main_rerun.py        # 主实验重跑（response_rng 修复后）
+scripts/d65_leading_rerun.py     # leading 臂重跑（normalizing 污染修复）
+scripts/d68_replication_rerun.py # 复现四组（非盲/多种子/多判官/backbone）
+scripts/d67_g2_audit.py          # G2 器质池构成核查
+data/p2self_d48_deep.json        # G1 深度池（398 例行为定义）
+data/p2self_d48_broad.json       # G3 广度池（5049 例）
+docs/paper/paper_en_v14_numerical_ledger.md  # 论文当前主稿
 ```
 
 ## 8. 下一步
 
-- [x] M1 补 P5（时机）协变量 → 已过（H2 0.982 / H3 1.214 / H4 0.685 / H5 0.649）
-- [x] M2 条件概率表替换 prompt 规则 → 已完成（ConditionalSimulator）
-- [x] M3 自由问诊 harness → 已完成（d14_rerun.py + m4_check.py）
-- [x] L3 隐瞒建模 → 已完成（latent_hide + concealment_response，OR 11.5–17）
-- [ ] L1 的 F4 预设负载 / F6 否定形式 → 仍待补（非主线）
-- [ ] 人工盲标 200 条 → 仍待补（非主线）
-- [ ] 换第三方模型做 AIU 抽取 → 仍待补（非主线）
+主实验已收口（论文 v14：G1 深度池 +35.93 / G2 器质对照 +1.46 / G3 广度池 +39.00），当前待办只剩 camera-ready：
+
+- [x] 主实验三池边界传导（D-64→D-69）→ 已闭环
+- [x] 三项决定性实验（M1 病史依赖 / M3 规则化 DSM / M4 披露率敏感性）→ 已闭环
+- [x] 四组复现（非盲 / 多种子 / 多判官 / backbone，D-68）→ 已闭环
+- [ ] ICML 双盲匿名化（去作者/单位占位）
+- [ ] Conflict-of-Interest Disclosure
+- [ ] icml2026.sty 排版适配
 
 ## 9. 参考
 
