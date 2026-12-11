@@ -277,6 +277,17 @@
 
 ---
 
+## P0：D-64 —— 主实验重跑验证 + M4 敏感性修正 + closed 结论改写
+
+- **证明什么**：D-63R 挖出的 `response_rng` 复用 bug 是**全局 harness bug**（`sample_disclose` 被 open/closed/leading/normalizing 所有臂共用，主实验 `d49_main_conduction.py:408` 用 `hide_mode="response"` 恰好走有 bug 的路径，修复前所有病例共用同一随机序列）。故 **open/leading 主效应 headline +12.31 也可能被污染，必须重跑验证**，不是"只重跑 M4 的 closed 臂"。
+- **四项任务**：① 主实验 open vs leading 重跑（G1/G2/G3，majority 口径，与旧 +12.31/+0.67/+13.50 对比，若变则以新数字为准回主控重算）；② M4 敏感性正确版本（p0=0.95 不动，只把 p1 从 0.05 单调降到 0，单轮边际 0.617→0.5985 窄区间，废弃 D-63 三档 0.578/0.400/0.219 概念错误方案）；③ leading 臂污染诊断（判别器标签分布，查 leading 是否也被误判成 closed/normalizing）；④ closed 结论改写（「open ≈ closed > leading」→「open > closed > leading 三臂有序梯度」，用正确数字 open−closed +6.03pp/0.7770/0.9271）。
+- **为什么现在做**：这是决定论文主数字能否站住的 P0 问题——藏着 RNG bug 不重跑，审稿人复现即致命；且 closed「不显著」旧结论已证伪，必须改写。
+- **红线**：① 主数字可能变化，重跑后以新数字为准、回主控重算，禁止漂白回旧值；② D-63 三组扰动结果作废；③ 口径一律 majority 二值；④ closed「不显著」旧表述必须删。
+- **做法**：见 `docs/d64_main_rerun_dispatch.md`。
+- **状态**：**已派**。
+
+---
+
 ## P5（后置）：D-50 —— 主线主证据稳健性验证（已被 D-58 吸收，原单废止）
 
 - **证明什么**：D-49 的 +12.56pp 不是判官 artifact / 采样偶然 / 温度噪声——换判官模型、换 seed、加 reps、换温度后 G1 open vs leading 仍显著为正；G2 器质型用 TOST 等价检验坐实「真不传导，非 150 例检测力不足」。
