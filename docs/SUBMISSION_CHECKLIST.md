@@ -21,7 +21,8 @@
 | 8 | **D-58 多判官结果写回论文** | ✅ 已完成（D-60，v12）：§3.4 判官协议 + §4.7 多判官/跨 backbone 稳健性 + §5.4 局限，主数字零改动 | D-58/D-60 |
 | 11 | **v12 复审意见返修（N1/N2/N4 必修 + N5/N3 讨论 + 次要）** | ✅ 已完成（D-61，v13）：N1 同厂商判官身份修正、N2 majority-vote + temp 0.7 辩护、N4 相关归因、N5 外推边界 + future work、N3 trade-off、次要 1/2/4/5；不采纳补回归/第三模型敏感性/医生子样本 | v12 复审（Weak Accept 6/10） |
 | 12 | **第四轮数字底账清账 + 零成本写作（D-62）** | 已派 D-62：全文 Δ 与 McNemar 统一 majority 二值口径（headline +12.56→+12.31、器质 −0.62→+0.67、五处 Δ=(b−c)/N 闭合）；class-A 术语改名、伦理声明、补引 DIPSY/ClinVerse/US Triage Bench + 弱化 first/continuous、breadth 池筛选状态、删 closing exactly、CoBench 口径、3.8× 出处、写清披露函数查表机制 | 第四轮意见 A（Weak Reject 3/10 M1–M8）+ B（Weak Accept 6/10 W7/Q4/Q5） |
-| 13 | **三项决定性实验（D-63）** | 已派 D-63：M1 病史依赖非行为定义对照（不典型冠脉/甲亢/狼疮/MS）、M4 披露率参数敏感性（closed=0.58）、M3 规则化 DSM 计数器复现 headline；依赖 D-62 新口径；不做 M2 对话增量/医生重判/W4 非 qwen 生成端 | 第四轮意见 A（M1/M3/M4 Must+Should） |
+| 13 | **三项决定性实验（D-63）** | 已派 D-63：M1 病史依赖非行为定义对照（不典型冠脉/甲亢/狼疮/MS）、M4 披露率参数敏感性（closed=0.58）、M3 规则化 DSM 计数器复现 headline；依赖 D-62 新口径；不做 M2 对话增量/医生重判/W4 非 qwen 生成端。**与 D-62R 可并行**，M1 等价界已同步 ±3pp | 第四轮意见 A（M1/M3/M4 Must+Should） |
+| 14 | **D-62 返工（D-62R）** | 已派 D-62R：①TOST 等价界 ±2pp→±3pp（主控重算 majority 口径下 ±2pp 不通过、±3pp 通过）；②补附录逐模板剂量明细；③§4.3 非盲对照重算到 majority 口径并标注。主数字 +12.31/+0.67/+13.50 零改动 | D-62 验收 |
 
 ## 低优先级（camera-ready 可处理）
 

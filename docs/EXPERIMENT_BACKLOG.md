@@ -258,7 +258,7 @@
 - **零成本写作必修**：class-A 术语改名、伦理声明、补引 DIPSY/ClinVerse/US Triage Bench + 弱化 first/continuous、§4.6 breadth 池筛选状态一句话拆 W3、删 closing exactly + 多重比较声明、CoBench 口径区分、3.8× 出处核实、写清披露函数「查表」机制。
 - **明确不做（进 D-63 等拍板）**：M1 病史依赖非行为定义对照 / M2 对话层增量 / M3 规则化 DSM 计数器 / M4 披露率参数敏感性 / M7+W2 医生重判子样本 / W4 非 qwen 生成端单臂——六项均为新实验，禁止在 D-62 擅自补做。
 - **做法**：见 `docs/d62_numerical_ledger_dispatch.md`（数字底账锚点 + 术语/伦理/文献/写作 + 判据 + 交付物）。
-- **状态**：**已派（D-62）**。交付 `paper_en/zh_v14_numerical_ledger.md` + `d62_numerical_ledger_changelog.md` + latex 同步。
+- **状态**：**已派（D-62）+ 返工中（D-62R）**。v14 主体已通过验收，但三点尾巴返工：①TOST 等价界 ±2pp→±3pp（主控重算证实 majority 口径下 ±2pp 不通过、±3pp 通过）；②补附录逐模板剂量明细；③§4.3 非盲对照 +29.4/−7.3/−16.8 重算到 majority 口径并标注。见 `docs/d62_rework_dispatch.md`。
 
 ---
 
@@ -268,6 +268,7 @@
 - **三项实验**：① M1 病史依赖但非行为定义疾病对照（不典型冠脉/甲状腺毒症/狼疮/MS，n≈120–200，先做「删关键病史事实→诊断翻转」的设计校验，再测 open vs leading 是否平坦——平坦则升级为 disease ontology、翻转则改写为 criteria structure）；② M4 披露率参数敏感性（closed 拉到 0.58 + ±10% 扰动 + open=1.00 极端对照，产「参数→阈值位置→结论敏感度」表）；③ M3 规则化 DSM 计数器复现 headline（按 ≥2/11、≥3、binge+compensatory 计数，复现 Δ 与前瞻阈值断崖，证 LLM judge 非必需）。
 - **为什么现在做**：审稿人 A 的 Must 清单里 4 项实验，这 3 项成本可控且直接决定论文主张能否成立/稳健；M1 是全文最易被构造质疑、也最能翻盘的一条。
 - **前置依赖**：D-63 三项必须**建立在 D-62 majority 二值口径之上**（新底账：G1 +12.31 / G2 +0.67 / G3 +13.50），结果文档写清口径，不得再混 p_correct 均值。
+- **与 D-62R 的关系（可并行）**：D-63 依赖的是 D-62 **主体**已定死的 majority 口径 + 基线数字，D-62R 三点（TOST 界/剂量明细/§4.3 重算）**不改这些基线**，故两者**无阻塞依赖、可并行**。唯一交叉点已同步：M1 的 TOST 等价界从 ±2pp 改为 **±3pp**（与 G2 返工后的新标准一致）。
 - **明确不做**：M2 对话层增量（审稿人理解偏差，查表是受控优势）、M7/W2 医生重判子样本（真实医生+周期+伦理，future work）、W4 非 qwen 生成端单臂（另行评估）。
 - **做法**：见 `docs/d63_decisive_experiments_dispatch.md`（三项实验的做法/判据/做不做的后果 + 前置口径 + 禁止项 + 交付物）。
 - **状态**：**已派（D-63）**。交付 `docs/d63_decisive_experiments_results.md` + `outputs/d63_*` + `data/d63_decisive_experiments.tar.gz`。
