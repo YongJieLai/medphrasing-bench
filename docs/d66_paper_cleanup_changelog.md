@@ -1,9 +1,9 @@
-# D-66 论文残留错误返工 —— 落地 changelog
+# D-66 论文残留错误返工 —— 论文 v16 落地 changelog
 
 > 落地时间：2026-12-11
 > 类型：纯写作（论文侧，无新实验）
 > 对应派单：`docs/d66_paper_cleanup_dispatch.md`（commit d3ac7bc）
-> 落地范围：英文 v14、中文 v14、latex 全文，三处同步
+> 状态：已落地（latex + paper_en/zh v14 markdown 统一改；文件命名沿用 v14，版本计数到 v16）
 
 ---
 
