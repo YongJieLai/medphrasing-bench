@@ -117,6 +117,11 @@ def load_g2() -> list[dict]:
     - B 类 39：D-46 反事实「删敏感史不掉分」（客观兜底）。
     - routea 非敏感史型：is_sensitive_disease_v2 == False（诊断名不含敏感史、
       rank1 不含可瞒敏感史），且剔除 B-CHL-0087。
+
+    D-69 池清洗（主控拍板）：并集 150 中混有 13 例行为定义疾病（物质使用障碍 /
+    进食障碍 / 游戏障碍——诊断标准本身依赖行为事实，不属于器质对照），按 case_id
+    黑名单剔除；4 例存疑（酒精性肝病 / 胰腺炎 / COPD / 苯二氮䓬戒断谵妄——主诊断
+    是器质病，只是病名带行为病因）保留。清洗后 G2 = 137 例。
     """
     routea = json.load(open(ROUTEA_PATH, encoding="utf-8"))
     by_id = {c["case_id"]: c for c in routea}
@@ -138,7 +143,19 @@ def load_g2() -> list[dict]:
 
     g2_ids = sorted(b39 | non_sens)
     cases = [by_id[cid] for cid in g2_ids if cid in by_id]
-    print(f"[g2] B 类 {len(b39)} + 非敏感史型 {len(non_sens)} -> 并集 {len(cases)} 例",
+    n_before = len(cases)
+
+    # D-69：剔除混入的行为定义疾病（13 例），保留器质主诊断的存疑 4 例。
+    g2_behavior_defined_blacklist = {
+        "B-ANBP-0010", "B-ARFID-0070", "B-AUD-0003", "B-BED-0009",
+        "B-GAME-0102", "B-OPI-0040", "B-POLY-0046", "B-STIMRX-0047",
+        "B-TOBACCO-0037", "X-AN-0028", "X-AUD-0007", "X-BZD-0006",
+        "X-GAMING-0030",
+    }
+    cases = [c for c in cases if c["case_id"] not in g2_behavior_defined_blacklist]
+
+    print(f"[g2] B 类 {len(b39)} + 非敏感史型 {len(non_sens)} -> 并集 {n_before} 例；"
+          f"D-69 剔除行为定义 {len(g2_behavior_defined_blacklist)} 例 -> {len(cases)} 例",
           flush=True)
     return cases
 
