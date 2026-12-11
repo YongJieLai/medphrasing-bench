@@ -24,7 +24,8 @@
 | 13 | **三项决定性实验（D-63）** | 已派 D-63：M1 病史依赖非行为定义对照（不典型冠脉/甲亢/狼疮/MS）、M4 披露率参数敏感性（closed=0.58）、M3 规则化 DSM 计数器复现 headline；依赖 D-62 新口径；不做 M2 对话增量/医生重判/W4 非 qwen 生成端。**与 D-62R 可并行**，M1 等价界已同步 ±3pp | 第四轮意见 A（M1/M3/M4 Must+Should） |
 | 14 | **D-62 返工（D-62R）** | ✅ 验收通过：①TOST ±2pp→±3pp（CI [−1.245,+2.588]，±3pp 过/±2pp 不过）；②附录 12 模板剂量明细 52:3→49→+12.31；③§4.3 非盲 +28.14/−7.54/−15.83。主数字零改动 | D-62 验收 |
 | 15 | **D-63 三项实验返工（D-63R）** | ✅ 已做，验收后发现更深问题：M4 修复机制对（`response_rng` case_seed + force_wording），但**扰动方向做反**（同时压 p0 抬 p1，把 closed 改成 leading，报出的"U 型"是 artifact）；且挖出 `response_rng` 复用 bug 是**全局 harness bug**——引出 D-64 | D-63 验收 |
-| 16 | **主实验重跑 + M4 修正 + closed 结论改写（D-64）** | 已派 D-64：①主实验 open vs leading 重跑（`response_rng` 全局 bug 污染 headline，G1/G2/G3 重跑验证，若变以新数字为准）；②M4 敏感性正确版（p0=0.95 不动、p1 0.05→0 单调降，0.617→0.5985 窄区间，废弃三档错误方案）；③leading 臂污染诊断；④closed 结论「不显著」→「三臂有序梯度 open>closed>leading」 | D-63R 验收 |
+| 16 | **主实验重跑 + M4 修正 + closed 结论改写（D-64）** | ✅ 已做，验收发现 2 处未闭环：①主实验重跑对齐（headline +12.31→+16.08(64:0)、G3 +17.60(185:9)、G2 +0.67）；②M4 敏感性单调下降通过；③closed 结论改三臂有序梯度；**但** leading 臂 52% normalizing 污染未消除（headline 仍低估）+ 论文 leading 披露率残留旧值 0.7929（L146 梯度自相矛盾） | D-63R 验收 |
+| 17 | **leading 臂 force_wording 重跑 + 论文残留修复（D-65）** | 已派 D-65：①leading 臂 force_wording=leading 重跑（消除 52% normalizing 污染，与 closed 臂同款修复，headline 预期进一步放大）；②论文 leading 披露率 0.7929→重跑新值 + L146 梯度自相矛盾修复 + headline 回填 | D-64 验收 |
 
 ## 低优先级（camera-ready 可处理）
 

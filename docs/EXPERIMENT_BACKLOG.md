@@ -284,6 +284,16 @@
 - **为什么现在做**：这是决定论文主数字能否站住的 P0 问题——藏着 RNG bug 不重跑，审稿人复现即致命；且 closed「不显著」旧结论已证伪，必须改写。
 - **红线**：① 主数字可能变化，重跑后以新数字为准、回主控重算，禁止漂白回旧值；② D-63 三组扰动结果作废；③ 口径一律 majority 二值；④ closed「不显著」旧表述必须删。
 - **做法**：见 `docs/d64_main_rerun_dispatch.md`。
+- **状态**：**部分验收通过 + 引出 D-65**。主控逐例重算对齐：①主效应 G1 +16.08(64:0,p=1.08e-19)、G2 +0.67(2:1)、G3 +17.60(185:9)；②M4 敏感性单调下降 0.7764→0.7226→0.6721→0.6433、open−closed 单调更显著 +6.78→+10.05→+11.31→+13.32；③leading 污染诊断确认（G1/G3 约 52% 敏感事实被判 normalizing）。**但发现两处未闭环**：a) 论文 leading 披露率残留旧值 0.7929（L138/L146），导致 L146 梯度「0.7770(closed) > 0.7929(leading)」数学自相矛盾；b) leading 臂 52% normalizing 污染未消除，headline +16.08 仍低估，需 `force_wording="leading"` 重跑（与 closed 臂同款修复）。→ **已派 D-65**。
+
+---
+
+## P0：D-65 —— leading 臂 force_wording 重跑 + 论文数字残留修复
+
+- **证明什么**：D-64 任务三诊断出 leading 臂约 52% 敏感事实被判 `normalizing`（与 closed 臂污染**同源**：`wording_type()` 里 normalizing 判断优先于 leadingness），leading 披露率 0.7360 是 normalizing 行抬高的值 → headline +16.08 仍低估。必须 `force_wording="leading"` 重跑（与 D-63R closed 臂 `force_wording="closed"` 完全对称），否则"修了 closed 不修 leading"是双标。
+- **两项任务**：① leading 臂 force_wording=leading 重跑（G1/G2/G3，open 臂复用 D-64 不重跑，硬判据=wording 分布 normalizing 归零 + 披露率明显下降 + headline 进一步放大）；② 论文 leading 披露率残留修复（0.7929 残留 + L146 梯度自相矛盾 0.7770>0.7929）+ headline 回填。
+- **明确不做**：不修 `wording_type()` 优先级（用 force_wording 绕过，记为已知机制瑕疵）；不重跑 normalizing 臂；不动 closed 臂。
+- **做法**：见 `docs/d65_leading_rerun_dispatch.md`。
 - **状态**：**已派**。
 
 ---
