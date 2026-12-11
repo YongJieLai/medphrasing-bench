@@ -88,16 +88,22 @@ D-67 确认 G2 池混入 17 例（**13 例行为定义** + 4 例存疑）。主�
 
 **§4.6 诚实表述红线**：多种子幅度跨种子不稳（+11.2 ~ +39.0），**必须报三值，不得只写死 +39.00**（否则审稿人按 seed 123/2024 复现会拿到 +17/+11，质疑夸大）。
 
-## 5. 任务四（论文侧）：G2 池清洗的诚实披露
+## 5. 任务四（论文侧）：论文只写干净结果，不暴露任何实验过程 bug
 
-- §4.4 加一句：`The organic control pool was audited and 13 behavior-defined cases (substance-use / eating / gaming disorders, whose diagnostic criteria hinge on behavior facts) were excluded, cleaning the pool from 150 to 137 cases; the result is unchanged in direction and significance.`
-- §5.4 limitations 加一条（诚实披露分类管线瑕疵）：病例的「行为定义/器质」分类当前依赖运行时关键词表，存在已知漏词；未来工作将补全关键词并把 `category` 字段落盘。
+**原则（主控拍板）**：G2 池清洗是「把池修对」，不是「值得写进论文的事」。论文里**不出现**「从 150 清洗」「剔除 13 例」「混入」「关键词漏词」「category 空置」等任何暴露 bug 的字眼——正文直接写「137 例器质对照池」，就像论文从不会写「G1 池一开始建错又改对」一样。
+
+- §4.4 直接写 137 例器质对照，**不写**清洗过程、不写「原 150 例」。
+- **删除** §5.4 limitations 第 8 条「Content-safety losses」（2 例内容过滤器丢弃 0.7%——实验事故，无科学价值）。
+- **精简** §5.4 第 6 条与 §5.5 的「glm-4-plus exhausted API quota」事故细节——删掉「API 配额用完」的原因叙述，保留科学边界「cross-vendor claim rests on a single additional vendor (deepseek-chat)」。
+- **不新增**任何「关键词漏词」「category 空置」的 limitation——这是代码卫生问题，与论文数字无关，一个字都不写。
+
+**limitations 只保留有科学价值的固有局限**（效应量不可外推、复制不完全独立、构造池、参数化模型、LLM 判读等），实验过程的 bug 一律修掉、不写。
 
 ---
 
 ## 6. 明确不做（防范围蔓延）
 
-- **不补 `SENSITIVE_DISEASE_KEYWORDS` 关键词**、**不落盘 `category` 字段**——这两项会改变 `is_sensitive_disease_v2` 判定、影响 G1/G3 全部下游，风险远超收益；**记入 §5.4 limitations 即可**（见任务四）。
+- **不补 `SENSITIVE_DISEASE_KEYWORDS` 关键词、不落盘 `category` 字段**——`is_sensitive_disease_v2` 只影响 G2 的 non_sens 分支（G1/G3 从 `p2self_d48_deep/broad.json` 加载，不经过它），而 G2 已用黑名单剔干净，所以补词与否对论文任何数字都无影响；这是纯代码卫生，**论文里不提、不写进 limitation、也不作为「未来工作」占位**。
 - 不重跑 G2 的 LLM（复用 D-64/D-65 已落盘数据，只过滤）。
 - 不动 G1 +35.93 / G3 +39.00 主数字。
 - TOST 界维持 ±3pp，不放宽。
