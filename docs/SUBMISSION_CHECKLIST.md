@@ -23,7 +23,7 @@
 | 12 | **第四轮数字底账清账 + 零成本写作（D-62）** | 已派 D-62：全文 Δ 与 McNemar 统一 majority 二值口径（headline +12.56→+12.31、器质 −0.62→+0.67、五处 Δ=(b−c)/N 闭合）；class-A 术语改名、伦理声明、补引 DIPSY/ClinVerse/US Triage Bench + 弱化 first/continuous、breadth 池筛选状态、删 closing exactly、CoBench 口径、3.8× 出处、写清披露函数查表机制 | 第四轮意见 A（Weak Reject 3/10 M1–M8）+ B（Weak Accept 6/10 W7/Q4/Q5） |
 | 13 | **三项决定性实验（D-63）** | 已派 D-63：M1 病史依赖非行为定义对照（不典型冠脉/甲亢/狼疮/MS）、M4 披露率参数敏感性（closed=0.58）、M3 规则化 DSM 计数器复现 headline；依赖 D-62 新口径；不做 M2 对话增量/医生重判/W4 非 qwen 生成端。**与 D-62R 可并行**，M1 等价界已同步 ±3pp | 第四轮意见 A（M1/M3/M4 Must+Should） |
 | 14 | **D-62 返工（D-62R）** | ✅ 验收通过：①TOST ±2pp→±3pp（CI [−1.245,+2.588]，±3pp 过/±2pp 不过）；②附录 12 模板剂量明细 52:3→49→+12.31；③§4.3 非盲 +28.14/−7.54/−15.83。主数字零改动 | D-62 验收 |
-| 15 | **D-63 三项实验返工** | M4 硬伤：扰动未生效（patch `closed` 行无效，closed 臂实际走 open/normalizing 行），三组扰动是随机重跑，核心风险点「closed 降到 0.58」没测；M1 边界改写措辞修正（→「诊断证据可隐瞒性」非「可计数」）；M3 断崖位置判据降级表述 | D-63 验收 |
+| 15 | **D-63 三项实验返工（D-63R）** | 已派 D-63R：①M4 正确机制重做——诊断 closed 臂 wording 分布与根因（判别器判错 vs closed 模板未遵守），强制 wording/修判别器或模板，重跑敏感性，硬判据=实测披露率必须真降到 0.578/0.400/0.219；②M1 边界措辞→「诊断证据可隐瞒性（concealable history vs objective findings）」；③M3 断崖位置降级→「形状一致、位置有差异，规则断崖精确命中阈值」。主数字零改动 | D-63 验收 |
 
 ## 低优先级（camera-ready 可处理）
 

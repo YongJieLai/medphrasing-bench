@@ -271,7 +271,7 @@
 - **与 D-62R 的关系（可并行）**：D-63 依赖的是 D-62 **主体**已定死的 majority 口径 + 基线数字，D-62R 三点（TOST 界/剂量明细/§4.3 重算）**不改这些基线**，故两者**无阻塞依赖、可并行**。唯一交叉点已同步：M1 的 TOST 等价界从 ±2pp 改为 **±3pp**（与 G2 返工后的新标准一致）。
 - **明确不做**：M2 对话层增量（审稿人理解偏差，查表是受控优势）、M7/W2 医生重判子样本（真实医生+周期+伦理，future work）、W4 非 qwen 生成端单臂（另行评估）。
 - **做法**：见 `docs/d63_decisive_experiments_dispatch.md`（三项实验的做法/判据/做不做的后果 + 前置口径 + 禁止项 + 交付物）。
-- **状态**：**部分验收通过 + M4 返工**。M1/M3 数字自洽通过（含两处表述修正，见下）；**M4 硬伤返工**：扰动根本没生效——`apply_config` 改 `DISCLOSE_TABLE["shame"]["closed"]` 行，但 closed 臂披露率由判别器 openness/leadingness/normalizing 标签决定（baseline closed disc=0.9458 远高于 closed 行边际 0.617 的累积预期，说明 closed 臂实际走 open/normalizing 行），patch 无效；三组「扰动」落盘 disc 0.9975/0.9962/0.9466 只是随机重跑抖动，**核心风险点「closed 降到 0.58 后是否变显著」没测**，结论 2「closed 不显著对参数敏感」不成立。
+- **状态**：**部分验收通过 + M4 返工（已派 D-63R）**。M1/M3 数字自洽通过（含两处表述修正，见下）；**M4 硬伤返工**：扰动根本没生效——`apply_config` 改 `DISCLOSE_TABLE["shame"]["closed"]` 行，但 closed 臂披露率由判别器 openness/leadingness/normalizing 标签决定（baseline closed disc=0.9458 远高于 closed 行边际 0.617 的累积预期，说明 closed 臂实际走 open/normalizing 行），patch 无效；三组「扰动」落盘 disc 0.9975/0.9962/0.9466 只是随机重跑抖动，**核心风险点「closed 降到 0.58 后是否变显著」没测**，结论 2「closed 不显著对参数敏感」不成立。→ **已派 `docs/d63r_rework_dispatch.md`**：M4 诊断先行（closed 臂 wording 分布 + 根因二选一）+ 强制 wording 或修判别器/模板 + 重跑敏感性（实测披露率必须真降，硬判据）；M1/M3 表述修正随论文侧并行。
 - **M1 表述修正**：结论「改写为 criteria structure（DSM 判据可计数/合取）」不准确——M1 四类疾病判据非 DSM、非可计数；正确边界是「诊断证据的可隐瞒性（concealable history vs objective findings）」，非「可计数性」。另 +22.50 与主效应 +12.31 量级不可比（M1 仅 2 条关键病史、翻转更陡）。
 - **M3 表述修正**：派单判据「断崖位置与 LLM 定性一致」未严格满足（规则断崖 k=1→2、LLM 断崖 k=0→1），需诚实降级为「断崖形状一致、位置有差异；规则断崖精确落在判据阈值上，反而强化阈值=判据结构性质」。
 
