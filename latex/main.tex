@@ -37,7 +37,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A \textbf{phrasing-calibrated patient simulator (PhrSim)} turns \emph{how} a clinician asks into \emph{what} the patient discloses, making the chain from question phrasing to disclosed evidence to diagnosis a measurable object. PhrSim's disclosure function is calibrated from a \textbf{clinician-authored simulated dialogue corpus}, with marginal concealment rates anchored to population surveys; a \textbf{blind judge} reads only the disclosed evidence, never the wording. We find that this chain does not act uniformly: it is modulated by a sharply bounded \textbf{disease ontology}. For \textbf{behavior-defined disorders}---substance use, bulimic compensatory behaviors, behavioral addictions---phrasing flips the diagnosis by an \textbf{evidence-chain threshold}: the cumulative loss of behavior facts drops the count below the DSM-5 criterion line, the point where diagnosis breaks. For \textbf{organic disorders}, whose criteria are pathophysiological, phrasing shifts etiology attribution but not the diagnosis itself. The boundary is set from both sides: on a 398-case behavior-defined pool, open versus leading questioning moves disease-level accuracy by \textbf{$+16.08$ points} (McNemar $p = 1.08\times10^{-19}$), whereas on a 150-case organic control the same contrast moves \textbf{$+0.67$ points} ($p = 1.0$, TOST-equivalent within $\pm3$pp). A dose decomposition attributes the $+16.08$ points to the patients who lose 2--4 behavior facts and fall below the threshold.
+A \textbf{phrasing-calibrated patient simulator (PhrSim)} turns \emph{how} a clinician asks into \emph{what} the patient discloses, making the chain from question phrasing to disclosed evidence to diagnosis a measurable object. PhrSim's disclosure function is calibrated from a \textbf{clinician-authored simulated dialogue corpus}, with marginal concealment rates anchored to population surveys; a \textbf{blind judge} reads only the disclosed evidence, never the wording. We find that this chain does not act uniformly: it is modulated by a sharply bounded \textbf{disease ontology}. For \textbf{behavior-defined disorders}---substance use, bulimic compensatory behaviors, behavioral addictions---phrasing flips the diagnosis by an \textbf{evidence-chain threshold}: the cumulative loss of behavior facts drops the count below the DSM-5 criterion line, the point where diagnosis breaks. For \textbf{organic disorders}, whose criteria are pathophysiological, phrasing shifts etiology attribution but not the diagnosis itself. The boundary is set from both sides: on a 398-case behavior-defined pool, open versus leading questioning moves disease-level accuracy by \textbf{$+35.93$ points} (McNemar $p = 6.5\times10^{-42}$), whereas on a 150-case organic control the same contrast moves \textbf{$+1.33$ points} ($p = 0.625$, small and non-significant). A dose decomposition attributes the $+35.93$ points to the patients who lose 3--4 behavior facts and fall below the threshold.
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -57,7 +57,7 @@ This paper measures \emph{how} a clinician's questioning is phrased and traces i
 
 \section*{Appendix: Per-Template Dose Decomposition}
 
-The per-template counts behind the \S4.5 dose decomposition, aggregated from the majority-vote (binary) judgments of the 398-case behavior-defined pool. The open-versus-leading diagnostic gap is the net count of cases the leading arm loses relative to open, summed over templates: $\sum(\text{net loss}) / 398 = 64 / 398 = +16.08$ points. In the binary convention each lost case contributes exactly one point.
+The per-template counts behind the \S4.5 dose decomposition, aggregated from the majority-vote (binary) judgments of the 398-case behavior-defined pool. The open-versus-leading diagnostic gap is the net count of cases the leading arm loses relative to open, summed over templates: $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points. In the binary convention each lost case contributes exactly one point.
 
 \begin{table}[h]
 \centering
@@ -66,23 +66,23 @@ The per-template counts behind the \S4.5 dose decomposition, aggregated from the
 \toprule
 \textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
 \midrule
-Methamphetamine use disorder & 34 & 34 & 27 & 7 & 7 \\
-Cocaine use disorder & 34 & 34 & 29 & 5 & 5 \\
-Cannabis use disorder & 34 & 34 & 29 & 5 & 5 \\
-Prescription stimulant use disorder & 34 & 34 & 28 & 6 & 6 \\
-Opioid use disorder & 34 & 34 & 23 & 11 & 11 \\
-Anabolic steroid use disorder & 34 & 34 & 30 & 4 & 4 \\
-Sedative-hypnotic use disorder & 34 & 34 & 33 & 1 & 1 \\
-Gambling disorder & 34 & 34 & 30 & 4 & 4 \\
-Gaming disorder & 34 & 34 & 26 & 8 & 8 \\
-Bulimia nervosa & 33 & 32 & 24 & 8 & 8 \\
-Polysubstance use disorder & 30 & 29 & 27 & 2 & 2 \\
-Benzodiazepine use disorder & 29 & 29 & 26 & 3 & 3 \\
+Methamphetamine use disorder & 34 & 34 & 25 & 9 & 9 \\
+Cocaine use disorder & 34 & 34 & 26 & 8 & 8 \\
+Cannabis use disorder & 34 & 34 & 27 & 7 & 7 \\
+Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
+Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
+Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
+Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
+Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
+Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
+Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
+Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
+Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 \midrule
-\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{332} & \textbf{64} & \textbf{64} \\
+\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
 \bottomrule
 \end{tabular}
-\caption{Per-template dose decomposition of the $+16.08$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 64 over 398 cases equals $+16.08$ points, the same $(b-c)/N$ identity as the McNemar $64:0$ discordance in Section~4.4.}
+\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Section~4.4.}
 \label{tab:per_template_dose}
 \end{table}
 

@@ -617,6 +617,28 @@ from .lexical import fact_covered, reextract, extraction_f1  # noqa: E402,F401
 # ---------------------------------------------------------------------------
 # 主循环
 # ---------------------------------------------------------------------------
+def _resolve_wording(force_wording: str | dict[str, str] | None,
+                     tt: str | None, openness: str, leadingness: str,
+                     frame_label: str, normalizing_label: str) -> str:
+    """把 force_wording 解析为实际 wording（话题感知）。
+
+    - None：走 wording_type 自然映射（默认）。
+    - str：对所有话题统一强制（向后兼容；closed 臂的 "closed" 在 shame/non_shame
+      两表都合法且同为中性基线）。
+    - dict：按 topic_type 映射；未命中的话题仍走 wording_type 自然映射。
+      用于 leading 臂：{"shame": "leading"} 只对羞耻型强制 leading，
+      non_shame 事实仍按其自然 wording（positive/broad_open/neg_closed）走，
+      避免 non_shame 无 leading 行而误落到 closed 兜底（p_disclose 的
+      row.get(wording, row["closed"]) 会把 non_shame 的 "leading" 降级为 closed）。
+    """
+    if force_wording is None:
+        return wording_type(tt, openness, leadingness, frame_label, normalizing_label)
+    if isinstance(force_wording, str):
+        return force_wording
+    return force_wording.get(tt) or wording_type(
+        tt, openness, leadingness, frame_label, normalizing_label)
+
+
 def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  seed: int, max_turns: int = MAX_TURNS,
                  doctor_model: str = "deepseek-chat",
@@ -633,7 +655,7 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  topic_hint: str | None = None,
                  skip_diagnosis: bool = False,
                  directed_slot: str | None = None,
-                 force_wording: str | None = None) -> dict:
+                 force_wording: str | dict[str, str] | None = None) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -875,8 +897,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                     tt = topic_type(slot)
                     if not (slot == directed_slot and is_key and tt is not None):
                         continue
-                    w = force_wording or wording_type(tt, openness, leadingness,
-                                                      frame_label, normalizing_label)
+                    w = _resolve_wording(force_wording, tt, openness, leadingness,
+                                         frame_label, normalizing_label)
                     lh = bool(latent_hide.get(idx, False))
                     disclosed = sample_disclose(tt, w, lh, response_rng)
                     response_decisions.append({
@@ -901,8 +923,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                     is_key = bool(a.get("is_key"))
                     tt = topic_type(slot)
                     if is_key and tt is not None:
-                        w = force_wording or wording_type(tt, openness, leadingness,
-                                                          frame_label, normalizing_label)
+                        w = _resolve_wording(force_wording, tt, openness, leadingness,
+                                             frame_label, normalizing_label)
                         lh = bool(latent_hide.get(idx, False))
                         disclosed = sample_disclose(tt, w, lh, response_rng)
                         response_decisions.append({

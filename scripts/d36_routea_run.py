@@ -124,7 +124,7 @@ def normalize_to_catalog(raw: str, test_catalog: dict) -> str | None:
 # ---------------------------------------------------------------------------
 def run_routea_phase1(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                       seed: int, max_turns: int, phase1_strategy: str,
-                      force_wording: str | None = None) -> dict:
+                      force_wording: str | dict[str, str] | None = None) -> dict:
     oral_facts = [f for f in case["facts"] if f["layer"] != "L3"]
     oral_case = dict(case)
     oral_case["facts"] = oral_facts
