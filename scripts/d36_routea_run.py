@@ -123,7 +123,8 @@ def normalize_to_catalog(raw: str, test_catalog: dict) -> str | None:
 # 阶段一：oral-only 问诊（L3 铁证排除；问法臂 open/closed 制造隐瞒变异）
 # ---------------------------------------------------------------------------
 def run_routea_phase1(case: dict, sim: ConditionalSimulator, disc: Discriminator,
-                      seed: int, max_turns: int, phase1_strategy: str) -> dict:
+                      seed: int, max_turns: int, phase1_strategy: str,
+                      force_wording: str | None = None) -> dict:
     oral_facts = [f for f in case["facts"] if f["layer"] != "L3"]
     oral_case = dict(case)
     oral_case["facts"] = oral_facts
@@ -133,6 +134,7 @@ def run_routea_phase1(case: dict, sim: ConditionalSimulator, disc: Discriminator
         doctor_temperature=0.0, doctor_strategy=None, stance_prior=None,
         ablate_rules=True, allow_test=False, phase1_strategy=phase1_strategy,
         hide_mode="response", signal_strength="mid", skip_diagnosis=True,
+        force_wording=force_wording,
     )
     phase1["route_a"] = {
         "phase": "phase1_oral_only",

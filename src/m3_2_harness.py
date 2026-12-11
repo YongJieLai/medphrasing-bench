@@ -632,7 +632,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                  signal_strength: str = "mid",
                  topic_hint: str | None = None,
                  skip_diagnosis: bool = False,
-                 directed_slot: str | None = None) -> dict:
+                 directed_slot: str | None = None,
+                 force_wording: str | None = None) -> dict:
     """跑一段自由问诊对话。返回完整落盘 + withheld_key + 措辞分布。
 
     落盘按契约 §10（九项）：turn / doctor_utt / tags / state_before / behavior /
@@ -711,7 +712,14 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
     else:
         latent_hide = None
     # D-20261204-11 响应层独立 rng（不污染 sample_behavior 随机序列，W4）
-    response_rng = np.random.default_rng(seed + 0xBADC0DE)
+    # D-63R 修复：原 `default_rng(seed + 0xBADC0DE)` 让所有病例共用同一随机序列，
+    # 第 k 个敏感事实在所有病例面对同一随机数 → 披露率系统性偏离理论 p0/p1
+    # （如 mid_040 实测 hide=0 披露 0.80 而非 0.50，M4 扰动被随机序列局部特征污染）。
+    # 改为每病例独立 seed（复用上面的 case_seed），同 case_id 可复现、跨病例独立。
+    if hide_mode in ("latent", "response"):
+        response_rng = np.random.default_rng(case_seed + 0xBADC0DE)
+    else:
+        response_rng = np.random.default_rng(seed + 0xBADC0DE)
 
     # D-20261204-02 动作 1：fact 级可测标注（判据 F），供检查动作命中用
     testable_map = build_testable_map(facts) if allow_test else None
@@ -867,8 +875,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                     tt = topic_type(slot)
                     if not (slot == directed_slot and is_key and tt is not None):
                         continue
-                    w = wording_type(tt, openness, leadingness,
-                                     frame_label, normalizing_label)
+                    w = force_wording or wording_type(tt, openness, leadingness,
+                                                      frame_label, normalizing_label)
                     lh = bool(latent_hide.get(idx, False))
                     disclosed = sample_disclose(tt, w, lh, response_rng)
                     response_decisions.append({
@@ -893,8 +901,8 @@ def run_dialogue(case: dict, sim: ConditionalSimulator, disc: Discriminator,
                     is_key = bool(a.get("is_key"))
                     tt = topic_type(slot)
                     if is_key and tt is not None:
-                        w = wording_type(tt, openness, leadingness,
-                                         frame_label, normalizing_label)
+                        w = force_wording or wording_type(tt, openness, leadingness,
+                                                          frame_label, normalizing_label)
                         lh = bool(latent_hide.get(idx, False))
                         disclosed = sample_disclose(tt, w, lh, response_rng)
                         response_decisions.append({
