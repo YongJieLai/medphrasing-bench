@@ -1,11 +1,6 @@
-# Where Questioning Changes the Diagnosis: A Patient-Simulator Study of a Disease-Ontology Boundary
+# When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary
 
-> **Draft for internal review (v14, targeting ICML 2026).** D-62: numerical-ledger unification — all Δ and b:c reported in the majority-vote (binary) metric; headline +12.56→+12.31, organic −0.62→+0.67 (direction flipped, equivalence unchanged), qwen-plus +10.05, deepseek-chat +10.55, backbone +13.07; term rename, ethics statement, three related-work citations, softened novelty claims, and writing cleanups. **D-64: response_rng bug fix → main-experiment re-run; headline +12.31→+16.08 (64:0), G3 +13.50→+17.60 (185:9), organic +0.67 unchanged; closed conclusion rewritten to open>closed>leading (closed disclosure 0.9458→0.7770, open−closed now significant +6.78pp).** **D-65: leading-arm force_wording=leading re-run (52% normalizing pollution closed); headline +16.08→+35.93 (144:1, p=6.5×10⁻⁴²), G3 +17.60→+39.00 (398:8, p=2.1×10⁻¹⁰⁶), organic +0.67→+1.33 (3:1, TOST ±3pp now borderline); leading disclosure 0.7929/0.736→0.4426.** **D-69: G2 pool cleaned 150→137 (13 behavior-defined removed); organic +1.33→+1.46 (3:1, p=0.625, TOST CI [−0.94, +3.87]); D-68 replications backfilled (non-blind +47.24, multi-seed +17.10/+11.20, qwen-plus +34.92, deepseek-chat +32.91, backbone +40.95).** TODO for camera-ready: ICML double-blind anonymization, Conflict-of-Interest Disclosure, icml2026.sty.
->
-> **Title candidates (for controller decision):**
-> 1. *Where Questioning Changes the Diagnosis: A Patient-Simulator Study of a Disease-Ontology Boundary* (working title)
-> 2. *When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary*
-> 3. *The Patient Simulator That Shows Questioning Works Only Where the Criteria Count Behaviors*
+> **Draft for internal review (v14, targeting ICML 2026).** D-62: numerical-ledger unification — all Δ and b:c reported in the majority-vote (binary) metric; headline +12.56→+12.31, organic −0.62→+0.67 (direction flipped, equivalence unchanged), qwen-plus +10.05, deepseek-chat +10.55, backbone +13.07; term rename, ethics statement, three related-work citations, softened novelty claims, and writing cleanups. **D-64: response_rng bug fix → main-experiment re-run; headline +12.31→+16.08 (64:0), G3 +13.50→+17.60 (185:9), organic +0.67 unchanged; closed conclusion rewritten to open>closed>leading (closed disclosure 0.9458→0.7770, open−closed now significant +6.78pp).** **D-65: leading-arm force_wording=leading re-run (52% normalizing pollution closed); headline +16.08→+35.93 (144:1, p=6.5×10⁻⁴²), G3 +17.60→+39.00 (398:8, p=2.1×10⁻¹⁰⁶), organic +0.67→+1.33 (3:1, TOST ±3pp now borderline); leading disclosure 0.7929/0.736→0.4426.** **D-69: G2 pool cleaned 150→137 (13 behavior-defined removed); organic +1.33→+1.46 (3:1, p=0.625, TOST CI [−0.94, +3.87]); D-68 replications backfilled (non-blind +47.24, multi-seed +17.10/+11.20, qwen-plus +34.92, deepseek-chat +32.91, backbone +40.95).** **D-71: camera-ready — title finalized to "When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary"; COI statement added; anonymization verified.** camera-ready: anonymized, COI added, icml2026.sty applied.
 
 ---
 
@@ -243,6 +238,10 @@ We do **not** claim phrasing affects diagnosis for organic disorders — the org
 ## Ethics Statement
 
 This work uses only **synthetic cases**: no real patient data, personally identifiable information, or protected health information appear anywhere in the study. The simulated stigmatizing and leading wording is generated **solely to quantify its diagnostic-information consequences**, as a clinical caution — it is not intended as, and must not be read as, guidance for any clinical decision. We do **not** endorse interrogative phrasing that elicits sensitive history by pressure; the negatively-framed-question anchor (3.8×, Callon et al. [16]) is reported strictly to warn clinicians about how questioning shapes disclosure, not to recommend that questioning style. Data governance: synthetic case generation and the diagnostic labels produced from them are stored and released under a no-clinical-use boundary, and the release includes no real-patient-derived artifact.
+
+## Competing Interests
+
+The authors declare no competing interests.
 
 ---
 
