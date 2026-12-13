@@ -1,6 +1,6 @@
 # When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary
 
-> **Draft for internal review (v14, targeting ICML 2026).** D-62: numerical-ledger unification — all Δ and b:c reported in the majority-vote (binary) metric; headline +12.56→+12.31, organic −0.62→+0.67 (direction flipped, equivalence unchanged), qwen-plus +10.05, deepseek-chat +10.55, backbone +13.07; term rename, ethics statement, three related-work citations, softened novelty claims, and writing cleanups. **D-64: response_rng bug fix → main-experiment re-run; headline +12.31→+16.08 (64:0), G3 +13.50→+17.60 (185:9), organic +0.67 unchanged; closed conclusion rewritten to open>closed>leading (closed disclosure 0.9458→0.7770, open−closed now significant +6.78pp).** **D-65: leading-arm force_wording=leading re-run (52% normalizing pollution closed); headline +16.08→+35.93 (144:1, p=6.5×10⁻⁴²), G3 +17.60→+39.00 (398:8, p=2.1×10⁻¹⁰⁶), organic +0.67→+1.33 (3:1, TOST ±3pp now borderline); leading disclosure 0.7929/0.736→0.4426.** **D-69: G2 pool cleaned 150→137 (13 behavior-defined removed); organic +1.33→+1.46 (3:1, p=0.625, TOST CI [−0.94, +3.87]); D-68 replications backfilled (non-blind +47.24, multi-seed +17.10/+11.20, qwen-plus +34.92, deepseek-chat +32.91, backbone +40.95).** **D-71: camera-ready — title finalized to "When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary"; COI statement added; anonymization verified.** camera-ready: anonymized, COI added, icml2026.sty applied.
+> **Draft for internal review (v14, targeting ICML 2026).** D-62: numerical-ledger unification — all Δ and b:c reported in the majority-vote (binary) metric; headline +12.56→+12.31, organic −0.62→+0.67 (direction flipped, equivalence unchanged), qwen-plus +10.05, deepseek-chat +10.55, backbone +13.07; term rename, ethics statement, three related-work citations, softened novelty claims, and writing cleanups. **D-64: response_rng bug fix → main-experiment re-run; headline +12.31→+16.08 (64:0), G3 +13.50→+17.60 (185:9), organic +0.67 unchanged; closed conclusion rewritten to open>closed>leading (closed disclosure 0.9458→0.7770, open−closed now significant +6.78pp).** **D-65: leading-arm force_wording=leading re-run (52% normalizing pollution closed); headline +16.08→+35.93 (144:1, p=6.5×10⁻⁴²), G3 +17.60→+39.00 (398:8, p=2.1×10⁻¹⁰⁶), organic +0.67→+1.33 (3:1, TOST ±3pp now borderline); leading disclosure 0.7929/0.736→0.4426.** **D-69: G2 pool cleaned 150→137 (13 behavior-defined removed); organic +1.33→+1.46 (3:1, p=0.625, TOST CI [−0.94, +3.87]); D-68 replications backfilled (non-blind +47.24, multi-seed +17.10/+11.20, qwen-plus +34.92, deepseek-chat +32.91, backbone +40.95).** **D-71: camera-ready — title finalized to "When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary"; COI statement added; anonymization verified.** camera-ready: anonymized, COI added, icml2026.sty applied. **D-72: figures & tables — 5 tables landed (outlets / main results / counterfactual / replications / dose) + 3 figure placeholders (chain / boundary / threshold); figures to be drawn by controller.**
 
 ---
 
@@ -65,6 +65,8 @@ Beckman and Frankel (1984) showed that how a physician questions changes the dat
 ---
 
 ## 3. Methods
+
+<!-- Figure 1 (fig:chain): PhrSim's end-to-end chain — six question-template arms → three-layer simulator → patient disclosure → blind judge → diagnosis. To be inserted, drawn by controller. -->
 
 We instantiate the IQE task as three chained artifacts: a **phrasing-calibrated patient simulator (PhrSim)** that makes phrasing enter the disclosure function, an **eight-dimensional scoring framework** that turns *how* a clinician asks into measurable quantities, and a **counterfactual benchmark (CoBench)** that verifies diagnosis depends on what only asking can obtain. A **blind judge** reads the final link — the evidence-to-diagnosis step — so the chain is measured cleanly from end to end.
 
@@ -138,6 +140,16 @@ The direction is monotone and matches the anchor order; the *magnitude* is weake
 
 The chain has two stages, each with its own evidence. Stage one — *how the clinician asks → what information is collected* — holds across the board. Stage two — *whether that information reaches the diagnosis* — is conditional, and is the main finding of §4.4.
 
+**Table: three information-collection outlets and whether each reaches the diagnosis.** All rates are blind-judged; completeness and spillover differ from open by under 1 point on diagnosis (§4.4).
+
+| Outlet | Manipulated arm | Behavior-defined pool | Organic control | Reaches diagnosis? |
+|---|---|---|---|---|
+| Disclosure rate | leading | 0.4426 (open 1.0000) | — | **Yes** |
+| Disclosure rate | closed | 0.7770 (open 1.0000) | — | **Yes** |
+| Disclosure rate | normalizing | 0.9962 (open 1.0000) | — | **Yes** |
+| Completeness | multi-barreled | 0.9002 (open 0.9214) | 0.9017 (open 0.9172) | No (<1 pt) |
+| Spillover | back-chunking | 0.3037 (open 0.0219) | 0.3983 (open 0.0966) | No (<1 pt) |
+
 **Stage one: phrasing moves information collection at three distinct outlets.** Three of the manipulated dimensions change what the patient discloses, each through its own outlet. **(i) Disclosure of sensitive history.** Open, normalizing, closed, and leading questioning order the sensitive-history disclosure rate monotonically — **1.0000 (open) ≈ 0.9962 (normalizing) > 0.7770 (closed) > 0.4426 (leading)** — the same direction as the Callon anchor (open 100% > closed 58% > leading 22%). **(ii) Completeness.** Multi-barreled questions — several questions stacked into one turn — lower the rate at which the patient answers everything asked: **0.9002 versus open 0.9214** (behavior-defined pool, p < 10⁻²⁰; organic control 0.9017 vs. 0.9172). **(iii) Spillover.** Back-chunking — summarizing before the next question — raises the rate of patient-initiated supplement: **0.3037 versus open 0.0219** (behavior-defined pool, p < 10⁻²⁰; organic control 0.3983 vs. 0.0966). The key qualitative point: the completeness and spillover outlets do **not** reach the diagnosis — multi-barreled and back-chunking differ from open by under 1 point on diagnosis (§4.4). This is **effect-outlet specificity**, not a simulator defect: these dimensions act on the process layer (completeness, supplement), while the diagnosis is sensitive only to disclosure. *So what: phrasing measurably changes information collection, and the eight dimensions do not funnel into a single endpoint — each manipulated dimension has its own outlet, and only the disclosure outlet carries diagnostic weight.*
 
 **Stage two's premise: the diagnosis genuinely rests on what only asking can obtain.** CoBench establishes this by counterfactual removal. Removing all oral key evidence drops disease-level accuracy by **−17.33 points** [−24.67, −10.67] on 100 class-B cases, while removing an equal *volume* of filler oral facts leaves accuracy unchanged — the harm is about *which* facts are withheld, not how many. The negative control holds: on 35 class-A cases whose diagnosis is fully recoverable from objective findings, the same removal costs **−0.95 points** [−2.86, 0.00]. A leakage check confirms class-A diagnoses cannot be guessed from the chief complaint alone (accuracy 0.257 against a 0.40 gate). Note the metric: −17.33 points is the whole-pool cost of removing all oral keys, whereas +35.93 (§4.4) is a between-arm difference; the two are distinct quantities and are not directly comparable. The AOE/FOE split also supplies a ready instrument for a future control the boundary claim still owes — a history-dependent-but-not-behavior-defined disease pool — left to future work. *So what: withheld ask-only evidence is the load-bearing channel to diagnosis — the premise that stage two builds on, and it rules out "asking does not matter at all."*
@@ -152,7 +164,28 @@ Before locating the real effect, one control is required: the chain's last link 
 
 The real effect is confined by what kind of disease is being diagnosed — that is, by *where the simulator's disclosure actually feeds the diagnosis*. Two lines of evidence set the boundary from both sides, and a third shows it is a continuous curve rather than two points.
 
-**The boundary, established by judge counterfactual.** On 77 sensitive-history cases, we counterfactually delete the sensitive-history facts and re-judge. Only **24 cases (31%)** lose accuracy when the sensitive history is removed — these are precisely the **behavior-defined disorders** (substance use, bulimia, behavioral addictions, and related), whose diagnostic criteria *are* the behaviors; the 24 lose on average **0.83** accuracy. In **39 cases (51%)** the judge still diagnoses correctly from objective findings — these are **organic disorders** (STIs, hepatitis, pancreatitis, COPD), whose criteria are pathophysiological; the remaining cases are floor cases (7, never diagnosed even in full), anomalous (4, better without the history), or structurally non-concealable (3). The sensitive history is disease evidence in the first group and only etiology in the second.
+**The boundary, established by judge counterfactual.** On 77 sensitive-history cases, we counterfactually delete the sensitive-history facts and re-judge:
+
+| Category | n | % | Interpretation |
+|---|---|---|---|
+| Behavior-defined (lose accuracy without sensitive history) | 24 | 31% | sensitive history = disease evidence (mean loss 0.83) |
+| Organic (diagnose correctly from objective findings) | 39 | 51% | sensitive history = etiology only |
+| Floor (never diagnosed even in full) | 7 | 9% | — |
+| Anomalous (better without the history) | 4 | 5% | — |
+| Structurally non-concealable | 3 | 4% | — |
+| **Total** | **77** | **100%** | — |
+
+The sensitive history is disease evidence only for the behavior-defined group; in the organic group it is etiology only.
+
+**Table: main results — the disease-ontology boundary set from both sides.** G1 (behavior-defined) and G2 (organic) are the two pre-registered primary analyses; G3 is the unfiltered breadth-pool reproduction. Δ is the open-vs-leading difference in disease-level accuracy (majority-vote convention).
+
+| Pool | Composition | N | Open acc. | Leading acc. | Δ | b:c | McNemar p |
+|---|---|---|---|---|---|---|---|
+| G1 Depth | 100% behavior-defined | 398 | 0.9950 | 0.6357 | **+35.93** | 144:1 | 6.5×10⁻⁴² |
+| G2 Organic | 100% organic | 137 | 0.9416 | 0.9270 | **+1.46** | 3:1 | 0.625 |
+| G3 Breadth | 5,049-pool sample (seed 42) | 1,000 | — | — | **+39.00** | 398:8 | 2.1×10⁻¹⁰⁶ |
+
+<!-- Figure 2 (fig:boundary): The disease-ontology boundary — (a) a three-arm ordered gradient on the behavior-defined pool; (b) a flat organic control; (c) a continuous dose curve. To be inserted, drawn by controller. -->
 
 **The boundary, measured end-to-end as a three-arm ordered gradient.** On a 398-case behavior-defined pool (substance 297 / eating 33 / behavioral 68), disease-level accuracy orders monotonically across the three disclosure-relevant arms — **open 0.9950 > closed 0.9271 > leading 0.6357** (all blind-judged). The extreme contrast, open versus leading, moves accuracy by **+35.93 points** (McNemar 144:1, **p = 6.5×10⁻⁴²**; cluster-bootstrap over the 12 diagnostic templates gives 95% CI [+27.8, +44.0], p < 10⁻⁴). The three behavior-defined subgroups agree in direction — substance +31.0, eating +54.5, behavioral +48.5 points — but only the direction generalizes across them: the subgroup confidence intervals are all-positive yet widen sharply as the sample shrinks (eating, n = 33, spans a wide interval on the paired-difference metric), so we weight the n = 33 subgroup least. Two within-gradient contrasts sharpen the reading: **closed versus leading** is a significant drop (**119:3, p = 1.1×10⁻³¹**), and **open versus closed** is also significant (**+6.78pp, 28:1, p = 1.1×10⁻⁷**) — closed sits mid-gradient, its disclosure 22.3pp below open and below the diagnostic threshold (§5.3).
 
@@ -170,15 +203,17 @@ Why does a disclosure gap of only 0.56 (open 1.000 vs. leading 0.443) translate 
 
 **The threshold account reproduces the observed Δ.** A dose decomposition groups the 398 cases by how many behavior facts the leading arm loses (k = 0–4) and reads the diagnostic drop at each dose:
 
-| Concealed facts (k) | Cases |
-|---|---|
-| 0 | 59 |
-| 1 | 62 |
-| 2 | 88 |
-| 3 | 142 |
-| 4 | 47 |
+| k concealed | Cases | Marginal diagnostic drop |
+|---|---|---|
+| 0 | 59 | 0.000 |
+| 1 | 62 | 0.065 |
+| 2 | 88 | 0.239 |
+| 3 | 142 | 0.507 |
+| 4 | 47 | 1.000 |
 
 The dose-weighted sum Σ(drop × cases)/398 reproduces the observed Δ = +35.93 points as an arithmetic identity (per-template drop × cases counts are provided in the appendix for camera-ready verification). The curve is sharply non-linear: the vast majority of single facts have zero marginal effect — one fact is redundant — but losing 3–4 facts breaks the diagnosis.
+
+<!-- Figure 3 (fig:threshold): Evidence-chain threshold breaking, reproduced prospectively by direct fact deletion across three judges, with DSM-5 criterion lines. To be inserted, drawn by controller. -->
 
 **The mechanism is measured, not just fitted.** The dose decomposition recounts the observational data; to show the threshold is a property of the judge's behavior rather than of question phrasing, we reproduce it *prospectively*: on a 150-case sample we delete facts directly — with **no question phrasing involved** — down to k retained sensitive-history facts (k = 0–4) and re-judge. The accuracy climbs **0.000 → 0.400 → 0.631 → 0.938 → 0.967** as facts are retained, with the same non-linear break at the threshold that the observational side showed. Per-disorder, the break aligns with the DSM-5 criterion structure: substance-use disorders (count-based ≥2/11) hold at ≥2 facts (0.817) and collapse at 1 (0.506); behavioral addictions (count-based ≥3) hold at ≥3 (0.994) and collapse at 2 (0.789); bulimia (conjunctive: binge *and* compensatory behaviors) requires all three — at 2 retained facts accuracy is 0.020, at 3 it is 0.960. The threshold break is therefore a measured property of the judge, not an artifact of how questions induce concealment.
 
@@ -191,6 +226,19 @@ The direction reproduces on a broad pool. On a 1,000-case sample of the 5,049-ca
 ### 4.7 Multi-Judge and Cross-Backbone Robustness
 
 The headline +35.93 points was produced by one disease-layer judge (qwen-max) on dialogue generated by one patient/clinician model (qwen-flash). Two further replications close the two objections those single choices invite: that the effect is a single-judge artifact, and that the threshold break is qwen-max mechanically executing the DSM-5 criterion line.
+
+**Table: replications and robustness checks.** The open-vs-leading effect (Δ) survives switching the judge across models/vendors, switching the clinician backbone, and re-sampling the breadth pool, and is inflated by a non-blind judge.
+
+| Replication | Setting | Δ | b:c | p |
+|---|---|---|---|---|
+| Primary | qwen-max judge | +35.93 | 144:1 | 6.5×10⁻⁴² |
+| Judge | qwen-plus | +34.92 | 141:2 | 1.8×10⁻³⁹ |
+| Judge | deepseek-chat | +32.91 | 133:2 | 4.2×10⁻³⁷ |
+| Clinician backbone | qwen-plus (judge fixed) | +40.95 | 165:2 | 1.5×10⁻⁴⁶ |
+| Breadth pool | seed 42 (n=1,000) | +39.00 | 398:8 | 2.1×10⁻¹⁰⁶ |
+| Breadth pool | seed 123 | +17.10 | 180:9 | 1.9×10⁻⁴² |
+| Breadth pool | seed 2024 | +11.20 | 118:6 | 4.4×10⁻²⁸ |
+| Non-blind judge | qwen-max (sees wording) | +47.24 | 189:1 | — |
 
 **The main effect replicates across judges, models, and vendors.** Re-scoring the same 398-case behavior-defined pool's evidence lists (regenerated on the fixed harness) with the primary judge gives **+35.93 points (qwen-max, 144:1, p = 6.5×10⁻⁴²)**; two further judges reproduce the main effect — qwen-plus at +34.92 (141:2, p = 1.8×10⁻³⁹) and deepseek-chat at +32.91 (133:2, p = 4.2×10⁻³⁷). The organic control is equivalently flat under the primary judge (**+1.46, p = 0.625**). The boundary — significant on the behavior-defined side, small and non-significant on the organic side — is therefore not a property of a single judge.
 

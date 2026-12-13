@@ -1,5 +1,12 @@
 \section{Methods}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_chain.pdf}
+\caption{PhrSim's end-to-end chain: six question-template arms $\rightarrow$ three-layer simulator $\rightarrow$ patient disclosure $\rightarrow$ blind judge $\rightarrow$ diagnosis.}
+\label{fig:chain}
+\end{figure}
+
 We instantiate the IQE task as three chained artifacts: a \textbf{phrasing-calibrated patient simulator (PhrSim)} that makes phrasing enter the disclosure function, an \textbf{eight-dimensional scoring framework} that turns \emph{how} a clinician asks into measurable quantities, and a \textbf{counterfactual benchmark (CoBench)} that verifies diagnosis depends on what only asking can obtain. A \textbf{blind judge} reads the final link---the evidence-to-diagnosis step---so the chain is measured cleanly from end to end.
 
 \subsection{PhrSim: The Phrasing-Calibrated Patient Simulator}
