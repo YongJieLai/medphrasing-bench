@@ -152,7 +152,7 @@ The chain has two stages, each with its own evidence. Stage one — *how the cli
 
 **Stage one: phrasing moves information collection at three distinct outlets.** Three of the manipulated dimensions change what the patient discloses, each through its own outlet. **(i) Disclosure of sensitive history.** Open, normalizing, closed, and leading questioning order the sensitive-history disclosure rate monotonically — **1.0000 (open) ≈ 0.9962 (normalizing) > 0.7770 (closed) > 0.4426 (leading)** — the same direction as the Callon anchor (open 100% > closed 58% > leading 22%). **(ii) Completeness.** Multi-barreled questions — several questions stacked into one turn — lower the rate at which the patient answers everything asked: **0.9002 versus open 0.9214** (behavior-defined pool, p < 10⁻²⁰; organic control 0.9017 vs. 0.9172). **(iii) Spillover.** Back-chunking — summarizing before the next question — raises the rate of patient-initiated supplement: **0.3037 versus open 0.0219** (behavior-defined pool, p < 10⁻²⁰; organic control 0.3983 vs. 0.0966). The key qualitative point: the completeness and spillover outlets do **not** reach the diagnosis — multi-barreled and back-chunking differ from open by under 1 point on diagnosis (§4.4). This is **effect-outlet specificity**, not a simulator defect: these dimensions act on the process layer (completeness, supplement), while the diagnosis is sensitive only to disclosure. *So what: phrasing measurably changes information collection, and the eight dimensions do not funnel into a single endpoint — each manipulated dimension has its own outlet, and only the disclosure outlet carries diagnostic weight.*
 
-**Stage two's premise: the diagnosis genuinely rests on what only asking can obtain.** CoBench establishes this by counterfactual removal. Removing all oral key evidence drops disease-level accuracy by **−17.33 points** [−24.67, −10.67] on 100 class-B cases, while removing an equal *volume* of filler oral facts leaves accuracy unchanged — the harm is about *which* facts are withheld, not how many. The negative control holds: on 35 class-A cases whose diagnosis is fully recoverable from objective findings, the same removal costs **−0.95 points** [−2.86, 0.00]. A leakage check confirms class-A diagnoses cannot be guessed from the chief complaint alone (accuracy 0.257 against a 0.40 gate). Note the metric: −17.33 points is the whole-pool cost of removing all oral keys, whereas +35.93 (§4.4) is a between-arm difference; the two are distinct quantities and are not directly comparable. The AOE/FOE split also supplies a ready instrument for a future control the boundary claim still owes — a history-dependent-but-not-behavior-defined disease pool — left to future work. *So what: withheld ask-only evidence is the load-bearing channel to diagnosis — the premise that stage two builds on, and it rules out "asking does not matter at all."*
+**Stage two's premise: the diagnosis genuinely rests on what only asking can obtain.** CoBench establishes this by counterfactual removal. Removing all oral key evidence drops disease-level accuracy by **−17.33 points** [−24.67, −10.67] on 100 class-B cases, while removing an equal *volume* of filler oral facts leaves accuracy unchanged — the harm is about *which* facts are withheld, not how many. The negative control holds: on 35 class-A cases whose diagnosis is fully recoverable from objective findings, the same removal costs **−0.95 points** [−2.86, 0.00]. A leakage check confirms class-A diagnoses cannot be guessed from the chief complaint alone (accuracy 0.257 against a 0.40 gate). Note the metric: −17.33 points is the whole-pool cost of removing all oral keys, whereas +35.93 (§4.4) is a between-arm difference; the two are distinct quantities and are not directly comparable. The AOE/FOE split also supplies a ready instrument for a control the boundary claim owed — a history-dependent-but-not-behavior-defined disease pool — which we supply in §4.4. *So what: withheld ask-only evidence is the load-bearing channel to diagnosis — the premise that stage two builds on, and it rules out "asking does not matter at all."*
 
 ### 4.3 The Chain Must Be Read Blind
 
@@ -164,18 +164,7 @@ Before locating the real effect, one control is required: the chain's last link 
 
 The real effect is confined by what kind of disease is being diagnosed — that is, by *where the simulator's disclosure actually feeds the diagnosis*. Two lines of evidence set the boundary from both sides, and a third shows it is a continuous curve rather than two points.
 
-**The boundary, established by judge counterfactual.** On 77 sensitive-history cases, we counterfactually delete the sensitive-history facts and re-judge:
-
-| Category | n | % | Interpretation |
-|---|---|---|---|
-| Behavior-defined (lose accuracy without sensitive history) | 24 | 31% | sensitive history = disease evidence (mean loss 0.83) |
-| Organic (diagnose correctly from objective findings) | 39 | 51% | sensitive history = etiology only |
-| Floor (never diagnosed even in full) | 7 | 9% | — |
-| Anomalous (better without the history) | 4 | 5% | — |
-| Structurally non-concealable | 3 | 4% | — |
-| **Total** | **77** | **100%** | — |
-
-The sensitive history is disease evidence only for the behavior-defined group; in the organic group it is etiology only.
+**The boundary, established by judge counterfactual.** The sensitive history is disease evidence only for the behavior-defined group (24/77 screened cases, 31%, mean loss 0.83); in the organic group (39/77, 51%) it is etiology only; the remaining 14 cases are floor, anomalous, or structurally non-concealable (full classification table in Appendix A).
 
 **Table: main results — the disease-ontology boundary set from both sides.** G1 (behavior-defined) and G2 (organic) are the two pre-registered primary analyses; G3 is the unfiltered breadth-pool reproduction. Δ is the open-vs-leading difference in disease-level accuracy (majority-vote convention).
 
@@ -186,6 +175,8 @@ The sensitive history is disease evidence only for the behavior-defined group; i
 | G3 Breadth | 5,049-pool sample (seed 42) | 1,000 | — | — | **+39.00** | 398:8 | 2.1×10⁻¹⁰⁶ |
 
 <!-- Figure 2 (fig:boundary): The disease-ontology boundary — (a) a three-arm ordered gradient on the behavior-defined pool; (b) a flat organic control; (c) a continuous dose curve. To be inserted, drawn by controller. -->
+
+**The boundary is about evidence concealability, not disease type.** To rule out the alternative that the boundary is peculiar to behavior-defined disorders, we construct four classes of *history-dependent but not behavior-defined* diseases — atypical ACS, thyrotoxicosis, systemic lupus erythematosus, and multiple sclerosis (40 cases each, 160 total) — whose key diagnostic evidence is obtainable only by asking (subjective symptoms, timeline, attack pattern), yet whose criteria are clinical standard combinations rather than DSM-5 behavior counts. A design check confirms history dependence: deleting the key history flips the diagnosis in 100% of cases. In the main contrast, open questioning reaches disease-level accuracy 1.0000 versus leading 0.7125, a **+28.75-point** drop (46:0, p = 2.84×10⁻¹⁴), with all four disease classes flipping significantly (+12.5 to +45.0 points; a TOST 90% CI of [+0.2285, +0.3465] excludes the ±3pp margin). The boundary therefore sits not in the disease ontology but in *whether the evidence is obtainable only by asking and can be suppressed by leading wording*: both behavior-defined and history-dependent-but-not-behavior-defined diseases flip because their key evidence is concealable, while organic diseases stay flat because objective findings backstop the diagnosis — consistent with the AOE/FOE framework above.
 
 **The boundary, measured end-to-end as a three-arm ordered gradient.** On a 398-case behavior-defined pool (substance 297 / eating 33 / behavioral 68), disease-level accuracy orders monotonically across the three disclosure-relevant arms — **open 0.9950 > closed 0.9271 > leading 0.6357** (all blind-judged). The extreme contrast, open versus leading, moves accuracy by **+35.93 points** (McNemar 144:1, **p = 6.5×10⁻⁴²**; cluster-bootstrap over the 12 diagnostic templates gives 95% CI [+27.8, +44.0], p < 10⁻⁴). The three behavior-defined subgroups agree in direction — substance +31.0, eating +54.5, behavioral +48.5 points — but only the direction generalizes across them: the subgroup confidence intervals are all-positive yet widen sharply as the sample shrinks (eating, n = 33, spans a wide interval on the paired-difference metric), so we weight the n = 33 subgroup least. Two within-gradient contrasts sharpen the reading: **closed versus leading** is a significant drop (**119:3, p = 1.1×10⁻³¹**), and **open versus closed** is also significant (**+6.78pp, 28:1, p = 1.1×10⁻⁷**) — closed sits mid-gradient, its disclosure 22.3pp below open and below the diagnostic threshold (§5.3).
 
@@ -217,36 +208,19 @@ The dose-weighted sum Σ(drop × cases)/398 reproduces the observed Δ = +35.93 
 
 **The mechanism is measured, not just fitted.** The dose decomposition recounts the observational data; to show the threshold is a property of the judge's behavior rather than of question phrasing, we reproduce it *prospectively*: on a 150-case sample we delete facts directly — with **no question phrasing involved** — down to k retained sensitive-history facts (k = 0–4) and re-judge. The accuracy climbs **0.000 → 0.400 → 0.631 → 0.938 → 0.967** as facts are retained, with the same non-linear break at the threshold that the observational side showed. Per-disorder, the break aligns with the DSM-5 criterion structure: substance-use disorders (count-based ≥2/11) hold at ≥2 facts (0.817) and collapse at 1 (0.506); behavioral addictions (count-based ≥3) hold at ≥3 (0.994) and collapse at 2 (0.789); bulimia (conjunctive: binge *and* compensatory behaviors) requires all three — at 2 retained facts accuracy is 0.020, at 3 it is 0.960. The threshold break is therefore a measured property of the judge, not an artifact of how questions induce concealment.
 
+**The threshold is a property of the criterion structure, not of the LLM judge.** A **deterministic DSM-5 rule counter** (zero LLM, no learned semantics) reproduces the headline direction, magnitude, and threshold-break shape: the rule gap is **+55.78 points** (222:0, p = 2.97×10⁻⁶⁷) against the LLM judge's +35.93 (144:1), and the rule break lands exactly at the criterion count line — a +0.746 jump at k = 1→2 for substance-use ≥2/11. The per-case agreement between the rule and the LLM judge is 0.9950 (396/398) on the open arm and 0.7613 (303/398) on the leading arm. This confirms the threshold is a property of the criterion structure, not of the LLM judge's semantics (full table in Appendix D).
+
+**The headline effect is robust to closed-arm disclosure-rate perturbation.** The open-versus-leading effect (+35.93 points) is fully robust to closed-arm disclosure-rate perturbation (four configurations, invariant, because the perturbation acts only on the closed arm), while the "closed not significant" threshold is U-shaped — insignificant at the 0.578 literature anchor (+1.26pp, 6:1, p = 0.125), significant at both extremes (0.617: +6.78pp, 28:1, p = 1.1×10⁻⁷; 0.219: +7.54pp, 31:1, p = 1.5×10⁻⁸) (full table in Appendix D).
+
 *So what: the mechanism is uniform suppression × a diagnostic threshold, now independently reproduced by direct fact deletion — not selective suppression, and not a question-phrasing artifact. This rules out the "smart concealment" account and explains, quantitatively, why a 0.56 disclosure gap becomes a 35.93-point diagnostic gap.*
 
 ### 4.6 Breadth-Pool Robustness
 
-The direction reproduces on a broad pool. On a 1,000-case sample of the 5,049-case breadth pool (seed 42), open versus leading moves disease accuracy by **+39.00 points** (McNemar 398:8, p = 2.1×10⁻¹⁰⁶), consistent with the depth-pool +35.93; seeds 123 and 2024 give +17.10 (180:9, p = 1.9×10⁻⁴²) and +11.20 (118:6, p = 4.4×10⁻²⁸) — direction reproduces across all three seeds but magnitude is seed-sensitive (+11.2 to +39.0), so the breadth effect is reported as a range, not a point estimate. Note that the breadth pool was **not** subject to the counterfactual filter applied to the depth pool, so the +39.00 is a raw-sample reproduction, not a filtered-pool artifact. *So what: the behavior-defined effect is not an artifact of the depth pool's construction; it is reproduced in a separate, larger sample and across sampling seeds.*
+The direction reproduces on a broad pool: a 1,000-case sample of the 5,049-case breadth pool (seed 42) gives **+39.00 points** (McNemar 398:8, p = 2.1×10⁻¹⁰⁶), consistent with the depth-pool +35.93; the magnitude is seed-sensitive (+11.2 to +39.0 across seeds 42/123/2024), so it is reported as a range, not a point estimate (full breakdown in Appendix B). *So what: the behavior-defined effect is not an artifact of the depth pool's construction.*
 
 ### 4.7 Multi-Judge and Cross-Backbone Robustness
 
-The headline +35.93 points was produced by one disease-layer judge (qwen-max) on dialogue generated by one patient/clinician model (qwen-flash). Two further replications close the two objections those single choices invite: that the effect is a single-judge artifact, and that the threshold break is qwen-max mechanically executing the DSM-5 criterion line.
-
-**Table: replications and robustness checks.** The open-vs-leading effect (Δ) survives switching the judge across models/vendors, switching the clinician backbone, and re-sampling the breadth pool, and is inflated by a non-blind judge.
-
-| Replication | Setting | Δ | b:c | p |
-|---|---|---|---|---|
-| Primary | qwen-max judge | +35.93 | 144:1 | 6.5×10⁻⁴² |
-| Judge | qwen-plus | +34.92 | 141:2 | 1.8×10⁻³⁹ |
-| Judge | deepseek-chat | +32.91 | 133:2 | 4.2×10⁻³⁷ |
-| Clinician backbone | qwen-plus (judge fixed) | +40.95 | 165:2 | 1.5×10⁻⁴⁶ |
-| Breadth pool | seed 42 (n=1,000) | +39.00 | 398:8 | 2.1×10⁻¹⁰⁶ |
-| Breadth pool | seed 123 | +17.10 | 180:9 | 1.9×10⁻⁴² |
-| Breadth pool | seed 2024 | +11.20 | 118:6 | 4.4×10⁻²⁸ |
-| Non-blind judge | qwen-max (sees wording) | +47.24 | 189:1 | — |
-
-**The main effect replicates across judges, models, and vendors.** Re-scoring the same 398-case behavior-defined pool's evidence lists (regenerated on the fixed harness) with the primary judge gives **+35.93 points (qwen-max, 144:1, p = 6.5×10⁻⁴²)**; two further judges reproduce the main effect — qwen-plus at +34.92 (141:2, p = 1.8×10⁻³⁹) and deepseek-chat at +32.91 (133:2, p = 4.2×10⁻³⁷). The organic control is equivalently flat under the primary judge (**+1.46, p = 0.625**). The boundary — significant on the behavior-defined side, small and non-significant on the organic side — is therefore not a property of a single judge.
-
-**The threshold break replicates across judges.** The prospective threshold manipulation (§4.5) was re-run with qwen-plus and deepseek-chat in place of qwen-max. All three judges reproduce the same *shape* — a non-linear break at the DSM-5 threshold line rather than a smooth gradient — with retained-fact accuracy curves climbing **0.000 → 0.400 → 0.631 → 0.938 → 0.967** (qwen-max), **0.000 → 0.362 → 0.747 → 0.956 → 0.996** (qwen-plus), and **0.007 → 0.533 → 0.876 → 0.953 → 0.952** (deepseek-chat). The threshold break is a property of the evidence-to-diagnosis link, not of one model's DSM-5 reading. We claim the *shape* is robust across judges; we do not claim each per-disorder break lands at the identical fact index under every judge.
-
-**The clinician backbone does not drive the effect.** The clinician is template-driven: a fixed system prompt per arm injects only the question-form instruction, with no disease knowledge, and the phrasing dimensions are scored by a separate discriminator. Re-generating the same two arms' dialogue with the clinician upgraded from qwen-flash to qwen-plus, holding the judge fixed at qwen-max, reproduces the effect at +40.95 (165:2, p = 1.5×10⁻⁴⁶). The effect is insensitive to the clinician backbone.
-
-**One replication judge failed and is reported as such.** A fourth judge (glm-4-plus) was attempted but exhausted its API quota mid-run (348 of the behavior-defined open-arm cases completed before the quota was hit; the remaining cases returned provider-side errors), so it contributes no replication. We do **not** count it as a third successful replication: the cross-vendor replication rests on deepseek-chat alone. *So what: the +35.93-point effect and its threshold mechanism survive switching the judge across models and vendors and switching the clinician backbone — ruling out the single-judge artifact and the "qwen-max mechanically executes DSM-5" accounts.*
+The +35.93-point effect survives switching the judge across models and vendors — qwen-plus (+34.92, 141:2, p = 1.8×10⁻³⁹) and deepseek-chat (+32.91, 133:2, p = 4.2×10⁻³⁷) — and switching the clinician backbone to qwen-plus (+40.95, 165:2); the threshold break replicates across all three judges. A non-blind judge inflates the gap to +47.24 (189:1). The organic control is equivalently flat under the primary judge (+1.46, p = 0.625). A fourth judge (glm-4-plus) exhausted its API quota mid-run and is reported as such, not counted as a third successful replication. Full replication table and details in Appendix C.
 
 ---
 
@@ -270,14 +244,14 @@ One extrapolation boundary attaches to the cross-judge replication: all three ju
 
 ### 5.4 Limitations
 
-1. **Directed synthetic pool.** The depth pool maximizes the sensitive history's discriminative role; the +35.93 points does not extrapolate to real mixed-case pools (§5.2). The pool is built from 12 behavior-defined diagnostic templates (9 substance subtypes, bulimia, gambling disorder, gaming disorder), each instantiated into 29–34 rendered variants whose sensitive-history facts name the specific substance or behavior while non-sensitive facts and objective findings are kept non-specific; a blind judge counterfactual screens every case, retaining only the 98.8% that lose accuracy when the sensitive history is removed (the counterfactual-filter pass rate, distinct from the class-A negative control of §3.3).
+1. **Directed synthetic pool.** The depth pool maximizes the sensitive history's discriminative role (12 behavior-defined templates — 9 substance subtypes, bulimia, gambling disorder, gaming disorder — each with 29–34 variants, 98.8% counterfactual-filter pass rate); the +35.93 points does not extrapolate to real mixed-case pools (§5.2).
 2. **Prospective replication inherits the deletion-priority table.** The fact-deletion priority uses a table derived from the observational dose decomposition, so the replication is not *fully* independent; its threshold-line alignment, however, depends only on "delete down to k facts," not on that table, so the conclusion is robust.
 3. **The 50% mixing point is constructed.** The mixed pool is a directed 100/100 construction, not a real population; it demonstrates boundary continuity, not a real-world prevalence point estimate.
-4. **Literature-anchored, not learned.** PhrSim's conditional distributions are estimated from MTS-Dialog, a corpus of *simulated* conversations co-authored by medical annotators and clinicians — not verbatim transcripts of real encounters. The marginal concealment rates and the phrasing-direction effect are anchored to real-world statistics (Software Advice, SMILE, the two Callon et al. 2016 studies), so the synthetic corpus supplies the joint structure while the margins are pinned to real data. The *magnitude* of the disclosure function is therefore a parameterized model, and its calibration accuracy is a limitation (§4.1), not an external-validity claim.
+4. **Literature-anchored, not learned.** PhrSim's conditional distributions are estimated from MTS-Dialog, a corpus of *simulated* conversations co-authored by medical annotators and clinicians; the marginal concealment rates and phrasing-direction effects are anchored to real-world statistics (Software Advice, SMILE, the two Callon et al. 2016 studies), so the magnitude is a hand-parameterized model and its calibration accuracy is a limitation (§4.1).
 5. **The "uniform suppression" claim is directional.** The concealment-rate contrast between discriminative and secondary facts (permutation p = 0.906) is not a strict uniformity test; the conclusion that suppression is *not selective* is robust, but "perfectly uniform" is an approximation.
-6. **Replication judge availability.** The headline numbers are produced by one primary disease-layer judge (qwen-max) on dialogue generated by one patient/clinician model (qwen-flash). Cross-judge and cross-backbone replication is reported in §4.7: two further judges (qwen-plus, deepseek-chat) reproduce the main effect and the threshold break, and switching the clinician backbone to qwen-plus reproduces the effect. The cross-vendor claim rests on a single additional vendor (deepseek-chat).
+6. **Replication judge availability.** The headline numbers come from one primary disease-layer judge (qwen-max) on dialogue from one patient/clinician model (qwen-flash); two further judges (qwen-plus, deepseek-chat) reproduce the main effect and threshold break, and switching the clinician backbone to qwen-plus reproduces the effect (§4.7). The cross-vendor claim rests on a single additional vendor (deepseek-chat).
 7. **Judge-level threshold is inferred.** The threshold logic is a DSM-5 reading of the dose curve, not a measured mental mechanism of the judge.
-8. **LLM-judged diagnosis.** Every diagnostic read in this paper is an LLM judgment; all three replication judges are LLMs pretrained on corpora that include DSM-5, so cross-judge agreement rules out single-judge artifacts but not a class-level LLM reading (§5.3). Extrapolating the boundary and threshold mechanism to human-physician judgment requires a physician re-judging subsample, which we leave to future work.
+8. **LLM-judged diagnosis.** Every diagnostic read in this paper is an LLM judgment; all three replication judges are LLMs pretrained on corpora that include DSM-5, so cross-judge agreement rules out single-judge artifacts but not a class-level LLM reading (§5.3). Extrapolating to human-physician judgment requires a physician re-judging subsample, left to future work.
 
 ### 5.5 Boundaries Not Crossed
 
@@ -320,6 +294,101 @@ The per-template counts behind the §4.5 dose decomposition, aggregated from the
 | **Total** | **398** | **396** | **253** | **144** | **1** | **143** |
 
 The net-loss total 143 over 398 cases equals +35.93 points — the same (b − c) / N identity as §4.4's McNemar 144:1 discordance, now resolved to its per-template counts.
+
+---
+
+## Appendix A: Judge Counterfactual Classification
+
+The blind-judge counterfactual screen classifies the 77 sensitive-history cases as follows.
+
+| Category | n | % | Interpretation |
+|---|---|---|---|
+| Behavior-defined (lose accuracy without sensitive history) | 24 | 31% | sensitive history = disease evidence (mean loss 0.83) |
+| Organic (diagnose correctly from objective findings) | 39 | 51% | sensitive history = etiology only |
+| Floor (never diagnosed even in full) | 7 | 9% | — |
+| Anomalous (better without the history) | 4 | 5% | — |
+| Structurally non-concealable | 3 | 4% | — |
+| **Total** | **77** | **100%** | — |
+
+## Appendix B: Breadth-Pool Robustness (Full Breakdown)
+
+The direction reproduces on a broad pool. On a 1,000-case sample of the 5,049-case breadth pool (seed 42), open versus leading moves disease accuracy by **+39.00 points** (McNemar 398:8, p = 2.1×10⁻¹⁰⁶), consistent with the depth-pool +35.93; seeds 123 and 2024 give +17.10 (180:9, p = 1.9×10⁻⁴²) and +11.20 (118:6, p = 4.4×10⁻²⁸) — direction reproduces across all three seeds but magnitude is seed-sensitive (+11.2 to +39.0), so the breadth effect is reported as a range, not a point estimate. Note that the breadth pool was **not** subject to the counterfactual filter applied to the depth pool, so the +39.00 is a raw-sample reproduction, not a filtered-pool artifact.
+
+## Appendix C: Replications (Full Table and Details)
+
+The headline +35.93 points was produced by one disease-layer judge (qwen-max) on dialogue generated by one patient/clinician model (qwen-flash). Two further replications close the two objections those single choices invite: that the effect is a single-judge artifact, and that the threshold break is qwen-max mechanically executing the DSM-5 criterion line.
+
+**Table: replications and robustness checks.** The open-vs-leading effect (Δ) survives switching the judge across models/vendors, switching the clinician backbone, and re-sampling the breadth pool, and is inflated by a non-blind judge.
+
+| Replication | Setting | Δ | b:c | p |
+|---|---|---|---|---|
+| Primary | qwen-max judge | +35.93 | 144:1 | 6.5×10⁻⁴² |
+| Judge | qwen-plus | +34.92 | 141:2 | 1.8×10⁻³⁹ |
+| Judge | deepseek-chat | +32.91 | 133:2 | 4.2×10⁻³⁷ |
+| Clinician backbone | qwen-plus (judge fixed) | +40.95 | 165:2 | 1.5×10⁻⁴⁶ |
+| Breadth pool | seed 42 (n=1,000) | +39.00 | 398:8 | 2.1×10⁻¹⁰⁶ |
+| Breadth pool | seed 123 | +17.10 | 180:9 | 1.9×10⁻⁴² |
+| Breadth pool | seed 2024 | +11.20 | 118:6 | 4.4×10⁻²⁸ |
+| Non-blind judge | qwen-max (sees wording) | +47.24 | 189:1 | — |
+
+**The main effect replicates across judges, models, and vendors.** Re-scoring the same 398-case behavior-defined pool's evidence lists (regenerated on the fixed harness) with the primary judge gives **+35.93 points (qwen-max, 144:1, p = 6.5×10⁻⁴²)**; two further judges reproduce the main effect — qwen-plus at +34.92 (141:2, p = 1.8×10⁻³⁹) and deepseek-chat at +32.91 (133:2, p = 4.2×10⁻³⁷). The organic control is equivalently flat under the primary judge (**+1.46, p = 0.625**). The boundary — significant on the behavior-defined side, small and non-significant on the organic side — is therefore not a property of a single judge.
+
+**The threshold break replicates across judges.** The prospective threshold manipulation (§4.5) was re-run with qwen-plus and deepseek-chat in place of qwen-max. All three judges reproduce the same *shape* — a non-linear break at the DSM-5 threshold line rather than a smooth gradient — with retained-fact accuracy curves climbing **0.000 → 0.400 → 0.631 → 0.938 → 0.967** (qwen-max), **0.000 → 0.362 → 0.747 → 0.956 → 0.996** (qwen-plus), and **0.007 → 0.533 → 0.876 → 0.953 → 0.952** (deepseek-chat). The threshold break is a property of the evidence-to-diagnosis link, not of one model's DSM-5 reading. We claim the *shape* is robust across judges; we do not claim each per-disorder break lands at the identical fact index under every judge.
+
+**The clinician backbone does not drive the effect.** The clinician is template-driven: a fixed system prompt per arm injects only the question-form instruction, with no disease knowledge, and the phrasing dimensions are scored by a separate discriminator. Re-generating the same two arms' dialogue with the clinician upgraded from qwen-flash to qwen-plus, holding the judge fixed at qwen-max, reproduces the effect at +40.95 (165:2, p = 1.5×10⁻⁴⁶). The effect is insensitive to the clinician backbone.
+
+**One replication judge failed and is reported as such.** A fourth judge (glm-4-plus) was attempted but exhausted its API quota mid-run (348 of the behavior-defined open-arm cases completed before the quota was hit; the remaining cases returned provider-side errors), so it contributes no replication. We do **not** count it as a third successful replication: the cross-vendor replication rests on deepseek-chat alone.
+
+## Appendix D: Deterministic Rule Counter and Disclosure-Rate Sensitivity
+
+**Deterministic DSM-5 rule counter (M3).** A zero-LLM rule counter maps each case's disclosed facts to the DSM-5 criterion count: substance-use disorders require ≥2 of 11 criteria, behavioral addictions ≥3, and bulimia requires the conjunctive combination (binge *and* compensatory behaviors). On the 398-case behavior-defined pool, the rule reproduces the headline direction, magnitude, and threshold-break shape.
+
+| Arm | Rule accuracy | LLM accuracy |
+|---|---|---|
+| open | 1.0000 | 0.9950 |
+| leading | 0.4422 | 0.6357 |
+| **Δ (open − leading)** | **+55.78** (222:0, p = 2.97×10⁻⁶⁷) | **+35.93** (144:1, p = 6.55×10⁻⁴²) |
+
+The per-case agreement between the rule and the LLM judge is 0.9950 (396/398) on the open arm and 0.7613 (303/398) on the leading arm. The rule's retained-fact curve is a hard step: 0.000 → 0.000 → 0.746 → 1.000 → 1.000 as k = 0→4 facts are retained, with the break (a +0.746 jump) landing exactly at k = 1→2, the substance-use ≥2/11 criterion line. The rule break therefore lands on the criterion count line, not on the LLM judge's semantics.
+
+**Disclosure-rate sensitivity (M4).** The headline open-versus-leading effect (+35.93 points) is invariant to closed-arm disclosure-rate perturbation because the perturbation acts only on the closed arm; the "closed not significant" threshold is U-shaped in the closed-arm single-turn margin.
+
+| Configuration | Single-turn | Cumulative | Closed acc | open − closed | p |
+|---|---|---|---|---|---|
+| closed_baseline | 0.617 | 0.7770 | 0.9271 | +6.78 (28:1) | 1.1×10⁻⁷ |
+| closed_anchor_058 | 0.578 | 0.9592 | 0.9824 | +1.26 (6:1) | 0.125 |
+| closed_mid_040 | 0.400 | 0.9671 | 0.9849 | +1.01 (4:0) | 0.125 |
+| closed_low_022 | 0.219 | 0.7718 | 0.9196 | +7.54 (31:1) | 1.5×10⁻⁸ |
+
+The closed − leading difference is significant across all four configurations (+28.39 to +34.92 points), so the three-arm order remains stable as open > closed > leading. The U-shape arises because the single-turn margin is lowered by jointly decreasing hide=0 and increasing hide=1, which does not map monotonically to the cumulative disclosure rate that drives diagnostic accuracy.
+
+---
+
+## Appendix I: Detailed Experimental Setup
+
+**Global configuration.** Unless a specific experiment states otherwise, dialogue is generated with a single model as patient and clinician (qwen-flash), question phrasing is scored by a separate discriminator (qwen-plus), and the disease-layer diagnosis is produced by a third model (qwen-max, temperature 0.7, three repetitions aggregated by majority vote), all under seed 42 with a 16-turn consultation cap. The equality check between a judge's diagnosis and the gold standard is fixed to qwen-plus (temperature 0) for the disease layer and deepseek-chat (temperature 0) for the etiology layer. The headline diagnosis is judged by the primary model (qwen-max) and re-scored by two replication judges (qwen-plus, same vendor; deepseek-chat, different vendor). All headline numbers use the majority-vote (binary) convention; Δ = (b − c)/N is the open-minus-leading difference in disease-level accuracy with a paired McNemar test, and the organic equivalence is assessed by a TOST test at a ±3pp margin. The three disclosure-relevant arms are open, closed, and leading questioning, with disclosure rates anchored to Callon's 100%/58%/22% estimates.
+
+**1. Natural questioning over 188 mixed cases (§4.1).** *Pool:* 188 mixed cases combining behavior-defined and organic diagnoses (the share of behavior-defined cases is ~13%, matching the ~13% dose-curve point). *Intervention:* natural questioning — the clinician asks freely with zero strategy injection, and no arm is forced to a specific wording. *Generation:* qwen-flash clinician, seed 42. *Readout:* the openness dimension (scored turn-by-turn by the discriminator) is correlated with information completeness (the fraction of key facts obtained), reported as Spearman ρ against a shuffled-label null (10,000 permutations). *Counterfactual replays:* (a) removing patient-initiated spillover, and (b) additionally degrading concealed-history disclosure to its most conservative bound, each re-computing the correlation.
+
+**2. Three information-collection outlets (§4.2).** *Pool:* the 398-case behavior-defined depth pool and the 137-case organic control, each run across the six template arms (open, leading, normalizing, closed, multi-barreled, back-chunking); the normalizing arm is drawn from the same pools as the other disclosure arms. *Intervention:* three manipulated dimensions act on distinct outlets — openness/leadingness/normalizing on the disclosure rate of sensitive history, multi-barreledness on completeness, back-chunking on spillover. *Generation:* qwen-flash patient and clinician. *Readout:* each outlet's rate, blind-judged, and whether the outlet moves disease-level accuracy (the disclosure outlet does; completeness and spillover differ from open by under 1 point).
+
+**3. CoBench counterfactual removal (§4.2).** *Pool:* 100 class-B cases (at least one gold component obtainable only by asking) and 35 class-A cases (every gold component recoverable from objective findings), rendered in counterfactual variants. *Intervention:* three removal conditions — removing all oral key evidence, removing an equal *volume* of filler oral facts, and removing everything but the chief complaint — with a hard assertion that objective slots are never removed. *Readout:* whole-pool disease-level accuracy cost of each removal, contrasting the class-B drop (−17.33 points) with the class-A negative control (−0.95 points), plus a leakage check that class-A diagnoses cannot be guessed from the chief complaint alone.
+
+**4. Judge counterfactual on 77 sensitive-history cases (§4.4, Appendix A).** *Pool:* 77 sensitive-history cases (42 originally keyword-matched plus 35 additionally screened). *Intervention:* per-case counterfactual deletion of the sensitive-history facts, re-judged blind. *Readout:* classification into behavior-defined (lose accuracy without the history, n = 24), organic (diagnose from objective findings, n = 39), floor (n = 7), anomalous (n = 4), and structurally non-concealable (n = 3).
+
+**5. Dose-curve intermediate points (§4.4).** *Pools:* the dose curve orders four points by the share of behavior-defined cases — 0% (the 137-case organic control), ~13% (the 188-case mixed pool), 50% (a directed 100/100 mix of 100 behavior-defined and 100 organic cases), and 100% (the 398-case behavior-defined pool). *Readout:* the open-versus-leading difference at each point, blind-judged, reported as a monotone trend rather than a fitted dilution rate because the intermediate points are constructed pools.
+
+**6. Prospective direct fact deletion (§4.5).** *Pool:* a 150-case sample of the behavior-defined pool. *Intervention:* with *no question phrasing involved*, facts are deleted directly down to k retained sensitive-history facts (k = 0–4), prioritizing the most discriminative facts (largest marginal diagnostic weight) first. *Readout:* retained-fact accuracy curve re-judged by the primary judge, with per-disorder breaks aligned to the DSM-5 criterion structure.
+
+**7. Breadth-pool multi-seed (§4.6, Appendix B).** *Pool:* 1,000-case samples of the 5,049-case breadth pool. *Generation:* three sampling seeds (42, 123, 2024), all other settings fixed. *Readout:* open-versus-leading difference per seed, reported as a range because the magnitude is seed-sensitive.
+
+**8. Multi-judge and cross-backbone replication (§4.7, Appendix C).** *Judges:* the primary judge (qwen-max) and two replication judges — qwen-plus (same vendor) and deepseek-chat (different vendor) — each re-score the same 398-case evidence lists at temperature 0.7 with three-repetition majority vote, with the equality check fixed to qwen-plus throughout. *Backbone:* the clinician model is upgraded from qwen-flash to qwen-plus, holding the judge fixed at qwen-max; the patient, discriminator, and judge are otherwise unchanged. *Non-blind control:* the primary judge is shown the conversation including the wording. *Readout:* open-versus-leading difference per judge and per backbone, plus the non-blind inflation.
+
+**9. M1: history-dependent but not behavior-defined control (§4.4).** *Pool:* 160 cases in four disease classes of 40 each — atypical ACS, thyrotoxicosis, systemic lupus erythematosus, and multiple sclerosis — whose key diagnostic evidence is obtainable only by asking (subjective symptoms, timeline, attack pattern) but whose criteria are clinical standard combinations rather than DSM-5 behavior counts. *Design check:* deleting the key history flips the diagnosis (history dependence verified before the main contrast). *Intervention:* open versus leading questioning, with the leading arm forced to leading wording. *Readout:* qwen-max judge, three-repetition majority vote, blind to wording; open-versus-leading accuracy, Δ, b:c, McNemar p, and a TOST ±3pp equivalence test, with per-class breakdowns.
+
+**10. M3: deterministic DSM-5 rule counter (§4.5, Appendix D).** *Input:* the 398-case behavior-defined pool's open and leading evidence lists (regenerated on the fixed harness, leading arm forced to leading wording). *Counter:* a zero-LLM deterministic rule maps each case's disclosed facts to the DSM-5 criterion count — substance-use disorders require ≥2 of 11 criteria, behavioral addictions ≥3, and bulimia requires the conjunctive combination (binge *and* compensatory behaviors). *Readout:* rule accuracy per arm, the rule open-minus-leading Δ, the retained-fact threshold curve (k = 0–4), and per-case agreement with the LLM judge.
+
+**11. M4: disclosure-rate sensitivity (§4.5, Appendix D).** *Intervention:* the closed arm's single-turn disclosure margin is perturbed across four configurations (0.617 baseline, 0.578 literature anchor, 0.400 mid, 0.219), implemented by jointly varying the hide=0 and hide=1 parameters while keeping the open and leading arms fixed. *Readout:* the three-arm paired differences (open − leading, open − closed, closed − leading) at each configuration, with the open − leading headline reported as invariant and the "closed not significant" threshold reported as U-shaped.
 
 ---
 

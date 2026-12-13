@@ -17,6 +17,13 @@ outputs/
 .DS_Store
 data/raw/
 
+# latex build artifacts
+latex/*.aux
+latex/*.bbl
+latex/*.blg
+latex/*.out
+latex/*.log
+
 # annotation intermediates (LLM-generated, reproducible via scripts)
 data/*.jsonl
 data/_test*.json

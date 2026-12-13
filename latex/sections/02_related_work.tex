@@ -12,31 +12,7 @@ A second line of work builds the patient itself. Recent simulators split into th
 
 \textbf{Persona-driven simulators grounded in real records.} \textbf{PatientSim}~\cite{patientsim} grounds 170 MIMIC-derived emergency profiles in four persona axes---personality, language proficiency, recall, and cognitive confusion---yielding 37 persona combinations. Its disclosure varies with the persona, not with the question's phrasing.
 
-\textbf{Controllable-disclosure and state-aware simulators.} \textbf{SAPS}~\cite{saps} tracks a patient state and conditions disclosure on whether the inquiry is effective. \textbf{Liu et al.}~\cite{liebig} train a simulator on dialogue strategies extracted from real conversations and find the inquiry--diagnosis relationship follows \textbf{Liebig's law}---poor inquiry caps diagnostic accuracy regardless of the doctor's skill. \textbf{Patients With Personality}~\cite{pwp} makes selective disclosure a function of the query plus HEXACO personality. \textbf{VeriSim}~\cite{verisim} injects six clinically grounded noise dimensions---including stigma-driven non-disclosure---at five severity levels while a UMLS-backed verifier preserves truth. \textbf{MedDialBench}~\cite{meddialbench} parametrizes five adversarial patient behaviors with graded severity and reads out dose--response curves. \textbf{MoBayes}~\cite{mobayes} separates reasoning from language, planning inquiries by expected information gain in a Bayesian engine. Three late-2026 releases closest to ours---\textbf{DIPSY}~\cite{dipsy}, \textbf{ClinVerse}~\cite{clinverse}, and \textbf{US Triage Bench}~\cite{ustriagebench}---gate disclosure behind whether the right question is asked, but none makes phrasing a manipulated dimension.
-
-\begin{table*}[t]
-\caption{Patient simulators and where the ``how-asked'' effect is absent.}
-\label{tab:simulators}
-\centering
-\small
-\begin{tabular}{@{}p{3.6cm}p{6.4cm}p{4.6cm}@{}}
-\toprule
-\textbf{Simulator} & \textbf{How the patient decides what to say} & \textbf{Role of the question's phrasing} \\
-\midrule
-AgentClinic~\cite{agentclinic} & Prompt-based agent with embedded biases & Absent (post-hoc judge reward) \\
-PatientSim~\cite{patientsim} & MIMIC profile + four persona axes & Absent (varies with persona, not phrasing) \\
-SAPS~\cite{saps} & State-aware disclosure conditioned on inquiry effectiveness & Binary (effective / ineffective inquiry) \\
-Liu et al.~\cite{liebig} & Dialogue-strategy-trained; inquiry--diagnosis via Liebig's law & Implicit (inquiry quality, not per-dimension phrasing) \\
-Patients With Personality~\cite{pwp} & Query field + HEXACO personality & Query content only \\
-VeriSim~\cite{verisim} & Six noise dimensions incl.\ stigma non-disclosure & Absent (severity levels, not phrasing) \\
-MedDialBench~\cite{meddialbench} & Five graded adversarial behaviors & Absent (withholding is a parameter, not phrasing) \\
-MoBayes~\cite{mobayes} & Bayesian expected-information-gain question planning & Absent (planner selects features, not phrasing) \\
-DIPSY~\cite{dipsy} & Profile-grounded simulator; selective disclosure of diagnostic evidence & Absent (disclosure responds to question topic, not wording) \\
-ClinVerse~\cite{clinverse} & 150k EHR-derived cases; rule-based trajectory scoring & Absent (information gated by whether the unit was queried) \\
-US Triage Bench~\cite{ustriagebench} & Deciding facts withheld until asked; physician-adjudicated triage & Absent (facts gated behind asking the right question) \\
-\bottomrule
-\end{tabular}
-\end{table*}
+\textbf{Controllable-disclosure and state-aware simulators.} \textbf{SAPS}~\cite{saps} tracks a patient state and conditions disclosure on whether the inquiry is effective. \textbf{Liu et al.}~\cite{liebig} train a simulator on dialogue strategies extracted from real conversations and find the inquiry--diagnosis relationship follows \textbf{Liebig's law}---poor inquiry caps diagnostic accuracy regardless of the doctor's skill. \textbf{Patients With Personality}~\cite{pwp} makes selective disclosure a function of the query plus HEXACO personality. \textbf{VeriSim}~\cite{verisim} injects six clinically grounded noise dimensions---including stigma-driven non-disclosure---at five severity levels while a UMLS-backed verifier preserves truth. \textbf{MedDialBench}~\cite{meddialbench} parametrizes five adversarial patient behaviors with graded severity and reads out dose--response curves. \textbf{MoBayes}~\cite{mobayes} separates reasoning from language, planning inquiries by expected information gain in a Bayesian engine. Three late-2026 releases closest to ours---\textbf{DIPSY}~\cite{dipsy}, \textbf{ClinVerse}~\cite{clinverse}, and \textbf{US Triage Bench}~\cite{ustriagebench}---gate disclosure behind whether the right question is asked, but none makes phrasing a manipulated dimension (a side-by-side comparison is in the appendix).
 
 In other words, the phrasing variable---openness, leadingness, normalizing---as a \emph{multi-dimensional, discretely manipulated} input to the disclosure function appears in none of these. What several of them do have is a form of controllable or parameterized disclosure: SAPS conditions on inquiry effectiveness, Liu et al.\ measure inquiry quality, VeriSim and MedDialBench dial a concealment parameter. Our delta is therefore \textbf{not} ``the first to connect questioning to disclosure''---Liu et al.\ established that, as a monotone Liebig relation across the pool. It is making phrasing a \emph{discretely manipulated dimension} of the disclosure function and tracing it, under a \textbf{blind judge that never sees the wording}, to the diagnostic endpoint, and showing that the boundary is modulated by \textbf{criterion structure}---where we find the Liebig relation holds \textbf{only for behavior-defined disorders} and is flat for organic ones (Section~4.4).
 
