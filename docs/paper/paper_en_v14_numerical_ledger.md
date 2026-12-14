@@ -128,7 +128,7 @@ Consequently, this section reports what the parameters are anchored to, verifies
 
 **Calibration accuracy, reported honestly.** The table compares the simulator's per-turn analytic disclosure rate and its 16-turn cumulative rate against the Callon anchors it is parameterized from:
 
-| Wording | Per-turn analytic rate | 16-turn cumulative rate | Callon anchor |
+| Wording | Per-turn analytic rate | 16-turn cum. | Callon |
 |---|---|---|---|
 | open | 0.8945 | 1.0000 | 100% |
 | closed | 0.6170 | 0.7770 | 58% |
@@ -325,7 +325,7 @@ The headline +35.93 points was produced by one disease-layer judge (qwen-max) on
 | Primary | qwen-max judge | +35.93 | 144:1 | 6.5×10⁻⁴² |
 | Judge | qwen-plus | +34.92 | 141:2 | 1.8×10⁻³⁹ |
 | Judge | deepseek-chat | +32.91 | 133:2 | 4.2×10⁻³⁷ |
-| Clinician backbone | qwen-plus (judge fixed) | +40.95 | 165:2 | 1.5×10⁻⁴⁶ |
+| Clinician backbone | qwen-plus (judge) | +40.95 | 165:2 | 1.5×10⁻⁴⁶ |
 | Breadth pool | seed 42 (n=1,000) | +39.00 | 398:8 | 2.1×10⁻¹⁰⁶ |
 | Breadth pool | seed 123 | +17.10 | 180:9 | 1.9×10⁻⁴² |
 | Breadth pool | seed 2024 | +11.20 | 118:6 | 4.4×10⁻²⁸ |
@@ -353,7 +353,7 @@ The per-case agreement between the rule and the LLM judge is 0.9950 (396/398) on
 
 **Disclosure-rate sensitivity (M4).** The headline open-versus-leading effect (+35.93 points) is invariant to closed-arm disclosure-rate perturbation because the perturbation acts only on the closed arm; the "closed not significant" threshold is U-shaped in the closed-arm single-turn margin.
 
-| Configuration | Single-turn | Cumulative | Closed acc | open − closed | p |
+| Configuration | 1-turn | Cum. | Closed | o−c | p |
 |---|---|---|---|---|---|
 | closed_baseline | 0.617 | 0.7770 | 0.9271 | +6.78 (28:1) | 1.1×10⁻⁷ |
 | closed_anchor_058 | 0.578 | 0.9592 | 0.9824 | +1.26 (6:1) | 0.125 |
