@@ -49,6 +49,13 @@ Non-blind judge   & qwen-max (sees wording)   & $+47.24$ & 189:1 & --- \\
 \end{tabular}
 \end{table*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig_replication.pdf}
+\caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting in Appendix~C. The dashed line marks the primary $+35.93$; the white in-bar labels are McNemar discordant-pair ratios (b:c). All seven blind settings reproduce the headline direction and magnitude; only the non-blind judge inflates it ($+47.24$).}
+\label{fig:replication}
+\end{figure*}
+
 \textbf{The main effect replicates across judges, models, and vendors.} Re-scoring the same 398-case behavior-defined pool's evidence lists (regenerated on the fixed harness) with the primary judge gives \textbf{$+35.93$ points (qwen-max, 144:1, $p = 6.5\times10^{-42}$)}; two further judges reproduce the main effect---qwen-plus at $+34.92$ (141:2, $p = 1.8\times10^{-39}$) and deepseek-chat at $+32.91$ (133:2, $p = 4.2\times10^{-37}$). The organic control is equivalently flat under the primary judge (\textbf{$+1.46$, $p = 0.625$}). The boundary---significant on the behavior-defined side, small and non-significant on the organic side---is therefore not a property of a single judge.
 
 \textbf{The threshold break replicates across judges.} The prospective threshold manipulation (Section~4.5) was re-run with qwen-plus and deepseek-chat in place of qwen-max. All three judges reproduce the same \emph{shape}---a non-linear break at the DSM-5 threshold line rather than a smooth gradient---with retained-fact accuracy curves climbing \textbf{$0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$} (qwen-max), \textbf{$0.000 \rightarrow 0.362 \rightarrow 0.747 \rightarrow 0.956 \rightarrow 0.996$} (qwen-plus), and \textbf{$0.007 \rightarrow 0.533 \rightarrow 0.876 \rightarrow 0.953 \rightarrow 0.952$} (deepseek-chat). The threshold break is a property of the evidence-to-diagnosis link, not of one model's DSM-5 reading. We claim the \emph{shape} is robust across judges; we do not claim each per-disorder break lands at the identical fact index under every judge.
