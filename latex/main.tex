@@ -38,7 +38,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A \textbf{phrasing-calibrated patient simulator (PhrSim)} turns \emph{how} a clinician asks into \emph{what} the patient discloses, making the chain from question phrasing to disclosed evidence to diagnosis a measurable object. PhrSim's disclosure function is calibrated from a \textbf{clinician-authored simulated dialogue corpus}, with marginal concealment rates anchored to population surveys; a \textbf{blind judge} reads only the disclosed evidence, never the wording. This chain does not act uniformly; it is modulated by a sharply bounded \textbf{disease ontology}. For \textbf{behavior-defined disorders} such as substance use, bulimic compensatory behaviors, and behavioral addictions, phrasing flips the diagnosis through an \textbf{evidence-chain threshold}: the cumulative loss of behavior facts drops the count below the DSM-5 criterion line, where the diagnosis breaks. For \textbf{organic disorders}, whose criteria are pathophysiological, phrasing shifts etiology attribution but not the diagnosis. The boundary is set from both sides. On a 398-case behavior-defined pool, open versus leading questioning moves disease-level accuracy by \textbf{$+35.93$ points} (McNemar $p = 6.5\times10^{-42}$). On a 137-case organic control the same contrast moves \textbf{$+1.46$ points} ($p = 0.625$), small and non-significant, with the TOST 90\% CI upper bound marginally exceeding the $\pm3$pp margin. A dose decomposition attributes the $+35.93$ points to the patients who lose 3--4 behavior facts and fall below the threshold.
+Existing patient simulators are gated: they answer, but they do not respond to \emph{how} the question is asked, so the phrasing a clinician spends a career refining never enters the patient's answer. In this paper, we introduce \textbf{PhrSim}, a phrasing-calibrated patient simulator, together with the \textbf{interactive questioning evaluation (IQE)} task that makes the question--disclosure--diagnosis chain a measurable object. PhrSim's disclosure function is calibrated from a clinician-authored simulated dialogue corpus with margins anchored to population surveys; a \textbf{Questioning Style Meter (QSM)} scores \emph{how} the clinician asks on eight dimensions, and a \textbf{blind judge} reads only the disclosed evidence, never the wording. This chain does not act uniformly: it is modulated by a sharply bounded disease ontology, where an \textbf{evidence-chain threshold (ECT)} flips the diagnosis for behavior-defined disorders (substance use, behavioral addictions) but leaves organic disorders untouched. Experiments on a 398-case behavior-defined pool and a 137-case organic control demonstrate the boundary from both sides: open versus leading questioning moves disease-level accuracy by \textbf{$+35.93$ points} (McNemar $p = 6.5\times10^{-42}$) versus \textbf{$+1.46$ points} ($p = 0.625$), small and non-significant with the TOST 90\% CI upper bound marginally exceeding the $\pm3$pp margin.
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -59,6 +59,23 @@ This paper measures \emph{how} a clinician's questioning is phrased and traces i
 \section*{Competing Interests}
 
 The authors declare no competing interests.
+
+\section*{Appendix: Main Results Table}
+
+\begin{table*}[t]
+\caption{Main results: the disease-ontology boundary set from both sides. G1 (behavior-defined) and G2 (organic) are the two pre-registered primary analyses; G3 is the unfiltered breadth-pool reproduction. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention).}
+\label{tab:main}
+\centering\small
+\begin{tabular}{@{}lp{3.0cm}ccccc@{}}
+\toprule
+\textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Leading} & $\boldsymbol{\Delta}$ & \textbf{McNemar $p$} \\
+\midrule
+G1 Depth   & 100\% behavior-defined & 398 & 0.9950 & 0.6357 & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
+G2 Organic & 100\% organic         & 137 & 0.9416 & 0.9270 & \textbf{$+1.46$}  (3:1)   & $0.625$ \\
+G3 Breadth & 5{,}049-pool sample   & 1{,}000 & --- & --- & \textbf{$+39.00$} (398:8) & $2.1\times10^{-106}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \section*{Appendix: Per-Template Dose Decomposition}
 
