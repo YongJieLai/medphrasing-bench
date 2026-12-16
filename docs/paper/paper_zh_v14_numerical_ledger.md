@@ -14,11 +14,11 @@
 
 现有患者模拟器是门控式的：它们会作答，但不对"问法"作出反应。DeepMind 的患者坐在一个硬编码的二元信任门后，无视措辞（arXiv 2610.40476）；MAQuE 的患者每轮最多吐三条事实，无论被问得多好（arXiv 2509.24958）。临床医生毕生打磨的那一个变量——如何措辞提问——从不进入患者的回答。
 
-真实患者不是这样。Beckman 与 Frankel 记录了 74 次门诊，发现医生在 69% 的门诊里用封闭式问题打断患者，从而引导了对话走向、并直接损失了信息 [13]。Callon 及其同事在 162 例 HIV 患者的录音中量化了这一效应：开放式与正常化提问 100% 引出准确披露，封闭式 58%，而引导式只有 22% [15]。*如何*问改变*披露什么*——进而改变医生能诊断出什么。
+真实患者不是这样。Beckman 与 Frankel 记录了 74 次门诊，发现医生在 69% 的门诊里用封闭式问题打断患者，从而引导了对话走向、并直接损失了信息 [7]。Callon 及其同事在 162 例 HIV 患者的录音中量化了这一效应：开放式与正常化提问 100% 引出准确披露，封闭式 58%，而引导式只有 22% [8]。*如何*问改变*披露什么*——进而改变医生能诊断出什么。
 
 这些模拟器不只是缺一个功能；它们共享同一处结构性缺陷。每一个都把患者的回答写死成一条规则——一个二元门、一个固定吐条数、一句"开放式 = 冗长"的提示词——而写进系统的规则不能作为关于该系统的证据。这是循环论证。缺失的是一个这样的患者：其披露是所提问题的一个*被测量*的函数，从一个临床医生撰写的模拟语料校准、边际锚定于人群调查，而非由作者武断设定。
 
-我们造出这个患者。**PhrSim** 是一个措辞校准的患者模拟器，其披露函数从临床医生撰写的模拟对话语料中的 5,325 对医生提问/患者回答中估计 [14]。它使这些门控模拟器写死的变量——问句如何措辞——以连续、数据校准的量进入披露函数。一旦这个对象存在，链条就可测量了：*医生如何问 → 患者披露什么 → 诊断结果*。我们将其形式化为**交互式问诊评估（IQE）**，并用一名只读已披露证据、从不读措辞的判官闭合这条链条，使最后一环不被产生它的措辞所污染。
+我们造出这个患者。**PhrSim** 是一个措辞校准的患者模拟器，其披露函数从临床医生撰写的模拟对话语料中的 5,325 对医生提问/患者回答中估计（第 3.1 节）。它使这些门控模拟器写死的变量——问句如何措辞——以连续、数据校准的量进入披露函数。一旦这个对象存在，链条就可测量了：*医生如何问 → 患者披露什么 → 诊断结果*。我们将其形式化为**交互式问诊评估（IQE）**，并用一名只读已披露证据、从不读措辞的判官闭合这条链条，使最后一环不被产生它的措辞所污染。
 
 一旦链条可测量，一个反直觉的发现浮出水面——这里只作为论断陈述，证据见 §4.4。链条并非处处一致：其效应被*正在诊断的是哪类疾病*所调制。对**行为定义型疾病**——物质使用、贪食代偿行为、行为成瘾——问法使诊断移动 **+35.93 个百分点**（p = 6.5×10⁻⁴²）；对标准是病理生理性的**器质型疾病**，同一对比只移动 **+1.46 个百分点**（p = 0.625）。证据链阈值解释了原因：一条行为事实是冗余的，但累积丢失数条使计数跌破 DSM-5 标准线，翻转恰集中于此。
 
@@ -30,31 +30,31 @@
 
 ### 2.1 交互式诊断评估
 
-医学大模型评估已从单轮问答走向多轮诊断访谈，模型须主动获取信息。代表性系统训练既会诊断又会沟通的临床医生：**Doctor-R1**（arXiv 2510.04284）把 POMDP 规划与 GRPO 及多智能体强化学习耦合，在硬诊断技能与软沟通技能两个奖励上训练；**AgentClinic**（Schmidgall 等，NeurIPS 2024）[20] 把临床医生设定为必须通过对话与主动数据采集揭开诊断的智能体，并在医患两侧都嵌入了认知与内隐偏倚；**MedDialBench**（NeurIPS 2026）[3] 在参数化的对抗性患者行为下评估诊断。这些工作共同之处在于评估器的位置：沟通在*事后*由大模型判官打分，从不进入*患者回答内部*。患者是舞台，不是仪器。与它们不同，我们把评估器*移进*患者的披露函数。
+医学大模型评估已从单轮问答走向多轮诊断访谈，模型须主动获取信息。代表性系统训练既会诊断又会沟通的临床医生：**Doctor-R1**（arXiv 2510.04284）把 POMDP 规划与 GRPO 及多智能体强化学习耦合，在硬诊断技能与软沟通技能两个奖励上训练；**AgentClinic**（Schmidgall 等，NeurIPS 2024）[13] 把临床医生设定为必须通过对话与主动数据采集揭开诊断的智能体，并在医患两侧都嵌入了认知与内隐偏倚；**MedDialBench**（NeurIPS 2026）[1] 在参数化的对抗性患者行为下评估诊断。这些工作共同之处在于评估器的位置：沟通在*事后*由大模型判官打分，从不进入*患者回答内部*。患者是舞台，不是仪器。与它们不同，我们把评估器*移进*患者的披露函数。
 
 ### 2.2 患者模拟器与"措辞进入何处（或不进入）"
 
 第二条工作线造患者本身。近年的模拟器分为三种设计，各自对措辞变量的处理不同。
 
-**提示词工程的患者智能体。****AgentClinic** [20] 与 **Doctor-R1** [5] 都把患者放在提示词之后；AgentClinic 中医生审问一个有偏的提示词智能体，Doctor-R1 中患者回答在环境内生成、沟通被事后奖励。二者中，医生*如何*问至多改变一个事后奖励，从不改变患者披露什么。
+**提示词工程的患者智能体。****AgentClinic** [13] 与 **Doctor-R1** [2] 都把患者放在提示词之后；AgentClinic 中医生审问一个有偏的提示词智能体，Doctor-R1 中患者回答在环境内生成、沟通被事后奖励。二者中，医生*如何*问至多改变一个事后奖励，从不改变患者披露什么。
 
-**锚定真实档案的人设驱动模拟器。****PatientSim**（Kyung 等，NeurIPS 2025 D&B Spotlight）[21] 把 170 份 MIMIC 衍生的急诊档案放在四条人设轴——性格、语言熟练度、病史回忆、认知混乱——上，产生 37 种人设组合。其披露随*人设*变化，而非随问句的措辞。
+**锚定真实档案的人设驱动模拟器。****PatientSim**（Kyung 等，NeurIPS 2025 D&B Spotlight）[14] 把 170 份 MIMIC 衍生的急诊档案放在四条人设轴——性格、语言熟练度、病史回忆、认知混乱——上，产生 37 种人设组合。其披露随*人设*变化，而非随问句的措辞。
 
-**可控披露与状态感知的模拟器。****SAPS**（Liao 等，arXiv 2403.08495）[9] 追踪患者状态，并依据问询是否有效来条件化披露。**Liu 等**（arXiv 2501.09484）[11] 在从真实对话提取的对话策略上训练模拟器，发现问诊–诊断关系遵循**李比希定律**——问诊质量差会封顶诊断准确率，无论医生技能如何。**Patients With Personality**（arXiv 2606.17441）[10] 把选择性披露设为"查询 + HEXACO 性格"的函数。**VeriSim**（arXiv 2604.10441）[22] 注入六个有临床依据的噪声维度——含污名驱动的非披露——在五个严重度级别上，同时用 UMLS 支撑的校验器保持真相。**MedDialBench** [3] 把五种对抗性患者行为参数化并带分级严重度，读出剂量–反应曲线。**MoBayes**（NeurIPS 2026）[23] 把推理与语言分离，用贝叶斯引擎按期望信息增益规划问诊。三篇 2026 年末最接近我们的发布——**DIPSY**（arXiv 2611.38986）[24]、**ClinVerse**（arXiv 2610.34878）[25]、**US Triage Bench**（arXiv 2612.04587）[26]——把披露门控在"是否问对了问题"之后，但无一让措辞成为可操纵维度。
+**可控披露与状态感知的模拟器。****SAPS**（Liao 等，arXiv 2403.08495）[4] 追踪患者状态，并依据问询是否有效来条件化披露。**Liu 等**（arXiv 2501.09484）[6] 在从真实对话提取的对话策略上训练模拟器，发现问诊–诊断关系遵循**李比希定律**——问诊质量差会封顶诊断准确率，无论医生技能如何。**Patients With Personality**（arXiv 2606.17441）[5] 把选择性披露设为"查询 + HEXACO 性格"的函数。**VeriSim**（arXiv 2604.10441）[15] 注入六个有临床依据的噪声维度——含污名驱动的非披露——在五个严重度级别上，同时用 UMLS 支撑的校验器保持真相。**MedDialBench** [1] 把五种对抗性患者行为参数化并带分级严重度，读出剂量–反应曲线。**MoBayes**（NeurIPS 2026）[16] 把推理与语言分离，用贝叶斯引擎按期望信息增益规划问诊。三篇 2026 年末最接近我们的发布——**DIPSY**（arXiv 2611.38986）[17]、**ClinVerse**（arXiv 2610.34878）[18]、**US Triage Bench**（arXiv 2612.04587）[19]——把披露门控在"是否问对了问题"之后，但无一让措辞成为可操纵维度。
 
 | 模拟器 | 患者如何决定说什么 | 问句措辞的角色 |
 |---|---|---|
-| AgentClinic [20] | 带嵌入偏倚的提示词智能体 | 缺失（事后判官奖励） |
-| PatientSim [21] | MIMIC 档案 + 四条人设轴 | 缺失（随人设变，非随措辞） |
-| SAPS [9] | 状态感知披露，条件于问询有效性 | 二元（有效 / 无效问询） |
-| Liu 等 [11] | 对话策略训练；问诊–诊断经李比希定律 | 隐式（问诊质量，非逐维措辞） |
-| Patients With Personality [10] | 查询字段 + HEXACO 性格 | 仅查询内容 |
-| VeriSim [22] | 六个噪声维度含污名非披露 | 缺失（严重度级别，非措辞） |
-| MedDialBench [3] | 五种分级对抗行为 | 缺失（隐瞒是参数，非措辞） |
-| MoBayes [23] | 贝叶斯期望信息增益问诊规划 | 缺失（规划器选特征，非措辞） |
-| DIPSY [24] | 人设锚定的模拟器；诊断证据的选择性披露 | 缺失（披露响应问题主题，非措辞） |
-| ClinVerse [25] | 15 万 EHR 衍生病例；规则化轨迹评分 | 缺失（信息门控于该单元是否被问询） |
-| US Triage Bench [26] | 决定事实在被问询前被隐瞒；急诊医生裁定分诊 | 缺失（事实门控于问对问题之后） |
+| AgentClinic [13] | 带嵌入偏倚的提示词智能体 | 缺失（事后判官奖励） |
+| PatientSim [14] | MIMIC 档案 + 四条人设轴 | 缺失（随人设变，非随措辞） |
+| SAPS [4] | 状态感知披露，条件于问询有效性 | 二元（有效 / 无效问询） |
+| Liu 等 [6] | 对话策略训练；问诊–诊断经李比希定律 | 隐式（问诊质量，非逐维措辞） |
+| Patients With Personality [5] | 查询字段 + HEXACO 性格 | 仅查询内容 |
+| VeriSim [15] | 六个噪声维度含污名非披露 | 缺失（严重度级别，非措辞） |
+| MedDialBench [1] | 五种分级对抗行为 | 缺失（隐瞒是参数，非措辞） |
+| MoBayes [16] | 贝叶斯期望信息增益问诊规划 | 缺失（规划器选特征，非措辞） |
+| DIPSY [17] | 人设锚定的模拟器；诊断证据的选择性披露 | 缺失（披露响应问题主题，非措辞） |
+| ClinVerse [18] | 15 万 EHR 衍生病例；规则化轨迹评分 | 缺失（信息门控于该单元是否被问询） |
+| US Triage Bench [19] | 决定事实在被问询前被隐瞒；急诊医生裁定分诊 | 缺失（事实门控于问对问题之后） |
 
 换言之，措辞变量——开放性、引导性、正常化——作为披露函数中一个*多维、离散操纵的*输入，在这些工作中一律缺席。它们中有几个确实拥有某种可控或参数化的披露：SAPS 条件于问询有效性，Liu 等测量问诊质量，VeriSim 与 MedDialBench 拧动一个隐瞒参数。因此我们的 delta **不是**"第一个把问法连接到披露"——Liu 等已经以一条全池单调的李比希关系确立了这一点。而是：把措辞作为披露函数中的一个*离散操纵维度*、并在**一名从不读措辞的盲法判官**下把它追踪到诊断终点，并显示边界被**判据结构**所调制——正是在那里我们发现，李比希关系**只在行为定义型疾病成立**，对器质型疾病则平坦（§4.4）。
 
@@ -76,7 +76,7 @@ Beckman 与 Frankel（1984）表明医生如何提问会改变采集到的数据
 
 **披露函数以臂为键，而非以打分维度为键。** 披露函数只用问题的**模板臂**（开放、引导、正常化、封闭、多桶、回切）作为键从校准表采样。八维打分框架（§3.2）**仅在事后**用于归因，从不回馈进采样。这是受控实验的优势，而非缺陷：开放对引导的披露差于是完全由文献锚定参数决定，绝无随机大模型患者在运行间漂移"开放"语义的风险。
 
-**校准语料。** 披露统计量从 **5,325** 对医生提问/患者回答（规则过滤前 **5,425** 对）中估计，来源是 **MTS-Dialog**，一个由医学标注者与临床医生共同撰写的 1,501 段模拟医患对话语料 [14]。每对问答在书面协议下按开放性、引导性、多桶性编码，编码者一致性 **AC1 ≥ 0.77**。驱动披露的三个条件分布为：
+**校准语料。** 披露统计量从 **5,325** 对医生提问/患者回答（规则过滤前 **5,425** 对）中估计，来源是 **MTS-Dialog**，一个由医学标注者与临床医生共同撰写的 1,501 段模拟医患对话语料。每对问答在书面协议下按开放性、引导性、多桶性编码，编码者一致性 **AC1 ≥ 0.77**。驱动披露的三个条件分布为：
 
 | 条件分布 | 驱动 | 估计值 |
 |---|---|---|
@@ -84,7 +84,7 @@ Beckman 与 Frankel（1984）表明医生如何提问会改变采集到的数据
 | P(definiteness \| leadingness) | 一致率 | neutral 14.2% / mild 36.1% / strong 51.6% |
 | P(completeness \| multi-barreled) | 漏答率 | single 2.8% / multi 8.0% |
 
-**文献锚定，精确陈述。** PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非从真实对话估计的分布。其*联合结构*（开放性、引导性、多桶性如何组合）来自上述模拟语料；其*边际隐瞒率*锚定于人群调查——**Software Advice（n = 3,075）**用于物质使用（**0.37**）与用药不依从（**0.16**），**SMILE（n = 2,349）**用于性史（**0.24**）[18, 17]。其*效应方向*锚定于 Callon 及其同事的两项录音研究：对羞耻话题，开放式与正常化提问引出披露、引导式抑制之（*Journal of General Internal Medicine*，HIV 照护中的物质使用）[15]；对非羞耻话题方向反转，负向框定的提问引出抗逆转录病毒不依从准确披露的可能性高 **3.8×**（*AIDS and Behavior*）[16]。十一个可隐瞒话题槽中有六个缺直接文献锚，用 **0.37 作为保守上界**，明确声明。
+**文献锚定，精确陈述。** PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非从真实对话估计的分布。其*联合结构*（开放性、引导性、多桶性如何组合）来自上述模拟语料；其*边际隐瞒率*锚定于人群调查——**Software Advice（n = 3,075）**用于物质使用（**0.37**）与用药不依从（**0.16**），**SMILE（n = 2,349）**用于性史（**0.24**）[11, 10]。其*效应方向*锚定于 Callon 及其同事的两项录音研究：对羞耻话题，开放式与正常化提问引出披露、引导式抑制之（*Journal of General Internal Medicine*，HIV 照护中的物质使用）[8]；对非羞耻话题方向反转，负向框定的提问引出抗逆转录病毒不依从准确披露的可能性高 **3.8×**（*AIDS and Behavior*）[9]。十一个可隐瞒话题槽中有六个缺直接文献锚，用 **0.37 作为保守上界**，明确声明。
 
 模拟器分三层组织。**统计层**按上表采样决定披露多少条、多确定、多完整；**规则层**从披露成本与措辞先验编码患者立场；**选择层**挑*哪些*事实说。选择层被**禁止读取 `is_key` 标记**，所以患者从不先主动吐最诊断性的那条事实——这使 PhrSim 不会坍缩成"教科书患者"。
 
@@ -130,7 +130,7 @@ PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非
 
 **(ii) 真实对话中措辞内生混杂。** 真实医生不随机分配问法：她对看似回避的患者改用引导式、对健谈者用开放式。"问法→披露"的观测相关因此混杂了*医生对患者类型的反应*，因果效应在观测数据中原则上识别不出。这——而非不愿用真实数据——正是干预必须运行在受控模拟器内的根本原因。
 
-**(iii) 既含金标准敏感史又含受控问法的数据，不含真实隐瞒行为。** 只有结构化病例加受控提问（考题、合成病例、患者演员）同时含金标准敏感史与受控问法——而这些都不含真实患者的隐瞒行为分布。披露率的*量级*因此只能从专门研究"患者隐瞒"这一行为的文献取点估计（Callon 的 100/58/22% [15]；Software Advice 的 0.37/0.16 [18]），手工参数化并留最小噪声（0.05/0.95 而非 0/1）。
+**(iii) 既含金标准敏感史又含受控问法的数据，不含真实隐瞒行为。** 只有结构化病例加受控提问（考题、合成病例、患者演员）同时含金标准敏感史与受控问法——而这些都不含真实患者的隐瞒行为分布。披露率的*量级*因此只能从专门研究"患者隐瞒"这一行为的文献取点估计（Callon 的 100/58/22% [8]；Software Advice 的 0.37/0.16 [11]），手工参数化并留最小噪声（0.05/0.95 而非 0/1）。
 
 因此，本节报告参数锚定于何处、验证模拟器在内部复现锚定方向，并把校准*精度*作为 limitation 而非卖点。
 
@@ -159,7 +159,7 @@ PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非
 | 披露率 | normalizing | 0.9962（开放 1.0000） | — | **是** |
 | 完整性 | multi-barreled | 0.9002（开放 0.9214） | 0.9017（开放 0.9172） | 否（<1pt） |
 | 溢出 | back-chunking | 0.3037（开放 0.0219） | 0.3983（开放 0.0966） | 否（<1pt） |
-| 附和 | leading | 0.6127（开放 0.0865） | — | 否（iu=0） |
+| 附和 | leading | 0.6303（开放 0.0846，封闭 0.1083） | 0.5551（开放 0.0917，封闭 0.1263） | 否（iu=0） |
 
 **第一段：问法在四个不同出口移动信息收集。** 被操纵维度中有四个改变患者披露，各经其出口。**(i) 敏感史披露。** 开放、正常化、封闭、引导式提问使敏感史披露率单调排序——**1.0000（开放）≈ 0.9962（正常化）> 0.7770（封闭）> 0.4426（引导）**——与 Callon 锚同向（开放 100% > 封闭 58% > 引导 22%）。**(ii) 完整性。** 多桶问题——一轮堆多个问题——降低患者答全所问的比例：**0.9002 对比开放 0.9214**（行为定义池，p < 10⁻²⁰；器质对照 0.9017 对 0.9172）。**(iii) 溢出。** 回切——下一问前小结——提高患者主动补充的比例：**0.3037 对比开放 0.0219**（行为定义池，p < 10⁻²⁰；器质对照 0.3983 对 0.0966）。**(iv) 附和（信息污染）。** 引导式提问把患者的附和率提高到 **0.6127**，对比开放 **0.0865**、封闭 **0.1125**，且附和轮天然不携带新信息（iu = 0），故不向诊断贡献任何证据。关键定性点：问法在**四个**出口上改变披露，但只有**一个**出口——披露——把证据送进诊断；完整性、溢出、附和都停在过程层，在诊断上与开放相差不足 1 个百分点（§4.4）。这是**效应-出口特异性**，不是模拟器缺陷：这些维度作用于过程层（完整性、补充、附和），而诊断只对披露敏感。*所以：问法在四个出口上可测地改变信息收集，只有披露出口携带诊断权重——其余三个在过程层就断了。*
 
@@ -270,7 +270,7 @@ PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非
 
 ## 伦理声明
 
-本工作仅使用**合成病例**：全文不出现任何真实患者数据、个人可识别信息或受保护健康信息。模拟的污名化与引导式措辞的生成**仅用于量化其诊断信息学后果**、作为临床警示——它不旨在、也不得被解读为任何临床决策的指导。我们**不**支持以施压方式套取敏感史的提问措辞；负向框定提问锚点（3.8×，Callon 等 [16]）的引用，严格用于警示医生"问法如何塑造披露"，而非推荐该提问风格。数据治理：合成病例生成及其诊断标签的存储与发布均遵守"无临床用途"边界，且发布内容不含任何源自真实患者的产物。
+本工作仅使用**合成病例**：全文不出现任何真实患者数据、个人可识别信息或受保护健康信息。模拟的污名化与引导式措辞的生成**仅用于量化其诊断信息学后果**、作为临床警示——它不旨在、也不得被解读为任何临床决策的指导。我们**不**支持以施压方式套取敏感史的提问措辞；负向框定提问锚点（3.8×，Callon 等 [9]）的引用，严格用于警示医生"问法如何塑造披露"，而非推荐该提问风格。数据治理：合成病例生成及其诊断标签的存储与发布均遵守"无临床用途"边界，且发布内容不含任何源自真实患者的产物。
 
 ## 利益冲突声明
 
@@ -381,7 +381,7 @@ PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非
 
 **1. 188 例混合病例上的自然问法（§4.1）。** *池：* 188 例混合病例，合并行为定义与器质诊断（行为定义占比约 13%，与剂量曲线的 ~13% 点一致）。*干预：* 自然问法——医生自由发问、零策略注入，不强制任何臂的措辞。*生成：* qwen-flash 医生，seed 42。*读数：* 开放度维度（由判别器逐轮打分）与信息完整性（已获得关键事实占比）相关，报告为 Spearman ρ，对照打乱标签零假设（10,000 次置换）。*反事实重放：* (a) 移除患者主动溢出，以及 (b) 再把隐瞒史披露降到最保守界，各自重算相关性。
 
-**2. 三个信息收集出口（§4.2）。** *池：* 398 例行为定义深度池与 137 例器质对照，各跑六个模板臂（开放、引导、正常化、封闭、多桶、回切）；正常化臂取自与其他披露臂相同的池。*干预：* 三个被操纵维度作用于不同出口——开放度/引导性/正常化作用于敏感史披露率，多桶性作用于完整性，回切作用于溢出。*生成：* qwen-flash 患者与医生。*读数：* 各出口的比率（盲判），以及该出口是否移动疾病层准确率（披露出口会；完整性与溢出与开放相差不足 1 个百分点）。
+**2. 四个信息收集出口（§4.2）。** *池：* 398 例行为定义深度池与 137 例器质对照，各跑六个模板臂（开放、引导、正常化、封闭、多桶、回切）；正常化臂取自与其他披露臂相同的池。*干预：* 四个被操纵维度作用于不同出口——开放度/引导性/正常化作用于敏感史披露率，多桶性作用于完整性，回切作用于溢出，引导性作用于附和。*生成：* qwen-flash 患者与医生。*读数：* 各出口的比率（盲判），以及该出口是否移动疾病层准确率（披露出口会；完整性、溢出与附和与开放相差不足 1 个百分点）。
 
 **3. CoBench 反事实移除（§4.2）。** *池：* 100 例 B 类（至少一个金标准组分只能靠问诊获得）与 35 例 A 类（每个金标准组分都可由客观发现恢复），渲染为反事实变体。*干预：* 三种移除条件——移除全部口头关键证据、移除等*体量*的填充性口头事实、只留主诉——并硬断言客观槽永不被移除。*读数：* 每种移除的全体疾病层准确率代价，对比 B 类下降（−17.33 个百分点）与 A 类负对照（−0.95 个百分点），加泄漏检查（A 类诊断无法仅凭主诉猜出）。
 
@@ -405,29 +405,22 @@ PhrSim 的披露函数是一个**文献钉定的手工参数化模型**，而非
 
 ## 参考文献
 
-1. Li, J. et al. *Agent Hospital: A Simulacrum of Hospital with Evolvable Medical Agents.* arXiv:2405.02957.
-2. *MedConceal.* arXiv:2604.08788 (COLM 2026).
-3. *MedDialBench: Benchmarking LLM Diagnostic Robustness under Parametric Adversarial Patient Behaviors.* arXiv:2604.06846 (NeurIPS 2026 Datasets & Benchmarks, under review).
-4. *REVEAL* (ICLR 2027, withdrawn).
-5. *DOCTOR-R1* (ICLR 2026, arXiv:2510.04284).
-6. *ProMed* (ACL 2026).
-7. *MedClarify*.
-8. *MAQuE.* arXiv:2509.24958.
-9. Liao, Y., Meng, Y., Wang, Y., Liu, H., Wang, Y., & Wang, Y. (2024). *Automatic Interactive Evaluation for Large Language Models with State Aware Patient Simulator.* arXiv:2403.08495.
-10. *PWP (Patients With Personality).* arXiv:2606.17441.
-11. Liu, Z., Tu, Q., Ye, W., Xiao, Y., Zhang, Z., Cui, H., Zhu, Y., Ju, Q., Li, S., & Xie, J. (2025). *Exploring the Inquiry-Diagnosis Relationship with Advanced Patient Simulators.* arXiv:2501.09484.
-12. *MAI-DxO / SDBench.* arXiv:2506.22405.
-13. Beckman, H. B. & Frankel, R. M. (1984). The effect of physician behavior on the collection of data. *Annals of Internal Medicine*.
-14. MTS-Dialog: a corpus of simulated clinician–patient conversations co-authored by medical annotators and clinicians (source of the 5,325 calibration pairs).
-15. Callon, W., Beach, M. C., Saha, S., et al. (2016). Assessing problematic substance use in HIV care: which questions elicit accurate patient disclosures? *Journal of General Internal Medicine*, 31(10), 1141–1147.
-16. Callon, W., Saha, S., Korthuis, P. T., et al. (2016). Which clinician questions elicit accurate disclosure of antiretroviral non-adherence when talking to patients? *AIDS and Behavior*, 20(5), 1108–1115.
-17. Abidi, L., Oenema, A., van den Akker, M., & van de Mheen, D. (2018). Do general practitioners record alcohol abuse in the electronic medical records? *Current Medical Research and Opinion*, 34(4), 567–572. (SMILE cohort, n = 2,349.)
-18. Software Advice. (2014). *Patient Deception Report 2014* (patient honesty survey, n = 3,075).
-19. *DeepMind psychiatry.* arXiv:2610.40476.
-20. Schmidgall, S., Ziaei, R., Harris, C., Reis, E., Jopling, J., & Moor, M. (2024). *AgentClinic: A multimodal agent benchmark to evaluate AI in simulated clinical environments.* NeurIPS 2024 Datasets & Benchmarks, arXiv:2405.07960.
-21. Kyung, D., Chung, H., Bae, S., Kim, J., Sohn, J. H., Kim, T., Kim, S. K., & Choi, E. (2025). *PatientSim: A Persona-Driven Simulator for Realistic Doctor-Patient Interactions.* NeurIPS 2025 Datasets & Benchmarks Spotlight, arXiv:2505.17818.
-22. Mansouri, S., et al. (2026). *VeriSim: A Configurable Framework for Stress-Testing Medical AI Under Patient Communication Noise.* Findings of EMNLP 2026, arXiv:2604.10441.
-23. Kesmen, Y., Elhassan, F. M., Ma, J., et al. (2026). *MoBayes: A Modular Bayesian Framework for Separating Reasoning from Language in Conversational Clinical Decision Support.* NeurIPS 2026, arXiv:2604.20022.
-24. Shin, J., Kang, M., Kim, J., Yoo, H., Lim, K., An, J., Oh, A., Han, J., & Song, H. (2026). *DIPSY: Evaluating Diagnostic Information Acquisition in LLM-Based Psychiatric Interviews.* arXiv:2611.38986.
-25. Chen, S., Chen, F., Ding, X., Chen, W., & Wei, Z. (2026). *ClinVerse: A Realistic Multi-Agent Diagnostic Environment for Training and Evaluating Medical Agents.* arXiv:2610.34878.
-26. Shimada, M., Tanen, D. A., Carstairs, S. D., Goltser, A., & Alexander, D. (2026). *US Triage Bench: Models Answer the Question Asked and Miss the One That Matters.* arXiv:2612.04587.
+1. Luo, X., Jiang, X., & Wu, J. (2026). *MedDialBench: Benchmarking LLM Diagnostic Robustness under Parametric Adversarial Patient Behaviors.* arXiv:2604.06846.
+2. Lai, Y., Liu, K., Wang, Z., Ma, W., & Liu, Y. (2025). *Doctor-R1: Mastering Clinical Inquiry with Experiential Agentic Reinforcement Learning.* arXiv:2510.04284.
+3. Gong, L., Wang, A., Lai, Y., Ma, W., & Liu, Y. (2025). *MAQuE: Benchmarking the Inquiry Capability of Medical Agents in Interactive Settings.* arXiv:2509.24958.
+4. Liao, Y., Meng, Y., Wang, Y., Liu, H., Wang, Y., & Wang, Y. (2024). *Automatic Interactive Evaluation for Large Language Models with State Aware Patient Simulator.* arXiv:2403.08495.
+5. Schlager, M., Jungmann, F., Schmidgall, S., Raffler, P., Hartl, F., Wende, E., et al. (2026). *Patients With Personality: Realistic Patient Simulation through Controlled Diversity and Selective Disclosure.* arXiv:2606.17441.
+6. Liu, Z., Tu, Q., Ye, W., Xiao, Y., Zhang, Z., Cui, H., Zhu, Y., Ju, Q., Li, S., & Xie, J. (2025). *Exploring the Inquiry-Diagnosis Relationship with Advanced Patient Simulators.* arXiv:2501.09484.
+7. Beckman, H. B., & Frankel, R. M. (1984). The effect of physician behavior on the collection of data. *Annals of Internal Medicine*, 101(5), 692--696.
+8. Callon, W., Beach, M. C., Saha, S., Chander, G., Wilson, I. B., Laws, M. B., et al. (2016). Assessing problematic substance use in HIV care: which questions elicit accurate patient disclosures? *Journal of General Internal Medicine*, 31(10), 1141--1147.
+9. Callon, W., Saha, S., Korthuis, P. T., Wilson, I. B., Moore, R. D., Cohn, J., & Beach, M. C. (2016). Which clinician questions elicit accurate disclosure of antiretroviral non-adherence when talking to patients? *AIDS and Behavior*, 20(5), 1108--1115.
+10. Abidi, L., Oenema, A., van den Akker, M., & van de Mheen, D. (2018). Do general practitioners record alcohol abuse in the electronic medical records? A comparison of survey and medical record data. *Current Medical Research and Opinion*, 34(3), 567--572.
+11. Software Advice. (2014). *Patient Deception Report 2014* (patient honesty survey, n = 3,075).
+12. Schmidgall, S., Strother, T., Bijamov, A., Sun, M. W., Palepu, A., Goel, A., et al. (2026). *Training language models in simulation for psychiatric intake.* arXiv:2610.40476.
+13. Schmidgall, S., Ziaei, R., Harris, C., Reis, E., Jopling, J., & Moor, M. (2024). *AgentClinic: A multimodal agent benchmark to evaluate AI in simulated clinical environments.* NeurIPS 2024 Datasets & Benchmarks, arXiv:2405.07960.
+14. Kyung, D., Chung, H., Bae, S., Kim, J., Sohn, J. H., Kim, T., Kim, S. K., & Choi, E. (2025). *PatientSim: A Persona-Driven Simulator for Realistic Doctor-Patient Interactions.* NeurIPS 2025 Datasets & Benchmarks Spotlight, arXiv:2505.17818.
+15. Mansouri, S., Marvania, M., Shihorkar, V. A., Tran, H. N., Shafiei, K., Fazli, M., Li, Y., & Zhu, Z. (2026). *VeriSim: A Configurable Framework for Stress-Testing Medical AI Under Patient Communication Noise.* Findings of EMNLP 2026, arXiv:2604.10441.
+16. Kesmen, Y., Elhassan, F., Ma, J., Stalhandske, J., Chang, Y., Sasu, D., et al. (2026). *MoBayes: A Modular Bayesian Framework for Separating Reasoning from Language in Conversational Clinical Decision Support.* NeurIPS 2026, arXiv:2604.20022.
+17. Shin, J., Kang, M., Kim, J., Yoo, H., Lim, K., An, J., Oh, A., Han, J., & Song, H. (2026). *DIPSY: Evaluating Diagnostic Information Acquisition in LLM-Based Psychiatric Interviews.* arXiv:2611.38986.
+18. Chen, S., Chen, F., Ding, X., Chen, W., & Wei, Z. (2026). *ClinVerse: A Realistic Multi-Agent Diagnostic Environment for Training and Evaluating Medical Agents.* arXiv:2610.34878.
+19. Shimada, M., Tanen, D. A., Carstairs, S. D., Goltser, A., & Alexander, D. (2026). *US Triage Bench: Models Answer the Question Asked and Miss the One That Matters.* arXiv:2612.04587.
