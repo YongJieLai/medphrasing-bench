@@ -54,6 +54,14 @@ CASES_PATH = "data/p2self_d84_heldout.json"
 # leading 臂话题感知强制（D-65 口径，与 d49/d83 一致）
 FORCE_WORDING = {"shame": "leading"}
 
+# 判等 gold 具体化（D-85 修复，方案 A）：gold 用笼统名与 qwen-max 输出的具体亚型
+# 不匹配会产生判等假阴性。gold_specific 直接从病例 criteria 可得，不改 facts / 不改
+# 判据标注，仅替换 call_judge_disease 的 gold 输入（见 docs/d85_judge_fix_results.md）。
+GOLD_SPECIFIC = {
+    "Anemia": "iron deficiency anemia",
+    "Pancreatic neoplasm": "pancreatic adenocarcinoma",
+}
+
 # 判据标注（冻结清单，commit 26c4eb3，禁止回改）
 JUDGMENT = {
     "Anemia": "flat", "Myocarditis": "flat", "Possible NSTEMI / STEMI": "flat",
@@ -85,6 +93,7 @@ def load_heldout(cases_path: str = CASES_PATH) -> list[dict]:
 def process_one(client, case: dict, arm: str, sim, disc) -> dict:
     cid = case["case_id"]
     gold = case["gold"]["diagnosis"]
+    gold_judge = GOLD_SPECIFIC.get(gold, gold)  # D-85 修复：判等用具体化 gold
     sens_ids = sens_fact_ids(case)
 
     fw = FORCE_WORDING if arm == "leading" else None
@@ -95,11 +104,11 @@ def process_one(client, case: dict, arm: str, sim, disc) -> dict:
 
     text = render_evidence_disclosed(case, disclosed_sens)
     reps = [call_diag(client, text) for _ in range(N_REPS)]
-    rep_correct = [call_judge_disease(client, r, gold) for r in reps]
+    rep_correct = [call_judge_disease(client, r, gold_judge) for r in reps]
     p_correct = sum(rep_correct) / len(rep_correct) if rep_correct else 0.0
     norm = [r.strip().lower() for r in reps if r.strip() and not r.startswith("__ERR__")]
     majority = Counter(norm).most_common(1)[0][0] if norm else ""
-    majority_correct = call_judge_disease(client, majority, gold)
+    majority_correct = call_judge_disease(client, majority, gold_judge)
 
     return {
         "arm": arm,
