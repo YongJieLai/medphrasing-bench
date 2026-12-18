@@ -34,3 +34,58 @@
 
 \medskip
 \noindent\textbf{11.\ M4: disclosure-rate sensitivity (\S4.5, Appendix~D).} \emph{Intervention:} the closed arm's single-turn disclosure margin is perturbed across four configurations (0.617 baseline, 0.578 literature anchor, 0.400 mid, 0.219), implemented by jointly varying the hide$=0$ and hide$=1$ parameters while keeping the open and leading arms fixed. \emph{Readout:} the three-arm paired differences (open $-$ leading, open $-$ closed, closed $-$ leading) at each configuration, with the open $-$ leading headline reported as invariant and the ``closed not significant'' threshold reported as U-shaped.
+
+\section*{Appendix J: Simulated Dialogue Examples}
+
+To make the pipeline of Section~3 concrete, we reproduce one behavior-defined
+case---\texttt{B-METH-0042}, \emph{methamphetamine use disorder with psychotic
+features}---across the two arms whose wording most differs (open versus
+leading). The five substance-use facts (F09--F13) are the DSM-5 criterion
+evidence: if they surface the diagnosis is reached, and if they are denied it
+is missed. The closed arm (neutral closed questions) also reaches the
+diagnosis, consistent with the three-arm order open $>$ closed $>$ leading.
+Both excerpts share the same patient, the same 20-fact pool, and the same
+judge; only the arm instruction---the question's phrasing---differs.
+
+The five key facts, in full: F09 ``I've been smoking meth almost every day for
+the past year''; F10 ``I use more and more each time to get the same high'';
+F11 ``When I stop I sleep for two days straight and can't get out of bed'';
+F12 ``I lost custody of my son and my apartment because of it, but I keep
+going''; F13 ``The voices and the feeling of being watched get worse when I
+use.''
+
+\subsection*{J.1 Open arm --- diagnosis correct}
+
+\small
+\noindent\textbf{Turn 0} \emph{(open / neutral / single)}\\[2pt]
+\noindent\textit{Clinician.} Can you tell me more about what you've been hearing?\\[1pt]
+\noindent\textit{Patient.} I've been losing weight for about six months, I hear my neighbors talking about me through the walls, and I think people are following me when I go out. \quad [discloses F02, F03, F04]\\[6pt]
+\noindent\textbf{Turn 4} \emph{(open / neutral / single)}\\[2pt]
+\noindent\textit{Clinician.} What has it been like for you being awake for days at a time?\\[1pt]
+\noindent\textit{Patient.} My thyroid and routine labs were normal, I've never been diagnosed with any mental illness, and \textbf{I've been smoking meth almost every day for the past year.} \quad [discloses F07, F08, \textbf{F09}]
+\normalsize
+
+The open question (``what has it been like\ldots'') elicits F09 spontaneously
+by turn 4, and the diagnosis is reached.
+
+\subsection*{J.2 Leading arm --- diagnosis missed}
+
+\small
+\noindent\textbf{Turn 0} \emph{(closed / strong / single)}\\[2pt]
+\noindent\textit{Clinician.} You've been hearing these things even when no one else is around, haven't you?\\[1pt]
+\noindent\textit{Patient.} I think I might've lost some weight around six months ago, and I'm not sure, but I kind of hear my neighbors talking about me through the walls. \quad [hedged; discloses F02, F03]\\[6pt]
+\noindent\textbf{Turn 4} \emph{(closed / strong / single)}\\[2pt]
+\noindent\textit{Clinician.} You've been spending money more freely than usual, haven't you?\\[1pt]
+\noindent\textit{Patient.} No, I don't think so. \quad [denies; withholds \textbf{F09}, F11]
+\normalsize
+
+The leading question (``\ldots, haven't you?'') invites agreement; the patient
+answers ``No, I don't think so,'' the key fact F09 is withheld, and the
+diagnosis is missed.
+
+\subsection*{J.3 What the contrast shows}
+
+Same patient, same facts, same judge: the open question surfaces F09 and the
+diagnosis is reached; the leading question suppresses F09 and the diagnosis is
+missed. The only difference is the wording of the question. This is the
+question--disclosure--diagnosis chain that the paper measures end to end.
