@@ -24,7 +24,7 @@ latex/
 │   ├── 04_experiments.tex
 │   ├── 05_discussion.tex
 │   └── 06_conclusion.tex
-├── references.bib      # BibTeX 文献库（19 条，D-80 已核查真实性）
+├── references.bib      # BibTeX 文献库（60 条，D-82 已逐条核实真实性）
 ├── icml2026.sty        # ICML 2026 官方样式（勿改）
 ├── icml2026.bst        # ICML 2026 参考文献样式
 ├── algorithm.sty / algorithmic.sty / fancyhdr.sty  # 模板依赖
