@@ -1,0 +1,40 @@
+\section{Introduction}
+
+How a clinician asks changes what the patient discloses, and thereby what can be diagnosed. Beckman and Frankel recorded 74 office visits and found physicians interrupting their patients with closed-ended questions in 69\% of them, losing information as a direct consequence~\cite{beckman1984}; Callon quantified the direction and magnitude of this effect in audio of 162 HIV patients: open-ended and normalizing questions elicited accurate disclosure 100\% of the time, closed-ended 58\%, and leading only 22\%~\cite{callon2016jgim}. Yet this relationship has not been modeled in LLM-based interactive medical interviewing. Existing patient simulators---gated (DeepMind~\cite{deepmind}, MAQuE~\cite{maque}), prompt-engineered (AgentClinic, Doctor-R1), persona-driven (PatientSim), and controllable-disclosure or state-aware (SAPS, Liu et al., VeriSim, MedDialBench, MoBayes)---none let \emph{how the question is asked} enter the function by which the patient decides \emph{what to disclose}: whether the question is asked gently or bluntly, the patient gives the same information.
+
+\begin{table}[t]
+\centering\small
+\caption{Task positioning: which systems let \emph{phrasing} enter the disclosure function, read the chain blind, and locate a boundary.}
+\label{tab:positioning}
+\begin{tabular}{@{}p{2.3cm}ccc@{}}
+\toprule
+\textbf{Approach} & \textbf{Phrasing} & \textbf{Blind} & \textbf{Boundary} \\
+\midrule
+Gated (DeepMind, MAQuE) & $\times$ & $\times$ & $\times$ \\
+Prompt-engineered (AgentClinic, Doctor-R1) & $\times$ & $\times$ & $\times$ \\
+Persona-driven (PatientSim) & $\times$ & $\times$ & $\times$ \\
+Controllable-disclosure (SAPS, Liu, VeriSim, MedDialBench, MoBayes) & $\times^{\dagger}$ & $\times$ & $\times$ \\
+\midrule
+\textbf{IQE / PhrSim (ours)} & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+{\footnotesize $^{\dagger}$Parameterize concealment, not per-dimension phrasing.}
+\end{table}
+
+We therefore introduce \textbf{PhrSim}, which brings \emph{how the question is asked} into the disclosure function as a multi-dimensional, manipulable variable. Its disclosure statistics are estimated from a clinician-authored corpus (5{,}325 question--answer pairs); per-topic concealment rates are anchored to population surveys, and the direction in which phrasing moves disclosure is anchored to audio-recorded studies. Together with the \textbf{interactive questioning evaluation (IQE)} task, we turn the questioning--disclosure--diagnosis chain into a measurable object, and both ends of the chain are measured independently: at the input, a \textbf{Questioning Style Meter (QSM)} quantifies \emph{how} the clinician asks into eight attributable dimensions; at the output, a \textbf{blind judge} reasons from the disclosed evidence alone, never the wording, so the final link is not contaminated by phrasing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_chain.pdf}
+\caption{The IQE loop (teaser): a question's phrasing, scored by the QSM, enters PhrSim's disclosure function; the disclosed evidence is read by a blind judge that never sees the wording; the diagnosis closes the chain.}
+\label{fig:chain}
+\end{figure}
+
+Once the chain is built, a natural hypothesis is that it holds for every disease---that questioning moves diagnostic accuracy regardless of the disease being diagnosed. We find it does not: diseases differ in how sensitive they are to wording. Behavior-defined disorders are diagnosed by counting symptom criteria, so poor wording reduces the symptoms a patient reports and thereby flips the diagnosis; organic disorders are diagnosed from laboratory findings rather than symptom counts, so wording barely moves their diagnosis. We call this dividing line the \textbf{evidence-chain threshold (ECT)}. On a 398-case behavior-defined pool and a 137-case organic control, open versus leading questioning raises behavior-defined diagnostic accuracy by \textbf{$+35.93$ points} ($p = 6.5\times10^{-42}$) but organic accuracy by only \textbf{$+1.46$ points} ($p = 0.625$).
+
+Our contributions are threefold. \textbf{(i)} A \emph{measurement finding} about interactive LLM evaluation: endpoint-only scoring hides how an agent's questioning shapes what it can learn; we isolate this blind spot and quantify it as a boundary---phrasing moves the final answer only for disorders whose criteria are the behaviors themselves, not for those diagnosed from objective findings. \textbf{(ii)} A \emph{mechanism}: this boundary is a threshold in sequential evidence accumulation (\textbf{ECT})---an arithmetic property of count-based criteria, so the vulnerability sits in the decision standard, not the model. \textbf{(iii)} The \emph{instrument} that makes (i)--(ii) measurable and reproducible: \textbf{PhrSim}, whose disclosure function is estimated from a 5{,}325-pair corpus with rates and directions anchored to surveys and audio studies, and the \textbf{IQE} task---with a \textbf{QSM} scoring \emph{how} the clinician asks, a \textbf{CoBench} counterfactual benchmark, and a \textbf{blind judge} closing the chain.
+
+Our contribution is a claim about interactive LLM decision-making, not a better model: PhrSim and IQE are the instruments that make the claim measurable.
+
+\textbf{Conflict of Interest Disclosure.} The authors declare that they have no financial or other substantive conflicts of interest to disclose regarding this work.
