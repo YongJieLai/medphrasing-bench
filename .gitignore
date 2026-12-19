@@ -30,3 +30,11 @@ data/_test*.json
 
 # external benchmark data (EID-Benchmark, downloaded)
 benchmarks/
+
+# latex_acl build artifacts (ACL 版，预览 PDF 另存为 medphrasing_acl_preview.pdf 已入库)
+latex_acl/*.aux
+latex_acl/*.bbl
+latex_acl/*.blg
+latex_acl/*.out
+latex_acl/*.log
+latex_acl/main.pdf

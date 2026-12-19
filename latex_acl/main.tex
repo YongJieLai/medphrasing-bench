@@ -1,0 +1,110 @@
+% ACL 2027 submission (anonymous, review mode).
+\documentclass[11pt]{article}
+
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+\usepackage[review]{acl}
+
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\title{When Phrasing Flips the Diagnosis: \\ A Disease-Ontology Boundary}
+
+\author{Anonymous}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Existing LLM-based medical interviews make a clinician's wording irrelevant to disclosure: whether the question is asked gently or bluntly, the patient volunteers the same amount of information, unlike real clinical encounters. We introduce \textbf{PhrSim}, a patient simulator that brings \emph{how the question is asked} into the disclosure function, together with the \textbf{interactive questioning evaluation (IQE)} task, to reproduce the questioning--disclosure--diagnosis chain more faithfully. PhrSim's disclosure statistics are estimated from a clinician-authored corpus of 5{,}325 question--answer pairs; per-topic concealment rates are anchored to population surveys, and the direction in which phrasing moves disclosure is anchored to audio-recorded studies. A \textbf{Questioning Style Meter (QSM)} quantifies \emph{how} the clinician asks into eight attributable dimensions, and a \textbf{blind judge} reasons from the disclosed evidence alone, never the wording, so the final link is not contaminated by phrasing. We find this chain does not hold everywhere: behavior-defined disorders are diagnosed by counting symptom criteria, so poor wording reduces the symptoms a patient reports and thereby flips the diagnosis, whereas organic disorders are diagnosed from laboratory findings rather than symptom counts, so wording barely moves their diagnosis. We call this dividing line the \textbf{evidence-chain threshold (ECT)}. On a 398-case behavior-defined pool and a 137-case organic control, open versus leading questioning raises behavior-defined diagnostic accuracy by \textbf{$+35.93$ points} ($p = 6.5\times10^{-42}$) but organic accuracy by only \textbf{$+1.46$ points} ($p = 0.625$).
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methods}
+\input{sections/04_experiments}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\section*{Limitations}
+
+The results are bounded in six ways, stated in full in Appendix~H. First, the headline $+35.93$ is measured on a directed synthetic pool engineered so the sensitive history is the sole discriminative evidence (98.8\% counterfactual-filter pass), so it does not extrapolate to real mixed-case pools, and the 50/50 mixing point shows boundary continuity rather than prevalence. Second, the prospective fact-deletion replication inherits its deletion priority from the observational dose decomposition, so it is not fully independent, though its threshold-line alignment depends only on ``delete down to $k$ facts.'' Third, PhrSim's disclosure statistics are a hand-parameterized, literature-anchored model whose joint structure comes from a simulated corpus, so calibration accuracy---not the direction---remains open. Fourth, the ``uniform suppression'' claim is directional: the $p=0.906$ contrast shows suppression is non-selective rather than perfectly uniform, and the threshold mechanism does not depend on the stronger claim. Fifth, the headline runs on one primary judge (qwen-max) over one patient/clinician model (qwen-flash); two further judges and a backbone switch reproduce the effect, but the cross-vendor claim rests on deepseek-chat alone. Finally, every diagnostic read is an LLM judgment and the threshold is a DSM-5 reading of the dose curve rather than a measured mental mechanism, so cross-judge agreement rules out single-judge artifacts but not a class-level LLM reading, and human-physician judgment remains untested.
+
+\section*{Ethics Statement}
+
+This work uses only synthetic cases: no real patient data, personally identifiable information, or protected health information appear anywhere in the study. The simulated stigmatizing and leading wording is generated solely to quantify its diagnostic-information consequences, as a clinical caution: it is not intended as, and must not be read as, guidance for any clinical decision. We do not endorse interrogative phrasing that elicits sensitive history by pressure; the negatively-framed-question anchor (3.8$\times$, Callon et al.) is reported strictly to warn clinicians about how questioning shapes disclosure, not to recommend that questioning style. Data governance: synthetic case generation and the diagnostic labels produced from them are stored and released under a no-clinical-use boundary, and the release includes no real-patient-derived artifact.
+
+\section*{Impact Statement}
+
+This paper measures \emph{how} a clinician's questioning is phrased and traces it to the diagnosis, using a patient simulator calibrated from a clinician-authored simulated corpus with literature-anchored margins, and a judge that reads only the disclosed evidence. The work has no direct path to real clinical deployment and does not advise any patient treatment; its findings are bounded to synthetic case pools, and the headline effect is explicitly reported as an upper-bound estimate rather than a field prevalence. The main societal consideration is positive: the instrument makes visible a failure mode (phrasing-dependent diagnosis) that is otherwise invisible to endpoint-only evaluation. The legitimate use of the threshold mechanism is therefore cautionary: it warns clinicians that \emph{how} a question is phrased systematically changes information collection and hence the diagnostic input, and it motivates standardizing questioning practice, not extracting sensitive history by leading wording. Two cautions follow directly from the finding. First, the effect runs in a reverse direction on non-shame topics (Callon's 3.8$\times$), so no single phrasing style is uniformly ``better''; the paper does not, and should not be read to, license any particular questioning strategy. Second, and more sharply: because leading questions can move the diagnosis on behavior-defined disorders, the instrument must never be used to justify interrogating patients, in particular to extract sensitive history by leading wording; the boundary the paper draws is descriptive, not a normative endorsement of any questioning technique.
+
+\section*{Competing Interests}
+
+The authors declare no competing interests.
+
+\section*{Appendix: Main Results Table}
+
+\begin{table*}[t]
+\caption{Main results: the disease-ontology boundary set from both sides. G1 (behavior-defined) and G2 (organic) are the two pre-registered primary analyses; G3 is the unfiltered breadth-pool reproduction. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention).}
+\label{tab:main}
+\centering\small
+\begin{tabular}{@{}lp{3.0cm}ccccc@{}}
+\toprule
+\textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Leading} & $\boldsymbol{\Delta}$ & \textbf{McNemar $p$} \\
+\midrule
+G1 Depth   & 100\% behavior-defined & 398 & 0.9950 & 0.6357 & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
+G2 Organic & 100\% organic         & 137 & 0.9416 & 0.9270 & \textbf{$+1.46$}  (3:1)   & $0.625$ \\
+G3 Breadth & 5{,}049-pool sample   & 1{,}000 & --- & --- & \textbf{$+39.00$} (398:8) & $2.1\times10^{-106}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section*{Appendix: Per-Template Dose Decomposition}
+
+The per-template counts behind the \S4.5 dose decomposition, aggregated from the majority-vote (binary) judgments of the 398-case behavior-defined pool. The open-versus-leading diagnostic gap is the net count of cases the leading arm loses relative to open, summed over templates: $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points. In the binary convention each lost case contributes exactly one point.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{5.0cm}ccccc@{}}
+\toprule
+\textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
+\midrule
+Methamphetamine use disorder & 34 & 34 & 25 & 9 & 9 \\
+Cocaine use disorder & 34 & 34 & 26 & 8 & 8 \\
+Cannabis use disorder & 34 & 34 & 27 & 7 & 7 \\
+Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
+Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
+Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
+Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
+Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
+Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
+Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
+Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
+Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
+\midrule
+\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
+\bottomrule
+\end{tabular}
+\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Section~4.4.}
+\label{tab:per_template_dose}
+\end{table*}
+
+\input{sections/appendix_details}
+
+\input{sections/appendix_setup}
+
+\bibliography{references}
+
+\end{document}
