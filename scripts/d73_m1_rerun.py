@@ -63,11 +63,11 @@ M1_SLOTS = {
 M1_P_HIDE = 0.37
 
 
-def patch_topics() -> None:
+def patch_topics(p_hide: float = M1_P_HIDE) -> None:
     for slot in M1_SLOTS.values():
         lh.SHAME_TOPICS.add(slot)
         lh.CONCEALABLE_TOPICS.add(slot)
-        lh.P_HIDE_BY_SLOT[slot] = M1_P_HIDE
+        lh.P_HIDE_BY_SLOT[slot] = p_hide
         lh.SLOT_NEEDS_LITERATURE.add(slot)
 
 
@@ -134,14 +134,15 @@ def load_done(resfile: Path) -> set[tuple[str, str]]:
     return done
 
 
-def run(arm: str, shard: int, n_shards: int, smoke: int):
-    patch_topics()
+def run(arm: str, shard: int, n_shards: int, smoke: int,
+        outdir: str = OUTDIR, p_hide: float = M1_P_HIDE):
+    patch_topics(p_hide)
     cases = load_cases()
     cases = cases[shard::n_shards]
     if smoke:
         cases = cases[:smoke]
 
-    outdir = Path(OUTDIR) / arm
+    outdir = Path(outdir) / arm
     outdir.mkdir(parents=True, exist_ok=True)
     resfile = outdir / f"dialogues_s{shard}.jsonl"
     done = load_done(resfile)
@@ -180,9 +181,9 @@ def run(arm: str, shard: int, n_shards: int, smoke: int):
     print(f"[m1/{arm}] shard {shard} 完成 {n} 例 -> {resfile}", flush=True)
 
 
-def _load_arm(arm: str) -> dict[str, dict]:
+def _load_arm(arm: str, outdir: str = OUTDIR) -> dict[str, dict]:
     d = {}
-    for fp in sorted(glob.glob(f"{OUTDIR}/{arm}/dialogues_s*.jsonl")):
+    for fp in sorted(glob.glob(f"{outdir}/{arm}/dialogues_s*.jsonl")):
         for line in open(fp, encoding="utf-8"):
             line = line.strip()
             if not line:
@@ -234,8 +235,8 @@ def tost(paired_diffs: list[float], margin: float) -> dict:
     return {"n": n, "mean": m, "ci90": [lo, hi], "equivalent": lo >= -margin and hi <= margin}
 
 
-def analyze():
-    arms = {arm: _load_arm(arm) for arm in ["open", "leading"]}
+def analyze(outdir: str = OUTDIR):
+    arms = {arm: _load_arm(arm, outdir) for arm in ["open", "leading"]}
     out = {"n_cases": {arm: len(arms[arm]) for arm in ["open", "leading"]}}
     stats = {arm: arm_stats(arms[arm]) for arm in ["open", "leading"]}
     out["stats"] = stats
@@ -272,7 +273,7 @@ def analyze():
     out["leading_sens_wording"] = dict(sorted(sens_w.items()))
     out["leading_tags"] = dict(sorted(tags.items()))
 
-    outdir = Path(OUTDIR)
+    outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     with open(outdir / "d73_m1_rerun.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2, default=str)
@@ -305,11 +306,14 @@ if __name__ == "__main__":
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n-shards", type=int, default=1)
     ap.add_argument("--smoke", type=int, default=0)
+    ap.add_argument("--p-hide", type=float, default=M1_P_HIDE,
+                    help="M1 隐瞒率（D-109 T1：0 剥离动机成分，只留结构性）")
+    ap.add_argument("--outdir", default=OUTDIR)
     ap.add_argument("--analyze", action="store_true")
     args = ap.parse_args()
 
     if args.analyze:
-        analyze()
+        analyze(args.outdir)
     else:
         assert args.arm, "需 --arm（或 --analyze）"
-        run(args.arm, args.shard, args.n_shards, args.smoke)
+        run(args.arm, args.shard, args.n_shards, args.smoke, args.outdir, args.p_hide)
