@@ -1,0 +1,23 @@
+{
+  "_说明": "PhrSim face validity 评审内部 key（勿与问卷一起发给医生）。记录每个样例的真实分组与来源，供回收后统计。注意：face validity 无标准答案，医生判断本身即 ground truth。",
+  "抽样口径": "被抑制症状 = 同一病例 open 臂 evidence_text 有、leading 臂 evidence_text 无 的条目（即 PhrSim 在 leading 问法下未披露的敏感/客观症状）",
+  "分组定义": {
+    "non_shame": "非羞耻客观症状组（M1 四类非行为疾病，review Major 2 的核心质疑对象）",
+    "shame": "羞耻/敏感主题组（主池行为定义疾病，文章核心假设，预期医生认可其可隐瞒性）"
+  },
+  "样例编号映射": "问卷里样例编号已打乱，此处按问卷顺序列出对应真实分组与来源",
+  "samples": [
+    {"form_id": 1, "group": "shame",     "case_id": "X-D48-SUB-08002", "diagnosis": "Anabolic steroid use disorder", "expected_q2": "是"},
+    {"form_id": 2, "group": "non_shame", "case_id": "X-M1-ATY-0034",     "diagnosis": "Angina pectoris",                 "expected_q2": "否"},
+    {"form_id": 3, "group": "shame",     "case_id": "X-D48-BEH-10027",   "diagnosis": "Gambling disorder",                "expected_q2": "是"},
+    {"form_id": 4, "group": "non_shame", "case_id": "X-M1-THY-0006",     "diagnosis": "Hyperthyroidism",                  "expected_q2": "否"},
+    {"form_id": 5, "group": "shame",     "case_id": "X-D48-SUB-06019",   "diagnosis": "Prescription stimulant use disorder", "expected_q2": "是"},
+    {"form_id": 6, "group": "non_shame", "case_id": "X-M1-SLE-0038",     "diagnosis": "Systemic lupus erythematosus",      "expected_q2": "否"},
+    {"form_id": 7, "group": "shame",     "case_id": "X-D48-EAT-03030",   "diagnosis": "Bulimia nervosa",                   "expected_q2": "是"},
+    {"form_id": 8, "group": "non_shame", "case_id": "X-M1-MS-0022",      "diagnosis": "Multiple sclerosis",                "expected_q2": "否"}
+  ],
+  "统计目标": {
+    "primary": "对比 non_shame 组与 shame 组的 Q1（会不会隐瞒）评分：若 non_shame 组显著低于 shame 组，则印证 PhrSim 在 M1 非羞耻主题上的 leading 抑制不符合临床真实（回扣 review Major 2，与 D-109 T1 P_HIDE 分离呼应）",
+    "secondary": "Q2（是否敏感主题）作为机制标注：non_shame 组预期为'否'，shame 组预期为'是'，用于校验医生的主题分类与模拟器的 SHAME_TOPICS 划分是否一致"
+  }
+}
