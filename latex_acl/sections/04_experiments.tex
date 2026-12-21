@@ -1,6 +1,6 @@
 \section{Experiments}
 
-The experiments trace the chain end to end; each subsection closes with the alternative explanation it rules out. \textbf{Setup.} All dialogue uses one model as patient and clinician (qwen-flash), phrasing scored by a separate discriminator (qwen-plus), and diagnosis judged by a third, larger model from the same vendor (qwen-max, temperature 0.7, three repetitions, aggregated by \textbf{majority vote}; agreement 92.78\%, full agreement 89.75\%), under seed 42. Two comparisons are \textbf{pre-registered} as the primary analyses: the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~4.4); every other comparison is exploratory, with p-values unadjusted for multiplicity.
+\textbf{Setup.} One model plays patient and clinician (qwen-flash), phrasing is scored by a separate discriminator (qwen-plus), and diagnosis is judged by a third, larger model (qwen-max) under three-repetition \textbf{majority vote} (agreement 92.78\%, full agreement 89.75\%); full configuration in Appendix~A. Two comparisons are \textbf{pre-registered} as the primary analyses: the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~4.4); every other comparison is exploratory, with p-values unadjusted for multiplicity.
 
 \subsection{The Disclosure Function Is Literature-Anchored, Not Learned}
 
@@ -100,14 +100,16 @@ The dose-weighted sum $\sum(\text{drop} \times \text{cases})/398$ reproduces the
 
 \textbf{The threshold is a property of the criterion structure, not of the LLM judge.} A \textbf{deterministic DSM-5 rule counter} (zero LLM, no learned semantics) reproduces the headline direction, magnitude, and threshold-break shape: the rule gap is \textbf{$+55.78$ points} (222:0, $p = 2.97\times10^{-67}$) against the LLM judge's $+35.93$ (144:1), and the rule break lands exactly at the criterion count line: a $+0.746$ jump at $k = 1 \rightarrow 2$ for substance-use $\ge 2/11$. The per-case agreement between the rule and the LLM judge is 0.9950 (396/398) on the open arm and 0.7613 (303/398) on the leading arm. \emph{So what: the threshold is an arithmetic property of the diagnostic criterion, not a quirk of the LLM judge---a zero-semantics rule counter breaks at the same line, so the vulnerability sits in the standard, not the model.}
 
-\textbf{The headline effect is robust to closed-arm disclosure-rate perturbation.} The open-versus-leading effect ($+35.93$ points) is invariant across all four closed-arm disclosure-rate configurations (the perturbation acts only on the closed arm); the ``closed not significant'' threshold is U-shaped in the closed-arm margin (full table in Appendix~F).
-
-\emph{So what: the mechanism is uniform suppression $\times$ ECT, independently reproduced by direct fact deletion, not selective suppression or a question-phrasing artifact.}
+\textbf{The headline effect is robust to closed-arm disclosure-rate perturbation:} the open-versus-leading effect ($+35.93$ points) is invariant across all four closed-arm configurations (full table in Appendix~F).
 
 \subsection{Breadth-Pool Robustness}
 
-The direction reproduces on a broad pool: a 1{,}000-case sample of the 5{,}049-case breadth pool (seed 42) gives \textbf{$+39.00$ points} (398:8, $p = 2.1\times10^{-106}$), consistent with the depth-pool $+35.93$, though the magnitude is seed-sensitive ($+11.2$ to $+39.0$ across seeds). \emph{So what: the effect is not an artifact of the depth pool's construction.}
+The direction reproduces on a broad pool: a 1{,}000-case sample of the 5{,}049-case breadth pool (seed 42) gives \textbf{$+39.00$ points} (398:8, $p = 2.1\times10^{-106}$), consistent with the depth-pool $+35.93$, though the magnitude is seed-sensitive ($+11.2$ to $+39.0$ across seeds).
 
 \subsection{Multi-Judge and Cross-Backbone Robustness}
 
-The $+35.93$-point effect survives switching the judge across models and vendors (qwen-plus at $+34.92$; deepseek-chat at $+32.91$) and the clinician backbone (qwen-plus, $+40.95$), and the threshold break replicates across all three judges. A fourth judge (glm-4-plus) exhausted its quota mid-run. Switching the \emph{patient} rendering backbone from qwen-flash to deepseek-chat (cross-vendor), holding clinician, discriminator, and judge fixed, keeps the direction and boundary intact---the behavior-defined side still flips (open 0.9874 vs.\ leading 0.6382, $\approx$$+35$pp) and the organic side stays flat ($0.00$pp)---so the effect is not a patient-model artifact. Full replication table in Appendix~E.
+The $+35.93$-point effect survives switching the judge across models and vendors (qwen-plus at $+34.92$; deepseek-chat at $+32.91$) and the clinician backbone (qwen-plus, $+40.95$), and the threshold break replicates across all three judges. Switching the \emph{patient} rendering backbone from qwen-flash to deepseek-chat (cross-vendor), holding clinician, discriminator, and judge fixed, keeps the direction and boundary intact---the behavior-defined side still flips (open 0.9874 vs.\ leading 0.6382, $\approx$$+35$pp) and the organic side stays flat ($0.00$pp)---so the effect is not a patient-model artifact. Full replication table in Appendix~E.
+
+\subsection{Summary}
+
+In sum, phrasing moves the diagnosis \textbf{only where the key evidence is concealable}. On the behavior-defined pool, a non-selective suppression of disclosure, amplified through the evidence-chain threshold, moves accuracy by $+35.93$ points; the same mechanism is reproduced by direct fact deletion and by a zero-semantics DSM-5 rule counter, so the vulnerability sits in the criterion, not the judge. On the organic control the same manipulation moves $+1.46$ points ($p = 0.625$, n.s.). The boundary is therefore a \emph{criterion}---concealability---not a fact about any particular disease, and it holds across judges, backbones, and pools.
