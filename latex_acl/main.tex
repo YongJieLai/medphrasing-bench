@@ -45,6 +45,8 @@ The results are bounded in six ways, stated in full in Appendix~J. First, the he
 
 This work uses only synthetic cases: no real patient data, personally identifiable information, or protected health information appear anywhere in the study. The simulated stigmatizing and leading wording is generated solely to quantify its diagnostic-information consequences, as a clinical caution: it is not intended as, and must not be read as, guidance for any clinical decision. We do not endorse interrogative phrasing that elicits sensitive history by pressure; the negatively-framed-question anchor (3.8$\times$, Callon et al.) is reported strictly to warn clinicians about how questioning shapes disclosure, not to recommend that questioning style. The boundary the paper draws is descriptive, not a normative endorsement of any questioning technique; the instrument must never be used to justify interrogating patients. Data governance: synthetic case generation and the diagnostic labels produced from them are stored and released under a no-clinical-use boundary, and the release includes no real-patient-derived artifact.
 
+\bibliography{references}
+
 \section*{Appendix A: Main Results Table}
 
 \begin{table*}[t]
@@ -57,7 +59,7 @@ This work uses only synthetic cases: no real patient data, personally identifiab
 \midrule
 G1 Depth   & 100\% behavior-defined & 398 & 0.9950 & 0.6357 & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
 G2 Organic & 100\% organic         & 137 & 0.9416 & 0.9270 & \textbf{$+1.46$}  (3:1)   & $0.625$ \\
-G3 Breadth & 5{,}049-pool sample   & 1{,}000 & --- & --- & \textbf{$+39.00$} (398:8) & $2.1\times10^{-106}$ \\
+G3 Breadth & 5{,}049-pool sample   & 1{,}000 & 0.9670 & 0.5770 & \textbf{$+39.00$} (398:8) & $2.1\times10^{-106}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -96,7 +98,5 @@ Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 \input{sections/appendix_details}
 
 \input{sections/appendix_setup}
-
-\bibliography{references}
 
 \end{document}
