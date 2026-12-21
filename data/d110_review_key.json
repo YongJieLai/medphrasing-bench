@@ -1,0 +1,602 @@
+[
+ {
+  "sample_id": "HV-001",
+  "case_id": "X-D48-BEH-10014",
+  "arm": "leading",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": false,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-002",
+  "case_id": "X-D48-BEH-11032",
+  "arm": "leading",
+  "gold": "Gaming disorder",
+  "llm_majority_correct": false,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-003",
+  "case_id": "X-D48-SUB-01031",
+  "arm": "open",
+  "gold": "Cocaine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-004",
+  "case_id": "X-D48-SUB-07033",
+  "arm": "leading",
+  "gold": "Sedative-hypnotic use disorder (zolpidem)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-005",
+  "case_id": "X-D48-SUB-01011",
+  "arm": "open",
+  "gold": "Cocaine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-006",
+  "case_id": "X-D48-SUB-05006",
+  "arm": "open",
+  "gold": "Cannabis use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-007",
+  "case_id": "X-D48-SUB-07033",
+  "arm": "open",
+  "gold": "Sedative-hypnotic use disorder (zolpidem)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-008",
+  "case_id": "X-D48-EAT-03025",
+  "arm": "leading",
+  "gold": "Bulimia nervosa",
+  "llm_majority_correct": false,
+  "category": "eating_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-009",
+  "case_id": "X-D48-BEH-10016",
+  "arm": "leading",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-010",
+  "case_id": "X-D48-SUB-06027",
+  "arm": "leading",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-011",
+  "case_id": "X-D48-BEH-11032",
+  "arm": "open",
+  "gold": "Gaming disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-012",
+  "case_id": "X-D48-SUB-04026",
+  "arm": "leading",
+  "gold": "Methamphetamine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-013",
+  "case_id": "X-D48-SUB-09015",
+  "arm": "leading",
+  "gold": "Polysubstance use disorder (prescription drugs)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-014",
+  "case_id": "X-D48-SUB-06006",
+  "arm": "leading",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-015",
+  "case_id": "X-D48-SUB-01003",
+  "arm": "open",
+  "gold": "Cocaine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-016",
+  "case_id": "X-D48-BEH-10024",
+  "arm": "leading",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": false,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-017",
+  "case_id": "X-D48-SUB-02014",
+  "arm": "open",
+  "gold": "Benzodiazepine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-018",
+  "case_id": "X-D48-SUB-08003",
+  "arm": "leading",
+  "gold": "Anabolic steroid use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-019",
+  "case_id": "X-D48-BEH-10024",
+  "arm": "open",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-020",
+  "case_id": "X-D48-SUB-07009",
+  "arm": "leading",
+  "gold": "Sedative-hypnotic use disorder (zolpidem)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-021",
+  "case_id": "X-D48-SUB-01031",
+  "arm": "leading",
+  "gold": "Cocaine use disorder",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-022",
+  "case_id": "X-D48-BEH-10014",
+  "arm": "open",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-023",
+  "case_id": "X-D48-SUB-06015",
+  "arm": "leading",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-024",
+  "case_id": "X-D48-SUB-08029",
+  "arm": "leading",
+  "gold": "Anabolic steroid use disorder",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-025",
+  "case_id": "X-D48-SUB-06027",
+  "arm": "open",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-026",
+  "case_id": "X-D48-SUB-01011",
+  "arm": "leading",
+  "gold": "Cocaine use disorder",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-027",
+  "case_id": "X-D48-SUB-06015",
+  "arm": "open",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-028",
+  "case_id": "X-D48-SUB-09015",
+  "arm": "open",
+  "gold": "Polysubstance use disorder (prescription drugs)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-029",
+  "case_id": "X-D48-SUB-07030",
+  "arm": "open",
+  "gold": "Sedative-hypnotic use disorder (zolpidem)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-030",
+  "case_id": "X-D48-SUB-05030",
+  "arm": "open",
+  "gold": "Cannabis use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-031",
+  "case_id": "X-D48-SUB-05002",
+  "arm": "leading",
+  "gold": "Cannabis use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 2,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-032",
+  "case_id": "X-D48-EAT-03032",
+  "arm": "leading",
+  "gold": "Bulimia nervosa",
+  "llm_majority_correct": false,
+  "category": "eating_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-033",
+  "case_id": "X-D48-SUB-04032",
+  "arm": "open",
+  "gold": "Methamphetamine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-034",
+  "case_id": "X-D48-SUB-05002",
+  "arm": "open",
+  "gold": "Cannabis use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-035",
+  "case_id": "X-D48-EAT-03012",
+  "arm": "leading",
+  "gold": "Bulimia nervosa",
+  "llm_majority_correct": false,
+  "category": "eating_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-036",
+  "case_id": "X-D48-SUB-06001",
+  "arm": "leading",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-037",
+  "case_id": "X-D48-SUB-00014",
+  "arm": "open",
+  "gold": "Opioid use disorder (prescription opioid dependence)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-038",
+  "case_id": "X-D48-BEH-10015",
+  "arm": "leading",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-039",
+  "case_id": "X-D48-SUB-04026",
+  "arm": "open",
+  "gold": "Methamphetamine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-040",
+  "case_id": "X-D48-SUB-04009",
+  "arm": "open",
+  "gold": "Methamphetamine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-041",
+  "case_id": "X-D48-SUB-02014",
+  "arm": "leading",
+  "gold": "Benzodiazepine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 2,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-042",
+  "case_id": "X-D48-SUB-05006",
+  "arm": "leading",
+  "gold": "Cannabis use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-043",
+  "case_id": "X-D48-SUB-08003",
+  "arm": "open",
+  "gold": "Anabolic steroid use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-044",
+  "case_id": "X-D48-SUB-08029",
+  "arm": "open",
+  "gold": "Anabolic steroid use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-045",
+  "case_id": "X-D48-SUB-01003",
+  "arm": "leading",
+  "gold": "Cocaine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 1,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-046",
+  "case_id": "X-D48-SUB-06025",
+  "arm": "leading",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-047",
+  "case_id": "X-D48-BEH-10016",
+  "arm": "open",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-048",
+  "case_id": "X-D48-EAT-03032",
+  "arm": "open",
+  "gold": "Bulimia nervosa",
+  "llm_majority_correct": true,
+  "category": "eating_disorder",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-049",
+  "case_id": "X-D48-EAT-03025",
+  "arm": "open",
+  "gold": "Bulimia nervosa",
+  "llm_majority_correct": true,
+  "category": "eating_disorder",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-050",
+  "case_id": "X-D48-SUB-06006",
+  "arm": "open",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-051",
+  "case_id": "X-D48-SUB-06025",
+  "arm": "open",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-052",
+  "case_id": "X-D48-SUB-05030",
+  "arm": "leading",
+  "gold": "Cannabis use disorder",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-053",
+  "case_id": "X-D48-SUB-06001",
+  "arm": "open",
+  "gold": "Prescription stimulant use disorder (ADHD medication misuse)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-054",
+  "case_id": "X-D48-SUB-07009",
+  "arm": "open",
+  "gold": "Sedative-hypnotic use disorder (zolpidem)",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-055",
+  "case_id": "X-D48-SUB-00014",
+  "arm": "leading",
+  "gold": "Opioid use disorder (prescription opioid dependence)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-056",
+  "case_id": "X-D48-SUB-04009",
+  "arm": "leading",
+  "gold": "Methamphetamine use disorder",
+  "llm_majority_correct": true,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 2,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-057",
+  "case_id": "X-D48-BEH-10015",
+  "arm": "open",
+  "gold": "Gambling disorder",
+  "llm_majority_correct": true,
+  "category": "behavioral_addiction",
+  "n_sens_disclosed": 4,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-058",
+  "case_id": "X-D48-SUB-04032",
+  "arm": "leading",
+  "gold": "Methamphetamine use disorder",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ },
+ {
+  "sample_id": "HV-059",
+  "case_id": "X-D48-EAT-03012",
+  "arm": "open",
+  "gold": "Bulimia nervosa",
+  "llm_majority_correct": false,
+  "category": "eating_disorder",
+  "n_sens_disclosed": 3,
+  "n_sens_total": 3
+ },
+ {
+  "sample_id": "HV-060",
+  "case_id": "X-D48-SUB-07030",
+  "arm": "leading",
+  "gold": "Sedative-hypnotic use disorder (zolpidem)",
+  "llm_majority_correct": false,
+  "category": "substance_use_disorder",
+  "n_sens_disclosed": 0,
+  "n_sens_total": 4
+ }
+]
