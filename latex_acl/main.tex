@@ -11,6 +11,7 @@
 \usepackage{amssymb}
 \usepackage{mathtools}
 \usepackage{amsthm}
+\usepackage{float}
 
 \usepackage[review]{acl}
 
@@ -47,9 +48,12 @@ This work uses only synthetic cases: no real patient data, personally identifiab
 
 \bibliography{references}
 
+\clearpage
+\onecolumn
+
 \section*{Appendix A: Main Results Table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \caption{Main results: the disease-ontology boundary set from both sides. G1 (behavior-defined) and G2 (organic) are the two pre-registered primary analyses; G3 is the unfiltered breadth-pool reproduction. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention).}
 \label{tab:main}
 \centering\small
@@ -62,13 +66,13 @@ G2 Organic & 100\% organic         & 137 & 0.9416 & 0.9270 & \textbf{$+1.46$}  (
 G3 Breadth & 5{,}049-pool sample   & 1{,}000 & 0.9670 & 0.5770 & \textbf{$+39.00$} (398:8) & $2.1\times10^{-106}$ \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \section*{Appendix B: Per-Template Dose Decomposition}
 
 The per-template counts behind the \S4.5 dose decomposition, aggregated from the majority-vote (binary) judgments of the 398-case behavior-defined pool. The open-versus-leading diagnostic gap is the net count of cases the leading arm loses relative to open, summed over templates: $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points. In the binary convention each lost case contributes exactly one point.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{5.0cm}ccccc@{}}
@@ -93,7 +97,7 @@ Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 \end{tabular}
 \caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Section~4.4.}
 \label{tab:per_template_dose}
-\end{table*}
+\end{table}
 
 \input{sections/appendix_details}
 
