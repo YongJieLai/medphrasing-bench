@@ -160,10 +160,12 @@ US Triage Bench \cite{ustriagebench} & Deciding facts withheld until asked; phys
 
 The three conditional distributions that drive PhrSim's disclosure (Section~3.1), and the simulator's disclosure rate against the Callon anchors it is parameterized from (Section~4.1).
 
-\begin{table}[h]
-\caption{The three conditional distributions that drive PhrSim's disclosure.}
-\label{tab:distributions}
+\begin{figure*}[t]
 \centering
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\captionof{table}{The three conditional distributions that drive PhrSim's disclosure.}
+\label{tab:distributions}
 \small
 \begin{tabular}{@{}p{2.9cm}p{1.6cm}p{2.2cm}@{}}
 \toprule
@@ -174,12 +176,12 @@ $P(\text{definiteness} \mid \text{leadingness})$ & Agreement rate & neutral 14.2
 $P(\text{completeness} \mid \text{multi-barreled})$ & Missing-answer rate & single 2.8\% / multi 8.0\% \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{table}[h]
-\caption{Simulator disclosure rate versus the Callon anchors it is parameterized from.}
-\label{tab:calibration}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
 \centering
+\captionof{table}{Simulator disclosure rate versus the Callon anchors it is parameterized from.}
+\label{tab:calibration}
 \footnotesize
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -190,7 +192,8 @@ closed & 0.6170 & 0.7770 & 58\% \\
 leading & 0.3965 & 0.4426 & 22\% \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\end{figure*}
 
 \section*{Appendix H: Limitations (Full)}
 
