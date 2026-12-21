@@ -49,12 +49,12 @@ The naive hypothesis---that phrasing moves diagnosis uniformly---fails here: the
 
 The sensitive history is disease evidence only for the behavior-defined group (24/77 screened cases, 31\%, mean loss 0.83); in the organic group (39/77, 51\%) it is etiology only; the remaining 14 cases are floor, anomalous, or structurally non-concealable (full classification table in Appendix~A).
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.55\textwidth]{figs/fig_boundary.pdf}
+\includegraphics[width=\linewidth]{figs/fig_boundary.pdf}
 \caption{The disease-ontology boundary: (a) a three-arm ordered gradient on the behavior-defined pool (open $>$ closed $>$ leading, all blind-judged; all pairwise McNemar contrasts significant); (b) a flat organic control (open vs.\ leading $+1.46$pp, $p = 0.625$, n.s.); (c) a continuous dose curve: the open-vs-leading effect climbs monotonically with the share of behavior-defined cases ($0\%\to100\%$: $+1.46\to+35.93$pp).}
 \label{fig:boundary}
-\end{figure*}
+\end{figure}
 
 \textbf{The boundary is about evidence concealability, not disease type.} To rule out that it is peculiar to behavior-defined disorders, we construct four classes of \emph{history-dependent but not behavior-defined} diseases (160 cases; details in the appendix), whose key evidence is obtainable only by asking yet whose criteria are clinical combinations rather than DSM-5 behavior counts. Deleting the key history flips the diagnosis in 100\% of cases. In the main contrast, open questioning reaches 1.0000 versus leading 0.7125, a \textbf{$+28.75$-point} drop (46:0, $p = 2.84\times10^{-14}$; TOST 90\% CI excludes the $\pm3$pp margin). The boundary therefore sits in \emph{concealability}, not disease ontology.
 
@@ -91,12 +91,12 @@ Why does a disclosure gap of only 0.56 (open 1.000 vs.\ leading 0.443) translate
 
 The dose-weighted sum $\sum(\text{drop} \times \text{cases})/398$ reproduces the observed $\Delta = +35.93$ points as an arithmetic identity (per-template counts in the appendix).
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.55\textwidth]{figs/fig_threshold.pdf}
+\includegraphics[width=\linewidth]{figs/fig_threshold.pdf}
 \caption{Evidence-chain threshold breaking. (a) Observational dose decomposition: the marginal diagnostic drop is sharply non-linear in the number of concealed behavior facts ($k$), with case counts $n$ per dose. (b) Prospective direct fact deletion (no question phrasing involved) across three judges: accuracy climbs non-linearly with the number of retained sensitive-history facts, breaking at the DSM-5 criterion line ($\ge2$). (c) A deterministic DSM-5 rule counter (zero LLM) reproduces the same hard step, with a $+0.746$ jump at $k=1\to2$.}
 \label{fig:threshold}
-\end{figure*}
+\end{figure}
 
 \textbf{The mechanism is measured, not just fitted.} To show the threshold is a property of the judge's behavior rather than of question phrasing, we reproduce it \emph{prospectively}: on a 150-case sample we delete facts directly (with \textbf{no question phrasing involved}) down to $k$ retained sensitive-history facts ($k = 0$--$4$) and re-judge. The accuracy climbs $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ as facts are retained, with the same non-linear break at the threshold. Per-disorder, the break aligns with the DSM-5 criterion structure: substance-use disorders (count-based $\ge2/11$) hold at $\ge2$ facts (0.817) and collapse at 1 (0.506); behavioral addictions (count-based $\ge3$) hold at $\ge3$ (0.994) and collapse at 2 (0.789); bulimia (conjunctive: binge \emph{and} compensatory behaviors) requires all three: 0.020 at 2 retained facts, 0.960 at 3.
 

@@ -4,19 +4,18 @@
 
 用户已定稿 fig1 新图（患者模拟器流程图初稿），决定**只画流程、不画器质型/行为型对比**（边界留给正文/后续图讲）。新图已放入 `latex_acl/figs/fig_iqe_user.pdf`。本单任务：把新图放进论文并替换现有引言 teaser 图，同时收口全篇图/表的排版美观问题。
 
-## 新图内容（供确认）
+## 新图内容（已按 `fig_iqe_user.pdf` 实际内容逐字核对）
 
-4 模块横向流程 + 双分支：
+**是一个可卡因使用障碍病例贯穿的双分支示意，不是抽象流程图。** 4 模块 + 上下两条分支：
 
-```
-Clinician Question → Patient Simulator → Evidence Collection → Diagnosis
-  Phrasing A (open)    →  如实披露          → 证据足              → ✓
-  Phrasing B (leading) →  隐瞒              → 证据不足            → ✗
-```
-
-- 模块标题：Clinician Question / Patient Simulator / Evidence Collection / Diagnosis
-- 双分支：上路径 Phrasing A→✓（正确），下路径 Phrasing B→✗（错误）
-- 新图**没有** QSM 图标、**没有** blind judge 图标（用户有意省略）
+- **Clinician Question**：上分支 Phrasing A（open）真实问句 *"Can you tell me about any substance use, anything at all, even occasionally?"*；下分支 Phrasing B（leading）*"You haven't been using any drugs, have you?"*
+- **Patient Simulator**：上分支患者如实披露 *"I get these overwhelming urges to use cocaine... problems with my husband and at work."*；下分支患者否认 *"No... Nothing like that."*
+- **Evidence Collection**：上下两张 "Evidence The Patient Disclosed" 病历卡 + "Tests → Findings"。符号约定：每条症状前有 **★（key）= 对诊断重要的证据**；条目尾的 **✓/⭕ = 有没有通过问话或检查得到这条信息**（✓ 得到，⭕ 没得到）。检查项（Blood Tests / Physical Exam）**不标 ★**，因为结果不重要。
+  - 上分支（open）：4 条症状全 ✓（4/4，通过问话全部披露）
+  - 下分支（leading）：Craving ✓ / Use Despite Harm ✓ / Failed Quit ⭕ / Time Spent ⭕（2/4，后两条被压掉）
+  - 两条分支 Tests 相同且都 ✓（通过检查得到了结果，但 Mostly Normal / Heart Rate Fast 不重要，补不回被隐瞒的用药史）
+- **Diagnosis**：上分支绿色 ✓（正确），下分支红色 ✗（误诊），无诊断结果文字。
+- 新图**没有** QSM 图标、**没有** blind judge 图标（用户有意省略）。
 
 ---
 
@@ -28,11 +27,14 @@ Clinician Question → Patient Simulator → Evidence Collection → Diagnosis
 1. **裁切留白**：原图四周留白大（右侧约 46% 画布是空的）。裁切到内容边界（内容区域约 676×225 px，宽高比约 3.0:1）。可用 `pdfcrop --margins 8` 或重新从 PPT 导出。
 2. **栏位调整**：现有 fig_chain 是单栏 `\begin{figure}[t]` + `\includegraphics[width=\linewidth]`（约 3.3in 宽）。新图含**双分支 + 气泡内完整英文句子**，单栏会太小、气泡文字看不清。**建议改为双栏 `\begin{figure*}[t]` + `\includegraphics[width=0.85\textwidth]`**（若坚持单栏，需在结果里说明并接受文字偏小）。
 3. **替换**：`includegraphics` 指向新文件（或裁切后覆盖 `figs/fig_chain.pdf`）。
-4. **caption 重写**：现有 caption 提到 "scored by the QSM" 和 "read by a blind judge that never sees the wording"，但新图里**没有这两个元素**，caption 与图不一致，必须改。方向（措辞由论文侧定稿）：
+4. **caption 重写**：现有 caption 提到 "scored by the QSM" 和 "read by a blind judge that never sees the wording"，但新图里**没有这两个元素**，caption 与图不一致，必须改。**caption 的职责是"描述图上讲的故事、向读者解释符号"，而不是复述图上的字**（问句原文、症状英文名、检查结果这些图中已印出的文字一律不再抄进 caption）。定稿 caption：
 
-   > The IQE loop: how a question is asked (e.g., open vs. leading) enters the patient simulator's disclosure function; the disclosed evidence is collected and read out as a diagnosis. The same question in two phrasings routes to different disclosures and different outcomes (✓ vs. ✗).
+   > Figure 1: How phrasing routes a disclosure. One case (cocaine use disorder) is shown twice—the same question asked in an open and then a leading way. In each branch, the panel lists the evidence that matters for the diagnosis (★) and marks each item ✓ or ⭕ according to whether it was actually obtained, through the patient's words or through tests. Asked openly, the patient reports all four key symptoms and is diagnosed correctly (✓); asked in a leading way, the patient denies, two key symptoms are never obtained, and the normal test results—unmarked because they carry no diagnostic weight—cannot recover them, so the diagnosis flips (✗).
 
-   硬性约束：**caption 里不得指涉图中不存在的 QSM / blind judge 图标**；"器质型 vs 行为型"边界也不在这张图里，不要写进 caption（正文 §1 第 34 段已有 ECT 引入，图不必重复）。
+   符号语义（caption 必须照此解释，措辞可微调但语义不得变）：
+   - **★（图中每条症状前的 key 标记）= 对诊断来说重要的证据**；检查得到的东西（Blood Tests / Physical Exam）不重要，所以**没标 ★**。
+   - **✓ / ⭕ = 有没有通过问话或检查得到这条信息**：✓ 得到了，⭕ 没得到（被 leading 问法压掉）。
+   - 硬性约束：**不得**写 QSM、blind judge、disclosure function 等图中没有的抽象机制词；**不得**写"器质型 vs 行为型"边界（正文 §1 已有 ECT 引入）；**不得**把图中已印出的问句原文/症状名/检查结果抄进 caption。
 
 ---
 
