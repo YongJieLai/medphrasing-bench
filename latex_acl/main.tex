@@ -51,9 +51,11 @@ This work uses only synthetic cases: no real patient data, personally identifiab
 \clearpage
 \onecolumn
 
-\section*{Appendix A: Per-Template Dose Decomposition}
+\section*{Appendix A: Main Results Table (Full Specification)}
 
-The per-template counts behind the \S4.5 dose decomposition, aggregated from the majority-vote (binary) judgments of the 398-case behavior-defined pool. The open-versus-leading diagnostic gap is the net count of cases the leading arm loses relative to open, summed over templates: $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points. In the binary convention each lost case contributes exactly one point.
+Table~\ref{tab:main} (Section~4.4) condenses the three headline pools into one row each; this appendix specifies each row in full.
+
+\noindent\textbf{G1 Depth pool ($n=398$).} Twelve diagnostic templates---nine substance-use disorders, two behavioral addictions, and bulimia nervosa---100\% behavior-defined. The per-template breakdown (Table~\ref{tab:per_template_dose}) reads the open-versus-leading gap as the net count of cases the leading arm loses relative to open: $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.
 
 \begin{table}[H]
 \centering
@@ -78,9 +80,15 @@ Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 \textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
 \bottomrule
 \end{tabular}
-\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Section~4.4.}
+\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.}
 \label{tab:per_template_dose}
 \end{table}
+
+\noindent\textbf{G2 Organic control ($n=137$).} The union of 39 counterfactual-robust cases (their diagnosis survives sensitive-history deletion) and 111 non-sensitive-history route-a cases spanning psychiatric, cardiovascular, endocrine, respiratory, oncologic, neurologic, and autoimmune diagnoses, minus 13 behavior-defined cases (eating, substance-use, and gaming disorders) that slipped in by name; four borderline cases with an organic primary diagnosis were retained.
+
+\noindent\textbf{G3 Breadth pool ($n=1{,}000$).} A seed-42 sample of the 5{,}049-case breadth pool, an unfiltered expansion not subject to the counterfactual filter applied to G1; the raw-sample $+39.00$ is therefore a reproduction, not a filtered-pool artifact (full multi-seed breakdown in Appendix~C).
+
+\noindent\textbf{Conventions.} All headline numbers use the majority-vote (binary) convention; $\Delta=(b-c)/N$ is the open-minus-leading difference in disease-level accuracy under a paired McNemar test, and the organic equivalence is assessed by a TOST test at a $\pm3$pp margin (Section~4.4).
 
 \input{sections/appendix_details}
 
