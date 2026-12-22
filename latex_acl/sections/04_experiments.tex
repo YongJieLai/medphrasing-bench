@@ -6,7 +6,7 @@ Setup. One model plays patient and clinician (qwen-flash), phrasing is scored by
 
 Before the simulator, the multidimensional effect is real data. The claim that phrasing changes the \emph{quality} of disclosure, not a single scalar, was measured on the 5,325 MTS-Dialog pairs of Section~3.1 before any simulator rule existed. Five hypotheses across four orthogonal disclosure properties all hold (Table~\ref{tab:h1h5}): openness changes how much is said ($d = -0.979$) and how much extra spills out ($2.7\times$), leadingness changes whether the answer carries new information at all, multi-barreledness changes completeness, and follow-up depth changes precision ($3.2\times$). \emph{The H2/H3 effects---information contamination and loss---not the H1 quantity effect, carry the clinical weight.}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Multidimensional phrasing effects measured on real dialogue (MTS-Dialog, 5,325 pairs).}
 \label{tab:h1h5}
 \centering\small
@@ -43,10 +43,6 @@ One control is required: the chain's last link must not leak the phrasing. Showi
 
 \subsection{The Disease-Ontology Boundary (Main Finding)}
 
-The naive hypothesis---that phrasing moves diagnosis uniformly---fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
-
-The boundary is set from both sides (Table~\ref{tab:main}): the two pre-registered primary analyses---G1, the 398-case depth pool (100\% behavior-defined), and G2, the 137-case organic control---plus G3, a 1{,}000-case unfiltered sample of the 5{,}049-case breadth pool.
-
 \begin{table*}[t]
 \caption{Main results: the disease-ontology boundary set from both sides. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention), with the McNemar discordant-pair ratio (b:c) and the paired $p$-value in the last two columns.}
 \label{tab:main}
@@ -62,9 +58,13 @@ G3 Breadth & 5{,}049-pool sample   & 1{,}000 & 0.9670 & 0.5770 & \textbf{$+39.00
 \end{tabular}
 \end{table*}
 
+The naive hypothesis---that phrasing moves diagnosis uniformly---fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
+
+The boundary is set from both sides (Table~\ref{tab:main}): the two pre-registered primary analyses---G1, the 398-case depth pool (100\% behavior-defined), and G2, the 137-case organic control---plus G3, a 1{,}000-case unfiltered sample of the 5{,}049-case breadth pool.
+
 The sensitive history is disease evidence only for the behavior-defined group (24/77 screened cases, 31\%, mean loss 0.83); in the organic group (39/77, 51\%) it is etiology only; the remaining 14 cases are floor, anomalous, or structurally non-concealable (full classification table in Appendix~B).
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_boundary.pdf}
 \caption{The disease-ontology boundary: (a) a three-arm ordered gradient on the behavior-defined pool (open $>$ closed $>$ leading, all blind-judged; all pairwise McNemar contrasts significant); (b) a flat organic control (open vs.\ leading $+1.46$pp, $p = 0.625$, n.s.); (c) a continuous dose curve: the open-vs-leading effect climbs monotonically with the share of behavior-defined cases ($0\%\to100\%$: $+1.46\to+35.93$pp).}
@@ -87,7 +87,7 @@ The selective-suppression alternative is falsified. If leading questions selecti
 
 The threshold account reproduces the observed $\Delta$. A dose decomposition groups the 398 cases by how many behavior facts the leading arm loses ($k = 0$--$4$) and reads the diagnostic drop at each dose (Table~\ref{tab:dose}; Figure~\ref{fig:threshold}a):
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Dose decomposition: case counts and marginal diagnostic drop at each number of concealed behavior facts. The curve is sharply non-linear: a single lost fact is nearly redundant, but losing 3--4 facts breaks the diagnosis.}
 \label{tab:dose}
 \centering\small
@@ -106,7 +106,7 @@ The threshold account reproduces the observed $\Delta$. A dose decomposition gro
 
 The dose-weighted sum $\sum(\text{drop} \times \text{cases})/398$ reproduces the observed $\Delta = +35.93$ points as an arithmetic identity (per-template counts in Appendix~A).
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_threshold.pdf}
 \caption{Evidence-chain threshold breaking. (a) Observational dose decomposition: the marginal diagnostic drop is sharply non-linear in the number of concealed behavior facts ($k$), with case counts $n$ per dose. (b) Prospective direct fact deletion (no question phrasing involved) across three judges: accuracy climbs non-linearly with the number of retained sensitive-history facts, breaking at the DSM-5 criterion line ($\ge2$). (c) A deterministic DSM-5 rule counter (zero LLM) reproduces the same hard step, with a $+0.746$ jump at $k=1\to2$.}
@@ -115,7 +115,7 @@ The dose-weighted sum $\sum(\text{drop} \times \text{cases})/398$ reproduces the
 
 The mechanism is measured, not just fitted. Reproducing the threshold \emph{prospectively} (Figure~\ref{fig:threshold}b)---deleting facts directly (no question phrasing) on a 150-case sample down to $k$ retained sensitive-history facts ($k = 0$--$4$) and re-judging---accuracy climbs $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ with the same non-linear break at the threshold. Per-disorder the break aligns with the DSM-5 criterion structure: substance-use (count-based $\ge2/11$) holds at $\ge2$ facts (0.817) and collapses at 1 (0.506); behavioral addictions ($\ge3$) hold at $\ge3$ (0.994) and collapse at 2 (0.789); bulimia (conjunctive) requires all three: 0.020 at 2, 0.960 at 3.
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Deterministic DSM-5 rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+55.78$ (222:0, $p = 2.97\times10^{-67}$) versus the judge's $+35.93$ (144:1, $p = 6.55\times10^{-42}$).}
 \label{tab:rule_counter}
 \centering\footnotesize
