@@ -124,13 +124,13 @@ def fig_boundary() -> None:
     for xi, v in zip(ox, ovals):
         ax.text(xi, v + 0.035, f"{v:.3f}", ha="center", va="bottom",
                 fontsize=9.0, fontweight="semibold", color=INK)
-    add_bracket(ax, 0, 1, 1.06, "+1.46 n.s.")
-    ax.text(0.5, 1.20, "other 4 arms within 1 pt of open", ha="center", va="bottom",
+    add_bracket(ax, 0, 1, 1.16, "+1.46 n.s.")
+    ax.text(0.5, 1.30, "other 4 arms within 1 pt of open", ha="center", va="bottom",
             fontsize=6.6, color=MID)
     ax.set_xticks(ox)
     ax.set_xticklabels(["Open", "Leading"])
     ax.set_ylabel("Disease-level accuracy", fontsize=8.6)
-    ax.set_ylim(0, 1.30)
+    ax.set_ylim(0, 1.42)
     bare_ax(ax)
     panel_title(ax, "Organic control", "(flat, p = 0.625)")
 
