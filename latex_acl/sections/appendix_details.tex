@@ -12,9 +12,9 @@ The blind-judge counterfactual screen classifies the 77 sensitive-history cases 
 \midrule
 Behavior-defined & 24 & 31\% & history = disease evidence (mean loss 0.83) \\
 Organic          & 39 & 51\% & history = etiology only \\
-Floor            & 7  & 9\%  & --- \\
-Anomalous        & 4  & 5\%  & --- \\
-Structurally non-concealable & 3 & 4\% & --- \\
+Floor            & 7  & 9\%  & undiagnosed even with full history (gold/evidence mismatch) \\
+Anomalous        & 4  & 5\%  & better after deletion (etiology confound, not a true gain) \\
+Structurally non-concealable & 3 & 4\% & no concealable history fact (deletion vacuous) \\
 \midrule
 \textbf{Total} & \textbf{77} & \textbf{100\%} & \\
 \bottomrule
