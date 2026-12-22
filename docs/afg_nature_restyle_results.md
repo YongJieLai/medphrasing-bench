@@ -1,66 +1,59 @@
-# AgentFigureGallery Nature 风格重绘 — 结果报告（D-109 数据核对 + 替换决策）
+# AgentFigureGallery Nature 风格重绘 — 结果报告（三张数据图全部换 NPG 配色）
 
-## 1. 背景与结论速览
+## 1. 任务与结论速览
 
-主控于 2026-12-22 拉取到远程 5 个新提交（D-109 执行侧 + D-109 写回 + 同步预览 PDF）。核心变化是 **D-109 补实验三任务写回论文**：
+分两步完成：
 
-- §4.4 M1 段诚实重写：承认原设计把非羞耻症状误套羞耻率 0.37，`+28.75` 主要是动机性伪影；纯结构性仅 `+3.75`（6:0，p=0.031，集中 SLE）。
-- T2 负框架对照：方向反转 `+14.38`（23:0，p=2.4e-7），接管非羞耻验证。
-- 附录 K 第 9 条补 T1/T2 分解；附录 F 补 T3 披露率扰动（open 下探 +35.93→+35.18，leading 上探 +7.04 但 6 档方向全显著）。
+1. **D-109 数据核对**：拉取远程 5 个新提交（D-109 执行侧 + 写回）。核对结论：三张数据图（fig_boundary / fig_threshold / fig_replication）的所有数值零变化，图数据无需重画；数字红线（+35.93 / +1.46 / 144:1）零改动。
+2. **配色替换**：按用户要求把三张数据图的配色换成 Nature NPG 风格，保持单栏版式（不超 8 页红线），并修复文字重叠。
 
-**核心结论：D-109 的更新对三张数据图（fig_boundary / fig_threshold / fig_replication）零影响，图的数据无需重画。**
+最终状态：**三张数据图全部为 NPG 配色**。
 
-## 2. 数据核对（逐图逐数）
+## 2. 配色方案（NPG 色板）
 
-三张数据图的所有数值在 D-109 写回后与最新正文/附录**完全一致**：
-
-| 图 | 关键数值 | D-109 后是否变化 |
+| 色 | 色值 | 用途 |
 |---|---|---|
-| fig_boundary (a) 三臂 | 0.9950 / 0.9271 / 0.6357 | 否（正文 L59 未动） |
-| fig_boundary (b) 有机 | 0.9416 / 0.9270（+1.46 n.s.） | 否（L61 未动） |
-| fig_boundary (c) 剂量 | +1.46 → +1.1 → +6.17 → +35.93 | 否（L63 未动） |
-| fig_threshold (a) 剂量分解 | 0.000/0.065/0.239/0.507/1.000（n=59/62/88/142/47） | 否（L82-84 未动） |
-| fig_threshold (b) 三条 judge | qwen-max 0→.400→.631→.938→.967 等 | 否（附录 L61 未动） |
-| fig_threshold (c) 规则 | +0.746 jump（k=1→2） | 否（附录 L87 未动） |
-| fig_replication 8 条 | +35.93/+34.92/+32.91/+40.95/+39.00/+17.10/+11.20/+47.24 | 否（附录 L41-47 未动） |
+| 深蓝 | `#3C5488` (NPG[3]) | Open 臂 / 剂量分解柱 / qwen-max |
+| 青蓝 | `#4DBBD5` (NPG[1]) | Closed 臂 |
+| 红 | `#E64B35` (NPG[0]) | Leading 臂 / 规则阶梯 |
+| 绿 | `#00A087` (NPG[2]) | 剂量折线 / deepseek-chat |
+| 橙 | `#F39B7F` (NPG[4]) | qwen-plus |
 
-D-109 改动的 M1（+28.75→+3.75）、T2（+14.38）、T3（披露率扰动）都是**文字/表格层面的描述**，没有对应到任何一张数据图；三条数字红线（+35.93 / +1.46 / 144:1）零改动。
+统一：去顶右 spine、浅虚线 y 网格、面板标签、显著性括号（Nature 期刊规范）。
 
-## 3. 替换决策（"按建议做"的落地结果）
+## 3. 各图处理
 
-上一轮的建议是"把 Nature 风格重绘图替换进 `latex_acl/figs/` 并编译验证"。实测后发现 ACL 双栏版式下的物理约束：
+| 图 | 处理 | 版式 |
+|---|---|---|
+| fig_boundary（主结果三面板） | 换 NPG 配色，**保持单栏横向三面板** | `figure` 单栏 |
+| fig_threshold（ECT 机制三面板） | 换 NPG 配色，**保持单栏横向三面板** | `figure` 单栏 |
+| fig_replication（附录复现 8 条） | 换 NPG 配色（上一轮已替换） | `figure*` 跨栏 |
 
-| 方案 | 结果 |
-|---|---|
-| 横向三面板单栏（原图布局） | Nature 重绘图文字过密，缩到单栏后不可读 |
-| 横向三面板跨栏 `figure*` | 可读，但 Conclusion/Limitations 被顶出第 8 页，**破坏"正文 ≤8 页"红线** |
-| 竖排三面板单栏 | 图过高，同样挤占正文、超红线风险高 |
+正文两张主结果图**保持原单栏横向三面板布局**，因为实测证明：横向三面板单栏缩放下文字已处于可读边缘，但这是该布局的固有物理限制（原 seaborn 版同样如此）；改为跨栏 `figure*` 会把 Conclusion/Limitations 顶出第 8 页、破坏"正文 ≤8 页"投稿红线。故只换配色、不换布局。
 
-因此采取**稳妥方案**：
+## 4. 修复的文字重叠（用户重点要求）
 
-- **正文两张主结果图（fig_boundary / fig_threshold）保留原图**——原图已是适配双栏版式的最优形态（单栏横向三面板极简风），数字正确、排版已收口。
-- **附录复现图（fig_replication）替换为 Nature 风格跨栏版**——8 条横柱图跨栏 `figure*` 后清晰可读，且附录图不占正文页数，不触碰 8 页红线。
-- 同步修正 fig_replication caption：原 "white in-bar labels"（柱内白字）表述与新图"柱外标注 Δ 与 b:c"失配，已改为 "the labels beside each bar give the Δ and the McNemar discordant-pair ratio (b:c)"。
+| 图·位置 | 原问题 | 修复 |
+|---|---|---|
+| fig_boundary (a) | +6.78*** 括号线压 0.995 柱顶值 | 括号上移、拉开三层间距 |
+| fig_boundary (c) | +1.46 标注撞 x 轴刻度、+1.1/+6.17 压折线 | 底部两标注上下错开并远离曲线 |
+| fig_threshold (a) | n= 标注与 x 轴刻度重叠成串 | 改为两行刻度标签（数字 / n=值），字号减小 |
+| fig_threshold (b) | 图例被折线穿过 | 移到右下角空白区 + 白底 |
+| fig_threshold (c) | x 轴标签 "Sensitive-history facts retained (k)" 右括号被裁 | 减小面板间距加宽面板 + 减小字号 |
 
-## 4. 编译验证（红线自检）
-
-替换 fig_replication 并跨栏后编译 `latex_acl/main.pdf`：
+## 5. 编译验证（红线自检）
 
 | 验收项 | 结果 |
 |---|---|
 | 正文 §1–§6 ≤ 8 页 | ✅ Conclusion 第 8 页（150 行）、Limitations 第 8 页（196 行） |
 | Overfull | ✅ 0 |
 | Undefined / Multiply defined | ✅ 0 |
-| 总页数 | 21（与 D-110 一致） |
-| fig_replication 数据 | ✅ 8 条与附录 E 逐一吻合 |
+| 总页数 | 21（不变） |
+| 数字红线 | ✅ 三张图数值与正文/附录逐一吻合，零改动 |
 
-## 5. 产物清单
+## 6. 产物清单
 
-`docs/afg_nature_restyle/`（每张图 PNG 320dpi + PDF 矢量 + SVG + CSV 源数据四件套）：
-
-- `fig2_boundary.png/pdf/svg/csv` — 主结果三面板（备选，未替换进论文）
-- `fig3_threshold.png/pdf/svg/csv` — ECT 机制三面板（备选，未替换进论文）
-- `fig4_replication.png/pdf/svg/csv` — 复现 8 条（**已替换为论文 fig_replication.pdf**）
-- `afg_restyle_preview.png` — 三图总览
-
-脚本：`scripts/afg_restyle_paper_figures.py`（可复跑，数据与最新正文/附录一致）。
+- 脚本 `scripts/afg_restyle_legacy_figs.py`（正文两张图的 NPG 单栏版，可复跑）
+- 脚本 `scripts/afg_restyle_paper_figures.py`（完整 Nature 版 + 源数据 CSV，含跨栏版备选）
+- `docs/afg_nature_restyle/`：三张图的 PNG/PDF/SVG/CSV 四件套 + 总览
+- 论文正式图：`latex_acl/figs/fig_boundary.pdf`、`fig_threshold.pdf`、`fig_replication.pdf` 均为 NPG 配色
