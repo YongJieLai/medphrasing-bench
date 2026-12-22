@@ -64,7 +64,7 @@ The clinician backbone does not drive the effect. The clinician is template-driv
 
 One replication judge failed and is reported as such. A fourth judge (glm-4-plus) was attempted but exhausted its API quota mid-run (348 of the behavior-defined open-arm cases completed before the quota was hit; the remaining cases returned provider-side errors), so it contributes no replication. We do not count it as a third successful replication: the cross-vendor replication rests on deepseek-chat alone.
 
-\section*{Appendix F: Deterministic Rule Counter and Disclosure-Rate Sensitivity}
+\section*{Appendix F: Deterministic Rule Counter, Disclosure-Rate Sensitivity, and Deletion-Order Robustness}
 
 Deterministic DSM-5 rule counter (M3). A zero-LLM rule counter maps each case's disclosed facts to the DSM-5 criterion count: substance-use disorders require $\ge2$ of 11 criteria, behavioral addictions $\ge3$, and bulimia requires the conjunctive combination (binge \emph{and} compensatory behaviors). On the 398-case behavior-defined pool, the rule reproduces the headline direction and the threshold-break location, but overstates the magnitude ($+55.78$ vs.\ $+35.93$, a $1.55\times$ overstatement; Section~4.5).
 
@@ -107,6 +107,25 @@ closed\_low\_022    & 0.219 & 0.7718 & 0.9196 & $+7.54$ (31:1) & $1.5\times10^{-
 The closed $-$ leading difference is significant across all four configurations ($+28.39$ to $+34.92$ points), so the three-arm order remains stable as open $>$ closed $>$ leading. The U-shape arises because the single-turn margin is lowered by jointly decreasing hide$=0$ and increasing hide$=1$, which does not map monotonically to the cumulative disclosure rate that drives diagnostic accuracy.
 
 Extending the perturbation to the open and leading arms themselves confirms the direction is not an artifact of the open-arm anchor. Lowering the open arm's single-turn disclosure margin across three steps ($0.8945 \to 0.326$) moves the headline effect only from $+35.93$ to $+35.18$ points, because each G1 case carries multiple concealable facts and multi-turn re-asking accumulates disclosure. Raising the leading arm's margin across three steps ($0.3965 \to 0.7835$) monotonically shrinks the effect to $+7.04$ points, yet it stays positive and significant at every step ($p \le 7.5\times10^{-9}$): the direction open $>$ leading never reverses. The headline is thus robust to open-arm anchoring and directionally robust---though magnitude-sensitive---to leading-arm anchoring.
+
+Deletion-order robustness. The prospective deletion above removes the most discriminative facts first---the order that makes the dose curve steepest---so the replication could overstate order-independence. Reversing the priority (least-discriminative-first) on the same 150-case sample tests this directly: the break location is order-robust on the dominant class and order-sensitive in apparent depth on the two small classes (Table~\ref{tab:deletion_order}).
+
+\begin{table}[H]
+\caption{Deletion-order sensitivity of the threshold break (150-case sample). Criterion gap $=$ accuracy at the DSM-5 criterion count minus one fact below it, under most- vs.\ least-discriminative-first deletion; the break is held when a clear positive gap persists under both orders.}
+\label{tab:deletion_order}
+\centering\footnotesize
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+\textbf{Class (criterion)} & \textbf{Most-first} & \textbf{Least-first} & \textbf{Held} & \textbf{Cause} \\
+\midrule
+substance-use ($\ge2/11$) & $+0.311$ & $+0.328$ & yes & criteria spread across 11 facts \\
+behavioral ($\ge3$) & $+0.205$ & $+0.029$ & marginal & decisive fact kept last \\
+bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies binge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reverse curve climbs earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because each step retains the most decisive facts; the criterion line itself is arithmetic and order-independent, while the apparent break depth on the two small classes reflects a single decisive fact (bulimia's compensatory behavior) being sufficient when kept last. The headline conclusion is unaffected: the break location on the largest class, and the arithmetic nature of the criterion line, hold under both orders.
 
 \section*{Appendix G: Information-Collection Outlets}
 
@@ -198,7 +217,7 @@ leading & 0.3965 & 0.4426 & 22\% \\
 
 \begin{enumerate}
 \item Directed synthetic pool. $+35.93$ is measured on a pool engineered so the sensitive history is the sole discriminative evidence (98.8\% counterfactual-filter pass); it does not extrapolate to real mixed-case pools, and the 50/50 mixing point shows boundary continuity, not a prevalence estimate (Section~4.4).
-\item Prospective replication inherits the $\Delta$-table. The fact-deletion priority derives from the observational dose decomposition, so the replication is not \emph{fully} independent; its threshold-line alignment, however, depends only on ``delete down to $k$ facts,'' not on the table, so the conclusion is robust.
+\item Prospective replication inherits the $\Delta$-table. The fact-deletion priority derives from the observational dose decomposition, so the replication is not \emph{fully} independent. Reversing the deletion order (least-discriminative-first, Appendix~F) leaves the break location unchanged on the largest class (substance-use, $\ge2/11$), but shifts the apparent break depth on behavioral addictions and bulimia, whose single decisive fact (e.g., compensatory behavior) suffices when retained last. The criterion line itself does not change with deletion order; only the \emph{apparent} depth is order-sensitive on small classes.
 \item Literature-anchored, not learned. PhrSim's disclosure statistics are a hand-parameterized model: the joint structure comes from a simulated corpus and the marginal rates are pinned to surveys and audio studies, so calibration accuracy (not the direction) is the open question (Section~4.1).
 \item The ``uniform suppression'' claim is directional. The $p = 0.906$ contrast shows suppression is not selective, not that it is perfectly uniform; ``uniform'' is an approximation, and the threshold mechanism does not depend on the stronger claim.
 \item Replication judge availability. The headline runs on one primary judge (qwen-max) over one patient/clinician model (qwen-flash); two further judges and a backbone switch reproduce the effect, but the cross-vendor claim rests on deepseek-chat alone (Section~4.7).
