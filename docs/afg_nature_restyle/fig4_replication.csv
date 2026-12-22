@@ -1,0 +1,9 @@
+setting,effect_pp,discordant,group
+Primary (qwen-max),35.93,144:1,judge
+Judge: qwen-plus,34.92,141:2,judge
+Judge: deepseek-chat,32.91,133:2,judge
+Backbone: qwen-plus,40.95,165:2,backbone
+Breadth seed 42,39.0,398:8,breadth
+Breadth seed 123,17.1,180:9,breadth
+Breadth seed 2024,11.2,118:6,breadth
+Non-blind judge,47.24,189:1,nonblind

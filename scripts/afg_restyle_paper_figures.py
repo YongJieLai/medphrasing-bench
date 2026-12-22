@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""AgentFigureGallery (AFG) restyle: redraw the CURRENT paper's data figures in
+the Nature-style plotting convention shipped by Dsadd4/AgentFigureGallery.
+
+Synced to the latest repo (D-110). The current paper has exactly three data
+figures (the rest are hand-drawn or tables):
+
+  Figure 2  fig:boundary    -> fig2_boundary   (3 panels, Section 4.4)
+  Figure 3  fig:threshold   -> fig3_threshold  (3 panels, Section 4.5)
+  Figure 4  fig:replication -> fig4_replication (Appendix E, 8 bars)
+
+Figure 1 (fig:chain) is a hand-drawn schematic, not a matplotlib data figure.
+
+Style source: AgentFigureGallery examples/plot_type_examples/render_plot_type_examples.py
+  - NPG palette, INK/GRID/MID ink colors
+  - top/right spines off, dashed light y-grid
+  - bold panel labels (a/b/c), significance brackets (add_sig)
+  - value labels above bars, frameon=False legends
+  - triple export PNG(320dpi)/PDF/SVG + source-data CSV
+
+Honesty note: the paper's numbers are deterministic ledger values (no
+per-replicate samples), so no jittered data points or error bars are invented.
+All numbers are copied verbatim from latex_acl/sections/04_experiments.tex and
+latex_acl/sections/appendix_details.tex (numerical red line: zero changes).
+"""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.gridspec import GridSpec
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "afg_nature_restyle"
+OUT.mkdir(parents=True, exist_ok=True)
+
+# ---------- AgentFigureGallery Nature tokens ----------
+INK = "#1F2329"
+GRID = "#D9DEE6"
+MID = "#7B8794"
+NPG = ["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F",
+       "#8491B4", "#91D1C2", "#DC0000", "#7E6148", "#B09C85"]
+
+C_CONCEAL_LEAD = NPG[0]   # red   (flips)
+C_CONCEAL_OPEN = NPG[4]   # light red
+C_NONC_LEAD = NPG[3]      # deep blue (stable)
+C_NONC_OPEN = NPG[5]      # light blue
+C_TEAL = NPG[2]           # green
+C_LBLUE = NPG[1]          # light blue
+C_REF = "#AAB3BE"         # reference grey
+
+
+def apply_nature_style(figsize: tuple[float, float]) -> None:
+    plt.rcParams.update({
+        "figure.figsize": figsize,
+        "figure.dpi": 160,
+        "savefig.dpi": 320,
+        "axes.linewidth": 0.95,
+        "axes.labelsize": 10.5,
+        "axes.titlesize": 11.8,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "xtick.labelsize": 9.2,
+        "ytick.labelsize": 9.2,
+        "legend.fontsize": 8.4,
+        "font.family": "DejaVu Sans",
+        "pdf.fonttype": 42,
+        "svg.fonttype": "none",
+    })
+
+
+def strip_trailing_whitespace(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    path.write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n", encoding="utf-8")
+
+
+def write_rows(path: Path, rows: list[dict[str, object]]) -> None:
+    if not rows:
+        return
+    keys: list[str] = []
+    seen = set()
+    for row in rows:
+        for key in row:
+            if key not in seen:
+                seen.add(key)
+                keys.append(key)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=keys, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    strip_trailing_whitespace(path)
+
+
+def save_figure(fig: plt.Figure, stem: str, rows: list[dict[str, object]] | None = None) -> None:
+    png = OUT / f"{stem}.png"
+    pdf = OUT / f"{stem}.pdf"
+    svg = OUT / f"{stem}.svg"
+    fig.savefig(png, bbox_inches="tight", dpi=320, facecolor=fig.get_facecolor())
+    fig.savefig(pdf, bbox_inches="tight", facecolor=fig.get_facecolor())
+    fig.savefig(svg, bbox_inches="tight", facecolor=fig.get_facecolor())
+    strip_trailing_whitespace(svg)
+    if rows is not None:
+        write_rows(OUT / f"{stem}.csv", rows)
+    plt.close(fig)
+    print(f"wrote {stem}.png / .pdf / .svg" + (" / .csv" if rows else ""))
+
+
+def add_panel_label(ax: plt.Axes, label: str, x: float = -0.20, y: float = 1.04) -> None:
+    ax.text(x, y, label, transform=ax.transAxes, fontsize=15, fontweight="bold",
+            color=INK, ha="left", va="bottom")
+
+
+def add_sig(ax: plt.Axes, x1: float, x2: float, y: float, text: str, dy: float = 0.035) -> None:
+    ax.plot([x1, x1, x2, x2], [y - dy * 0.35, y, y, y - dy * 0.35], color=INK, lw=0.95, clip_on=False)
+    ax.text((x1 + x2) / 2.0, y + dy * 0.18, text, ha="center", va="bottom", fontsize=7.8, color=INK)
+
+
+def bare_ax(ax: plt.Axes) -> None:
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color("#3A4652")
+        ax.spines[s].set_linewidth(0.95)
+    ax.tick_params(length=2.5, width=0.65, color="#3A4652")
+    ax.grid(True, axis="y", color=GRID, lw=0.75, ls="--", zorder=0)
+    ax.set_axisbelow(True)
+
+
+# ============================================================
+# Figure 2  fig:boundary  (Section 4.4)
+# ============================================================
+def fig2_boundary() -> None:
+    apply_nature_style((10.2, 3.6))
+    fig = plt.figure()
+    gs = GridSpec(1, 3, figure=fig, wspace=0.55, left=0.06, right=0.98, top=0.82, bottom=0.16)
+    rows: list[dict[str, object]] = []
+
+    # (a) three-arm ordered gradient (behavior-defined)
+    ax = fig.add_subplot(gs[0, 0])
+    arms = ["Open", "Closed", "Leading"]
+    vals = [0.9950, 0.9271, 0.6357]
+    x = np.arange(3, dtype=float)
+    ax.bar(x, vals, width=0.62, color=[C_CONCEAL_OPEN, C_CONCEAL_OPEN, C_CONCEAL_LEAD],
+           edgecolor=[C_CONCEAL_LEAD, C_CONCEAL_LEAD, C_CONCEAL_LEAD], linewidth=0.9, alpha=0.92, zorder=2)
+    for xi, v in zip(x, vals):
+        ax.text(xi, v + 0.015, f"{v:.4f}".rstrip("0").rstrip("."), ha="center",
+                va="bottom", fontsize=7.6, fontweight="semibold", color=INK)
+    add_sig(ax, 0, 1, 1.10, "+6.78***")
+    add_sig(ax, 1, 2, 1.22, "+29.15***")
+    add_sig(ax, 0, 2, 1.36, "+35.93***")
+    ax.set_xticks(x)
+    ax.set_xticklabels(arms)
+    ax.set_ylabel("Diagnostic accuracy")
+    ax.set_ylim(0, 1.56)
+    bare_ax(ax)
+    ax.set_title("Behavior-defined pool\n(open > closed > leading)", loc="left", pad=6, fontsize=9.5)
+    add_panel_label(ax, "a")
+    rows += [{"panel": "a", "arm": a, "diagnostic_accuracy": v} for a, v in zip(arms, vals)]
+
+    # (b) organic control (flat)
+    ax = fig.add_subplot(gs[0, 1])
+    ovals = [0.9416, 0.9270]
+    ox = np.arange(2, dtype=float)
+    ax.bar(ox, ovals, width=0.5, color=[C_NONC_OPEN, C_NONC_LEAD],
+           edgecolor=C_NONC_LEAD, linewidth=0.9, alpha=0.92, zorder=2)
+    for xi, v in zip(ox, ovals):
+        ax.text(xi, v + 0.015, f"{v:.4f}".rstrip("0").rstrip("."), ha="center",
+                va="bottom", fontsize=7.6, fontweight="semibold", color=INK)
+    add_sig(ax, 0, 1, 1.08, "+1.46 n.s.")
+    ax.text(1.0, 1.26, "other 4 arms within 1 pt of open", ha="center", va="bottom",
+            fontsize=6.8, color=MID)
+    ax.set_xticks(ox)
+    ax.set_xticklabels(["Open", "Leading"])
+    ax.set_ylabel("Diagnostic accuracy")
+    ax.set_ylim(0, 1.40)
+    bare_ax(ax)
+    ax.set_title("Organic control\n(flat, p = 0.625)", loc="left", pad=6, fontsize=9.5)
+    add_panel_label(ax, "b")
+    rows += [{"panel": "b", "arm": a, "diagnostic_accuracy": v} for a, v in zip(["open", "leading"], ovals)]
+
+    # (c) continuous dose curve
+    ax = fig.add_subplot(gs[0, 2])
+    share = [0.0, 0.13, 0.5, 1.0]
+    effect = [1.46, 1.1, 6.17, 35.93]
+    ax.plot(share, effect, color=C_TEAL, lw=2.0, marker="o", ms=5.5,
+            markerfacecolor="white", markeredgecolor=C_TEAL, markeredgewidth=1.6, zorder=3)
+    ax.scatter([0.0, 1.0], [1.46, 35.93], s=90, facecolors="none",
+               edgecolors=C_TEAL, linewidths=1.2, zorder=4)
+    label_specs = [(0.0, 1.46, 2.0, "left"), (0.13, 1.1, 4.6, "left"),
+                   (0.5, 6.17, 2.0, "center"), (1.0, 35.93, 2.0, "center")]
+    for sx, e, dy, ha in label_specs:
+        ax.text(sx, e + dy, f"+{e:g}", ha=ha, va="bottom", fontsize=7.4, color=INK)
+    ax.set_xlabel("Behavior-defined share (%)")
+    ax.set_ylabel("Open vs. leading (Δ, pp)")
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_xticklabels(["0", "25", "50", "75", "100"])
+    ax.set_ylim(0, 44)
+    bare_ax(ax)
+    ax.set_title("Continuous dose curve", loc="left", pad=6, fontsize=9.5)
+    add_panel_label(ax, "c")
+    rows += [{"panel": "c", "behavior_share": s, "effect_pp": e} for s, e in zip(share, effect)]
+
+    fig.suptitle("The disease-ontology boundary", x=0.06, y=0.98, ha="left", fontsize=13, fontweight="bold", color=INK)
+    save_figure(fig, "fig2_boundary", rows)
+
+
+# ============================================================
+# Figure 3  fig:threshold  (Section 4.5)
+# ============================================================
+def fig3_threshold() -> None:
+    apply_nature_style((10.4, 3.6))
+    fig = plt.figure()
+    gs = GridSpec(1, 3, figure=fig, wspace=0.55, left=0.06, right=0.98, top=0.82, bottom=0.16)
+    rows: list[dict[str, object]] = []
+    k = np.arange(5, dtype=float)
+
+    # (a) observational dose decomposition
+    ax = fig.add_subplot(gs[0, 0])
+    drop = [0.000, 0.065, 0.239, 0.507, 1.000]
+    ns = [59, 62, 88, 142, 47]
+    ax.bar(k, drop, width=0.62, color=C_TEAL, edgecolor=C_TEAL, linewidth=0.8, alpha=0.88, zorder=2)
+    for xi, v, n in zip(k, drop, ns):
+        ax.text(xi, v + 0.03, f"{v:.3f}".rstrip("0").rstrip("."), ha="center",
+                va="bottom", fontsize=7.4, fontweight="semibold", color=INK)
+        ax.text(xi, -0.10, f"n={n}", ha="center", va="top", fontsize=7.2, color=MID)
+    ax.set_xticks(k)
+    ax.set_xticklabels(["0", "1", "2", "3", "4"])
+    ax.set_xlabel("Behavior facts concealed (k)")
+    ax.set_ylabel("Marginal diagnostic drop")
+    ax.set_ylim(0, 1.16)
+    bare_ax(ax)
+    ax.set_title("Dose decomposition\n(observational)", loc="left", pad=6, fontsize=9.5)
+    add_panel_label(ax, "a")
+    rows += [{"panel": "a", "k": int(xi), "cases": n, "marginal_drop": v} for xi, v, n in zip(k, drop, ns)]
+
+    # (b) prospective fact deletion, three judges
+    ax = fig.add_subplot(gs[0, 1])
+    curves = {
+        "qwen-max": ("#3C5488", [0.000, 0.400, 0.631, 0.938, 0.967]),
+        "qwen-plus": ("#4DBBD5", [0.000, 0.362, 0.747, 0.956, 0.996]),
+        "deepseek-chat": ("#00A087", [0.007, 0.533, 0.876, 0.953, 0.952]),
+    }
+    for name, (color, acc) in curves.items():
+        ax.plot(k, acc, color=color, lw=2.0, marker="o", ms=5.0,
+                markerfacecolor="white", markeredgecolor=color, markeredgewidth=1.5,
+                label=name, zorder=3)
+        rows += [{"panel": "b", "judge": name, "k": int(xi), "diagnostic_accuracy": v}
+                 for xi, v in zip(k, acc)]
+    ax.axvline(1.5, color=GRID, ls="--", lw=1.0, zorder=1)
+    ax.text(1.56, 0.90, "DSM-5 criterion (≥2)", fontsize=7.2, color=MID, rotation=90, va="top")
+    ax.set_xticks(k)
+    ax.set_xticklabels(["0", "1", "2", "3", "4"])
+    ax.set_xlabel("Sensitive-history facts retained (k)")
+    ax.set_ylabel("Disease-level accuracy")
+    ax.set_ylim(0, 1.12)
+    bare_ax(ax)
+    ax.legend(frameon=False, loc="lower right", fontsize=7.4)
+    ax.set_title("Prospective fact deletion\n(3 judges)", loc="left", pad=6, fontsize=9.5)
+    add_panel_label(ax, "b")
+
+    # (c) deterministic DSM-5 rule counter (schematic step)
+    ax = fig.add_subplot(gs[0, 2])
+    rule = [0.0, 0.0, 0.746, 0.746, 0.746]
+    ax.step(k, rule, where="mid", color=C_CONCEAL_LEAD, lw=2.2, zorder=3)
+    ax.scatter(k, rule, s=26, color=C_CONCEAL_LEAD, zorder=4)
+    ax.annotate("+0.746 jump\n(k = 1 → 2)", xy=(1.5, 0.5), xytext=(2.0, 0.60),
+                fontsize=7.4, color=INK, ha="left",
+                arrowprops=dict(arrowstyle="->", lw=0.8, color=INK))
+    ax.axvline(1.5, color=GRID, ls="--", lw=1.0, zorder=1)
+    ax.text(1.56, 0.06, "DSM-5 line (≥2)", fontsize=7.2, color=MID, rotation=90, va="bottom")
+    ax.set_xticks(k)
+    ax.set_xticklabels(["0", "1", "2", "3", "4"])
+    ax.set_xlabel("Sensitive-history facts retained (k)")
+    ax.set_ylabel("Rule accuracy")
+    ax.set_ylim(0, 1.0)
+    ax.set_yticks([0, 0.25, 0.5, 0.746, 1.0])
+    bare_ax(ax)
+    ax.set_title("Deterministic DSM-5\nrule counter (zero-LLM)", loc="left", pad=6, fontsize=9.5)
+    add_panel_label(ax, "c")
+    rows += [{"panel": "c", "k": int(xi), "rule_accuracy": v} for xi, v in zip(k, rule)]
+
+    fig.suptitle("Evidence-chain thresholding", x=0.06, y=0.98, ha="left", fontsize=13, fontweight="bold", color=INK)
+    save_figure(fig, "fig3_threshold", rows)
+
+
+# ============================================================
+# Figure 4  fig:replication  (Appendix E)
+# ============================================================
+def fig4_replication() -> None:
+    apply_nature_style((7.2, 4.4))
+    entries = [
+        # (label, effect, discordant, group)
+        ("Primary (qwen-max)", 35.93, "144:1", "judge"),
+        ("Judge: qwen-plus", 34.92, "141:2", "judge"),
+        ("Judge: deepseek-chat", 32.91, "133:2", "judge"),
+        ("Backbone: qwen-plus", 40.95, "165:2", "backbone"),
+        ("Breadth seed 42", 39.00, "398:8", "breadth"),
+        ("Breadth seed 123", 17.10, "180:9", "breadth"),
+        ("Breadth seed 2024", 11.20, "118:6", "breadth"),
+        ("Non-blind judge", 47.24, "189:1", "nonblind"),
+    ]
+    group_color = {
+        "judge": C_NONC_LEAD,
+        "backbone": C_CONCEAL_OPEN,
+        "breadth": C_TEAL,
+        "nonblind": NPG[7],
+    }
+    y = np.arange(len(entries))[::-1]  # top = primary
+    colors = [group_color[g] for _, _, _, g in entries]
+    rows = [{"setting": l, "effect_pp": e, "discordant": d, "group": g}
+            for l, e, d, g in entries]
+
+    fig, ax = plt.subplots()
+    ax.barh(y, [e for _, e, _, _ in entries], height=0.62, color=colors,
+            edgecolor=colors, linewidth=0.8, alpha=0.92, zorder=2)
+    ax.axvline(35.93, color=C_REF, ls="--", lw=1.1, zorder=1)
+    for yi, (l, e, d, _) in zip(y, entries):
+        ax.text(e + 1.3, yi, f"+{e:.2f}", va="center", ha="left", fontsize=8.0,
+                fontweight="semibold", color=INK)
+        ax.text(e + 6.8, yi, d, va="center", ha="left", fontsize=7.2, color=MID)
+    ax.text(35.93 + 0.5, len(entries) - 0.35, "primary +35.93", fontsize=7.4,
+            color=MID, va="bottom", ha="left")
+    ax.set_yticks(y)
+    ax.set_yticklabels([l for l, _, _, _ in entries], fontsize=8.2)
+    ax.set_xlabel("Open vs. leading (Δ, pp)")
+    ax.set_xlim(0, 60)
+    ax.grid(True, axis="x", color=GRID, lw=0.75, ls="--", zorder=0)
+    ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.spines["left"].set_color("#3A4652")
+    ax.spines["bottom"].set_color("#3A4652")
+    ax.spines["left"].set_linewidth(0.95)
+    ax.spines["bottom"].set_linewidth(0.95)
+    ax.tick_params(length=2.5, width=0.65, color="#3A4652")
+
+    fig.suptitle("Robustness: the +35.93 effect across judges, backbones and breadth seeds",
+                 x=0.02, y=0.98, ha="left", fontsize=11.5, fontweight="bold", color=INK)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    save_figure(fig, "fig4_replication", rows)
+
+
+def make_contact_sheet(paths: list[str]) -> None:
+    try:
+        label_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+        small_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+    except OSError:
+        label_font = ImageFont.load_default()
+        small_font = label_font
+    cell_w, cell_h = 760, 470
+    margin, label_h = 24, 40
+    cols, rows_n = 1, 3
+    sheet = Image.new("RGB", (cols * cell_w + margin * 2, rows_n * cell_h + margin * 2 + 70), "white")
+    draw = ImageDraw.Draw(sheet)
+    draw.text((margin, 14), "AgentFigureGallery Nature-style restyle (current paper)", font=label_font, fill=INK)
+    draw.text((margin, 50), "PNG previews; PDF/SVG/CSV saved beside each figure.", font=small_font, fill=MID)
+    y0 = margin + 66
+    for idx, path in enumerate(paths):
+        top = y0 + idx * cell_h
+        name = Path(path).stem
+        draw.text((margin + 6, top + 2), name, font=small_font, fill=INK)
+        image = Image.open(path).convert("RGB")
+        thumb = ImageOps.contain(image, (cell_w - 20, cell_h - label_h - 14), method=Image.Resampling.LANCZOS)
+        x = margin + (cell_w - thumb.width) // 2
+        y = top + label_h + (cell_h - label_h - thumb.height) // 2
+        sheet.paste(thumb, (x, y))
+        draw.rectangle([margin, top, margin + cell_w - 10, top + cell_h - 10], outline="#E1E6EE", width=1)
+    out = OUT / "afg_restyle_preview.png"
+    sheet.save(out, quality=95)
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    fig2_boundary()
+    fig3_threshold()
+    fig4_replication()
+    make_contact_sheet([
+        str(OUT / "fig2_boundary.png"),
+        str(OUT / "fig3_threshold.png"),
+        str(OUT / "fig4_replication.png"),
+    ])
