@@ -12,11 +12,28 @@ We estimate disclosure statistics from the same 5,325 MTS-Dialog pairs whose mul
 
 Literature anchoring, stated precisely. PhrSim's disclosure function is a literature-pinned, hand-parameterized model, not a distribution estimated from real dialogue. Its \emph{joint structure} (how openness, leadingness, and multi-barreledness combine) comes from the simulated corpus above; its \emph{marginal concealment rates} are anchored to population surveys: Software Advice ($n = 3{,}075$) for substance use (0.37) and medication non-adherence (0.16), and SMILE ($n = 2{,}349$) for sexual history (0.24)~\cite{softwareadvice2014,abidi2018}. Its \emph{effect directions} are anchored to two audio-recorded studies by Callon and colleagues: for shame topics, open and normalizing questions elicit disclosure and leading questions suppress it~\cite{callon2016jgim}; for non-shame topics the direction reverses, with negatively-framed questions 3.8$\times$ more likely to elicit accurate disclosure of antiretroviral non-adherence~\cite{callon2016aids}. Six of the eleven concealable topic slots lack a direct literature anchor and use 0.37 as a conservative upper bound.
 
+As a validity check, the calibrated simulator reproduces the phrasing--disclosure relation of natural dialogue. Under natural questioning, where the clinician asks freely and no arm forces a specific wording, openness still tracks what the patient discloses: over 188 cases, openness scored turn by turn correlates with information completeness ($\rho = +0.367$, $p < 0.0001$), 5.0 standard deviations above a shuffled-label null ($p < 10^{-4}$, 10{,}000 permutations). This correlation could in principle come from the simulator's own machinery, so we re-check it after turning those mechanisms off one by one (Table~\ref{tab:pilot_rho}).
+
+\begin{table}[H]
+\caption{The openness and completeness correlation survives counterfactual replays (188 natural-questioning cases). Natural questioning gives $\rho = +0.367$ ($p < 0.0001$); the conservative replay leaves $\rho = +0.163$ ($p = 0.026$).}
+\label{tab:pilot_rho}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{5.3cm}c@{}}
+\toprule
+\textbf{Condition} & \textbf{Spearman $\rho$} \\
+\midrule
+Natural questioning & $+0.367$ \\
+$-$ patient-initiated spillover & $+0.334$ \\
+$-$ spillover, conservative disclosure bound & $+0.163$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
 The simulator has three layers. The statistical layer samples the number, definiteness, and completeness of disclosed items from the calibration tables. The rule layer sets the patient's stance from disclosure-cost and phrasing priors. The selection layer picks \emph{which} facts to report. It cannot read \texttt{is\_key}, so the patient never volunteers the most diagnostic fact first. This keeps PhrSim from becoming a ``textbook patient.''
 
 \subsection{Questioning Style Meter (QSM)}
 
-The Questioning Style Meter (QSM) scores \emph{how} a clinician asks at each turn. Its written protocol covers eight dimensions: openness, leadingness, multi-barreledness, follow-up, question form, back-chunking, normalizing, and framing, extending the Roter system's coding of open- versus closed-ended questions~\cite{rias}. We manipulate five dimensions via clinician templates (\emph{openness, leadingness, normalizing, multi-barreledness, back-chunking}), while the remaining three (\emph{follow-up, question form, framing}) are observational, reserved for natural-questioning attribution (Section~3.1). Openness, leadingness, and normalizing affect the \emph{disclosure rate} for sensitive history. Multi-barreledness governs response \emph{completeness} and back-chunking drives conversational \emph{spillover}. Only the disclosure outlet reaches the diagnosis (Section~5.3).
+The Questioning Style Meter (QSM) scores \emph{how} a clinician asks at each turn. Its written protocol covers eight dimensions: openness, leadingness, multi-barreledness, follow-up, question form, back-chunking, normalizing, and framing, extending the Roter system's coding of open- versus closed-ended questions~\cite{rias}. We manipulate five dimensions via clinician templates (\emph{openness, leadingness, normalizing, multi-barreledness, back-chunking}), while the remaining three (\emph{follow-up, question form, framing}) are observational, reserved for natural-questioning attribution (Section~4.1). Openness, leadingness, and normalizing affect the \emph{disclosure rate} for sensitive history. Multi-barreledness governs response \emph{completeness} and back-chunking drives conversational \emph{spillover}. Only the disclosure outlet reaches the diagnosis (Section~5.3).
 
 \subsection{CoBench}
 
