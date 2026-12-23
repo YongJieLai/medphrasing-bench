@@ -6,8 +6,12 @@ Judge: glm-4-plus,37.19,149:1,judge
 Judge: gpt-4o,35.93,143:0,judge
 Clinician: qwen-plus,40.95,165:2,backbone
 Clinician: deepseek-chat,46.48,188:3,backbone
-Patient: deepseek-chat,34.92,141:2,backbone
+Clinician: glm-4-plus,34.92,139:0,backbone
+Clinician: gpt-4o,80.9,322:0,backbone
 Patient: qwen-plus,37.19,148:0,backbone
+Patient: deepseek-chat,34.92,141:2,backbone
+Patient: glm-4-plus,39.45,160:3,backbone
+Patient: gpt-4o,36.43,147:2,backbone
 Breadth seed 42,39.0,398:8,breadth
 Breadth seed 123,17.1,180:9,breadth
 Breadth seed 2024,11.2,118:6,breadth

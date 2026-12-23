@@ -293,7 +293,7 @@ def fig3_threshold() -> None:
 # Figure 4  fig:replication  (Appendix E)
 # ============================================================
 def fig4_replication() -> None:
-    apply_nature_style((7.2, 6.3))
+    apply_nature_style((7.2, 9.0))
     entries = [
         # (label, effect, discordant, group)
         ("Primary (qwen-max)", 35.93, "144:1", "judge"),
@@ -303,8 +303,12 @@ def fig4_replication() -> None:
         ("Judge: gpt-4o", 35.93, "143:0", "judge"),
         ("Clinician: qwen-plus", 40.95, "165:2", "backbone"),
         ("Clinician: deepseek-chat", 46.48, "188:3", "backbone"),
-        ("Patient: deepseek-chat", 34.92, "141:2", "backbone"),
+        ("Clinician: glm-4-plus", 34.92, "139:0", "backbone"),
+        ("Clinician: gpt-4o", 80.90, "322:0", "backbone"),
         ("Patient: qwen-plus", 37.19, "148:0", "backbone"),
+        ("Patient: deepseek-chat", 34.92, "141:2", "backbone"),
+        ("Patient: glm-4-plus", 39.45, "160:3", "backbone"),
+        ("Patient: gpt-4o", 36.43, "147:2", "backbone"),
         ("Breadth seed 42", 39.00, "398:8", "breadth"),
         ("Breadth seed 123", 17.10, "180:9", "breadth"),
         ("Breadth seed 2024", 11.20, "118:6", "breadth"),
@@ -334,7 +338,7 @@ def fig4_replication() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([l for l, _, _, _ in entries], fontsize=8.2)
     ax.set_xlabel("Open vs. leading (Δ, pp)")
-    ax.set_xlim(0, 60)
+    ax.set_xlim(0, 95)
     ax.grid(True, axis="x", color=GRID, lw=0.75, ls="--", zorder=0)
     ax.set_axisbelow(True)
     for s in ("top", "right"):
