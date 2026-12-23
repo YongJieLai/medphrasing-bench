@@ -29,12 +29,12 @@ The direction replicates on a broad pool. In a 1{,}000-case sample from the 5{,}
 
 The headline $+35.93$ points came from one disease-layer judge (qwen-max) and one patient/clinician model (qwen-flash). Replications across four judge models, four clinician backbones, and four patient backbones rule out a single-judge artifact and the possibility that the break simply reflects qwen-max mechanically executing the DSM-5 criterion line.
 
-\begin{figure*}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{figs/fig_replication.pdf}
+\includegraphics[width=0.62\textwidth]{figs/fig_replication.pdf}
 \caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting in Appendix~D. The dashed line marks the primary $+35.93$; the labels beside each bar give the $\Delta$ and the McNemar discordant-pair ratio (b:c). All sixteen blind settings reproduce the headline direction; the magnitude varies by setting (breadth seeds span $+11.20$--$+39.00$, and the gpt-4o clinician is an outlier at $+80.90$). The non-blind judge inflates it to $+47.24$.}
 \label{fig:replication}
-\end{figure*}
+\end{figure}
 
 The main effect replicates robustly across judges, models, and vendors. We re-score evidence lists for the same 398-case behavior-defined pool, regenerated on the fixed harness. The primary judge yields $+35.93$ points (qwen-max, 144:1, $p = 6.5\times10^{-42}$). Two further judges reproduce the effect. We obtain $+34.92$ with qwen-plus (141:2, $p = 1.8\times10^{-39}$) and $+32.91$ with deepseek-chat (133:2, $p = 4.2\times10^{-37}$). Two additional vendors reproduce it as well: glm-4-plus gives $+37.19$ (149:1, $p = 2.1\times10^{-43}$) and gpt-4o gives $+35.93$ (143:0, $p = 1.8\times10^{-43}$). The organic control stays flat under the primary judge ($+1.46$, $p = 0.625$). The boundary (significant for behavior-defined disorders, small and non-significant for organic disorders) thus extends beyond a single judge.
 
@@ -152,7 +152,7 @@ We compare existing LLM patient simulators side by side to show where question p
 \label{tab:simulators}
 \centering
 \small
-\begin{tabular}{@{}p{3.5cm}p{7.5cm}p{4.0cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
 \toprule
 \textbf{Simulator} & \textbf{How the patient decides what to say} & \textbf{Role of the question's phrasing} \\
 \midrule
@@ -180,13 +180,13 @@ We present the three conditional distributions that drive PhrSim's disclosure (S
 \caption{The three conditional distributions that drive PhrSim's disclosure.}
 \label{tab:distributions}
 \small
-\begin{tabular}{@{}p{3.8cm}p{3.0cm}p{6.5cm}@{}}
+\begin{tabular}{@{}p{5.7cm}p{3.0cm}p{6.3cm}@{}}
 \toprule
 \textbf{Distribution} & \textbf{Drives} & \textbf{Value} \\
 \midrule
 $P(\text{relevance} \mid \text{openness})$ & Spillover rate & closed 4.9\% / semi 8.1\% / open 13.2\% \\
 $P(\text{definiteness} \mid \text{leadingness})$ & Agreement rate & neutral 14.2\% / mild 36.1\% / strong 51.6\% \\
-$P(\text{completeness} \mid \text{multi-bar\-reled})$ & Missing-answer rate & single 2.8\% / multi 8.0\% \\
+$P(\text{completeness} \mid \text{multi-barreled})$ & Missing-answer rate & single 2.8\% / multi 8.0\% \\
 \bottomrule
 \end{tabular}
 \end{table}

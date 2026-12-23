@@ -334,13 +334,13 @@ def fig4_replication() -> None:
     for yi, (l, e, d, _) in zip(y, entries):
         ax.text(e + 1.3, yi, f"+{e:.2f}", va="center", ha="left", fontsize=8.0,
                 fontweight="semibold", color=INK)
-        ax.text(e + 6.8, yi, d, va="center", ha="left", fontsize=7.2, color=MID)
+        ax.text(e + 8.6, yi, d, va="center", ha="left", fontsize=7.2, color=MID)
     ax.text(35.93 + 0.5, len(entries) - 0.35, "primary +35.93", fontsize=7.4,
             color=MID, va="bottom", ha="left")
     ax.set_yticks(y)
     ax.set_yticklabels([l for l, _, _, _ in entries], fontsize=8.2)
     ax.set_xlabel("Open vs. leading (Δ, pp)")
-    ax.set_xlim(0, 106)
+    ax.set_xlim(0, 110)
     ax.grid(True, axis="x", color=GRID, lw=0.75, ls="--", zorder=0)
     ax.set_axisbelow(True)
     for s in ("top", "right"):
