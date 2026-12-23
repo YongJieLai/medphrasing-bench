@@ -1,10 +1,12 @@
 \section{Pilot Study}
 
-Before building anything, we ask whether a clinician's phrasing actually moves what a patient discloses, and whether that in turn reaches the diagnosis. We answer it in three checkable steps, each a small conclusion that motivates the next, culminating in the instrument of Section~4.
+That how a clinician asks changes what a patient discloses, and whether that reaches the diagnosis, sounds obvious, too obvious to need a study. We unpack it instead into three steps, each a small conclusion that forces the next, ending in the evaluation gap this paper closes.
 
-\subsection{Observation 1: Phrasing Moves Disclosure}
+\subsection{Phrasing Moves Disclosure}
 
-\noindent\textbf{Takeaway 1. Phrasing is not a single switch but several orthogonal, measurable effects on disclosure, present in clinician-authored dialogue before any simulator rule exists.} MTS-Dialog, a corpus of 1{,}501 clinician--patient conversations co-authored by medical annotators and clinicians, yields 5{,}325 physician-question/patient-answer pairs (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H). On these pairs (Table~\ref{tab:h1h5}): openness changes how much is disclosed ($d = -0.979$) and how much spills over ($2.7\times$); leadingness changes whether the answer carries new information at all; multi-barreledness changes completeness; follow-up depth changes precision ($3.2\times$).
+\noindent Phrasing moves disclosure along several orthogonal dimensions in real clinician--patient dialogue, and the same signal reappears in our own simulator.
+
+On MTS-Dialog, 5{,}325 physician-question/patient-answer pairs from 1{,}501 clinician--patient conversations co-authored by medical annotators and clinicians (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H), phrasing moves disclosure along several orthogonal dimensions at once (Table~\ref{tab:h1h5}). Openness changes how much is disclosed ($d = -0.979$) and how much spills over ($2.7\times$); leadingness changes whether the answer carries new information; multi-barreledness changes completeness; follow-up depth changes precision ($3.2\times$).
 
 \begin{table}[H]
 \caption{Multidimensional phrasing effects measured on clinician-authored dialogue (MTS-Dialog, 5,325 pairs).}
@@ -23,14 +25,35 @@ Follow-up $\to$ exact & $23.2\%\to74.6\%$ & $4.2\times10^{-76}$ \\
 \end{tabular*}
 \end{table}
 
-\subsection{Observation 2: The Signal Survives}
+The signal is not an artifact of that corpus. Under natural questioning, where the clinician asks freely with no arm forced to a specific wording, openness still tracks what the patient discloses. Over 188 cases, openness scored turn by turn correlates with information completeness ($\rho = +0.367$, $p < 0.0001$), 5.0 standard deviations above a shuffled-label null ($p < 10^{-4}$, 10{,}000 permutations). This correlation could in principle come from the simulator's own machinery, so we re-check it after turning those mechanisms off one by one (Table~\ref{tab:pilot_rho}).
 
-\noindent\textbf{Takeaway 2. The phrasing$\rightarrow$disclosure signal is real, not noise: it survives natural questioning and the conservative replay, ruling out ``the ruler is measuring its own machinery.''} Under natural questioning over 188 mixed cases, the openness dimension correlates positively with information completeness (the fraction of key facts obtained) at $\rho = +0.367$ ($p < 0.0001$), a moderate effect sitting 5.0 standard deviations above a shuffled-label null ($p < 10^{-4}$, 10{,}000 permutations). Two counterfactual replays rule out a spillover artifact: removing patient-initiated spillover leaves the correlation at $+0.334$, and additionally reducing concealed-history disclosure to its most conservative bound leaves it significant at $+0.163$ ($p = 0.026$).
+\begin{table}[H]
+\caption{The openness and completeness correlation survives counterfactual replays (188 natural-questioning cases). Natural questioning gives $\rho = +0.367$ ($p < 0.0001$); the conservative replay leaves $\rho = +0.163$ ($p = 0.026$).}
+\label{tab:pilot_rho}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{5.3cm}c@{}}
+\toprule
+\textbf{Condition} & \textbf{Spearman $\rho$} \\
+\midrule
+Natural questioning & $+0.367$ \\
+$-$ patient-initiated spillover & $+0.334$ \\
+$-$ spillover, conservative disclosure bound & $+0.163$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-\subsection{Why: Concealable Shame History}
+\noindent\textbf{Takeaway 1.} Phrasing is not a single switch but several orthogonal, measurable effects on disclosure, present in real dialogue and reproducible in our simulator.
 
-\noindent\textbf{Takeaway 3. Phrasing moves disclosure through \emph{concealable shame history}, not through language in general, so the effect should vary with whether the key evidence is concealable.} Population surveys put concealment rates at 0.37 for substance use and 0.24 for sexual history, while for exactly these shame topics audio-recorded studies show the wording direction: open and normalizing questions elicit disclosure and leading questions suppress it, and for non-shame topics the direction reverses, with negatively-framed questions 3.8$\times$ more likely to elicit accurate disclosure (precise anchors and sample sizes in Section~4.1). A face-validity check with five clinicians, blind to the hypothesis, confirms that shame topics are rated more likely to be withheld than non-shame symptoms (Section~5.3).
+\subsection{But Only Where Evidence Is Concealable}
 
-\subsection{Motivation}
+\noindent The effect is not uniform: phrasing moves disclosure only where the evidence is concealable, which is also why the variable is easy to miss.
 
-The three steps jointly set the requirements. Observation~1 and~2 establish that the phrasing$\rightarrow$disclosure signal is real and measurable; Takeaway~3 predicts it is confined to concealable history. No existing simulator keys its disclosure function on how the question is asked (Section~2). We therefore build an instrument that closes this chain: PhrSim, whose disclosure function keys on the question's phrasing; a Questioning Style Meter (QSM) that scores how the clinician asks; CoBench, which verifies that diagnosis hinges on ask-only evidence; and a blind judge that reads only the disclosed evidence (Section~4). The remainder of the paper measures, end to end, where this phrasing signal reaches the diagnosis and where it does not.
+Population surveys put concealment at 0.37 for substance use and 0.24 for sexual history (Section~4.1). A face-validity check with five clinicians, blind to the hypothesis, agrees: evidence is concealed whenever it can only be obtained by asking, even for topics the clinicians do not label shame-sensitive (Section~5.3, Appendix~L).
+
+This conditional scope is exactly what makes phrasing invisible to evaluation. Where the decisive evidence is objective, a lab result or an image a patient cannot hide, phrasing has nothing to move, so omitting it looks harmless. It becomes decisive precisely where diagnosis rests on what only asking can obtain. An evaluator who never measures the question therefore cannot see the variable, and cannot see where it bites.
+
+\noindent\textbf{Takeaway 2.} Phrasing moves disclosure through concealable evidence, not through language in general, so it is invisible in objective cases and decisive in ask-only ones.
+
+\subsection{The Evaluation Gap}
+
+Together these observations leave a measurable gap. A benchmark that ignores how the question is asked will measure diagnosis correctly where the evidence is objective, and wrongly where it is ask-only. No existing patient simulator lets phrasing enter the function that governs what to disclose (Section~2). To measure this boundary, we build PhrSim, whose disclosure function keys on the question's phrasing, and close the chain with a blind judge that reads only the disclosed evidence, never the wording (Section~4). The rest of the paper measures, end to end, where this phrasing signal reaches the diagnosis and where it does not.
