@@ -85,7 +85,7 @@ The threshold is a measured property of the judge, not a fitted curve. We first 
 
 \subsection{Robustness}
 
-The effect survives model substitutions across all three roles: four judges and four patient backbones reproduce the headline direction and magnitude, and three of the four clinician backbones do too (Table~\ref{tab:main}b; Appendix~D). The remaining clinician, gpt-4o, is an outlier---its leading accuracy collapses to $0.18$, widening the gap to $+80.90$ without reversing it. The patient substitution keeps the organic side flat under every backbone ($\Delta = 0.00$, $-1.46$, $+0.73$; all $p \ge 0.5$), ruling out a patient-model artifact. Every blind setting reproduces the effect; only the non-blind judge inflates it ($+47.24$, Section~5.2).
+The effect survives model substitutions across all three roles: four judges and four patient backbones reproduce the headline direction and magnitude, and three of the four clinician backbones do too (Table~\ref{tab:main}b; Appendix~D). The remaining clinician, gpt-4o, is an outlier---its leading accuracy collapses to $0.18$, widening the gap to $+80.90$ without reversing it. The cause is poorer coverage, not stronger leading: as a clinician it asks far fewer turns (4.7 vs.\ 15.5 on average) and rarely reaches the sensitive-history slot, so the disclosure rate drops to $11.6\%$ versus $42.8\%$ (Appendix~D). The patient substitution keeps the organic side flat under every backbone ($\Delta = 0.00$, $-1.46$, $+0.73$; all $p \ge 0.5$), ruling out a patient-model artifact. Every blind setting reproduces the effect; only the non-blind judge inflates it ($+47.24$, Section~5.2).
 
 \subsection{Summary}
 
