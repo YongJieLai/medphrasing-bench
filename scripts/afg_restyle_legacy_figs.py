@@ -51,7 +51,9 @@ def apply_style(figsize: tuple[float, float]) -> None:
         "xtick.labelsize": 8.0,
         "ytick.labelsize": 8.0,
         "legend.fontsize": 7.6,
-        "font.family": "DejaVu Sans",
+        "font.family": "serif",
+        "font.serif": ["Nimbus Roman", "Liberation Serif", "DejaVu Serif"],
+        "mathtext.fontset": "stix",
         "pdf.fonttype": 42,
         "svg.fonttype": "none",
     })

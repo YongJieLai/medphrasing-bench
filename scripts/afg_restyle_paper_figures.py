@@ -69,7 +69,9 @@ def apply_nature_style(figsize: tuple[float, float]) -> None:
         "xtick.labelsize": 9.2,
         "ytick.labelsize": 9.2,
         "legend.fontsize": 8.4,
-        "font.family": "DejaVu Sans",
+        "font.family": "serif",
+        "font.serif": ["Nimbus Roman", "Liberation Serif", "DejaVu Serif"],
+        "mathtext.fontset": "stix",
         "pdf.fonttype": 42,
         "svg.fonttype": "none",
     })
@@ -338,7 +340,7 @@ def fig4_replication() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([l for l, _, _, _ in entries], fontsize=8.2)
     ax.set_xlabel("Open vs. leading (Δ, pp)")
-    ax.set_xlim(0, 95)
+    ax.set_xlim(0, 106)
     ax.grid(True, axis="x", color=GRID, lw=0.75, ls="--", zorder=0)
     ax.set_axisbelow(True)
     for s in ("top", "right"):
