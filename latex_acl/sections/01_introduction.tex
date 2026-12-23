@@ -1,6 +1,6 @@
 \section{Introduction}
 
-How a clinician asks changes what the patient discloses, and thereby what can be diagnosed. Beckman and Frankel recorded 74 office visits. In 69\%, physicians lost information by interrupting patients with closed-ended questions~\cite{beckman1984}. In audio recordings of 162 HIV patients, Callon found that open-ended and normalizing questions elicited accurate disclosure 100\% of the time, closed-ended 58\%, and leading only 22\%~\cite{callon2016jgim}. Yet LLM-based medical interviews omit this link. Among existing patient simulators, gated, prompt-engineered, persona-driven, and controllable-disclosure (Table~\ref{tab:positioning}, Section~2), none allows \emph{how the question is asked} to enter the function governing \emph{what to disclose}. Gentle and blunt questions elicit the same information.
+How a clinician asks changes what the patient discloses, and thereby what can be diagnosed. Beckman and Frankel recorded 74 office visits. In 69\%, physicians lost information by interrupting patients with closed-ended questions~\cite{beckman1984}. In audio recordings of 162 HIV patients, Callon found that open-ended and normalizing questions elicited accurate disclosure 100\% of the time, closed-ended 58\%, and leading only 22\%~\cite{callon2016jgim}. Yet LLM-based medical interviews omit this link. Among existing patient simulators, gated, prompt-engineered, persona-driven, and controllable-disclosure (Section~2), none allows \emph{how the question is asked} to enter the function governing \emph{what to disclose}. Gentle and blunt questions elicit the same information.
 
 \begin{figure*}[t]
 \centering
@@ -8,26 +8,6 @@ How a clinician asks changes what the patient discloses, and thereby what can be
 \caption{How phrasing routes a disclosure. One case (cocaine use disorder) is shown twice, asked openly and then in a leading way. Each branch lists the diagnostic evidence (key icon) and marks what was obtained. Asked openly, all four key symptoms are reported and the diagnosis is correct; asked in a leading way, two key symptoms are never obtained and the normal test results cannot recover them, so the diagnosis flips.}
 \label{fig:chain}
 \end{figure*}
-
-\begin{table}[t]
-\centering\small
-\caption{Task positioning: which systems let \emph{phrasing} enter the disclosure function, read the chain blind, and locate a boundary.}
-\label{tab:positioning}
-\begin{tabular}{@{}p{3.0cm}ccc@{}}
-\toprule
-\textbf{Approach} & \textbf{Phrasing} & \textbf{Blind} & \textbf{Boundary} \\
-\midrule
-Gated & $\times$ & $\times$ & $\times$ \\
-Prompt-engineered & $\times$ & $\times$ & $\times$ \\
-Persona-driven & $\times$ & $\times$ & $\times$ \\
-Controllable-disclosure & $\times^{\dagger}$ & $\times$ & $\times$ \\
-\midrule
-\textbf{IQE / PhrSim (ours)} & \checkmark & \checkmark & \checkmark \\
-\bottomrule
-\end{tabular}
-\vspace{2pt}
-{\footnotesize $^{\dagger}$Parameterize concealment, not per-dimension phrasing.}
-\end{table}
 
 We therefore introduce PhrSim, to our knowledge the first patient simulator in which \emph{how the question is asked} enters the disclosure function as a controllable, multidimensional input. We pair it with the interactive questioning evaluation (IQE) task to assess the questioning--disclosure--diagnosis chain (Figure~\ref{fig:chain}). We measure each end independently. A Questioning Style Meter (QSM) scores \emph{how} clinicians ask. A blind judge sees only disclosed evidence, never the wording.
 

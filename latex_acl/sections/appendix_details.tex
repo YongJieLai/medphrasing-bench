@@ -47,6 +47,39 @@ The clinician backbone does not drive the effect. A fixed system prompt for each
 
 Deterministic DSM-5 rule counter (M3). To isolate criterion arithmetic from LLM semantics, a zero-LLM rule counter maps disclosed facts to DSM-5 criterion counts. Substance-use disorders require $\ge2$ of 11 criteria, behavioral addictions $\ge3$, and bulimia requires both binge \emph{and} compensatory behaviors. On the 398-case behavior-defined pool, the rule reproduces the headline direction and break location but overstates the magnitude ($+55.78$ vs.\ $+35.93$, a $1.55\times$ overstatement, Section~5.4, Table~\ref{tab:rule_counter}). The rule and LLM judge agree on 0.9950 (396/398) of open cases and 0.7613 (303/398) of leading cases. The retained-fact curve is a hard step, $0.000 \rightarrow 0.000 \rightarrow 0.746 \rightarrow 1.000 \rightarrow 1.000$ for $k = 0 \rightarrow 4$ facts. The break (a $+0.746$ jump) falls exactly at $k = 1 \rightarrow 2$, the substance-use $\ge2/11$ criterion line. Criterion counts thus locate the break independently of the LLM judge's semantics.
 
+\begin{table}[H]
+\caption{Deterministic DSM-5 rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+55.78$ (222:0, $p = 2.97\times10^{-67}$) versus the judge's $+35.93$ (144:1, $p = 6.55\times10^{-42}$).}
+\label{tab:rule_counter}
+\centering\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Arm} & \textbf{Rule} & \textbf{LLM} \\
+\midrule
+open    & 1.0000 & 0.9950 \\
+leading & 0.4422 & 0.6357 \\
+\midrule
+$\Delta$ (open $-$ leading) & \textbf{$+55.78$} & \textbf{$+35.93$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Dose decomposition: case counts and marginal diagnostic drop at each number of concealed behavior facts. The curve is sharply non-linear: a single lost fact is nearly redundant, but losing 3--4 facts breaks the diagnosis.}
+\label{tab:dose}
+\centering\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{$k$ concealed} & \textbf{Cases} & \textbf{Marginal drop} \\
+\midrule
+0 & 59 & 0.000 \\
+1 & 62 & 0.065 \\
+2 & 88 & 0.239 \\
+3 & 142 & 0.507 \\
+4 & 47 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Disclosure-rate sensitivity (M4). We take open questioning as the reference. The headline gap with leading questioning ($+35.93$ points) is invariant to closed-arm disclosure-rate perturbations because only the closed arm changes. The significance of the contrast with the closed arm follows a U-shaped pattern across closed-arm single-turn margins, non-significant at the 0.578 anchor ($+1.26$pp, $p=0.125$) but significant at both extremes ($+6.78$pp, $p=1.1\times10^{-7}$ and $+7.54$pp, $p=1.5\times10^{-8}$).
 
 \begin{table}[H]
