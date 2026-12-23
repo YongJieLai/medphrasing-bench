@@ -293,13 +293,18 @@ def fig3_threshold() -> None:
 # Figure 4  fig:replication  (Appendix E)
 # ============================================================
 def fig4_replication() -> None:
-    apply_nature_style((7.2, 4.4))
+    apply_nature_style((7.2, 6.3))
     entries = [
         # (label, effect, discordant, group)
         ("Primary (qwen-max)", 35.93, "144:1", "judge"),
         ("Judge: qwen-plus", 34.92, "141:2", "judge"),
         ("Judge: deepseek-chat", 32.91, "133:2", "judge"),
-        ("Backbone: qwen-plus", 40.95, "165:2", "backbone"),
+        ("Judge: glm-4-plus", 37.19, "149:1", "judge"),
+        ("Judge: gpt-4o", 35.93, "143:0", "judge"),
+        ("Clinician: qwen-plus", 40.95, "165:2", "backbone"),
+        ("Clinician: deepseek-chat", 46.48, "188:3", "backbone"),
+        ("Patient: deepseek-chat", 34.92, "141:2", "backbone"),
+        ("Patient: qwen-plus", 37.19, "148:0", "backbone"),
         ("Breadth seed 42", 39.00, "398:8", "breadth"),
         ("Breadth seed 123", 17.10, "180:9", "breadth"),
         ("Breadth seed 2024", 11.20, "118:6", "breadth"),

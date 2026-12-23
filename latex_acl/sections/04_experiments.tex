@@ -12,13 +12,13 @@ Stage two's premise: the diagnosis genuinely rests on what only asking can obtai
 
 \subsection{The Chain Must Be Read Blind}
 
-The diagnostic judge must not see the clinician's phrasing. Across 188 mixed cases, wording induces a spurious monotonic effect. The open-versus-leading gap ($+11.7$ points, $p = 0.0002$) collapses to $+1.1$ points ($p = 0.81$) under evidence-only judging. The judge's reaction to wording accounts for $\sim$91\% of the apparent effect. On the main 398-case pool, unblinding inflates the gap to $+47.24$ points versus the blind $+35.93$. \emph{The blind protocol is therefore a hard requirement on the main pool, not a nicety.}
+The diagnostic judge must not see the clinician's phrasing. Across 188 mixed cases, wording induces a spurious monotonic effect: the open-versus-leading gap ($+11.7$ points, $p = 0.0002$) collapses to $+1.1$ points ($p = 0.81$) under evidence-only judging, so the judge's reaction to wording accounts for $\sim$91\% of the apparent effect. The contamination is not a small-pool curiosity: on the main 398-case pool, unblinding inflates the gap to $+47.24$ points versus the blind $+35.93$. \emph{The blind protocol is therefore a hard requirement on the main pool, not a nicety.}
 
 \subsection{The Disease-Ontology Boundary (Main Finding)}
 
 The naive hypothesis, that phrasing moves diagnosis uniformly, fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
 
-The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Within G1, all three diagnostic families move in the same direction, with the largest open-versus-leading gaps in bulimia nervosa ($+54.55$) and behavioral addiction ($+48.53$) and the smallest in substance use ($+30.98$). The same pool reproduces the effect under four alternative judges and backbones (Table~\ref{tab:main}). Appendix~A breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
+The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Within G1, all three diagnostic families move in the same direction, with the largest open-versus-leading gaps in bulimia nervosa ($+54.55$) and behavioral addiction ($+48.53$) and the smallest in substance use ($+30.98$). The same pool reproduces the effect under eight alternative model substitutions across the three roles (four judges, two clinicians, two patients; Table~\ref{tab:main}). Appendix~A breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
 
 \begin{table*}[t]
 \caption{Main results. (a) The disease-ontology boundary set from both sides: $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention), with the McNemar discordant-pair ratio (b:c) and the paired $p$-value in the last two columns. The G1 depth pool decomposes into its three diagnostic families, summing to the 398-case total. (b) The same 398 G1 cases, re-scored with only the named role switched (all others at their primary configuration), reproduce the effect.}
@@ -37,10 +37,14 @@ G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.5770 & $+39.00$ (398:8) 
 \midrule
 \multicolumn{7}{l}{\textbf{(b) Same 398 G1 cases, re-scored under alternative models (primary judge qwen-max: $+35.93$).}} \\
 \midrule
-\multirow{4}{*}{G1 (same)} & judge $\to$ qwen-plus & 398 & 0.9724 & 0.6231 & $+34.92$ (141:2) & $1.8\times10^{-39}$ \\
- & judge $\to$ deepseek-chat & 398 & 0.9548 & 0.6256 & $+32.91$ (133:2) & $4.2\times10^{-37}$ \\
- & clinician $\to$ qwen-plus & 398 & 0.9925 & 0.5829 & $+40.95$ (165:2) & $1.5\times10^{-46}$ \\
- & patient $\to$ deepseek-chat & 398 & 0.9874 & 0.6382 & $+34.92$ (141:2) & $1.8\times10^{-39}$ \\
+\multirow{4}{*}{judge} & $\to$ qwen-plus & 398 & 0.9724 & 0.6231 & $+34.92$ (141:2) & $1.8\times10^{-39}$ \\
+ & $\to$ deepseek-chat & 398 & 0.9548 & 0.6256 & $+32.91$ (133:2) & $4.2\times10^{-37}$ \\
+ & $\to$ glm-4-plus & 398 & 0.9497 & 0.5779 & $+37.19$ (149:1) & $2.1\times10^{-43}$ \\
+ & $\to$ gpt-4o & 398 & 0.9950 & 0.6357 & $+35.93$ (143:0) & $1.8\times10^{-43}$ \\
+\multirow{2}{*}{clinician} & $\to$ qwen-plus & 398 & 0.9925 & 0.5829 & $+40.95$ (165:2) & $1.5\times10^{-46}$ \\
+ & $\to$ deepseek-chat & 398 & 0.9899 & 0.5251 & $+46.48$ (188:3) & $7.4\times10^{-52}$ \\
+\multirow{2}{*}{patient} & $\to$ deepseek-chat & 398 & 0.9874 & 0.6382 & $+34.92$ (141:2) & $1.8\times10^{-39}$ \\
+ & $\to$ qwen-plus & 398 & 0.9925 & 0.6206 & $+37.19$ (148:0) & $5.6\times10^{-45}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -124,7 +128,7 @@ The direction replicates on a broad pool. An unfiltered 1{,}000-case sample of t
 
 \subsection{Multi-Judge and Cross-Backbone Robustness}
 
-The $+35.93$-point effect persists across three judge models (qwen-max; qwen-plus, $+34.92$; deepseek-chat, $+32.91$), a new clinician backbone (qwen-plus, $+40.95$), and a new patient backbone (deepseek-chat, $+34.92$), as shown in the G1 $\times$ model block of Table~\ref{tab:main}. All three judges reproduce the threshold break. Switching \emph{patient} rendering from qwen-flash to deepseek-chat keeps behavior-defined diagnoses flipping (open 0.9874 vs.\ leading 0.6382) and the organic side flat, ruling out a patient-model artifact. Every blind setting reproduces the headline direction and magnitude; only the non-blind judge inflates the gap ($+47.24$, Section~5.2). The breadth-pool multi-seed checks are reported in Appendix~C and the judge-by-judge detail in Appendix~D.
+The $+35.93$-point effect persists across four judge models (qwen-plus, $+34.92$; deepseek-chat, $+32.91$; glm-4-plus, $+37.19$; gpt-4o, $+35.93$), two clinician backbones (qwen-plus, $+40.95$; deepseek-chat, $+46.48$), and two patient backbones (deepseek-chat, $+34.92$; qwen-plus, $+37.19$), as shown in the model-substitution block of Table~\ref{tab:main}. All four judges reproduce the threshold break, and the patient substitution keeps the organic side flat (qwen-plus patient, $\Delta = 0.00$, $p = 1.0$), ruling out a patient-model artifact. Every blind setting reproduces the headline direction and magnitude; only the non-blind judge inflates the gap ($+47.24$, Section~5.2). The breadth-pool multi-seed checks are reported in Appendix~C and the judge-by-judge detail in Appendix~D.
 
 \subsection{Summary}
 
