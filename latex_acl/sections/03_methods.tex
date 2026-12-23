@@ -20,7 +20,7 @@ The Questioning Style Meter (QSM) scores \emph{how} a clinician asks at each tur
 
 \subsection{CoBench: The Counterfactual Diagnostic Benchmark}
 
-CoBench systematically removes ask-only evidence to measure the diagnostic cost. We define \textbf{Ask-Only Evidence (AOE)} as facts obtainable only by asking and \textbf{Findings-Only Evidence (FOE)} as facts independently ascertainable by physical examination, laboratory tests, or imaging. In class A (negative control), objective findings identify every gold component. In B, at least one requires asking. Removing oral evidence should impair diagnosis only in B. If accuracy falls in both classes, the loss is not specific to asking.
+CoBench systematically removes ask-only evidence to measure the diagnostic cost. We define \textbf{Ask-Only Evidence} as facts obtainable only by asking and \textbf{Findings-Only Evidence} as facts independently ascertainable by physical examination, laboratory tests, or imaging. In class A (negative control), objective findings identify every gold component. In B, at least one requires asking. Removing oral evidence should impair diagnosis only in B. If accuracy falls in both classes, the loss is not specific to asking.
 
 The benchmark generates counterfactual variants of each case by removing oral key facts, filler oral facts, or all but the chief complaint. The net difference disentangles the \emph{value} of withheld information from its \emph{volume}. The removable set derives solely from the criterion map and excludes objective slots.
 
