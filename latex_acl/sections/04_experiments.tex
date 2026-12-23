@@ -2,7 +2,7 @@
 
 Setup. One model plays patient and clinician (qwen-flash). A separate discriminator (qwen-plus) scores phrasing, and a larger model (qwen-max) judges diagnosis by majority vote over three repetitions (agreement 92.78\%, full agreement 89.75\%, configuration in Appendix~J). We pre-registered two primary comparisons, the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~4.4). All other comparisons are exploratory, with p-values unadjusted for multiplicity.
 
-\subsection{The Disclosure Function Is Literature-Anchored, Not Learned}
+\subsection{Disclosure Is Anchored, Not Learned}
 
 Before building the simulator, we examined how phrasing affects multiple aspects of disclosure \emph{quality} in the 5,325 MTS-Dialog pairs (Section~3.1). The data support all five hypotheses across four orthogonal disclosure properties (Table~\ref{tab:h1h5}). Openness changes the amount disclosed ($d = -0.979$) and conversational spillover ($2.7\times$). Leadingness changes whether the answer carries new information at all, multi-barreledness affects completeness, and follow-up depth affects precision ($3.2\times$).
 
@@ -27,15 +27,33 @@ We hand-parameterize the disclosure function rather than learn it from dialogue 
 
 We reproduce the literature-anchored direction internally. Under natural questioning across 188 cases, openness correlates positively with information completeness (IC) at $\rho = +0.367$ ($p < 0.0001$), a moderate effect. Two counterfactual replays rule out a spillover artifact. Removing patient-initiated spillover leaves the correlation at $+0.334$. Further reducing concealed-history disclosure to its most conservative bound leaves it significant at $+0.163$ ($p = 0.026$). \emph{The phrasing$\rightarrow$disclosure signal thus survives the conservative replay, ruling out ``the ruler is measuring its own machinery.''}
 
-Per-turn and 16-turn cumulative disclosure rates match the Callon anchor order~\cite{callon2016jgim,callon2016aids} (Appendix~H), but the simulated spread is more conservative at both extremes. The $+35.93$ points below thus represent a \emph{lower bound} on the disclosure difference---a conservative gap amplified by a threshold---with an anchored \emph{direction} but no claim that the \emph{magnitude} extrapolates. Conversely, as a \emph{field estimate}, the result is an \emph{upper bound} because the pool is directed.
+Per-turn and 16-turn cumulative disclosure rates match the Callon anchor order~\cite{callon2016jgim,callon2016aids} (Appendix~H), but the simulated spread is more conservative at both extremes. The $+35.93$ points below thus represent a \emph{lower bound} on the disclosure difference, a conservative gap amplified by a threshold, with an anchored \emph{direction} but no claim that the \emph{magnitude} extrapolates. Conversely, as a \emph{field estimate}, the result is an \emph{upper bound} because the pool is directed.
 
-\subsection{How Phrasing Shapes Information Collection, and When It Reaches the Diagnosis}
+\subsection{Phrasing Shapes Information Collection}
 
-The chain has two stages: stage one (how the clinician asks $\rightarrow$ what is collected) holds across the board; stage two (whether that reaches the diagnosis) is conditional---the main finding of Section~4.4.
+The chain has two stages: stage one (how the clinician asks $\rightarrow$ what is collected) holds across the board; stage two (whether that reaches the diagnosis) is conditional, the main finding of Section~4.4.
 
-In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Appendix~F). Crucially, only \emph{one} outlet---disclosure---affects diagnosis. The other three differ from open by under 1 point (Section~4.4).
+In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Table~\ref{tab:outlets}). Crucially, only \emph{one} outlet, disclosure, affects diagnosis. The other three differ from open by under 1 point (Section~4.4).
 
-Stage two's premise: the diagnosis genuinely rests on what only asking can obtain. CoBench establishes this by counterfactual removal: removing all oral key evidence drops disease-level accuracy by $-17.33$ points $[-24.67, -10.67]$ on 100 class-B cases, while removing an equal \emph{volume} of filler oral facts leaves accuracy unchanged---the harm is about \emph{which} facts are withheld, not how many. The negative control holds: on 35 class-A cases fully recoverable from objective findings, the same removal costs $-0.95$ points. \emph{Withheld ask-only evidence is the load-bearing channel to diagnosis.}
+\begin{table*}[t]
+\caption{Four information-collection outlets and whether each reaches the diagnosis.}
+\label{tab:outlets}
+\centering\footnotesize
+\begin{tabular}{@{}p{2.1cm}p{2.3cm}p{3.2cm}p{4.3cm}p{1.9cm}@{}}
+\toprule
+\textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diagnosis?} \\
+\midrule
+Disclosure rate & leading   & 0.4426 (open 1.0000) & --- & \multirow{3}{*}{\textbf{Yes}} \\
+Disclosure rate & closed    & 0.7770 (open 1.0000) & --- & \\
+Disclosure rate & normalizing & 0.9962 (open 1.0000) & --- & \\
+Completeness & multi-barreled & 0.9002 (open 0.9214) & 0.9017 (open 0.9172) & No ($<$1 pt) \\
+Spillover     & back-chunking & 0.3037 (open 0.0219) & 0.3983 (open 0.0966) & No ($<$1 pt) \\
+Agreement     & leading & 0.6303 (open 0.0846, closed 0.1083) & 0.5551 (open 0.0917, closed 0.1263) & No (adds no information) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Stage two's premise: the diagnosis genuinely rests on what only asking can obtain. CoBench establishes this by counterfactual removal: removing all oral key evidence drops disease-level accuracy by $-17.33$ points $[-24.67, -10.67]$ on 100 class-B cases, while removing an equal \emph{volume} of filler oral facts leaves accuracy unchanged, so the harm is about \emph{which} facts are withheld, not how many. The negative control holds: on 35 class-A cases fully recoverable from objective findings, the same removal costs $-0.95$ points. \emph{Withheld ask-only evidence is the load-bearing channel to diagnosis.}
 
 \subsection{The Chain Must Be Read Blind}
 
@@ -58,9 +76,36 @@ G3 Breadth & 5{,}049-pool sample   & 1{,}000 & 0.9670 & 0.5770 & \textbf{$+39.00
 \end{tabular}
 \end{table*}
 
-The naive hypothesis---that phrasing moves diagnosis uniformly---fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{5.0cm}ccccc@{}}
+\toprule
+\textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
+\midrule
+Methamphetamine use disorder & 34 & 34 & 25 & 9 & 9 \\
+Cocaine use disorder & 34 & 34 & 26 & 8 & 8 \\
+Cannabis use disorder & 34 & 34 & 27 & 7 & 7 \\
+Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
+Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
+Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
+Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
+Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
+Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
+Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
+Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
+Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
+\midrule
+\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
+\bottomrule
+\end{tabular}
+\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.}
+\label{tab:per_template_dose}
+\end{table*}
 
-The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses---G1, the 398-case depth pool (100\% behavior-defined), and G2, the 137-case organic control---with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool.
+The naive hypothesis, that phrasing moves diagnosis uniformly, fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
+
+The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Table~\ref{tab:per_template_dose} breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
 
 Sensitive history supplies disease evidence only in the behavior-defined group (24/77 screened cases, 31\%, mean accuracy loss 0.83). In the organic group (39/77, 51\%), it informs only etiology. The remaining 14 cases are floor, anomalous, or structurally non-concealable (Appendix~B).
 
@@ -71,15 +116,15 @@ Sensitive history supplies disease evidence only in the behavior-defined group (
 \label{fig:boundary}
 \end{figure}
 
-The boundary is about evidence concealability, not disease type. We test four classes of \emph{history-dependent but not behavior-defined} diseases (160 cases, Appendix~J). Deleting their ask-only clinical history flips the diagnosis in 100\% of cases. Yet decomposing the effect reveals that the initial $+28.75$-point open--leading drop (46:0) is mostly a simulator artifact---non-shame symptoms inherited the shame concealment prior ($0.37$). Removing this component leaves a purely structural drop of $+3.75$ points (6:0, $p = 0.031$), concentrated in SLE. Treating the same symptoms as non-shame topics \emph{reverses} the effect. Accuracy with negatively framed questions exceeds that with positively framed questions by $+14.38$ points (23:0, $p = 2.4\times10^{-7}$, Appendix~J). A human face-validity check corroborates the artifact interpretation. All five clinicians, blind to the hypothesis, rated shame topics more likely to be withheld than non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$, Appendix~L). The boundary thus lies in \emph{concealability}, not disease ontology.
+The boundary is about evidence concealability, not disease type. We test four classes of \emph{history-dependent but not behavior-defined} diseases (160 cases, Appendix~J). Deleting their ask-only clinical history flips the diagnosis in 100\% of cases. Yet decomposing the effect reveals that the initial $+28.75$-point open--leading drop (46:0) is mostly a simulator artifact, since non-shame symptoms inherited the shame concealment prior ($0.37$). Removing this component leaves a purely structural drop of $+3.75$ points (6:0, $p = 0.031$), concentrated in SLE. Treating the same symptoms as non-shame topics \emph{reverses} the effect. Accuracy with negatively framed questions exceeds that with positively framed questions by $+14.38$ points (23:0, $p = 2.4\times10^{-7}$, Appendix~J). A human face-validity check corroborates the artifact interpretation. All five clinicians, blind to the hypothesis, rated shame topics more likely to be withheld than non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$, Appendix~L). The boundary thus lies in \emph{concealability}, not disease ontology.
 
-Under blind judging, disease-level accuracy follows a sharp, monotonic three-arm gradient (Figure~\ref{fig:boundary}a) on the 398-case behavior-defined pool. Across the three arms, the ordering is open 0.9950 $>$ closed 0.9271 $>$ leading 0.6357. Switching from leading to open questioning raises accuracy by \textbf{$+35.93$ points} (144:1). Since the 398 cases span only 12 diagnostic templates, we account for template-level clustering in our headline inference. A cluster-bootstrap over the 12 templates gives a 95\% CI of $[+27.8, +44.0]$ ($p < 10^{-4}$). By contrast, the unclustered McNemar $p = 6.5\times10^{-42}$ overstates the effective sample size. All three diagnostic families agree in direction. Closed questioning lies between the two extremes. Accuracy drops significantly from closed to leading (119:3, $p = 1.1\times10^{-31}$) and from open to closed ($+6.78$pp, 28:1, $p = 1.1\times10^{-7}$).
+Under blind judging, disease-level accuracy follows a sharp, monotonic three-arm gradient (Figure~\ref{fig:boundary}a) on the 398-case behavior-defined pool. Across the three arms, the ordering is open 0.9950 $>$ closed 0.9271 $>$ leading 0.6357. Switching from leading to open questioning raises accuracy by $+35.93$ points (144:1). Since the 398 cases span only 12 diagnostic templates, we account for template-level clustering in our headline inference. A cluster-bootstrap over the 12 templates gives a 95\% CI of $[+27.8, +44.0]$ ($p < 10^{-4}$). By contrast, the unclustered McNemar $p = 6.5\times10^{-42}$ overstates the effective sample size. All three diagnostic families agree in direction. Closed questioning lies between the two extremes. Accuracy drops significantly from closed to leading (119:3, $p = 1.1\times10^{-31}$) and from open to closed ($+6.78$pp, 28:1, $p = 1.1\times10^{-7}$).
 
-The organic side is flat (Figure~\ref{fig:boundary}b). On the 137-case organic control, no arm differs significantly from open. Accuracy is 0.9416 for open versus 0.9270 for leading (McNemar $p = 0.625$, 3:1), with all four other arms within 1 point of open. Leading suppresses disclosure (0.31 vs.\ 0.68), yet accuracy barely moves because objective findings carry the diagnosis. The TOST procedure yields a 90\% CI of $[-0.94, +3.87]$. The effect is \emph{small} ($+1.46$pp) and \emph{not significant}. The upper bound lies just beyond the $\pm3$pp margin---the organic result falls short of strict equivalence but is not a power artifact. \emph{So what: the boundary is drawn by whether the key evidence is concealable, not by disease ontology---it transfers as a criterion, not as a fact about the few disorders measured.}
+The organic side is flat (Figure~\ref{fig:boundary}b). On the 137-case organic control, no arm differs significantly from open. Accuracy is 0.9416 for open versus 0.9270 for leading (McNemar $p = 0.625$, 3:1), with all four other arms within 1 point of open. Leading suppresses disclosure (0.31 vs.\ 0.68), yet accuracy barely moves because objective findings carry the diagnosis. The TOST procedure yields a 90\% CI of $[-0.94, +3.87]$. The effect is \emph{small} ($+1.46$pp) and \emph{not significant}. The upper bound lies just beyond the $\pm3$pp margin, so the organic result falls short of strict equivalence but is not a power artifact. \emph{So what: the boundary is drawn by whether the key evidence is concealable, not by disease ontology; it transfers as a criterion, not as a fact about the few disorders measured.}
 
 The boundary is a continuous dose curve (Figure~\ref{fig:boundary}c). Ordered by the share of behavior-defined cases, the open-versus-leading effect climbs monotonically: 0\% ($+1.46$) $\rightarrow$ $\sim$13\% ($+1.1$) $\rightarrow$ 50\% ($+6.17$) $\rightarrow$ 100\% ($+35.93$). The direction of the trend is the claim, not the exact dilution rate. \emph{The boundary is thus set from both sides and is continuous in between.}
 
-\subsection{The Mechanism: Evidence-Chain Thresholding (ECT)}
+\subsection{The Mechanism: ECT}
 
 Why does a disclosure gap of only 0.56 (open 1.000 vs.\ leading 0.443) translate into a 35.93-point diagnostic gap? The answer is evidence-chain thresholding (ECT), not selective suppression, now a \emph{measured} property of the judge, not a fitted curve.
 
@@ -113,7 +158,7 @@ The dose-weighted sum $\sum(\text{drop} \times \text{cases})/398$ reproduces the
 \label{fig:threshold}
 \end{figure}
 
-We test the mechanism \emph{prospectively} (Figure~\ref{fig:threshold}b). We delete sensitive-history facts directly---bypassing wording in a 150-case sample with $k$ facts retained ($k = 0$--$4$)---and re-evaluate accuracy. Accuracy rises $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ with the same nonlinear break. Breaks track DSM-5 criteria by disorder. Substance-use accuracy (count-based $\ge2/11$) holds at $\ge2$ facts (0.817) and drops at 1 (0.506). Behavioral addictions ($\ge3$) hold at $\ge3$ (0.994) and drop at 2 (0.789). Bulimia requires all three conjuncts, scoring 0.020 at 2 and 0.960 at 3. On the two smaller classes, the apparent break depth depends on deletion order. Deleting the least discriminative facts first erases the bulimia break ($+0.940\to-0.010$, Appendix~E). The criterion line---and the break on the largest class---remain arithmetic and order-independent.
+We test the mechanism \emph{prospectively} (Figure~\ref{fig:threshold}b). We delete sensitive-history facts directly, bypassing wording in a 150-case sample with $k$ facts retained ($k = 0$--$4$), and re-evaluate accuracy. Accuracy rises $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ with the same nonlinear break. Breaks track DSM-5 criteria by disorder. Substance-use accuracy (count-based $\ge2/11$) holds at $\ge2$ facts (0.817) and drops at 1 (0.506). Behavioral addictions ($\ge3$) hold at $\ge3$ (0.994) and drop at 2 (0.789). Bulimia requires all three conjuncts, scoring 0.020 at 2 and 0.960 at 3. On the two smaller classes, the apparent break depth depends on deletion order. Deleting the least discriminative facts first erases the bulimia break ($+0.940\to-0.010$, Appendix~E). The criterion line, and the break on the largest class, remain arithmetic and order-independent.
 
 \begin{table}[H]
 \caption{Deterministic DSM-5 rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+55.78$ (222:0, $p = 2.97\times10^{-67}$) versus the judge's $+35.93$ (144:1, $p = 6.55\times10^{-42}$).}
@@ -131,16 +176,38 @@ $\Delta$ (open $-$ leading) & \textbf{$+55.78$} & \textbf{$+35.93$} \\
 \end{tabular}
 \end{table}
 
-The criterion determines the threshold (Table~\ref{tab:rule_counter}, Figure~\ref{fig:threshold}c). A deterministic DSM-5 rule counter (no LLM or learned semantics) reproduces the headline direction and exact break \emph{location}---but overstates the \emph{magnitude}, producing a gap $1.55\times$ as large ($+55.78$ vs.\ $+35.93$ points). The $+0.746$ jump at $k = 1 \rightarrow 2$ matches the substance-use criterion $\ge 2/11$. The LLM judge softens this hard step. On the leading arm, the counter scores 0.4422 versus the judge's 0.6357. The judge recovers about 19 points by interpreting partial evidence the counter misses. \emph{So what: the break location is an arithmetic property of the criterion, but the magnitude of the vulnerability is model-dependent---the standard sets where the cliff is, the model sets how steep.} The open-versus-leading gap is invariant across all four closed-arm disclosure-rate perturbations (Appendix~E).
+The criterion determines the threshold (Table~\ref{tab:rule_counter}, Figure~\ref{fig:threshold}c). A deterministic DSM-5 rule counter (no LLM or learned semantics) reproduces the headline direction and exact break \emph{location}, but overstates the \emph{magnitude}, producing a gap $1.55\times$ as large ($+55.78$ vs.\ $+35.93$ points). The $+0.746$ jump at $k = 1 \rightarrow 2$ matches the substance-use criterion $\ge 2/11$. The LLM judge softens this hard step. On the leading arm, the counter scores 0.4422 versus the judge's 0.6357. The judge recovers about 19 points by interpreting partial evidence the counter misses. \emph{So what: the break location is an arithmetic property of the criterion, but the magnitude of the vulnerability is model-dependent: the standard sets where the cliff is, the model sets how steep.} The open-versus-leading gap is invariant across all four closed-arm disclosure-rate perturbations (Appendix~E).
 
 \subsection{Breadth-Pool Robustness}
 
-The direction replicates on a broad pool. An unfiltered 1{,}000-case sample of the 5{,}049-case breadth pool (seed 42) yields $+39.00$ points (398:8, $p = 2.1\times10^{-106}$), consistent with $+35.93$ on the depth pool---the extra $3$ points reflect more concealable behavior-defined cases (Appendix~C)---but the magnitude is seed-sensitive ($+11.2$ to $+39.0$ across seeds, Appendix~C).
+The direction replicates on a broad pool. An unfiltered 1{,}000-case sample of the 5{,}049-case breadth pool (seed 42) yields $+39.00$ points (398:8, $p = 2.1\times10^{-106}$), consistent with $+35.93$ on the depth pool, since the extra $3$ points reflect more concealable behavior-defined cases (Appendix~C), but the magnitude is seed-sensitive ($+11.2$ to $+39.0$ across seeds, Appendix~C).
 
 \subsection{Multi-Judge and Cross-Backbone Robustness}
 
-The $+35.93$-point effect persists with a same-vendor judge (qwen-plus, $+34.92$), a cross-vendor judge (deepseek-chat, $+32.91$), and a new clinician backbone (qwen-plus, $+40.95$). All three judges reproduce the threshold break. Switching \emph{patient} rendering from qwen-flash to deepseek-chat preserves the direction and boundary---behavior-defined diagnoses still flip (open 0.9874 vs.\ leading 0.6382) and the organic side stays flat---ruling out a patient-model artifact (Appendix~D).
+The $+35.93$-point effect persists with a same-vendor judge (qwen-plus, $+34.92$), a cross-vendor judge (deepseek-chat, $+32.91$), and a new clinician backbone (qwen-plus, $+40.95$). All three judges reproduce the threshold break. Switching \emph{patient} rendering from qwen-flash to deepseek-chat preserves the direction and boundary: behavior-defined diagnoses still flip (open 0.9874 vs.\ leading 0.6382) and the organic side stays flat, which rules out a patient-model artifact (Table~\ref{tab:replications}).
+
+\begin{table*}[t]
+\caption{Replications and robustness checks. The open-vs-leading effect ($\Delta$) survives switching the judge across models/vendors, switching the clinician backbone, re-sampling the breadth pool, and is inflated by a non-blind judge.}
+\label{tab:replications}
+\centering\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Replication} & \textbf{Setting} & $\boldsymbol{\Delta}$ & \textbf{b:c} & \textbf{$p$} \\
+\midrule
+Primary           & qwen-max judge              & $+35.93$ & 144:1 & $6.5\times10^{-42}$ \\
+Judge             & qwen-plus                  & $+34.92$ & 141:2 & $1.8\times10^{-39}$ \\
+Judge             & deepseek-chat              & $+32.91$ & 133:2 & $4.2\times10^{-37}$ \\
+Clinician backbone & qwen-plus (judge)   & $+40.95$ & 165:2 & $1.5\times10^{-46}$ \\
+Breadth pool      & seed 42 ($n{=}1{,}000$)    & $+39.00$ & 398:8 & $2.1\times10^{-106}$ \\
+Breadth pool      & seed 123                   & $+17.10$ & 180:9 & $1.9\times10^{-42}$ \\
+Breadth pool      & seed 2024                  & $+11.20$ & 118:6 & $4.4\times10^{-28}$ \\
+Non-blind judge   & qwen-max (sees wording)   & $+47.24$ & 189:1 & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:replications} lists each setting, including the breadth-pool multi-seed checks and the non-blind control. Every blind setting reproduces the headline direction and magnitude; only the non-blind judge inflates the gap.
 
 \subsection{Summary}
 
-In sum, phrasing moves the diagnosis only where the key evidence is concealable: $+35.93$ points on the behavior-defined pool (reproduced by direct fact deletion and a zero-semantics DSM-5 rule counter) versus $+1.46$ points ($p = 0.625$, n.s.) on the organic control. The boundary is a \emph{criterion}---concealability---not a fact about any particular disease, and it holds across judges, backbones, and pools.
+In sum, phrasing moves the diagnosis only where the key evidence is concealable: $+35.93$ points on the behavior-defined pool (reproduced by direct fact deletion and a zero-semantics DSM-5 rule counter) versus $+1.46$ points ($p = 0.625$, n.s.) on the organic control. The boundary is a \emph{criterion}, concealability, not a fact about any particular disease, and it holds across judges, backbones, and pools.

@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-In existing LLM-based medical interviews, the simulated patient discloses the same information whether asked gently or bluntly. In clinical encounters, wording shapes disclosure. We introduce PhrSim, a novel patient simulator that incorporates \emph{how the question is asked} into the disclosure function. Our interactive questioning evaluation (IQE) task uses it to reproduce the questioning--disclosure--diagnosis chain. PhrSim's disclosure statistics come from 5{,}325 clinician-authored question--answer pairs, with per-topic concealment rates and phrasing directions anchored to surveys and audio studies. A Questioning Style Meter scores \emph{how} the clinician asks. A blind judge reads only the disclosed evidence. The chain hinges on whether patients can conceal key evidence. Diagnosing behavior-defined disorders requires counting reported symptoms. Poor wording suppresses reporting, pushing the count below an evidence-chain threshold (ECT) and flipping the diagnosis. Conversely, organic diagnoses barely change because patients cannot conceal laboratory findings. On a 398-case directed synthetic behavior-defined pool and a 137-case organic control, open versus leading questioning raises behavior-defined diagnostic accuracy by $+35.93$ points---a simulator projection, not a field estimate---(cluster-bootstrap 95\% CI $[+27.8,+44.0]$) but organic accuracy by only $+1.46$ points ($p=0.625$).
+In existing LLM-based medical interviews, the simulated patient discloses the same information whether asked gently or bluntly. In clinical encounters, wording shapes disclosure. We introduce PhrSim, a novel patient simulator that incorporates \emph{how the question is asked} into the disclosure function. Our interactive questioning evaluation (IQE) task uses it to reproduce the questioning--disclosure--diagnosis chain. PhrSim's disclosure statistics come from 5{,}325 clinician-authored question--answer pairs, with per-topic concealment rates and phrasing directions anchored to surveys and audio studies. A Questioning Style Meter scores \emph{how} the clinician asks. A blind judge reads only the disclosed evidence. The chain hinges on whether patients can conceal key evidence. Diagnosing behavior-defined disorders requires counting reported symptoms. Poor wording suppresses reporting, pushing the count below an evidence-chain threshold (ECT) and flipping the diagnosis. Conversely, organic diagnoses barely change because patients cannot conceal laboratory findings. On a 398-case directed synthetic behavior-defined pool and a 137-case organic control, open versus leading questioning raises behavior-defined diagnostic accuracy by $+35.93$ points (a simulator projection, not a field estimate; cluster-bootstrap 95\% CI $[+27.8,+44.0]$), but organic accuracy by only $+1.46$ points ($p=0.625$).
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -40,7 +40,7 @@ In existing LLM-based medical interviews, the simulated patient discloses the sa
 
 \section*{Limitations}
 
-Despite the encouraging findings, six limitations remain (Appendix~I). First, the headline $+35.93$ comes from a directed synthetic pool where sensitive history alone discriminates among diagnoses. It does not extrapolate to real mixed-case pools. Second, prospective fact deletion inherits its priority order from the observational dose decomposition and is thus not entirely independent. Third, PhrSim uses a hand-parameterized, literature-anchored model of disclosure statistics. Calibration accuracy---not the direction---remains open. Fourth, ``uniform suppression'' means non-selective suppression. The threshold mechanism does not require perfect uniformity. Fifth, our primary judge is qwen-max and our patient/clinician model is qwen-flash. Two further judges and a backbone switch reproduce the effect, but only deepseek-chat supports the cross-vendor claim. Finally, LLMs make every diagnostic judgment. Cross-judge agreement rules out single-judge artifacts but does not preclude class-level LLM biases. A face-validity check (five clinicians, 30 vignettes, Appendix~L) anchors the \emph{disclosure} premise. The \emph{diagnostic} judgment is not human-validated because it is mechanically checkable against a gold standard and independently reproduced by a zero-LLM rule counter.
+Despite the encouraging findings, six limitations remain (Appendix~I). First, the headline $+35.93$ comes from a directed synthetic pool where sensitive history alone discriminates among diagnoses. It does not extrapolate to real mixed-case pools. Second, prospective fact deletion inherits its priority order from the observational dose decomposition and is thus not entirely independent. Third, PhrSim uses a hand-parameterized, literature-anchored model of disclosure statistics. Calibration accuracy, not the direction, remains open. Fourth, ``uniform suppression'' means non-selective suppression. The threshold mechanism does not require perfect uniformity. Fifth, our primary judge is qwen-max and our patient/clinician model is qwen-flash. Two further judges and a backbone switch reproduce the effect, but only deepseek-chat supports the cross-vendor claim. Finally, LLMs make every diagnostic judgment. Cross-judge agreement rules out single-judge artifacts but does not preclude class-level LLM biases. A face-validity check (five clinicians, 30 vignettes, Appendix~L) anchors the \emph{disclosure} premise. The \emph{diagnostic} judgment is not human-validated because it is mechanically checkable against a gold standard and independently reproduced by a zero-LLM rule counter.
 
 \section*{Ethical considerations}
 
@@ -55,34 +55,7 @@ This work uses only synthetic cases: no real patient data, personally identifiab
 
 Table~\ref{tab:main} (Section~4.4) condenses the three headline pools into one row each; this appendix specifies each row in full.
 
-\noindent\textbf{G1 Depth pool ($n=398$).} Across twelve diagnostic templates---nine substance-use disorders, two behavioral addictions, and bulimia nervosa---100\% of cases are behavior-defined. Table~\ref{tab:per_template_dose} gives the open-versus-leading gap by template as the net count of cases the leading arm loses relative to open. Thus $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{@{}p{5.0cm}ccccc@{}}
-\toprule
-\textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
-\midrule
-Methamphetamine use disorder & 34 & 34 & 25 & 9 & 9 \\
-Cocaine use disorder & 34 & 34 & 26 & 8 & 8 \\
-Cannabis use disorder & 34 & 34 & 27 & 7 & 7 \\
-Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
-Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
-Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
-Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
-Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
-Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
-Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
-Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
-Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
-\midrule
-\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
-\bottomrule
-\end{tabular}
-\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.}
-\label{tab:per_template_dose}
-\end{table}
+\noindent\textbf{G1 Depth pool ($n=398$).} Across twelve diagnostic templates (nine substance-use disorders, two behavioral addictions, and bulimia nervosa), 100\% of cases are behavior-defined. Table~\ref{tab:per_template_dose} gives the open-versus-leading gap by template as the net count of cases the leading arm loses relative to open. Thus $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.
 
 \noindent\textbf{G2 Organic control ($n=137$).} We combine 39 counterfactual-robust cases (diagnosis unchanged after sensitive-history deletion) with 111 non-sensitive-history route-a cases spanning psychiatric, cardiovascular, endocrine, respiratory, oncologic, neurologic, and autoimmune diagnoses. We exclude 13 behavior-defined cases included by name (eating, substance-use, and gaming disorders) while retaining four borderline cases with an organic primary diagnosis.
 
