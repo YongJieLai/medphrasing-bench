@@ -10,17 +10,17 @@ Before building the simulator, we examined how phrasing affects multiple aspects
 \caption{Multidimensional phrasing effects measured on real dialogue (MTS-Dialog, 5,325 pairs).}
 \label{tab:h1h5}
 \centering\small
-\begin{tabular}{@{}p{2.9cm}cc@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{2.9cm}cc@{}}
 \toprule
 \textbf{Phrasing effect} & \textbf{Size} & \textbf{$p$} \\
 \midrule
 Openness $\to$ info units & $1.32\to2.48$ & $4.9\times10^{-123}$ \\
 Openness $\to$ spillover & $4.9\%\to13.2\%$ & $3.6\times10^{-16}$ \\
-Leadingness $\to$ agreement & $14.2\%\to51.6\%$ & $5.4\times10^{-43}$ \\
-Multi-barreledness $\to$ missing & $2.8\%\to8.0\%$ & $3.7\times10^{-6}$ \\
+Leading $\to$ agreement & $14.2\%\to51.6\%$ & $5.4\times10^{-43}$ \\
+Multi-barr $\to$ missing & $2.8\%\to8.0\%$ & $3.7\times10^{-6}$ \\
 Follow-up $\to$ exact & $23.2\%\to74.6\%$ & $4.2\times10^{-76}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 We hand-parameterize the disclosure function rather than learn it from dialogue because the disclosure rate is \emph{unobservable} in transcripts and phrasing in real dialogue is \emph{endogenously confounded}. Magnitudes are point estimates from the concealment literature (Section~3.1).
@@ -36,21 +36,21 @@ The chain has two stages: stage one (how the clinician asks $\rightarrow$ what i
 In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Table~\ref{tab:outlets}). Crucially, only \emph{one} outlet, disclosure, affects diagnosis. The other three differ from open by under 1 point (Section~4.4).
 
 \begin{table*}[t]
-\caption{Four information-collection outlets and whether each reaches the diagnosis.}
+\caption{Four information-collection outlets and whether each reaches the diagnosis. Outlet rates are the manipulated arm with the open arm in parentheses (the agreement row adds the closed arm).}
 \label{tab:outlets}
 \centering\footnotesize
-\begin{tabular}{@{}p{2.1cm}p{2.3cm}p{3.2cm}p{4.3cm}p{1.9cm}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
 \toprule
-\textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diagnosis?} \\
+\textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diag.} \\
 \midrule
-Disclosure rate & leading   & 0.4426 (open 1.0000) & --- & \multirow{3}{*}{\textbf{Yes}} \\
-Disclosure rate & closed    & 0.7770 (open 1.0000) & --- & \\
-Disclosure rate & normalizing & 0.9962 (open 1.0000) & --- & \\
-Completeness & multi-barreled & 0.9002 (open 0.9214) & 0.9017 (open 0.9172) & No ($<$1 pt) \\
-Spillover     & back-chunking & 0.3037 (open 0.0219) & 0.3983 (open 0.0966) & No ($<$1 pt) \\
-Agreement     & leading & 0.6303 (open 0.0846, closed 0.1083) & 0.5551 (open 0.0917, closed 0.1263) & No (adds no information) \\
+\multirow{3}{*}{Disclosure rate} & leading & 0.4426 (1.0000) & --- & \multirow{3}{*}{\textbf{Yes}} \\
+ & closed & 0.7770 (1.0000) & --- & \\
+ & normalizing & 0.9962 (1.0000) & --- & \\
+Completeness & multi-barreled & 0.9002 (0.9214) & 0.9017 (0.9172) & No ($<$1 pt) \\
+Spillover & back-chunking & 0.3037 (0.0219) & 0.3983 (0.0966) & No ($<$1 pt) \\
+Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (adds no information) \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 Stage two's premise: the diagnosis genuinely rests on what only asking can obtain. CoBench establishes this by counterfactual removal: removing all oral key evidence drops disease-level accuracy by $-17.33$ points $[-24.67, -10.67]$ on 100 class-B cases, while removing an equal \emph{volume} of filler oral facts leaves accuracy unchanged, so the harm is about \emph{which} facts are withheld, not how many. The negative control holds: on 35 class-A cases fully recoverable from objective findings, the same removal costs $-0.95$ points. \emph{Withheld ask-only evidence is the load-bearing channel to diagnosis.}
@@ -62,16 +62,21 @@ The diagnostic judge must not see the clinician's phrasing. Across 188 mixed cas
 \subsection{The Disease-Ontology Boundary (Main Finding)}
 
 \begin{table*}[t]
-\caption{Main results: the disease-ontology boundary set from both sides. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention), with the McNemar discordant-pair ratio (b:c) and the paired $p$-value in the last two columns.}
+\caption{Main results: the disease-ontology boundary set from both sides. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention), with the McNemar discordant-pair ratio (b:c) and the paired $p$-value in the last two columns. The G1 depth pool decomposes into its three diagnostic families (substance use, behavioral addiction, bulimia nervosa), which sum to the 398-case total.}
 \label{tab:main}
 \centering\small
-\begin{tabular}{@{}lp{3.0cm}ccccc@{}}
+\begin{tabular}{@{}llrrrrr@{}}
 \toprule
-\textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Leading} & $\boldsymbol{\Delta}$ & \textbf{McNemar $p$} \\
+\textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Leading} & $\boldsymbol{\Delta}$ (b:c) & \textbf{McNemar $p$} \\
 \midrule
-G1 Depth   & 100\% behavior-defined & 398 & 0.9950 & 0.6357 & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
-G2 Organic & 100\% organic         & 137 & 0.9416 & 0.9270 & \textbf{$+1.46$}  (3:1)   & $0.625$ \\
-G3 Breadth & 5{,}049-pool sample   & 1{,}000 & 0.9670 & 0.5770 & \textbf{$+39.00$} (398:8) & $2.1\times10^{-106}$ \\
+\multirow{4}{*}{G1 Depth}
+ & Substance use & 297 & 0.997 & 0.687 & $+30.98$ (93:1) & $9.6\times10^{-27}$ \\
+ & Behavioral & 68 & 1.000 & 0.515 & $+48.53$ (33:0) & $2.3\times10^{-10}$ \\
+ & Bulimia & 33 & 0.970 & 0.424 & $+54.55$ (18:0) & $7.6\times10^{-6}$ \\
+ & \textbf{Total} & \textbf{398} & \textbf{0.9950} & \textbf{0.6357} & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
+\midrule
+G2 Organic & 100\% organic & 137 & 0.9416 & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
+G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.5770 & $+39.00$ (398:8) & $2.1\times10^{-106}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -105,7 +110,7 @@ Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 
 The naive hypothesis, that phrasing moves diagnosis uniformly, fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
 
-The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Table~\ref{tab:per_template_dose} breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
+The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Within G1, all three diagnostic families move in the same direction, with the largest open-versus-leading gaps in bulimia nervosa ($+54.55$) and behavioral addiction ($+48.53$) and the smallest in substance use ($+30.98$). Table~\ref{tab:per_template_dose} breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
 
 Sensitive history supplies disease evidence only in the behavior-defined group (24/77 screened cases, 31\%, mean accuracy loss 0.83). In the organic group (39/77, 51\%), it informs only etiology. The remaining 14 cases are floor, anomalous, or structurally non-concealable (Appendix~B).
 
