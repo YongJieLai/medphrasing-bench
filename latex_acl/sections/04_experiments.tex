@@ -6,25 +6,7 @@ Setup. One model plays patient and clinician (qwen-flash). A separate discrimina
 
 The chain has two stages: stage one (how the clinician asks $\rightarrow$ what is collected) holds across the board; stage two (whether that reaches the diagnosis) is conditional, the main finding of Section~5.3.
 
-In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Table~\ref{tab:outlets}). Crucially, only \emph{one} outlet, disclosure, affects diagnosis. The other three differ from open by under 1 point (Section~5.3).
-
-\begin{table*}[t]
-\caption{Four information-collection outlets and whether each reaches the diagnosis. Outlet rates are the manipulated arm with the open arm in parentheses (the agreement row adds the closed arm).}
-\label{tab:outlets}
-\centering\footnotesize
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
-\toprule
-\textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diag.} \\
-\midrule
-\multirow{3}{*}{Disclosure rate} & leading & 0.4426 (1.0000) & --- & \multirow{3}{*}{\textbf{Yes}} \\
- & closed & 0.7770 (1.0000) & --- & \\
- & normalizing & 0.9962 (1.0000) & --- & \\
-Completeness & multi-barreled & 0.9002 (0.9214) & 0.9017 (0.9172) & No ($<$1 pt) \\
-Spillover & back-chunking & 0.3037 (0.0219) & 0.3983 (0.0966) & No ($<$1 pt) \\
-Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (adds no information) \\
-\bottomrule
-\end{tabular*}
-\end{table*}
+In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Appendix~F). Crucially, only \emph{one} outlet, disclosure, affects diagnosis. The other three differ from open by under 1 point (Section~5.3).
 
 Stage two's premise: the diagnosis genuinely rests on what only asking can obtain. CoBench establishes this by counterfactual removal: removing all oral key evidence drops disease-level accuracy by $-17.33$ points $[-24.67, -10.67]$ on 100 class-B cases, while removing an equal \emph{volume} of filler oral facts leaves accuracy unchanged, so the harm is about \emph{which} facts are withheld, not how many. The negative control holds: on 35 class-A cases fully recoverable from objective findings, the same removal costs $-0.95$ points. \emph{Withheld ask-only evidence is the load-bearing channel to diagnosis.}
 
@@ -34,56 +16,34 @@ The diagnostic judge must not see the clinician's phrasing. Across 188 mixed cas
 
 \subsection{The Disease-Ontology Boundary (Main Finding)}
 
+The naive hypothesis, that phrasing moves diagnosis uniformly, fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
+
+The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Within G1, all three diagnostic families move in the same direction, with the largest open-versus-leading gaps in bulimia nervosa ($+54.55$) and behavioral addiction ($+48.53$) and the smallest in substance use ($+30.98$). The same pool reproduces the effect under four alternative judges and backbones (Table~\ref{tab:main}). Appendix~A breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
+
 \begin{table*}[t]
-\caption{Main results: the disease-ontology boundary set from both sides. $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention), with the McNemar discordant-pair ratio (b:c) and the paired $p$-value in the last two columns. The G1 depth pool decomposes into its three diagnostic families (substance use, behavioral addiction, bulimia nervosa), which sum to the 398-case total.}
+\caption{Main results. (a) The disease-ontology boundary set from both sides: $\Delta$ is the open-vs-leading difference in disease-level accuracy (majority-vote convention), with the McNemar discordant-pair ratio (b:c) and the paired $p$-value in the last two columns. The G1 depth pool decomposes into its three diagnostic families, summing to the 398-case total. (b) The same 398 G1 cases, re-scored with only the named role switched (all others at their primary configuration), reproduce the effect.}
 \label{tab:main}
 \centering\small
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 \textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Leading} & $\boldsymbol{\Delta}$ (b:c) & \textbf{McNemar $p$} \\
 \midrule
-\multirow{4}{*}{G1 Depth}
- & Substance use & 297 & 0.997 & 0.687 & $+30.98$ (93:1) & $9.6\times10^{-27}$ \\
+\multirow{4}{*}{G1 Depth} & Substance use & 297 & 0.997 & 0.687 & $+30.98$ (93:1) & $9.6\times10^{-27}$ \\
  & Behavioral & 68 & 1.000 & 0.515 & $+48.53$ (33:0) & $2.3\times10^{-10}$ \\
  & Bulimia & 33 & 0.970 & 0.424 & $+54.55$ (18:0) & $7.6\times10^{-6}$ \\
  & \textbf{Total} & \textbf{398} & \textbf{0.9950} & \textbf{0.6357} & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
-\midrule
 G2 Organic & 100\% organic & 137 & 0.9416 & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
 G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.5770 & $+39.00$ (398:8) & $2.1\times10^{-106}$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{(b) Same 398 G1 cases, re-scored under alternative models (primary judge qwen-max: $+35.93$).}} \\
+\midrule
+\multirow{4}{*}{G1 (same)} & judge $\to$ qwen-plus & 398 & 0.9724 & 0.6231 & $+34.92$ (141:2) & $1.8\times10^{-39}$ \\
+ & judge $\to$ deepseek-chat & 398 & 0.9548 & 0.6256 & $+32.91$ (133:2) & $4.2\times10^{-37}$ \\
+ & clinician $\to$ qwen-plus & 398 & 0.9925 & 0.5829 & $+40.95$ (165:2) & $1.5\times10^{-46}$ \\
+ & patient $\to$ deepseek-chat & 398 & 0.9874 & 0.6382 & $+34.92$ (141:2) & $1.8\times10^{-39}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{@{}p{5.0cm}ccccc@{}}
-\toprule
-\textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
-\midrule
-Methamphetamine use disorder & 34 & 34 & 25 & 9 & 9 \\
-Cocaine use disorder & 34 & 34 & 26 & 8 & 8 \\
-Cannabis use disorder & 34 & 34 & 27 & 7 & 7 \\
-Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
-Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
-Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
-Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
-Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
-Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
-Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
-Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
-Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
-\midrule
-\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
-\bottomrule
-\end{tabular}
-\caption{Per-template dose decomposition of the $+35.93$-point open-versus-leading gap (majority-vote, binary convention). ``Loss'' counts cases the open arm judges correctly and the leading arm judges incorrectly; ``net loss'' subtracts the reverse direction. The total net loss 143 over 398 cases equals $+35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.}
-\label{tab:per_template_dose}
-\end{table*}
-
-The naive hypothesis, that phrasing moves diagnosis uniformly, fails here: the effect is confined by \emph{which diseases the disclosure actually feeds}.
-
-The boundary is set from both sides (Table~\ref{tab:main}). We supplement our two pre-registered primary analyses, G1 (the 398-case depth pool, 100\% behavior-defined) and G2 (the 137-case organic control), with G3, an unfiltered 1{,}000-case sample from the 5{,}049-case breadth pool. Within G1, all three diagnostic families move in the same direction, with the largest open-versus-leading gaps in bulimia nervosa ($+54.55$) and behavioral addiction ($+48.53$) and the smallest in substance use ($+30.98$). Table~\ref{tab:per_template_dose} breaks the G1 gap by template. The largest losses sit in sedative-hypnotic use disorder, gambling disorder, gaming disorder, bulimia nervosa, and prescription stimulant use disorder; the smallest sit in benzodiazepine use disorder, cannabis use disorder, and opioid use disorder.
 
 Sensitive history supplies disease evidence only in the behavior-defined group (24/77 screened cases, 31\%, mean accuracy loss 0.83). In the organic group (39/77, 51\%), it informs only etiology. The remaining 14 cases are floor, anomalous, or structurally non-concealable (Appendix~B).
 
@@ -164,29 +124,7 @@ The direction replicates on a broad pool. An unfiltered 1{,}000-case sample of t
 
 \subsection{Multi-Judge and Cross-Backbone Robustness}
 
-The $+35.93$-point effect persists with a same-vendor judge (qwen-plus, $+34.92$), a cross-vendor judge (deepseek-chat, $+32.91$), and a new clinician backbone (qwen-plus, $+40.95$). All three judges reproduce the threshold break. Switching \emph{patient} rendering from qwen-flash to deepseek-chat preserves the direction and boundary: behavior-defined diagnoses still flip (open 0.9874 vs.\ leading 0.6382) and the organic side stays flat, which rules out a patient-model artifact (Table~\ref{tab:replications}).
-
-\begin{table*}[t]
-\caption{Replications and robustness checks. The open-vs-leading effect ($\Delta$) survives switching the judge across models/vendors, switching the clinician backbone, re-sampling the breadth pool, and is inflated by a non-blind judge.}
-\label{tab:replications}
-\centering\footnotesize
-\begin{tabular}{@{}llccc@{}}
-\toprule
-\textbf{Replication} & \textbf{Setting} & $\boldsymbol{\Delta}$ & \textbf{b:c} & \textbf{$p$} \\
-\midrule
-Primary           & qwen-max judge              & $+35.93$ & 144:1 & $6.5\times10^{-42}$ \\
-Judge             & qwen-plus                  & $+34.92$ & 141:2 & $1.8\times10^{-39}$ \\
-Judge             & deepseek-chat              & $+32.91$ & 133:2 & $4.2\times10^{-37}$ \\
-Clinician backbone & qwen-plus (judge)   & $+40.95$ & 165:2 & $1.5\times10^{-46}$ \\
-Breadth pool      & seed 42 ($n{=}1{,}000$)    & $+39.00$ & 398:8 & $2.1\times10^{-106}$ \\
-Breadth pool      & seed 123                   & $+17.10$ & 180:9 & $1.9\times10^{-42}$ \\
-Breadth pool      & seed 2024                  & $+11.20$ & 118:6 & $4.4\times10^{-28}$ \\
-Non-blind judge   & qwen-max (sees wording)   & $+47.24$ & 189:1 & --- \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Table~\ref{tab:replications} lists each setting, including the breadth-pool multi-seed checks and the non-blind control. Every blind setting reproduces the headline direction and magnitude; only the non-blind judge inflates the gap.
+The $+35.93$-point effect persists across three judge models (qwen-max; qwen-plus, $+34.92$; deepseek-chat, $+32.91$), a new clinician backbone (qwen-plus, $+40.95$), and a new patient backbone (deepseek-chat, $+34.92$), as shown in the G1 $\times$ model block of Table~\ref{tab:main}. All three judges reproduce the threshold break. Switching \emph{patient} rendering from qwen-flash to deepseek-chat keeps behavior-defined diagnoses flipping (open 0.9874 vs.\ leading 0.6382) and the organic side flat, ruling out a patient-model artifact. Every blind setting reproduces the headline direction and magnitude; only the non-blind judge inflates the gap ($+47.24$, Section~5.2). The breadth-pool multi-seed checks are reported in Appendix~C and the judge-by-judge detail in Appendix~D.
 
 \subsection{Summary}
 

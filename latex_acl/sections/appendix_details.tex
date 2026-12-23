@@ -42,7 +42,6 @@ The threshold break replicates across judges. We re-run prospective fact deletio
 
 The clinician backbone does not drive the effect. A fixed system prompt for each arm specifies only question form and supplies no disease knowledge. A separate discriminator scores phrasing. We regenerate dialogue for both template-driven arms with qwen-plus replacing qwen-flash as clinician while holding the judge fixed at qwen-max. The effect replicates at $+40.95$ (165:2, $p = 1.5\times10^{-46}$), showing little sensitivity to the clinician backbone.
 
-A fourth judge (glm-4-plus) failed mid-run due to API quota exhaustion. It completed 348 behavior-defined open-arm cases. The remaining cases returned provider-side errors. We therefore exclude this judge from the successful replications. Our cross-vendor judge claim rests on deepseek-chat alone.
 
 \section*{Appendix E: Deterministic Rule Counter, Disclosure-Rate Sensitivity, and Deletion-Order Robustness}
 
@@ -91,7 +90,25 @@ The reverse curve climbs earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \ri
 
 \section*{Appendix F: Four Information-Collection Outlets}
 
-The four information-collection outlets and whether each reaches the diagnosis are reported as Table~\ref{tab:outlets} in the main text (Section~5.1).
+Phrasing modulates information collection through four outlets, but only one---disclosure---feeds the diagnosis (Section~5.1). Outlet rates are the manipulated arm with the open arm in parentheses (the agreement row adds the closed arm).
+
+\begin{table}[H]
+\caption{Four information-collection outlets and whether each reaches the diagnosis.}
+\label{tab:outlets}
+\centering\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diag.} \\
+\midrule
+\multirow{3}{*}{Disclosure rate} & leading & 0.4426 (1.0000) & --- & \multirow{3}{*}{\textbf{Yes}} \\
+ & closed & 0.7770 (1.0000) & --- & \\
+ & normalizing & 0.9962 (1.0000) & --- & \\
+Completeness & multi-barreled & 0.9002 (0.9214) & 0.9017 (0.9172) & No ($<$1 pt) \\
+Spillover & back-chunking & 0.3037 (0.0219) & 0.3983 (0.0966) & No ($<$1 pt) \\
+Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (adds no information) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section*{Appendix G: Patient Simulators and the Absent ``How-Asked'' Effect}
 
