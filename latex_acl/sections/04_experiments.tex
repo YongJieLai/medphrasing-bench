@@ -3,28 +3,28 @@
 Setup. One model plays patient and clinician (qwen-flash). A separate discriminator (qwen-plus) scores phrasing, and a larger model (qwen-max) judges diagnosis by majority vote over three repetitions (agreement 92.78\%, full agreement 89.75\%, configuration in Appendix~J). We pre-registered two primary comparisons, the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~5.3). All other comparisons are exploratory, with p-values unadjusted for multiplicity.
 
 \begin{table*}[t]
-\caption{Main results. (a) The effect is confined to concealable evidence: open questioning beats leading by $+35.93$ points on behavior-defined cases (G1) but by only $+1.46$ ($p = 0.625$, n.s.) on organic cases (G2). Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with the McNemar discordant-pair ratio and $p$-value. M1's $+28.75$-point drop shrinks to $+3.75$ (6:0) after removing a simulator artifact (Section~5.3), and the zero-LLM rule counter re-scores the same G1 cases (Section~5.4). \textcolor{red}{Red ``?'' marks closed-arm values pending the dispatched re-run.} (b) The same 398 G1 cases, re-scored with only the named role switched; each cell gives $\Delta$ (b:c), every $p < 5\times10^{-37}$.}
+\caption{Main results. (a) The effect is confined to concealable evidence: open questioning beats leading by $+35.93$ points on behavior-defined cases (G1) but by only $+1.46$ ($p = 0.625$, n.s.) on organic cases (G2); a third closed-questioning arm sits strictly between them (open $>$ closed $>$ leading) wherever the evidence is concealable. Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with the McNemar discordant-pair ratio and $p$-value. M1's $+28.75$-point drop shrinks to $+3.75$ (6:0) after removing a simulator artifact (Section~5.3), and the zero-LLM rule counter re-scores the same G1 cases (Section~5.4). (b) The same 398 G1 cases, re-scored with only the named role switched; each cell gives $\Delta$ (b:c), every $p < 5\times10^{-37}$.}
 \label{tab:main}
 \centering\small
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
 \textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Closed} & \textbf{Leading} & $\boldsymbol{\Delta}$ (b:c) & \textbf{$p$} \\
 \midrule
-\multirow{4}{*}{G1 Depth} & Substance use & 297 & 0.997 & \textcolor{red}{\textbf{?}} & 0.687 & $+30.98$ (93:1) & $9.6\times10^{-27}$ \\
- & Behavioral & 68 & 1.000 & \textcolor{red}{\textbf{?}} & 0.515 & $+48.53$ (33:0) & $2.3\times10^{-10}$ \\
- & Bulimia & 33 & 0.970 & \textcolor{red}{\textbf{?}} & 0.424 & $+54.55$ (18:0) & $7.6\times10^{-6}$ \\
- & \textbf{Total} & \textbf{398} & \textbf{0.9950} & \textbf{0.9271} & \textbf{0.6357} & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
+\multirow{4}{*}{G1 Depth} & Substance use & 297 & 0.997 & 0.939 & 0.687 & $+30.98$ (93:1) & $9.6\times10^{-27}$ \\
+ & Behavioral & 68 & 1.000 & 0.868 & 0.515 & $+48.53$ (33:0) & $2.3\times10^{-10}$ \\
+ & Bulimia & 33 & 0.970 & 0.788 & 0.424 & $+54.55$ (18:0) & $7.6\times10^{-6}$ \\
+ & \textbf{Total} & \textbf{398} & \textbf{0.9950} & \textbf{0.9146} & \textbf{0.6357} & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
 \midrule
 G1 rule & zero-LLM counter & 398 & 1.000 & --- & 0.442 & $+55.78$ (222:0) & $3.0\times10^{-67}$ \\
 \midrule
-G2 Organic & 100\% organic & 137 & 0.9416 & \textcolor{red}{\textbf{?}} & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
-G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & \textcolor{red}{\textbf{?}} & 0.5770 & $+39.00$ (398:8) & $2.1\times10^{-106}$ \\
+G2 Organic & 100\% organic & 137 & 0.9416 & 0.9343 & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
+G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.8970 & 0.5770 & $+39.00$ (398:8) & $2.1\times10^{-106}$ \\
 \midrule
-\multirow{5}{*}{M1 Hist.-dep.} & Atypical ACS & 40 & 1.000 & \textcolor{red}{\textbf{?}} & 0.875 & $+12.5$ (5:0) & $6.3\times10^{-2}$ \\
- & Thyrotoxicosis & 40 & 1.000 & \textcolor{red}{\textbf{?}} & 0.675 & $+32.5$ (13:0) & $2.4\times10^{-4}$ \\
- & SLE & 40 & 1.000 & \textcolor{red}{\textbf{?}} & 0.550 & $+45.0$ (18:0) & $7.6\times10^{-6}$ \\
- & MS & 40 & 1.000 & \textcolor{red}{\textbf{?}} & 0.750 & $+25.0$ (10:0) & $2.0\times10^{-3}$ \\
- & \textbf{Total} & \textbf{160} & \textbf{1.000} & \textcolor{red}{\textbf{?}} & \textbf{0.7125} & \textbf{$+28.75$} (46:0) & $2.8\times10^{-14}$ \\
+\multirow{5}{*}{M1 Hist.-dep.} & Atypical ACS & 40 & 1.000 & 0.950 & 0.875 & $+12.5$ (5:0) & $6.3\times10^{-2}$ \\
+ & Thyrotoxicosis & 40 & 1.000 & 0.825 & 0.675 & $+32.5$ (13:0) & $2.4\times10^{-4}$ \\
+ & SLE & 40 & 1.000 & 0.750 & 0.550 & $+45.0$ (18:0) & $7.6\times10^{-6}$ \\
+ & MS & 40 & 1.000 & 0.900 & 0.750 & $+25.0$ (10:0) & $2.0\times10^{-3}$ \\
+ & \textbf{Total} & \textbf{160} & \textbf{1.000} & \textbf{0.8562} & \textbf{0.7125} & \textbf{$+28.75$} (46:0) & $2.8\times10^{-14}$ \\
 \bottomrule
 \end{tabular}
 

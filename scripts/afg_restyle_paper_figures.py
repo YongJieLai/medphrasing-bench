@@ -144,15 +144,15 @@ def fig2_boundary() -> None:
     # (a) three-arm ordered gradient (behavior-defined)
     ax = fig.add_subplot(gs[0, 0])
     arms = ["Open", "Closed", "Leading"]
-    vals = [0.9950, 0.9271, 0.6357]
+    vals = [0.9950, 0.9146, 0.6357]
     x = np.arange(3, dtype=float)
     ax.bar(x, vals, width=0.62, color=[C_CONCEAL_OPEN, C_CONCEAL_OPEN, C_CONCEAL_LEAD],
            edgecolor=[C_CONCEAL_LEAD, C_CONCEAL_LEAD, C_CONCEAL_LEAD], linewidth=0.9, alpha=0.92, zorder=2)
     for xi, v in zip(x, vals):
         ax.text(xi, v + 0.015, f"{v:.4f}".rstrip("0").rstrip("."), ha="center",
                 va="bottom", fontsize=7.6, fontweight="semibold", color=INK)
-    add_sig(ax, 0, 1, 1.10, "+6.78***")
-    add_sig(ax, 1, 2, 1.22, "+29.15***")
+    add_sig(ax, 0, 1, 1.10, "+8.04***")
+    add_sig(ax, 1, 2, 1.22, "+27.89***")
     add_sig(ax, 0, 2, 1.36, "+35.93***")
     ax.set_xticks(x)
     ax.set_xticklabels(arms)

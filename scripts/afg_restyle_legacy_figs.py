@@ -97,7 +97,7 @@ def fig_boundary() -> None:
     # ---- (a) three-arm ordered gradient ----
     ax = fig.add_subplot(gs[0, 0])
     arms = ["Open", "Closed", "Leading"]
-    vals = [0.9950, 0.9271, 0.6357]
+    vals = [0.9950, 0.9146, 0.6357]
     colors = [C_BLUE, C_CYAN, C_RED]
     x = np.arange(3, dtype=float)
     ax.bar(x, vals, width=0.60, color=colors, edgecolor=colors,
@@ -105,8 +105,8 @@ def fig_boundary() -> None:
     for xi, v in zip(x, vals):
         ax.text(xi, v + 0.035, f"{v:.3f}", ha="center", va="bottom",
                 fontsize=9.0, fontweight="semibold", color=INK)
-    add_bracket(ax, 0, 1, 1.16, "+6.78***")
-    add_bracket(ax, 1, 2, 1.30, "+29.15***")
+    add_bracket(ax, 0, 1, 1.16, "+8.04***")
+    add_bracket(ax, 1, 2, 1.30, "+27.89***")
     add_bracket(ax, 0, 2, 1.44, "+35.93***")
     ax.set_xticks(x)
     ax.set_xticklabels(arms)
