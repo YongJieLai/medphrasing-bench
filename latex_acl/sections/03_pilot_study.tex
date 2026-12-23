@@ -1,0 +1,36 @@
+\section{Pilot Study}
+
+The missing variable above is behavioral and checkable before any simulator exists. We establish two claims on \emph{real} clinical dialogue, which together motivate the instrument of Section~4. First, question phrasing measurably changes what a patient discloses. Second, this is exactly the variable existing simulators omit.
+
+\subsection{Observation: Phrasing Moves Disclosure in Real Dialogue}
+
+On the 5{,}325 physician-question/patient-answer pairs of MTS-Dialog, phrasing affects four orthogonal disclosure properties, supporting all five hypotheses (Table~\ref{tab:h1h5}). Openness changes the amount disclosed ($d = -0.979$) and conversational spillover ($2.7\times$). Leadingness changes whether the answer carries new information at all, multi-barreledness affects completeness, and follow-up depth affects precision ($3.2\times$).
+
+\begin{table}[H]
+\caption{Multidimensional phrasing effects measured on real dialogue (MTS-Dialog, 5,325 pairs).}
+\label{tab:h1h5}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{2.9cm}cc@{}}
+\toprule
+\textbf{Phrasing effect} & \textbf{Size} & \textbf{$p$} \\
+\midrule
+Openness $\to$ info units & $1.32\to2.48$ & $4.9\times10^{-123}$ \\
+Openness $\to$ spillover & $4.9\%\to13.2\%$ & $3.6\times10^{-16}$ \\
+Leading $\to$ agreement & $14.2\%\to51.6\%$ & $5.4\times10^{-43}$ \\
+Multi-barr $\to$ missing & $2.8\%\to8.0\%$ & $3.7\times10^{-6}$ \\
+Follow-up $\to$ exact & $23.2\%\to74.6\%$ & $4.2\times10^{-76}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\emph{The how-asked effect is real, not noise.} Across independent properties of disclosure, the clinician's wording shifts what gets collected.
+
+\subsection{Diagnosis: The Variable Is Absent Where It Matters}
+
+The same evidence is systematically absent from the simulators used to evaluate medical LLMs. Gated, prompt-engineered, persona-driven, and controllable-disclosure simulators fix disclosure behind a gate, a persona, or a withheld-fact parameter, none of which admits \emph{how the question is asked} (Table~\ref{tab:positioning}; side-by-side in Appendix~G). The omission matters because the load-bearing evidence is concealable history. Surveys put substance-use concealment at 0.37, medication non-adherence at 0.16, and sexual history at 0.24~\cite{softwareadvice2014,abidi2018}; audio-recorded studies show open questions elicit disclosure while leading questions suppress it~\cite{callon2016jgim,callon2016aids}.
+
+The phrasing signal survives inside our own corpus. Under natural questioning across 188 cases, openness correlates positively with information completeness at $\rho = +0.367$ ($p < 0.0001$), a moderate effect. Two counterfactual replays rule out a spillover artifact: removing patient-initiated spillover leaves the correlation at $+0.334$, and further reducing concealed-history disclosure to its most conservative bound leaves it significant at $+0.163$ ($p = 0.026$). \emph{The phrasing$\rightarrow$disclosure signal thus survives the conservative replay, ruling out ``the ruler is measuring its own machinery.''}
+
+\subsection{Motivation}
+
+A benchmark that cannot see this variable cannot see the failure it produces. We therefore build PhrSim, whose disclosure function keys on the question's phrasing; a Questioning Style Meter (QSM) that scores \emph{how} the clinician asks; CoBench, which verifies that diagnosis hinges on ask-only evidence; and a blind judge that closes the chain (Section~4). The remainder of the paper measures, end to end, where this phrasing signal reaches the diagnosis and where it does not.

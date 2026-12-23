@@ -33,6 +33,7 @@ In existing LLM-based medical interviews, the simulated patient discloses the sa
 
 \input{sections/01_introduction}
 \input{sections/02_related_work}
+\input{sections/03_pilot_study}
 \input{sections/03_methods}
 \input{sections/04_experiments}
 \input{sections/05_discussion}
@@ -53,7 +54,7 @@ This work uses only synthetic cases: no real patient data, personally identifiab
 
 \section*{Appendix A: Main Results Table (Full Specification)}
 
-Table~\ref{tab:main} (Section~4.4) condenses the three headline pools into one row each; this appendix specifies each row in full.
+Table~\ref{tab:main} (Section~5.3) condenses the three headline pools into one row each; this appendix specifies each row in full.
 
 \noindent\textbf{G1 Depth pool ($n=398$).} Across twelve diagnostic templates (nine substance-use disorders, two behavioral addictions, and bulimia nervosa), 100\% of cases are behavior-defined. Table~\ref{tab:per_template_dose} gives the open-versus-leading gap by template as the net count of cases the leading arm loses relative to open. Thus $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points, the same $(b-c)/N$ identity as the McNemar $144:1$ discordance in Table~\ref{tab:main}.
 
@@ -61,7 +62,7 @@ Table~\ref{tab:main} (Section~4.4) condenses the three headline pools into one r
 
 \noindent\textbf{G3 Breadth pool ($n=1{,}000$).} We draw a seed-42 sample from the broader 5{,}049-case pool without the counterfactual filter used for G1. The raw-sample $+39.00$ thus reflects replication, not a filtered-pool artifact (see Appendix~C for all seeds).
 
-\noindent\textbf{Conventions.} All headline numbers use binary majority voting. Under a paired McNemar test, $\Delta=(b-c)/N$ denotes the open-minus-leading difference in disease-level accuracy. We assess diagnostic equivalence on the organic control with a TOST procedure at a $\pm3$pp margin (Section~4.4).
+\noindent\textbf{Conventions.} All headline numbers use binary majority voting. Under a paired McNemar test, $\Delta=(b-c)/N$ denotes the open-minus-leading difference in disease-level accuracy. We assess diagnostic equivalence on the organic control with a TOST procedure at a $\pm3$pp margin (Section~5.3).
 
 \input{sections/appendix_details}
 

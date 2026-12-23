@@ -1,39 +1,12 @@
 \section{Experiments}
 
-Setup. One model plays patient and clinician (qwen-flash). A separate discriminator (qwen-plus) scores phrasing, and a larger model (qwen-max) judges diagnosis by majority vote over three repetitions (agreement 92.78\%, full agreement 89.75\%, configuration in Appendix~J). We pre-registered two primary comparisons, the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~4.4). All other comparisons are exploratory, with p-values unadjusted for multiplicity.
-
-\subsection{Disclosure Is Anchored, Not Learned}
-
-Before building the simulator, we examined how phrasing affects multiple aspects of disclosure \emph{quality} in the 5,325 MTS-Dialog pairs (Section~3.1). The data support all five hypotheses across four orthogonal disclosure properties (Table~\ref{tab:h1h5}). Openness changes the amount disclosed ($d = -0.979$) and conversational spillover ($2.7\times$). Leadingness changes whether the answer carries new information at all, multi-barreledness affects completeness, and follow-up depth affects precision ($3.2\times$).
-
-\begin{table}[H]
-\caption{Multidimensional phrasing effects measured on real dialogue (MTS-Dialog, 5,325 pairs).}
-\label{tab:h1h5}
-\centering\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{2.9cm}cc@{}}
-\toprule
-\textbf{Phrasing effect} & \textbf{Size} & \textbf{$p$} \\
-\midrule
-Openness $\to$ info units & $1.32\to2.48$ & $4.9\times10^{-123}$ \\
-Openness $\to$ spillover & $4.9\%\to13.2\%$ & $3.6\times10^{-16}$ \\
-Leading $\to$ agreement & $14.2\%\to51.6\%$ & $5.4\times10^{-43}$ \\
-Multi-barr $\to$ missing & $2.8\%\to8.0\%$ & $3.7\times10^{-6}$ \\
-Follow-up $\to$ exact & $23.2\%\to74.6\%$ & $4.2\times10^{-76}$ \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-We hand-parameterize the disclosure function rather than learn it from dialogue because the disclosure rate is \emph{unobservable} in transcripts and phrasing in real dialogue is \emph{endogenously confounded}. Magnitudes are point estimates from the concealment literature (Section~3.1).
-
-We reproduce the literature-anchored direction internally. Under natural questioning across 188 cases, openness correlates positively with information completeness (IC) at $\rho = +0.367$ ($p < 0.0001$), a moderate effect. Two counterfactual replays rule out a spillover artifact. Removing patient-initiated spillover leaves the correlation at $+0.334$. Further reducing concealed-history disclosure to its most conservative bound leaves it significant at $+0.163$ ($p = 0.026$). \emph{The phrasing$\rightarrow$disclosure signal thus survives the conservative replay, ruling out ``the ruler is measuring its own machinery.''}
-
-Per-turn and 16-turn cumulative disclosure rates match the Callon anchor order~\cite{callon2016jgim,callon2016aids} (Appendix~H), but the simulated spread is more conservative at both extremes. The $+35.93$ points below thus represent a \emph{lower bound} on the disclosure difference, a conservative gap amplified by a threshold, with an anchored \emph{direction} but no claim that the \emph{magnitude} extrapolates. Conversely, as a \emph{field estimate}, the result is an \emph{upper bound} because the pool is directed.
+Setup. One model plays patient and clinician (qwen-flash). A separate discriminator (qwen-plus) scores phrasing, and a larger model (qwen-max) judges diagnosis by majority vote over three repetitions (agreement 92.78\%, full agreement 89.75\%, configuration in Appendix~J). We pre-registered two primary comparisons, the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~5.3). All other comparisons are exploratory, with p-values unadjusted for multiplicity.
 
 \subsection{Phrasing Shapes Information Collection}
 
-The chain has two stages: stage one (how the clinician asks $\rightarrow$ what is collected) holds across the board; stage two (whether that reaches the diagnosis) is conditional, the main finding of Section~4.4.
+The chain has two stages: stage one (how the clinician asks $\rightarrow$ what is collected) holds across the board; stage two (whether that reaches the diagnosis) is conditional, the main finding of Section~5.3.
 
-In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Table~\ref{tab:outlets}). Crucially, only \emph{one} outlet, disclosure, affects diagnosis. The other three differ from open by under 1 point (Section~4.4).
+In the first stage, phrasing modulates information collection through four outlets. Across four manipulated dimensions, the disclosure rate for sensitive history follows a monotonic ordering (open 1.0000 $\approx$ normalizing 0.9962 $>$ closed 0.7770 $>$ leading 0.4426). Completeness, spillover, and agreement vary only at the process level (Table~\ref{tab:outlets}). Crucially, only \emph{one} outlet, disclosure, affects diagnosis. The other three differ from open by under 1 point (Section~5.3).
 
 \begin{table*}[t]
 \caption{Four information-collection outlets and whether each reaches the diagnosis. Outlet rates are the manipulated arm with the open arm in parentheses (the agreement row adds the closed arm).}
@@ -128,6 +101,8 @@ Under blind judging, disease-level accuracy follows a sharp, monotonic three-arm
 The organic side is flat (Figure~\ref{fig:boundary}b). On the 137-case organic control, no arm differs significantly from open. Accuracy is 0.9416 for open versus 0.9270 for leading (McNemar $p = 0.625$, 3:1), with all four other arms within 1 point of open. Leading suppresses disclosure (0.31 vs.\ 0.68), yet accuracy barely moves because objective findings carry the diagnosis. The TOST procedure yields a 90\% CI of $[-0.94, +3.87]$. The effect is \emph{small} ($+1.46$pp) and \emph{not significant}. The upper bound lies just beyond the $\pm3$pp margin, so the organic result falls short of strict equivalence but is not a power artifact. \emph{So what: the boundary is drawn by whether the key evidence is concealable, not by disease ontology; it transfers as a criterion, not as a fact about the few disorders measured.}
 
 The boundary is a continuous dose curve (Figure~\ref{fig:boundary}c). Ordered by the share of behavior-defined cases, the open-versus-leading effect climbs monotonically: 0\% ($+1.46$) $\rightarrow$ $\sim$13\% ($+1.1$) $\rightarrow$ 50\% ($+6.17$) $\rightarrow$ 100\% ($+35.93$). The direction of the trend is the claim, not the exact dilution rate. \emph{The boundary is thus set from both sides and is continuous in between.}
+
+Per-turn and 16-turn cumulative disclosure rates match the Callon anchor order~\cite{callon2016jgim,callon2016aids} (Appendix~H), but the simulated spread is more conservative at both extremes. The $+35.93$ points thus represent a \emph{lower bound} on the disclosure difference, a conservative gap amplified by a threshold, with an anchored \emph{direction} but no claim that the \emph{magnitude} extrapolates. Conversely, as a \emph{field estimate}, the result is an \emph{upper bound} because the pool is directed.
 
 \subsection{The Mechanism: ECT}
 
