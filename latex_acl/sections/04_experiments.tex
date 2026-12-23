@@ -3,7 +3,7 @@
 Setup. One model plays patient and clinician (qwen-flash). A separate discriminator (qwen-plus) scores phrasing, and a larger model (qwen-max) judges diagnosis by majority vote over three repetitions (agreement 92.78\%, full agreement 89.75\%, configuration in Appendix~J). We pre-registered two primary comparisons, the G1 open-versus-leading main effect and the G2 organic equivalence test (Section~5.3). All other comparisons are exploratory, with p-values unadjusted for multiplicity.
 
 \begin{table*}[t]
-\caption{Main results. (a) The disease-ontology boundary set from both sides: accuracy under open, closed, and leading questioning (majority-vote convention), with the open-vs-leading difference $\Delta$ (b:c) and the paired McNemar $p$-value in the last two columns. The G1 depth pool decomposes into its three diagnostic families, and M1 (history-dependent but not behavior-defined) into four classes; M1's $+28.75$-point drop shrinks to $+3.75$ (6:0) after removing a simulator artifact (Section~5.3). The zero-LLM DSM-5 rule counter re-scores the same G1 cases (Section~5.4). \textcolor{red}{Red ``?'' marks closed-arm values pending the dispatched re-run.} (b) The same 398 G1 cases, re-scored with only the named role switched (all others at their primary configuration); each cell gives $\Delta$ (b:c), and every $p < 5\times10^{-37}$.}
+\caption{Main results. (a) The effect is confined to concealable evidence: open questioning beats leading by $+35.93$ points on behavior-defined cases (G1) but by only $+1.46$ ($p = 0.625$, n.s.) on organic cases (G2). Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with the McNemar discordant-pair ratio and $p$-value. M1's $+28.75$-point drop shrinks to $+3.75$ (6:0) after removing a simulator artifact (Section~5.3), and the zero-LLM rule counter re-scores the same G1 cases (Section~5.4). \textcolor{red}{Red ``?'' marks closed-arm values pending the dispatched re-run.} (b) The same 398 G1 cases, re-scored with only the named role switched; each cell gives $\Delta$ (b:c), every $p < 5\times10^{-37}$.}
 \label{tab:main}
 \centering\small
 \begin{tabular}{@{}llrrrrrr@{}}
@@ -64,7 +64,7 @@ The boundary is set from both sides (Table~\ref{tab:main}, Figure~\ref{fig:bound
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_boundary.pdf}
-\caption{The disease-ontology boundary: (a) a three-arm ordered gradient on the behavior-defined pool (open $>$ closed $>$ leading, all blind-judged; all pairwise McNemar contrasts significant); (b) a flat organic control (open vs.\ leading $+1.46$pp, $p = 0.625$, n.s.); (c) a continuous dose curve: the open-vs-leading effect climbs monotonically with the share of behavior-defined cases ($0\%\to100\%$: $+1.46\to+35.93$pp).}
+\caption{The boundary is set by concealability, not disease type: (a) an ordered open $>$ closed $>$ leading gradient on behavior-defined cases; (b) a flat organic control ($+1.46$pp, $p = 0.625$, n.s.); (c) a dose curve where the gap grows monotonically with the share of behavior-defined cases ($+1.46\to+35.93$pp).}
 \label{fig:boundary}
 \end{figure*}
 
@@ -79,7 +79,7 @@ The threshold is a measured property of the judge, not a fitted curve. We first 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_threshold.pdf}
-\caption{Evidence-chain threshold breaking. (a) Observational dose decomposition: the marginal diagnostic drop is sharply non-linear in the number of concealed behavior facts ($k$), with case counts $n$ per dose. (b) Prospective direct fact deletion (no question phrasing involved) across three judges: accuracy climbs non-linearly with the number of retained sensitive-history facts, breaking at the DSM-5 criterion line ($\ge2$). (c) A deterministic DSM-5 rule counter (zero LLM) reproduces the same hard step, with a $+0.746$ jump at $k=1\to2$.}
+\caption{Diagnosis breaks abruptly, not gradually: (a) the marginal diagnostic drop is sharply non-linear in the number of concealed facts ($k$); (b) direct fact deletion across three judges, where accuracy collapses only past the DSM-5 criterion line ($\ge2$); (c) a zero-LLM rule counter reproduces the same hard step ($+0.746$ jump at $k=1\to2$).}
 \label{fig:threshold}
 \end{figure*}
 
