@@ -1,18 +1,23 @@
-setting,effect_pp,discordant,group
-Primary (qwen-max),35.93,144:1,judge
-Judge: qwen-plus,34.92,141:2,judge
-Judge: deepseek-chat,32.91,133:2,judge
-Judge: glm-4-plus,37.19,149:1,judge
-Judge: gpt-4o,35.93,143:0,judge
-Clinician: qwen-plus,40.95,165:2,backbone
-Clinician: deepseek-chat,46.48,188:3,backbone
-Clinician: glm-4-plus,34.92,139:0,backbone
-Clinician: gpt-4o,80.9,322:0,backbone
-Patient: qwen-plus,37.19,148:0,backbone
-Patient: deepseek-chat,34.92,141:2,backbone
-Patient: glm-4-plus,39.45,160:3,backbone
-Patient: gpt-4o,36.43,147:2,backbone
-Breadth seed 42,39.0,398:8,breadth
-Breadth seed 123,17.1,180:9,breadth
-Breadth seed 2024,11.2,118:6,breadth
-Non-blind judge,47.24,189:1,nonblind
+panel,role,model,effect_pp,discordant,setting
+a,judge,qwen-plus,34.92,141:2,
+a,judge,deepseek-chat,32.91,133:2,
+a,judge,glm-4-plus,37.19,149:1,
+a,judge,gpt-4o,35.93,143:0,
+a,clinician,qwen-plus,40.95,165:2,
+a,clinician,deepseek-chat,46.48,188:3,
+a,clinician,glm-4-plus,34.92,139:0,
+a,clinician,gpt-4o,80.9,322:0,
+a,patient,qwen-plus,37.19,148:0,
+a,patient,deepseek-chat,34.92,141:2,
+a,patient,glm-4-plus,39.45,160:3,
+a,patient,gpt-4o,36.43,147:2,
+a,primary,qwen-max,35.93,144:1,
+b,,,39.0,398:8,seed 42
+b,,,17.1,180:9,seed 123
+b,,,11.2,118:6,seed 2024
+b,,,47.24,189:1,non-blind judge
+c,,,1.46,3:1,Primary
+c,,,0.0,1:1,deepseek-chat
+c,,,0.0,1:1,qwen-plus
+c,,,-1.46,0:2,glm-4-plus
+c,,,0.73,1:0,gpt-4o

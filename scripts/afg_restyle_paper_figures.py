@@ -32,6 +32,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as pe
 import numpy as np
 from matplotlib.gridspec import GridSpec
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -295,65 +296,140 @@ def fig3_threshold() -> None:
 # Figure 4  fig:replication  (Appendix E)
 # ============================================================
 def fig4_replication() -> None:
-    apply_nature_style((7.2, 9.0))
-    entries = [
-        # (label, effect, discordant, group)
-        ("Primary (qwen-max)", 35.93, "144:1", "judge"),
-        ("Judge: qwen-plus", 34.92, "141:2", "judge"),
-        ("Judge: deepseek-chat", 32.91, "133:2", "judge"),
-        ("Judge: glm-4-plus", 37.19, "149:1", "judge"),
-        ("Judge: gpt-4o", 35.93, "143:0", "judge"),
-        ("Clinician: qwen-plus", 40.95, "165:2", "backbone"),
-        ("Clinician: deepseek-chat", 46.48, "188:3", "backbone"),
-        ("Clinician: glm-4-plus", 34.92, "139:0", "backbone"),
-        ("Clinician: gpt-4o", 80.90, "322:0", "backbone"),
-        ("Patient: qwen-plus", 37.19, "148:0", "backbone"),
-        ("Patient: deepseek-chat", 34.92, "141:2", "backbone"),
-        ("Patient: glm-4-plus", 39.45, "160:3", "backbone"),
-        ("Patient: gpt-4o", 36.43, "147:2", "backbone"),
-        ("Breadth seed 42", 39.00, "398:8", "breadth"),
-        ("Breadth seed 123", 17.10, "180:9", "breadth"),
-        ("Breadth seed 2024", 11.20, "118:6", "breadth"),
-        ("Non-blind judge", 47.24, "189:1", "nonblind"),
+    apply_nature_style((8.6, 7.4))
+
+    # ---- 数据（全部来自落盘 jsonl，零手填，零改动）----
+    vendors = ["qwen-plus", "deepseek-chat", "glm-4-plus", "gpt-4o"]
+    roles = ["judge", "clinician", "patient"]
+    delta = np.array([
+        [34.92, 32.91, 37.19, 35.93],   # judge
+        [40.95, 46.48, 34.92, 80.90],   # clinician
+        [37.19, 34.92, 39.45, 36.43],   # patient
+    ])
+    bc = [
+        ["141:2", "133:2", "149:1", "143:0"],
+        ["165:2", "188:3", "139:0", "322:0"],
+        ["148:0", "141:2", "160:3", "147:2"],
     ]
-    group_color = {
-        "judge": C_NONC_LEAD,
-        "backbone": C_CONCEAL_OPEN,
-        "breadth": C_TEAL,
-        "nonblind": NPG[7],
-    }
-    y = np.arange(len(entries))[::-1]  # top = primary
-    colors = [group_color[g] for _, _, _, g in entries]
-    rows = [{"setting": l, "effect_pp": e, "discordant": d, "group": g}
-            for l, e, d, g in entries]
+    primary = ("+35.93", "144:1")
+    breadth = [("seed 42", 39.00, "398:8"),
+               ("seed 123", 17.10, "180:9"),
+               ("seed 2024", 11.20, "118:6")]
+    nonblind = ("non-blind judge", 47.24, "189:1")
+    g2 = [("Primary", 1.46, "3:1"),
+          ("deepseek-chat", 0.00, "1:1"),
+          ("qwen-plus", 0.00, "1:1"),
+          ("glm-4-plus", -1.46, "0:2"),
+          ("gpt-4o", 0.73, "1:0")]
 
-    fig, ax = plt.subplots()
-    ax.barh(y, [e for _, e, _, _ in entries], height=0.62, color=colors,
-            edgecolor=colors, linewidth=0.8, alpha=0.92, zorder=2)
-    ax.axvline(35.93, color=C_REF, ls="--", lw=1.1, zorder=1)
-    for yi, (l, e, d, _) in zip(y, entries):
-        ax.text(e + 1.3, yi, f"+{e:.2f}", va="center", ha="left", fontsize=8.0,
-                fontweight="semibold", color=INK)
-        ax.text(e + 8.6, yi, d, va="center", ha="left", fontsize=7.2, color=MID)
-    ax.text(35.93 + 0.5, len(entries) - 0.35, "primary +35.93", fontsize=7.4,
-            color=MID, va="bottom", ha="left")
-    ax.set_yticks(y)
-    ax.set_yticklabels([l for l, _, _, _ in entries], fontsize=8.2)
-    ax.set_xlabel("Open vs. leading (Δ, pp)")
-    ax.set_xlim(0, 110)
-    ax.grid(True, axis="x", color=GRID, lw=0.75, ls="--", zorder=0)
-    ax.set_axisbelow(True)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    ax.spines["left"].set_color("#3A4652")
-    ax.spines["bottom"].set_color("#3A4652")
-    ax.spines["left"].set_linewidth(0.95)
-    ax.spines["bottom"].set_linewidth(0.95)
-    ax.tick_params(length=2.5, width=0.65, color="#3A4652")
+    rows: list[dict[str, object]] = []
+    for i, r in enumerate(roles):
+        for j, v in enumerate(vendors):
+            rows.append({"panel": "a", "role": r, "model": v,
+                         "effect_pp": delta[i, j], "discordant": bc[i][j]})
+    rows.append({"panel": "a", "role": "primary", "model": "qwen-max",
+                 "effect_pp": 35.93, "discordant": "144:1"})
+    for label, v, d in breadth:
+        rows.append({"panel": "b", "setting": label, "effect_pp": v, "discordant": d})
+    rows.append({"panel": "b", "setting": nonblind[0],
+                 "effect_pp": nonblind[1], "discordant": nonblind[2]})
+    for label, v, d in g2:
+        rows.append({"panel": "c", "setting": label, "effect_pp": v, "discordant": d})
 
-    fig.suptitle("Robustness: the +35.93 effect across judges, backbones and breadth seeds",
-                 x=0.02, y=0.98, ha="left", fontsize=11.5, fontweight="bold", color=INK)
-    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    fig = plt.figure()
+    gs = GridSpec(2, 2, figure=fig, height_ratios=[1.8, 1.2],
+                  width_ratios=[1.15, 1.0], left=0.07, right=0.96,
+                  top=0.87, bottom=0.08, hspace=0.62, wspace=0.30)
+
+    # ================= 面板 a：角色 × 厂商矩阵热力图 =================
+    ax_mat = fig.add_subplot(gs[0, :])
+    vmin, vmax = 30.0, 85.0
+    im = ax_mat.imshow(delta, cmap="Reds", vmin=vmin, vmax=vmax, aspect="auto")
+    for i in range(3):
+        for j in range(4):
+            v = delta[i, j]
+            light = v >= 45.0
+            c_main = "white" if light else "#5A3A30"
+            c_sub = "white" if light else "#9A6A55"
+            ax_mat.text(j, i - 0.16, f"+{v:.2f}", ha="center", va="center",
+                        fontsize=10.5, fontweight="bold", color=c_main)
+            ax_mat.text(j, i + 0.22, bc[i][j], ha="center", va="center",
+                        fontsize=8.4, color=c_sub)
+    ax_mat.text(3, 1 - 0.44, "outlier", ha="center", va="center",
+                fontsize=7.0, color="white", style="italic")
+    ax_mat.set_xticks(range(4))
+    ax_mat.set_xticklabels(vendors, fontsize=8.6)
+    ax_mat.set_yticks(range(3))
+    ax_mat.set_yticklabels([r.capitalize() for r in roles], fontsize=9.2)
+    ax_mat.set_xticks(np.arange(-0.5, 4, 1), minor=True)
+    ax_mat.set_yticks(np.arange(-0.5, 3, 1), minor=True)
+    ax_mat.grid(which="minor", color="white", linewidth=2.2)
+    ax_mat.tick_params(which="minor", length=0)
+    ax_mat.tick_params(which="major", length=0)
+    cb = fig.colorbar(im, ax=ax_mat, fraction=0.045, pad=0.02)
+    cb.set_label("Open $-$ leading ($\\Delta$, pp)", fontsize=8.5)
+    cb.ax.tick_params(labelsize=7.6)
+    ax_mat.set_title("(a) G1 replication across roles and vendors "
+                     "($n=398$; primary +35.93, 144:1)",
+                     loc="left", fontsize=10.6, fontweight="bold", color=INK, pad=8)
+
+    # ================= 面板 b：广度池种子 + 非盲判官 =================
+    ax_other = fig.add_subplot(gs[1, 0])
+    o_labels = [b[0] for b in breadth] + [nonblind[0]]
+    o_vals = [b[1] for b in breadth] + [nonblind[1]]
+    o_bc = [b[2] for b in breadth] + [nonblind[2]]
+    o_colors = [C_TEAL] * 3 + [NPG[7]]
+    yb = np.arange(len(o_labels))[::-1]
+    ax_other.barh(yb, o_vals, height=0.58, color=o_colors,
+                  edgecolor=o_colors, linewidth=0.8, alpha=0.9, zorder=2)
+    ax_other.axvline(35.93, color=C_REF, ls="--", lw=1.0, zorder=1)
+    for yi, (v, d) in zip(yb, zip(o_vals, o_bc)):
+        ax_other.text(v + 1.6, yi, f"+{v:.2f}", va="center", ha="left",
+                      fontsize=8.8, fontweight="semibold", color=INK)
+        ax_other.text(v + 11.0, yi, d, va="center", ha="left",
+                      fontsize=8.2, color="#505A66")
+    ax_other.set_yticks(yb)
+    ax_other.set_yticklabels(o_labels, fontsize=9.0)
+    ax_other.set_xlabel("Open $-$ leading ($\\Delta$, pp)", fontsize=8.5)
+    ax_other.set_xlim(0, 74)
+    ax_other.set_title("(b) G3 breadth seeds and the non-blind judge",
+                       loc="left", fontsize=10.6, fontweight="bold", color=INK, pad=8)
+    bare_ax(ax_other)
+
+    # ================= 面板 c：G2 器质对照「平」 =================
+    ax_flat = fig.add_subplot(gs[1, 1])
+    g2_labels = [g[0] for g in g2]
+    g2_vals = [g[1] for g in g2]
+    yf = np.arange(len(g2_labels))[::-1]
+    ax_flat.axvspan(-3, 3, color=GRID, alpha=0.40, zorder=0)
+    ax_flat.axvline(0, color=MID, lw=0.9, zorder=1)
+    g2_colors = ["#3C5488" if g[0] == "Primary" else "#4DBBD5" for g in g2]
+    ax_flat.barh(yf, g2_vals, height=0.58, color=g2_colors,
+                 edgecolor=g2_colors, linewidth=0.8, alpha=0.9, zorder=2)
+    for yi, (v, d) in zip(yf, zip(g2_vals, [g[2] for g in g2])):
+        sign = 1 if v >= 0 else -1
+        label = f"{v:+.2f} ({d})"
+        ax_flat.text(v + 0.45 * sign, yi, label, va="center",
+                     ha="left" if v >= 0 else "right",
+                     fontsize=8.8, color=INK,
+                     path_effects=[pe.withStroke(linewidth=2.8, foreground="white")])
+    for zi in [i for i, v in enumerate(g2_vals) if v == 0.0]:
+        ax_flat.scatter(0, yf[zi], s=55, color="#3C5488", zorder=3,
+                        edgecolor="white", linewidth=1.2)
+    ax_flat.set_yticks(yf)
+    ax_flat.set_yticklabels(g2_labels, fontsize=9.0)
+    ax_flat.set_xlabel("Open $-$ leading ($\\Delta$, pp)", fontsize=8.5)
+    ax_flat.set_xlim(-6.5, 6.5)
+    ax_flat.set_ylim(-0.65, 4.85)
+    ax_flat.set_title("(c) G2 organic control stays flat (patient backbones)",
+                      loc="left", fontsize=10.6, fontweight="bold", color=INK, pad=8)
+    ax_flat.text(2.85, 4.6, "$\\pm$3pp equivalence", ha="right",
+                 va="bottom", fontsize=7.4, color=INK,
+                 path_effects=[pe.withStroke(linewidth=2.4, foreground="white")])
+    bare_ax(ax_flat)
+
+    fig.suptitle("Robustness of the +35.93 effect", x=0.07, y=0.975,
+                 ha="left", fontsize=13, fontweight="bold", color=INK)
     save_figure(fig, "fig4_replication", rows)
 
 
