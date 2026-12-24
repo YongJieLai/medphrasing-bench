@@ -20,6 +20,13 @@
 
 \providecommand{\theHalgorithm}{\arabic{algorithm}}
 
+% Takeaway box: light gray background (MAES style).
+\newcommand{\takeaway}[2]{%
+  \par\vspace{4pt}%
+  \noindent\colorbox{gray!15}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Takeaway #1.} #2}}%
+  \par\vspace{4pt}%
+}
+
 \title{When Phrasing Flips the Diagnosis: \\ A Disease-Ontology Boundary}
 
 \author{Anonymous}
@@ -42,7 +49,7 @@ In existing LLM-based medical interviews, simulated patients disclose the same i
 
 \section*{Limitations}
 
-Three limitations warrant emphasis (Appendix~I). First, the $+35.93$-point gap comes from a directed synthetic pool where sensitive history alone distinguishes diagnoses. It does not extrapolate to real mixed-case pools. Second, PhrSim is hand-parameterized and literature-anchored. Calibration accuracy---beyond the observed direction---remains open. Third, LLMs judge all diagnoses in the main pipeline. Clinicians assess \emph{disclosure} (Appendix~L), and a zero-LLM rule counter anchors the break \emph{location}. The \emph{diagnostic} effect's \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor.
+Three limitations warrant emphasis (Appendix~I). First, the $+35.93$-point gap comes from a directed synthetic pool where sensitive history alone distinguishes diagnoses. It does not extrapolate to real mixed-case pools. Second, PhrSim is hand-parameterized and literature-anchored. Calibration accuracy (beyond the observed direction) remains open. Third, LLMs judge all diagnoses in the main pipeline. Clinicians assess \emph{disclosure} (Appendix~L), and a zero-LLM rule counter anchors the break \emph{location}. The \emph{diagnostic} effect's \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor.
 
 \section*{Ethical considerations}
 

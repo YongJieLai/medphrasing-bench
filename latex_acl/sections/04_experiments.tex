@@ -15,7 +15,7 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
  & Bulimia & 33 & 0.970 & 0.788 & 0.424 & $+54.55$ (18:0) & $7.6\times10^{-6}$ \\
  & \textbf{Total} & \textbf{398} & \textbf{0.9950} & \textbf{0.9146} & \textbf{0.6357} & \textbf{$+35.93$} (144:1) & $6.5\times10^{-42}$ \\
 \midrule
-G1 rule & zero-LLM counter & 398 & 1.000 & --- & 0.442 & $+55.78$ (222:0) & $3.0\times10^{-67}$ \\
+G1 rule & zero-LLM counter & 398 & 1.000 & n/a & 0.442 & $+55.78$ (222:0) & $3.0\times10^{-67}$ \\
 \midrule
 G2 Organic & 100\% organic & 137 & 0.9416 & 0.9343 & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
 G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.8970 & 0.5770 & $+39.00$ (398:8) & $2.1\times10^{-106}$ \\
@@ -66,7 +66,7 @@ To separate history dependence from symptom counting, we test four history-depen
 
 \subsection{The Mechanism: ECT}
 
-\noindent\textbf{A disclosure gap of 0.56 becomes a 35.93-point diagnostic gap through a threshold in evidence accumulation.} We measure the threshold directly in the judge's responses. Under leading questions, withheld facts show no evidence of above-average marginal diagnostic weight (permutation test, $p = 0.906$). We group the 398 cases by the number of behavioral facts withheld ($k = 0$--$4$) to examine the losses underlying the net gap of $\Delta = +35.93$ points (Figure~\ref{fig:threshold}a, Appendix~E). Direct fact deletion bypasses wording and reveals a nonlinear break near the cutoffs in our DSM-5 mapping (Figure~\ref{fig:threshold}b). The break persists under both deletion orders for substance use ($\ge2/11$) and behavioral addiction ($\ge3$). Bulimia---which requires both binge eating and compensatory behavior---has no count threshold, as ECT predicts (Appendix~E). A zero-LLM rule counter reproduces the break \emph{location} but overstates its \emph{magnitude} ($+55.78$ vs.\ $+35.93$ points, a $1.55\times$ gap). In short, \emph{the criterion sets where the cliff is, the model sets how steep it is} (Figure~\ref{fig:threshold}c).
+\noindent\textbf{A disclosure gap of 0.56 becomes a 35.93-point diagnostic gap through a threshold in evidence accumulation.} We measure the threshold directly in the judge's responses. Under leading questions, withheld facts show no evidence of above-average marginal diagnostic weight (permutation test, $p = 0.906$). We group the 398 cases by the number of behavioral facts withheld ($k = 0$--$4$) to examine the losses underlying the net gap of $\Delta = +35.93$ points (Figure~\ref{fig:threshold}a, Appendix~E). Direct fact deletion bypasses wording and reveals a nonlinear break near the cutoffs in our DSM-5 mapping (Figure~\ref{fig:threshold}b). The break persists under both deletion orders for substance use ($\ge2/11$) and behavioral addiction ($\ge3$). Bulimia, which requires both binge eating and compensatory behavior, has no count threshold, as ECT predicts (Appendix~E). A zero-LLM rule counter reproduces the break \emph{location} but overstates its \emph{magnitude} ($+55.78$ vs.\ $+35.93$ points, a $1.55\times$ gap). In short, \emph{the criterion sets where the cliff is, the model sets how steep it is} (Figure~\ref{fig:threshold}c).
 
 \begin{figure*}[t]
 \centering
@@ -77,7 +77,7 @@ To separate history dependence from symptom counting, we test four history-depen
 
 \subsection{Robustness}
 
-The effect persists across all three roles. Four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and approximate magnitude (Table~\ref{tab:main}b, Figure~\ref{fig:replication}). The gpt-4o clinician stands out---leading accuracy falls to $0.18$, widening the gap to $+80.90$ without reversing it. Shorter interviews (4.7 vs.\ 15.5 turns on average) rarely reach sensitive history, consistent with poorer coverage and a disclosure rate of $11.6\%$ versus $42.8\%$ (Appendix~D). Under patient substitution, organic gaps stay small ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$). The direction persists across blind settings, while unblinding inflates the gap ($+47.24$, Section~5.2).
+The effect persists across all three roles. Four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and approximate magnitude (Table~\ref{tab:main}b, Figure~\ref{fig:replication}). The gpt-4o clinician stands out: leading accuracy falls to $0.18$, widening the gap to $+80.90$ without reversing it. Shorter interviews (4.7 vs.\ 15.5 turns on average) rarely reach sensitive history, consistent with poorer coverage and a disclosure rate of $11.6\%$ versus $42.8\%$ (Appendix~D). Under patient substitution, organic gaps stay small ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$). The direction persists across blind settings, while unblinding inflates the gap ($+47.24$, Section~5.2).
 
 \begin{figure*}[t]
 \centering
@@ -88,4 +88,4 @@ The effect persists across all three roles. Four replacement judges, four patien
 
 \subsection{Summary}
 
-Across models, the pattern persists. The gap is $+35.93$ points on the behavior-defined pool and $+1.46$ points (n.s.) on the organic control. In count-based disorders, direct deletion and a rule counter locate the break. Two conditions---concealable evidence \emph{and} a symptom-count criterion---enable this mechanism.
+Across models, the pattern persists. The gap is $+35.93$ points on the behavior-defined pool and $+1.46$ points (n.s.) on the organic control. In count-based disorders, direct deletion and a rule counter locate the break. Two conditions, concealable evidence \emph{and} a symptom-count criterion, enable this mechanism.
