@@ -6,7 +6,7 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
 \caption{Main results. (a) The effect is confined to concealable evidence: open questioning beats leading by $+35.93$ points on behavior-defined cases (G1) but by only $+1.46$ ($p = 0.625$, n.s.) on organic cases (G2); a third closed-questioning arm sits between them (open $>$ closed $>$ leading) wherever the evidence is concealable. The $+35.93$ point is an illustrative upper bound whose magnitude is set by the LLM judge's semantics and lacks a non-LLM anchor (Appendix~I). Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with the McNemar discordant-pair ratio and $p$-value. M1's $+28.75$-point drop shrinks to $+3.75$ (6:0) after removing a simulator artifact (Section~5.3), and the zero-LLM rule counter re-scores the same G1 cases (Section~5.4). (b) The same 398 G1 cases, re-scored with only the named role switched; each cell gives $\Delta$ (b:c), every $p < 5\times10^{-37}$.}
 \label{tab:main}
 \centering\small
-\begin{tabular}{@{}llrrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule
 \textbf{Pool} & \textbf{Composition} & \textbf{N} & \textbf{Open} & \textbf{Closed} & \textbf{Leading} & $\boldsymbol{\Delta}$ (b:c) & \textbf{$p$} \\
 \midrule
@@ -26,11 +26,11 @@ G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.8970 & 0.5770 & $+39.00$
  & MS & 40 & 1.000 & 0.900 & 0.750 & $+25.0$ (10:0) & $2.0\times10^{-3}$ \\
  & \textbf{Total} & \textbf{160} & \textbf{1.000} & \textbf{0.8562} & \textbf{0.7125} & \textbf{$+28.75$} (46:0) & $2.8\times10^{-14}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 
 \vspace{6pt}
 
-\begin{tabular}{@{}p{3.2cm}cccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{3.2cm}cccc@{}}
 \toprule
 \textbf{(b) Switched role} & \textbf{qwen-plus} & \textbf{deepseek-chat} & \textbf{glm-4-plus} & \textbf{gpt-4o} \\
 \midrule
@@ -40,7 +40,7 @@ patient & $+37.19$ (148:0) & $+34.92$ (141:2) & $+39.45$ (160:3) & $+36.43$ (147
 \midrule
 non-blind judge & \multicolumn{4}{c}{$+47.24$ (blind $+35.93$)} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 \subsection{Phrasing Shapes Information Collection}
