@@ -35,6 +35,8 @@ The nonlinear break also replicates across judges. We repeat prospective fact de
 
 The direction persists when we replace the clinician or patient. Holding qwen-max fixed as judge, replacing the clinician or the patient across four vendors leaves every gap in the same direction (Table~\ref{tab:main}b). The gpt-4o clinician is the one magnitude outlier (leading accuracy $0.18$, $+80.90$). The organic control remains stable across all four patient backbones ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$).
 
+The gpt-4o clinician's leading arm collapses for a different reason than stronger wording. Both arms parse the fixed prompt as \texttt{strong} leadingness, so the wording instruction is applied; the collapse is coverage, not phrasing. gpt-4o averages $4.7$ turns versus $15.5$ for qwen-flash, and its questions rarely name the sensitive substance-use slot ($12.6\%$ of cases touch it at least once, versus $84.4\%$; only $3.2\%$ of its turns contain a substance keyword, versus $37.5\%$). It stays on generic mood and somatic screening (anxiety, sleep, appetite, energy, concentration) and stops early, so sensitive-history disclosure is $11.6\%$ ($177/1525$) versus $42.8\%$ ($653/1525$), and $67.8\%$ of cases disclose nothing (versus $20.1\%$). The outlier magnitude is thus driven by poorer coverage, not by stronger leading.
+
 
 \section*{Appendix E: Deterministic Rule Counter, Disclosure-Rate Sensitivity, and Deletion-Order Robustness}
 
