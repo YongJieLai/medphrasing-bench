@@ -77,7 +77,14 @@ To separate history dependence from symptom counting, we test four history-depen
 
 \subsection{Robustness}
 
-The effect persists across all three roles. Four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and approximate magnitude (Table~\ref{tab:main}b, Appendix~D). The gpt-4o clinician stands out---leading accuracy falls to $0.18$, widening the gap to $+80.90$ without reversing it. Shorter interviews (4.7 vs.\ 15.5 turns on average) rarely reach sensitive history, consistent with poorer coverage and a disclosure rate of $11.6\%$ versus $42.8\%$ (Appendix~D). Under patient substitution, organic gaps stay small ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$). The direction persists across blind settings, while unblinding inflates the gap ($+47.24$, Section~5.2).
+The effect persists across all three roles. Four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and approximate magnitude (Table~\ref{tab:main}b, Figure~\ref{fig:replication}). The gpt-4o clinician stands out---leading accuracy falls to $0.18$, widening the gap to $+80.90$ without reversing it. Shorter interviews (4.7 vs.\ 15.5 turns on average) rarely reach sensitive history, consistent with poorer coverage and a disclosure rate of $11.6\%$ versus $42.8\%$ (Appendix~D). Under patient substitution, organic gaps stay small ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$). The direction persists across blind settings, while unblinding inflates the gap ($+47.24$, Section~5.2).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_replication.pdf}
+\caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting. (a) A 3-role $\times$ 4-vendor matrix on the behavior-defined pool reproduces the primary $+35.93$ (144:1) in direction; the gpt-4o clinician is an outlier at $+80.90$. (b) Three breadth-pool seeds stay positive but the magnitude is seed-sensitive ($+11.20$--$+39.00$); a non-blind judge inflates the gap to $+47.24$. (c) The organic control stays flat under every patient backbone (all within the $\pm3$pp equivalence band).}
+\label{fig:replication}
+\end{figure*}
 
 \subsection{Summary}
 
