@@ -71,7 +71,7 @@ def apply_nature_style(figsize: tuple[float, float]) -> None:
         "ytick.labelsize": 9.2,
         "legend.fontsize": 8.4,
         "font.family": "serif",
-        "font.serif": ["Nimbus Roman", "Liberation Serif", "DejaVu Serif"],
+        "font.serif": ["Times New Roman", "Nimbus Roman", "Liberation Serif", "DejaVu Serif"],
         "mathtext.fontset": "stix",
         "pdf.fonttype": 42,
         "svg.fonttype": "none",
@@ -296,7 +296,7 @@ def fig3_threshold() -> None:
 # Figure 4  fig:replication  (Appendix E)
 # ============================================================
 def fig4_replication() -> None:
-    apply_nature_style((8.6, 7.4))
+    apply_nature_style((8.2, 3.0))
 
     # ---- 数据（全部来自落盘 jsonl，零手填，零改动）----
     vendors = ["qwen-plus", "deepseek-chat", "glm-4-plus", "gpt-4o"]
@@ -337,12 +337,11 @@ def fig4_replication() -> None:
         rows.append({"panel": "c", "setting": label, "effect_pp": v, "discordant": d})
 
     fig = plt.figure()
-    gs = GridSpec(2, 2, figure=fig, height_ratios=[1.8, 1.2],
-                  width_ratios=[1.15, 1.0], left=0.07, right=0.96,
-                  top=0.87, bottom=0.08, hspace=0.62, wspace=0.30)
+    gs = GridSpec(1, 3, figure=fig, width_ratios=[1.28, 1.0, 1.22],
+                  left=0.05, right=0.98, top=0.74, bottom=0.20, wspace=0.44)
 
     # ================= 面板 a：角色 × 厂商矩阵热力图 =================
-    ax_mat = fig.add_subplot(gs[0, :])
+    ax_mat = fig.add_subplot(gs[0, 0])
     vmin, vmax = 30.0, 85.0
     im = ax_mat.imshow(delta, cmap="Reds", vmin=vmin, vmax=vmax, aspect="auto")
     for i in range(3):
@@ -351,85 +350,82 @@ def fig4_replication() -> None:
             light = v >= 45.0
             c_main = "white" if light else "#5A3A30"
             c_sub = "white" if light else "#9A6A55"
-            ax_mat.text(j, i - 0.16, f"+{v:.2f}", ha="center", va="center",
-                        fontsize=10.5, fontweight="bold", color=c_main)
-            ax_mat.text(j, i + 0.22, bc[i][j], ha="center", va="center",
-                        fontsize=8.4, color=c_sub)
-    ax_mat.text(3, 1 - 0.44, "outlier", ha="center", va="center",
-                fontsize=7.0, color="white", style="italic")
+            ax_mat.text(j, i - 0.15, f"+{v:.2f}", ha="center", va="center",
+                        fontsize=7.6, fontweight="bold", color=c_main)
+            ax_mat.text(j, i + 0.26, bc[i][j], ha="center", va="center",
+                        fontsize=6.4, color=c_sub)
     ax_mat.set_xticks(range(4))
-    ax_mat.set_xticklabels(vendors, fontsize=8.6)
+    ax_mat.set_xticklabels(vendors, fontsize=6.8, rotation=20, ha="right")
     ax_mat.set_yticks(range(3))
-    ax_mat.set_yticklabels([r.capitalize() for r in roles], fontsize=9.2)
+    ax_mat.set_yticklabels([r.capitalize() for r in roles], fontsize=7.4)
     ax_mat.set_xticks(np.arange(-0.5, 4, 1), minor=True)
     ax_mat.set_yticks(np.arange(-0.5, 3, 1), minor=True)
-    ax_mat.grid(which="minor", color="white", linewidth=2.2)
+    ax_mat.grid(which="minor", color="white", linewidth=2.0)
     ax_mat.tick_params(which="minor", length=0)
     ax_mat.tick_params(which="major", length=0)
-    cb = fig.colorbar(im, ax=ax_mat, fraction=0.045, pad=0.02)
-    cb.set_label("Open $-$ leading ($\\Delta$, pp)", fontsize=8.5)
-    cb.ax.tick_params(labelsize=7.6)
-    ax_mat.set_title("(a) G1 replication across roles and vendors "
-                     "($n=398$; primary +35.93, 144:1)",
-                     loc="left", fontsize=10.6, fontweight="bold", color=INK, pad=8)
+    cb = fig.colorbar(im, ax=ax_mat, fraction=0.05, pad=0.03)
+    cb.set_label("Δ (pp)", fontsize=6.6)
+    cb.ax.tick_params(labelsize=6.0)
+    ax_mat.set_title("(a) G1 replication\n(primary +35.93, 144:1)",
+                     loc="left", fontsize=8.2, fontweight="bold", color=INK, pad=8)
 
     # ================= 面板 b：广度池种子 + 非盲判官 =================
-    ax_other = fig.add_subplot(gs[1, 0])
+    ax_other = fig.add_subplot(gs[0, 1])
     o_labels = [b[0] for b in breadth] + [nonblind[0]]
     o_vals = [b[1] for b in breadth] + [nonblind[1]]
     o_bc = [b[2] for b in breadth] + [nonblind[2]]
     o_colors = [C_TEAL] * 3 + [NPG[7]]
     yb = np.arange(len(o_labels))[::-1]
-    ax_other.barh(yb, o_vals, height=0.58, color=o_colors,
+    ax_other.barh(yb, o_vals, height=0.5, color=o_colors,
                   edgecolor=o_colors, linewidth=0.8, alpha=0.9, zorder=2)
     ax_other.axvline(35.93, color=C_REF, ls="--", lw=1.0, zorder=1)
     for yi, (v, d) in zip(yb, zip(o_vals, o_bc)):
-        ax_other.text(v + 1.6, yi, f"+{v:.2f}", va="center", ha="left",
-                      fontsize=8.8, fontweight="semibold", color=INK)
-        ax_other.text(v + 11.0, yi, d, va="center", ha="left",
-                      fontsize=8.2, color="#505A66")
+        ax_other.text(v + 1.0, yi, f"+{v:.2f}", va="center", ha="left",
+                      fontsize=7.2, fontweight="semibold", color=INK)
+        ax_other.text(v + 1.0, yi + 0.30, d, va="center", ha="left",
+                      fontsize=6.4, color="#505A66")
     ax_other.set_yticks(yb)
-    ax_other.set_yticklabels(o_labels, fontsize=9.0)
-    ax_other.set_xlabel("Open $-$ leading ($\\Delta$, pp)", fontsize=8.5)
-    ax_other.set_xlim(0, 74)
-    ax_other.set_title("(b) G3 breadth seeds and the non-blind judge",
-                       loc="left", fontsize=10.6, fontweight="bold", color=INK, pad=8)
+    ax_other.set_yticklabels(o_labels, fontsize=7.2)
+    ax_other.set_xlabel("Open − leading (Δ, pp)", fontsize=6.8)
+    ax_other.set_xlim(0, 66)
+    ax_other.set_title("(b) G3 breadth seeds\nand the non-blind judge",
+                       loc="left", fontsize=8.2, fontweight="bold", color=INK, pad=8)
     bare_ax(ax_other)
 
     # ================= 面板 c：G2 器质对照「平」 =================
-    ax_flat = fig.add_subplot(gs[1, 1])
+    ax_flat = fig.add_subplot(gs[0, 2])
     g2_labels = [g[0] for g in g2]
     g2_vals = [g[1] for g in g2]
     yf = np.arange(len(g2_labels))[::-1]
     ax_flat.axvspan(-3, 3, color=GRID, alpha=0.40, zorder=0)
     ax_flat.axvline(0, color=MID, lw=0.9, zorder=1)
     g2_colors = ["#3C5488" if g[0] == "Primary" else "#4DBBD5" for g in g2]
-    ax_flat.barh(yf, g2_vals, height=0.58, color=g2_colors,
+    ax_flat.barh(yf, g2_vals, height=0.5, color=g2_colors,
                  edgecolor=g2_colors, linewidth=0.8, alpha=0.9, zorder=2)
     for yi, (v, d) in zip(yf, zip(g2_vals, [g[2] for g in g2])):
         sign = 1 if v >= 0 else -1
         label = f"{v:+.2f} ({d})"
-        ax_flat.text(v + 0.45 * sign, yi, label, va="center",
+        ax_flat.text(v + 0.5 * sign, yi, label, va="center",
                      ha="left" if v >= 0 else "right",
-                     fontsize=8.8, color=INK,
-                     path_effects=[pe.withStroke(linewidth=2.8, foreground="white")])
+                     fontsize=7.2, color=INK,
+                     path_effects=[pe.withStroke(linewidth=2.2, foreground="white")])
     for zi in [i for i, v in enumerate(g2_vals) if v == 0.0]:
-        ax_flat.scatter(0, yf[zi], s=55, color="#3C5488", zorder=3,
+        ax_flat.scatter(0, yf[zi], s=40, color="#3C5488", zorder=3,
                         edgecolor="white", linewidth=1.2)
     ax_flat.set_yticks(yf)
-    ax_flat.set_yticklabels(g2_labels, fontsize=9.0)
-    ax_flat.set_xlabel("Open $-$ leading ($\\Delta$, pp)", fontsize=8.5)
+    ax_flat.set_yticklabels(g2_labels, fontsize=7.2)
+    ax_flat.set_xlabel("Open − leading (Δ, pp)", fontsize=6.8)
     ax_flat.set_xlim(-6.5, 6.5)
     ax_flat.set_ylim(-0.65, 4.85)
-    ax_flat.set_title("(c) G2 organic control stays flat (patient backbones)",
-                      loc="left", fontsize=10.6, fontweight="bold", color=INK, pad=8)
-    ax_flat.text(2.85, 4.6, "$\\pm$3pp equivalence", ha="right",
-                 va="bottom", fontsize=7.4, color=INK,
-                 path_effects=[pe.withStroke(linewidth=2.4, foreground="white")])
+    ax_flat.set_title("(c) G2 organic control\nstays flat (patient backbones)",
+                      loc="left", fontsize=8.2, fontweight="bold", color=INK, pad=8)
+    ax_flat.text(2.8, 4.6, "±3pp equivalence", ha="right",
+                 va="bottom", fontsize=6.2, color=INK,
+                 path_effects=[pe.withStroke(linewidth=2.0, foreground="white")])
     bare_ax(ax_flat)
 
-    fig.suptitle("Robustness of the +35.93 effect", x=0.07, y=0.975,
-                 ha="left", fontsize=13, fontweight="bold", color=INK)
+    fig.suptitle("Robustness of the +35.93 effect", x=0.05, y=0.965,
+                 ha="left", fontsize=10.5, fontweight="bold", color=INK)
     save_figure(fig, "fig4_replication", rows)
 
 
