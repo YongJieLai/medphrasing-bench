@@ -2,7 +2,7 @@
 
 The blind counterfactual screen divides the 77 sensitive-history cases into five groups.
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{Judge counterfactual on 77 sensitive-history cases: the sensitive history is disease evidence only for behavior-defined disorders.}
 \label{tab:counterfactual_app}
 \centering\footnotesize
@@ -19,7 +19,7 @@ Structurally non-concealable & 3 & 4\% & no concealable history fact (deletion v
 \textbf{Total} & \textbf{77} & \textbf{100\%} & \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section*{Appendix C: Breadth-Pool Robustness (Full Breakdown)}
 
@@ -31,12 +31,12 @@ We obtained the $+35.93$-point gap with qwen-max as judge and qwen-flash as both
 
 The main effect replicates across judges and vendors. We regenerate evidence lists for the 398 behavior-defined cases with the fixed harness and rescore them across models. The primary judge yields $+35.93$ points (qwen-max, 144:1, $p = 6.5\times10^{-42}$). All four replacement judges give similar estimates; the per-setting $\Delta$ (b:c) for every judge, clinician, and patient appears in Table~\ref{tab:main}b (all $p < 5\times10^{-37}$) and is visualized in Figure~\ref{fig:replication}. On the organic control, the primary judge yields a small gap ($+1.46$, $p = 0.625$).
 
-\begin{figure}[H]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{figs/fig_replication.pdf}
 \caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting. (a) A 3-role $\times$ 4-vendor matrix on the behavior-defined pool reproduces the primary $+35.93$ (144:1) in direction; the gpt-4o clinician is an outlier at $+80.90$. (b) Three breadth-pool seeds stay positive but the magnitude is seed-sensitive ($+11.20$--$+39.00$); a non-blind judge inflates the gap to $+47.24$. (c) The organic control remains near null under every patient backbone (all within the $\pm3$pp equivalence band).}
 \label{fig:replication}
-\end{figure}
+\end{figure*}
 
 The nonlinear break also replicates across judges. We repeat prospective fact deletion (Section~5.4) with qwen-plus and deepseek-chat replacing qwen-max. All three curves share a distinctive \emph{shape}, with a break near the cutoffs in our DSM-5 mapping. As the number of retained facts rises, accuracy follows $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ (qwen-max), $0.000 \rightarrow 0.362 \rightarrow 0.747 \rightarrow 0.956 \rightarrow 0.996$ (qwen-plus), and $0.007 \rightarrow 0.533 \rightarrow 0.876 \rightarrow 0.953 \rightarrow 0.952$ (deepseek-chat). The break thus extends beyond a single model's reading of DSM-5. Its \emph{shape} persists even if the precise index varies by disorder and judge.
 
@@ -84,7 +84,7 @@ $\Delta$ (open $-$ leading) & \textbf{$+55.78$} & \textbf{$+35.93$} \\
 
 Disclosure-rate sensitivity (M4). Varying only the closed arm leaves the open-versus-leading gap ($+35.93$ points) unchanged. The open $-$ closed gap follows a U-shaped profile across settings. It is smallest and non-significant at the 0.578 anchor ($+1.26$pp, $p=0.125$) and significant at both extremes ($+8.04$pp, $p=4.7\times10^{-10}$ and $+7.54$pp, $p=1.5\times10^{-8}$) and the 0.400 midpoint ($+2.01$pp, $p=0.022$).
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{Closed-arm disclosure-rate perturbation: three-arm paired difference (open $-$ closed). The headline open $-$ leading $+35.93$ is invariant across all four configurations.}
 \label{tab:m4_sensitivity}
 \centering\footnotesize
@@ -98,7 +98,7 @@ closed\_mid\_040    & 0.4066 & 0.9625 & 0.9749 & $+2.01$ (9:1)  & $2.2\times10^{
 closed\_low\_022    & 0.2157 & 0.7781 & 0.9196 & $+7.54$ (31:1) & $1.5\times10^{-8}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 The closed $-$ leading gap remains significant across all four settings ($+27.89$ to $+34.67$ points), preserving the order open $>$ closed $>$ leading. We lower the single-turn margin by decreasing hide$=0$ and increasing hide$=1$ together. This change need not translate monotonically into the cumulative disclosure rate that drives accuracy.
 
@@ -106,7 +106,7 @@ The two arms differ in sensitivity. Lowering the open arm's single-turn margin i
 
 Deletion-order robustness. Removing the most discriminative facts first can steepen the dose curve. To test sensitivity to this choice, we reverse the order on the same 150 cases, removing the least discriminative facts first. The break persists for both count-based families, substance use and behavioral addiction. Bulimia uses a conjunctive criterion instead, so its amplification has no countable break even though its gap is the largest of the three families (Table~\ref{tab:deletion_order}).
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{Deletion-order sensitivity of the threshold break (150-case sample). Criterion gap $=$ accuracy at the DSM-5 criterion count minus one fact below it, under most- vs.\ least-discriminative-first deletion; the break is held when a clear positive gap persists under both orders.}
 \label{tab:deletion_order}
 \centering\footnotesize
@@ -119,7 +119,7 @@ behavioral ($\ge3$) & $+0.228$ & $+0.167$ & yes & criteria spread across $\ge6$ 
 bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies binge \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because the most decisive facts remain. For bulimia, retaining the compensatory behavior until last can suffice for the judge to infer the diagnosis. This shifts the apparent break depth. The conjunctive criterion has no count threshold, so the ``no'' for bulimia reflects a conjunctive threshold without a countable break; it still amplifies the diagnosis, just through a different rule. For the largest class, both orders locate the break at the same arithmetic criterion line.
 
@@ -127,7 +127,7 @@ Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \righta
 
 Of four outlets, only disclosure affects diagnosis (Section~5.1). We report rates for each manipulated arm with open in parentheses. The agreement row also gives the closed rate.
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{Four information-collection outlets and whether each reaches the diagnosis.}
 \label{tab:outlets}
 \centering\footnotesize
@@ -143,13 +143,13 @@ Spillover & back-chunking & 0.3037 (0.0219) & 0.3983 (0.0966) & No ($<$1 pt) \\
 Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (adds no information) \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section*{Appendix G: Patient Simulators and the Absent ``How-Asked'' Effect}
 
 We compare how LLM patient simulators use question wording to govern disclosure.
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{Patient simulators and where the ``how-asked'' effect is absent.}
 \label{tab:simulators}
 \centering
@@ -171,13 +171,13 @@ ClinVerse \cite{clinverse} & 150k EHR-derived cases; rule-based trajectory scori
 US Triage Bench \cite{ustriagebench} & Deciding facts withheld until asked; physician-adjudicated triage & Absent (facts gated behind asking the right question) \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section*{Appendix H: Calibration Tables}
 
 We report the three distributions governing disclosure (Section~4.1) and compare PhrSim's per-turn and cumulative rates with the Callon anchors (Section~5.3).
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering
 \caption{The three conditional distributions that drive PhrSim's disclosure.}
 \label{tab:distributions}
@@ -191,7 +191,7 @@ $P(\text{definiteness} \mid \text{leadingness})$ & Agreement rate & neutral 14.2
 $P(\text{completeness} \mid \text{multi-barreled})$ & Missing-answer rate & single 2.8\% / multi 8.0\% \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \begin{table}[H]
 \centering
@@ -224,7 +224,7 @@ leading & 0.3965 & 0.4426 & 22\% \\
 
 To isolate the diagnostic rule from the disclosure function and from disease family, we hold the disclosure distribution fixed and vary only the rule. We take the 297 substance-use cases and re-score the same open-versus-leading disclosure (open rate 1.0, leading rate 0.4426, seed 42) under a sweep of count rules ``$\ge k$ criteria met'' for $k=1,\dots,11$. Every case's criterion map encodes exactly four representative DSM-5 criteria, so $k>4$ makes both arms negative by construction. Table~\ref{tab:threshold_sweep} reports the wording gap $\Delta(k)$ for the sampled disclosure and, as a zero-sampling check, for the actual logged disclosures.
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -241,15 +241,15 @@ $5$--$11$ & $0.0000$ & n/a & $0.0000$ & n/a \\
 \end{tabular}
 \caption{The wording gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
 \label{tab:threshold_sweep}
-\end{table}
+\end{table*}
 
-The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then collapses once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold is a graded amplifier of the wording effect rather than an artifact of the G1-versus-M1 comparison. The 0.4426 leading rate is the pooled G1 rate; the substance-use-specific logged rate is higher (about 0.81), which is why the logged column is smaller. We report both so that the direction, not the magnitude, is the claim.
+The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then collapses once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold as a graded amplifier of the wording effect. The 0.4426 leading rate is the pooled G1 rate; the substance-use-specific logged rate is higher (about 0.81), which is why the logged column is smaller. We report both so that the direction, not the magnitude, is the claim.
 
 \section*{Appendix N: Representation-Matched Judge Probe}
 
 To separate the questions' visibility from the other differences between the clean evidence list and the full dialogue, we re-run the judge with the clean list plus the clinician's question text, leaving every disclosed fact unchanged. We score the 398 G1 cases on both arms with four judges (qwen-max, qwen-plus, deepseek-chat, glm-4-plus), majority vote over three runs. Table~\ref{tab:rep_matched} reports $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$.
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering\footnotesize
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -261,6 +261,6 @@ open & $-0.0226$ ($13{:}4$) & $-0.0578$ ($24{:}1$) & $+0.0126$ ($6{:}11$) & $+0.
 \end{tabular}
 \caption{Appending the clinician's question text to the clean list lowers accuracy on the leading arm in all four judges; the open arm shows no consistent sign. $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$, discordant pairs ($b{:}c$) in parentheses. McNemar $p$ values, left to right, are $2.5{\times}10^{-6}$, $2.5{\times}10^{-7}$, $0.081$, and $0.089$ on the leading arm, and $0.049$, $1.6{\times}10^{-6}$, $0.33$, and $0.79$ on the open arm.}
 \label{tab:rep_matched}
-\end{table}
+\end{table*}
 
-All four judges move in the same direction on the leading arm, so the leading questions' text alone, stripped of the patient's hedging, denials, and off-topic content, is enough to bias the judge. Only the same-vendor judges (qwen-max, qwen-plus) reach significance, however, and the open arm is sign-inconsistent. We therefore read this as an input-representation sensitivity, not as a transferable wording-specific effect: question visibility is one component of the $\sim$91\% unblinded gap, and its cross-vendor strength is not established.
+All four judges move in the same direction on the leading arm, so the leading questions' text alone, stripped of the patient's hedging, denials, and off-topic content, is enough to bias the judge. Only the same-vendor judges (qwen-max, qwen-plus) reach significance, however, and the open arm is sign-inconsistent. We therefore read this as an input-representation sensitivity: question visibility is one component of the $\sim$91\% unblinded gap, and its cross-vendor strength remains to be established.
