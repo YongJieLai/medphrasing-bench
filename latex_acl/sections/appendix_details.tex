@@ -31,6 +31,13 @@ We obtained the $+35.93$-point gap with qwen-max as judge and qwen-flash as both
 
 The main effect replicates across judges and vendors. We regenerate evidence lists for the 398 behavior-defined cases with the fixed harness and rescore them across models. The primary judge yields $+35.93$ points (qwen-max, 144:1, $p = 6.5\times10^{-42}$). All four replacement judges give similar estimates; the per-setting $\Delta$ (b:c) for every judge, clinician, and patient appears in Table~\ref{tab:main}b (all $p < 5\times10^{-37}$) and is visualized in Figure~\ref{fig:replication}. On the organic control, the primary judge yields a small gap ($+1.46$, $p = 0.625$).
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/fig_replication.pdf}
+\caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting. (a) A 3-role $\times$ 4-vendor matrix on the behavior-defined pool reproduces the primary $+35.93$ (144:1) in direction; the gpt-4o clinician is an outlier at $+80.90$. (b) Three breadth-pool seeds stay positive but the magnitude is seed-sensitive ($+11.20$--$+39.00$); a non-blind judge inflates the gap to $+47.24$. (c) The organic control remains near null under every patient backbone (all within the $\pm3$pp equivalence band).}
+\label{fig:replication}
+\end{figure}
+
 The nonlinear break also replicates across judges. We repeat prospective fact deletion (Section~5.4) with qwen-plus and deepseek-chat replacing qwen-max. All three curves share a distinctive \emph{shape}, with a break near the cutoffs in our DSM-5 mapping. As the number of retained facts rises, accuracy follows $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ (qwen-max), $0.000 \rightarrow 0.362 \rightarrow 0.747 \rightarrow 0.956 \rightarrow 0.996$ (qwen-plus), and $0.007 \rightarrow 0.533 \rightarrow 0.876 \rightarrow 0.953 \rightarrow 0.952$ (deepseek-chat). The break thus extends beyond a single model's reading of DSM-5. Its \emph{shape} persists even if the precise index varies by disorder and judge.
 
 The direction persists when we replace the clinician or patient. Holding qwen-max fixed as judge, replacing the clinician or the patient across four vendors leaves every gap in the same direction (Table~\ref{tab:main}b). The gpt-4o clinician is the one magnitude outlier (leading accuracy $0.18$, $+80.90$). The organic control remains stable across all four patient backbones ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$).
@@ -97,7 +104,7 @@ The closed $-$ leading gap remains significant across all four settings ($+27.89
 
 The two arms differ in sensitivity. Lowering the open arm's single-turn margin in three steps ($0.8945 \to 0.326$) shifts the gap only from $+35.93$ to $+35.18$ points. Each G1 case contains multiple concealable facts, so disclosure accumulates across questions. Conversely, raising the leading arm's margin in three steps ($0.3965 \to 0.7835$) narrows the gap to $+7.04$ points. It remains significant at every step ($p \le 7.5\times10^{-9}$), preserving open $>$ leading. The leading-arm setting thus affects the magnitude more than the direction.
 
-Deletion-order robustness. Removing the most discriminative facts first can steepen the dose curve. To test sensitivity to this choice, we reverse the order on the same 150 cases, removing the least discriminative facts first. The break persists for both count-based families, substance use and behavioral addiction. Bulimia uses a conjunctive criterion and shows no stable count threshold (Table~\ref{tab:deletion_order}).
+Deletion-order robustness. Removing the most discriminative facts first can steepen the dose curve. To test sensitivity to this choice, we reverse the order on the same 150 cases, removing the least discriminative facts first. The break persists for both count-based families, substance use and behavioral addiction. Bulimia uses a conjunctive criterion instead, so its amplification has no countable break even though its gap is the largest of the three families (Table~\ref{tab:deletion_order}).
 
 \begin{table}[H]
 \caption{Deletion-order sensitivity of the threshold break (150-case sample). Criterion gap $=$ accuracy at the DSM-5 criterion count minus one fact below it, under most- vs.\ least-discriminative-first deletion; the break is held when a clear positive gap persists under both orders.}
@@ -114,7 +121,7 @@ bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies bi
 \end{tabular}
 \end{table}
 
-Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because the most decisive facts remain. For bulimia, retaining the compensatory behavior until last can suffice for the judge to infer the diagnosis. This shifts the apparent break depth. The conjunctive criterion has no count threshold, so the ``no'' for bulimia matches the prediction of ECT. For the largest class, both orders locate the break at the same arithmetic criterion line.
+Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because the most decisive facts remain. For bulimia, retaining the compensatory behavior until last can suffice for the judge to infer the diagnosis. This shifts the apparent break depth. The conjunctive criterion has no count threshold, so the ``no'' for bulimia reflects a conjunctive threshold without a countable break; it still amplifies the diagnosis, just through a different rule. For the largest class, both orders locate the break at the same arithmetic criterion line.
 
 \section*{Appendix F: Four Information-Collection Outlets}
 
@@ -206,9 +213,54 @@ leading & 0.3965 & 0.4426 & 22\% \\
 
 \begin{enumerate}
 \item Directed synthetic pool. We observe $+35.93$ where sensitive history alone distinguishes diagnoses (98.8\% counterfactual-filter pass rate). This design isolates question wording. The magnitude does not extrapolate to real mixed-case pools. The 50/50 mix illustrates how the gap varies with composition and does not estimate clinical prevalence (Section~5.3).
-\item Prospective replication inherits the $\Delta$-table. The observational analysis sets deletion priority, so the test is not \emph{fully} independent. Reversing the order (least discriminative first, Appendix~E) preserves the break for the largest class (substance use, $\ge2/11$). In bulimia, retaining compensatory behavior until last can suffice for diagnosis, shifting the \emph{apparent} depth of the break. The count criterion, the basis of our claim, stays fixed.
-\item Literature-anchored disclosure. PhrSim is hand-parameterized. Simulated dialogue supplies the joint structure, while surveys and recorded interviews inform the rates and directions. The direction is anchored, but calibration accuracy remains open. Our conclusions concern the direction and boundary of the effect (Section~4.1).
+\item Prospective replication inherits the $\Delta$-table. The observational analysis sets deletion priority, so the test is not \emph{fully} independent. Reversing the order (least discriminative first, Appendix~E) preserves the break for the largest class (substance use, $\ge2/11$). In bulimia, retaining compensatory behavior until last can suffice for diagnosis, shifting the \emph{apparent} depth of the break. The threshold criterion, whether a count or a conjunctive rule, stays fixed.
+\item Literature-anchored disclosure. PhrSim is hand-parameterized. Simulated dialogue supplies the joint structure, while surveys and recorded interviews inform the rates and directions. The direction is anchored, but calibration accuracy remains open. Our conclusions concern the direction and the threshold amplification of the effect (Section~4.1).
 \item The ``uniform suppression'' claim is directional. We find no evidence of preferential suppression ($p = 0.906$). The threshold mechanism does not require perfect uniformity.
 \item Replication across vendors. We use one primary judge (qwen-max) and one patient/clinician model (qwen-flash). The direction replicates across four replacement judges, four clinician backbones, and four patient backbones spanning four vendors (Section~5.6).
-\item LLM-judged diagnosis and inferred threshold. LLMs make every diagnostic judgment in the main pipeline. We infer the threshold from the dose curve and DSM-5 criteria without measuring a cognitive mechanism. Cross-judge replication reduces dependence on any one model but cannot exclude shared biases. Clinicians assess the \emph{disclosure} premise. The \emph{diagnostic} judgment has only a partial check. A zero-LLM rule counter reproduces the break \emph{location} through criterion arithmetic. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. Our central claim concerns the boundary (where the break falls), and the magnitude is configuration-dependent. All downstream results depend on the disclosure premise (Appendix~L). Each of the five clinicians blinded to the hypothesis rated withholding more likely for shame topics than for non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$). Their ratings across 30 vignettes assess simulator plausibility. Human validation of the diagnostic judgment remains open.
+\item LLM-judged diagnosis and inferred threshold. LLMs make every diagnostic judgment in the main pipeline. We infer the threshold from the dose curve and DSM-5 criteria without measuring a cognitive mechanism. Cross-judge replication reduces dependence on any one model but cannot exclude shared biases. Clinicians assess the \emph{disclosure} premise. The \emph{diagnostic} judgment has only a partial check. A zero-LLM rule counter reproduces the break \emph{location} through criterion arithmetic. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. Our central claim concerns the threshold amplification (which diagnoses are most vulnerable to wording), and the magnitude is configuration-dependent. All downstream results depend on the disclosure premise (Appendix~L). Each of the five clinicians blinded to the hypothesis rated withholding more likely for shame topics than for non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$). Their ratings across 30 vignettes assess simulator plausibility. Human validation of the diagnostic judgment remains open.
 \end{enumerate}
+
+\section*{Appendix M: Threshold Isolation Sweep}
+
+To isolate the diagnostic rule from the disclosure function and from disease family, we hold the disclosure distribution fixed and vary only the rule. We take the 297 substance-use cases and re-score the same open-versus-leading disclosure (open rate 1.0, leading rate 0.4426, seed 42) under a sweep of count rules ``$\ge k$ criteria met'' for $k=1,\dots,11$. Every case's criterion map encodes exactly four representative DSM-5 criteria, so $k>4$ makes both arms negative by construction. Table~\ref{tab:threshold_sweep} reports the wording gap $\Delta(k)$ for the sampled disclosure and, as a zero-sampling check, for the actual logged disclosures.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sampled disclosure} & \multicolumn{2}{c}{Logged disclosures} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+$k$ & $\Delta(k)$ & $b{:}c$ ($p$) & $\Delta(k)$ & $b{:}c$ ($p$) \\
+\midrule
+1 & $+0.1044$ & $31{:}0$ ($9.3{\times}10^{-10}$) & $+0.0539$ & $16{:}0$ ($3.1{\times}10^{-5}$) \\
+2 (DSM-5 $\ge2/11$) & $+0.4377$ & $130{:}0$ ($1.5{\times}10^{-39}$) & $+0.1414$ & $42{:}0$ ($4.6{\times}10^{-13}$) \\
+3 & $+0.7643$ & $227{:}0$ ($9.3{\times}10^{-69}$) & $+0.2121$ & $63{:}0$ ($2.2{\times}10^{-19}$) \\
+4 (all criteria) & $+0.9630$ & $286{:}0$ ($1.6{\times}10^{-86}$) & $+0.3603$ & $107{:}0$ ($1.2{\times}10^{-32}$) \\
+$5$--$11$ & $0.0000$ & n/a & $0.0000$ & n/a \\
+\bottomrule
+\end{tabular}
+\caption{The wording gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
+\label{tab:threshold_sweep}
+\end{table}
+
+The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then collapses once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold is a graded amplifier of the wording effect rather than an artifact of the G1-versus-M1 comparison. The 0.4426 leading rate is the pooled G1 rate; the substance-use-specific logged rate is higher (about 0.81), which is why the logged column is smaller. We report both so that the direction, not the magnitude, is the claim.
+
+\section*{Appendix N: Representation-Matched Judge Probe}
+
+To separate the questions' visibility from the other differences between the clean evidence list and the full dialogue, we re-run the judge with the clean list plus the clinician's question text, leaving every disclosed fact unchanged. We score the 398 G1 cases on both arms with four judges (qwen-max, qwen-plus, deepseek-chat, glm-4-plus), majority vote over three runs. Table~\ref{tab:rep_matched} reports $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & qwen-max & qwen-plus & deepseek-chat & glm-4-plus \\
+\midrule
+leading & $-0.1256$ ($81{:}31$) & $-0.1407$ ($87{:}31$) & $-0.0477$ ($63{:}44$) & $-0.0452$ ($59{:}41$) \\
+open & $-0.0226$ ($13{:}4$) & $-0.0578$ ($24{:}1$) & $+0.0126$ ($6{:}11$) & $+0.0050$ ($6{:}8$) \\
+\bottomrule
+\end{tabular}
+\caption{Appending the clinician's question text to the clean list lowers accuracy on the leading arm in all four judges; the open arm shows no consistent sign. $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$, discordant pairs ($b{:}c$) in parentheses. McNemar $p$ values, left to right, are $2.5{\times}10^{-6}$, $2.5{\times}10^{-7}$, $0.081$, and $0.089$ on the leading arm, and $0.049$, $1.6{\times}10^{-6}$, $0.33$, and $0.79$ on the open arm.}
+\label{tab:rep_matched}
+\end{table}
+
+All four judges move in the same direction on the leading arm, so the leading questions' text alone, stripped of the patient's hedging, denials, and off-topic content, is enough to bias the judge. Only the same-vendor judges (qwen-max, qwen-plus) reach significance, however, and the open arm is sign-inconsistent. We therefore read this as an input-representation sensitivity, not as a transferable wording-specific effect: question visibility is one component of the $\sim$91\% unblinded gap, and its cross-vendor strength is not established.

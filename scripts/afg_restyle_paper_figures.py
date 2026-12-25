@@ -209,7 +209,7 @@ def fig2_boundary() -> None:
     add_panel_label(ax, "c")
     rows += [{"panel": "c", "behavior_share": s, "effect_pp": e} for s, e in zip(share, effect)]
 
-    fig.suptitle("The disease-ontology boundary", x=0.06, y=0.98, ha="left", fontsize=13, fontweight="bold", color=INK)
+    fig.suptitle("Concealability gates the effect", x=0.06, y=0.98, ha="left", fontsize=13, fontweight="bold", color=INK)
     save_figure(fig, "fig2_boundary", rows)
 
 

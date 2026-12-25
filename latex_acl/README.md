@@ -1,6 +1,6 @@
 # latex_acl/ —— ACL 2027 投稿论文源码
 
-本目录是论文 *When Phrasing Flips the Diagnosis: A Disease-Ontology Boundary* 的 ACL 2027 匿名投稿版（`\author{Anonymous}`，`\usepackage[review]{acl}`）。
+本目录是论文 *When Phrasing Flips the Diagnosis: Threshold Amplification of Concealable Evidence* 的 ACL 2027 匿名投稿版（`\author{Anonymous}`，`\usepackage[review]{acl}`）。
 
 ## 编译
 
