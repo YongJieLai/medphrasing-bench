@@ -33,7 +33,7 @@ PhrSim has three layers. The statistical layer samples the number, definiteness,
 
 \subsection{Questioning Style Meter (QSM)}
 
-The Questioning Style Meter (QSM) scores \emph{how} clinicians ask at each turn. Its written protocol extends the Roter system's coding of open- and closed-ended questions~\cite{rias} to eight dimensions. We manipulate five via templates (\emph{openness, leadingness, normalizing, multi-barreledness, back-chunking}) and observe three (\emph{follow-up, question form, framing}) for attribution under natural questioning (Section~4.1). Openness, leadingness, and normalizing each affect the \emph{disclosure rate} for sensitive history. Multi-barreledness affects response \emph{completeness}, and back-chunking drives conversational \emph{spillover}. Only disclosure affects diagnostic accuracy (Section~5.3).
+The Questioning Style Meter (QSM) scores \emph{how} clinicians ask at each turn. Its written protocol extends the Roter system's coding of open- and closed-ended questions~\cite{rias} to eight dimensions. We manipulate five via templates (\emph{openness, leadingness, normalizing, multi-barreledness, back-chunking}) and observe three (\emph{follow-up, question form, framing}) for attribution under natural questioning (Section~4.1). Openness, leadingness, and normalizing each affect the \emph{disclosure rate} for sensitive history. Multi-barreledness affects response \emph{completeness}, and back-chunking drives conversational \emph{spillover}. We detect no comparably sized accuracy effect through the other outlets (each within 1 point of open); no equivalence test is run, so this is a failure to detect rather than a proven null (Section~5.3).
 
 \subsection{CoBench}
 
@@ -43,6 +43,6 @@ CoBench removes key oral facts, an equal volume of filler facts, or all history 
 
 \subsection{Closing the Chain}
 
-One judge evaluates the disease layer, our primary outcome, while another evaluates etiology. The disease-layer judge receives only a \emph{clean evidence list} of age, sex, occupation, chief complaint, and disclosed history. When the same judge saw the questions, its reaction to wording accounted for $\sim$91\% of the apparent effect (Section~5.2). All headline results in Sections~5.3--5.5 use blind judging to isolate the effect of disclosed evidence.
+One judge evaluates the disease layer, our primary outcome, while another evaluates etiology. The disease-layer judge receives only a \emph{clean evidence list} of age, sex, occupation, chief complaint, and disclosed history. When the same judge saw the questions, the change in input representation accounted for $\sim$91\% of the apparent effect (Section~5.2). All headline results in Sections~5.3--5.5 use blind judging to isolate the effect of disclosed evidence.
 
 For prospective fact deletion, we use a primary disease-layer judge and two replication judges, one from the same vendor and one from another. We fix the equality check to qwen-plus (temperature 0) and take a majority vote over three runs of the primary judge at temperature 0.7 (Section~5). Our blind LLM-as-a-judge protocol~\cite{llmasjudge,llmjudgesurvey} uses chain-of-thought reasoning~\cite{cot} and self-consistency across sampled answers~\cite{selfconsistency}. Appendix~K illustrates the pipeline with two dialogue excerpts.
