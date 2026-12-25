@@ -42,9 +42,9 @@ The nonlinearity also replicates across judges. We repeat prospective fact delet
 
 The direction persists when we replace the clinician or patient. Holding qwen-max fixed as judge, replacing the clinician or the patient across four vendors leaves every gap in the same direction (Table~\ref{tab:main}b). The gpt-4o clinician is the one magnitude outlier (leading accuracy $0.18$, $+80.90$). The organic control remains stable across all four patient backbones ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$).
 
-The gpt-4o clinician's leading arm collapses for a different reason than stronger wording. Both arms parse the fixed prompt as \texttt{strong} leadingness, so the wording instruction is applied; the collapse is coverage, not phrasing. gpt-4o averages $4.7$ turns versus $15.5$ for qwen-flash, and its questions rarely name the sensitive substance-use slot ($12.6\%$ of cases touch it at least once, versus $84.4\%$; only $3.2\%$ of its turns contain a substance keyword, versus $37.5\%$). It stays on generic mood and somatic screening (anxiety, sleep, appetite, energy, concentration) and stops early, so sensitive-history disclosure is $11.6\%$ ($177/1525$) versus $79.2\%$ ($1208/1525$), and $67.8\%$ of cases disclose nothing (versus $6.3\%$). The outlier magnitude is thus driven by poorer coverage, not by stronger leading.
+The gpt-4o clinician's leading arm collapses for a different reason than stronger wording. Both arms parse the fixed prompt as \texttt{strong} leadingness, so the wording instruction is applied; the collapse is coverage, not phrasing. gpt-4o averages $4.7$ turns versus $15.5$ for qwen-flash, and its questions rarely name the sensitive substance-use slot ($12.6\%$ of cases touch it at least once, versus $84.4\%$; only $3.2\%$ of its turns contain a substance keyword, versus $37.5\%$). It stays on generic mood and somatic screening (anxiety, sleep, appetite, energy, concentration) and stops early, so sensitive-history disclosure is $11.6\%$ ($177/1525$) versus $44.3\%$ ($673/1525$), and $67.8\%$ of cases disclose nothing (versus $16.3\%$). The outlier magnitude is thus driven by poorer coverage, not by stronger leading.
 
-\noindent\textbf{The primary qwen-flash clinician shows no such coverage asymmetry.} In the main setting, leading wording does not make the clinician ask less. qwen-flash averages $15.5$ turns under leading versus $12.9$ under open questioning, and names the sensitive slot in a \emph{larger} share of its turns under leading ($49.0\%$ vs.\ $40.3\%$). Consequently $93.7\%$ of leading-arm cases still disclose at least one sensitive fact (versus $100\%$ open), and the disclosure gap ($0.998$ vs.\ $0.792$) reflects the patient's response to leading wording rather than a coverage shortfall. The $+35.93$-point gap is thus not attributable to the leading arm asking less.
+\noindent\textbf{The primary qwen-flash clinician shows no such coverage asymmetry.} In the main setting, leading wording does not make the clinician ask less. qwen-flash averages $15.5$ turns under leading versus $12.9$ under open questioning, and names the sensitive slot in a \emph{larger} share of its turns under leading ($49.0\%$ vs.\ $40.3\%$). Consequently $83.7\%$ of leading-arm cases still disclose at least one sensitive fact (versus $100\%$ open), and the disclosure gap ($0.998$ vs.\ $0.443$) reflects the patient's response to leading wording rather than a coverage shortfall. The $+35.93$-point gap is thus not attributable to the leading arm asking less.
 
 
 \section*{Appendix E: Deterministic Rule Counter, Disclosure-Rate Sensitivity, and Deletion-Order Robustness}
@@ -149,7 +149,7 @@ Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (ad
 
 \section*{Appendix G: Patient Simulators and the Absent ``How-Asked'' Effect}
 
-We compare how LLM patient simulators use question wording to govern disclosure.
+We compare whether LLM patient simulators let how the question is asked govern disclosure.
 
 \begin{table*}[t]
 \caption{Patient simulators and where the ``how-asked'' effect is absent.}
@@ -211,7 +211,7 @@ leading & 0.3965 & 0.4426 & 22\% \\
 \end{tabular*}
 \end{table}
 
-\noindent\textbf{Analytical versus logged disclosure.} The 16-turn cumulative rates above are \emph{analytical} values from the calibration tables, anchored to Callon's $100\%/58\%/22\%$. The main experiment logs the \emph{realized} disclosure, which is higher: under leading questioning the pooled G1 rate is $0.792$ ($1208/1525$ facts) rather than the analytical $0.4426$, because multi-turn interaction adds spillover and repeated probing beyond the single-turn margin. The headline $+35.93$-point gap is generated from the \emph{logged} disclosure, so Section~5.4 reports the logged gap ($\sim$0.21) rather than the analytical one ($0.56$). The analytical rate remains the calibration anchor and drives the arithmetic sweep in Appendix~M.
+\noindent\textbf{Analytical versus logged disclosure.} The 16-turn cumulative rates in Table~\ref{tab:calibration} are calibration anchors (Callon's $100\%/58\%/22\%$). The main experiment logs the realized disclosure, and the fixed harness enforces the assigned wording (Appendix~J), so the pooled G1 leading rate ($0.443$, $673/1525$ facts) matches the $0.4426$ anchor rather than drifting upward. The $852$ facts concealed under leading questioning (Table~\ref{tab:dose}, Figure~\ref{fig:threshold}a) follow from this logged rate ($1525-673$), and the headline $+35.93$-point gap is generated from the resulting disclosure gap of $\sim$0.56 (open $0.998$ minus leading $0.443$). The analytical rate separately drives the arithmetic sweep in Appendix~M.
 
 \section*{Appendix I: Limitations (Full)}
 

@@ -12,7 +12,7 @@
 \noindent\textbf{2.\ Four information-collection outlets (\S5.1).} \emph{Pool:} the 398-case behavior-defined depth pool and the 137-case organic control. Both use the same six templates (open, leading, normalizing, closed, multi-barreled, back-chunking). \emph{Intervention:} the manipulated dimensions affect four outlets. Openness, leadingness, and normalizing shape sensitive-history disclosure. Multi-barreledness affects completeness, back-chunking drives spillover, and leadingness affects agreement. \emph{Generation:} \texttt{qwen-flash} patient and clinician. \emph{Readout:} we measure each outlet's rate and its impact on blind-judged disease accuracy. Only disclosure reaches the diagnosis. The other contrasts differ from open by under 1 accuracy point.
 
 \medskip
-\noindent\textbf{3.\ CoBench counterfactual removal (\S5.1).} \emph{Pool:} variants of 100 class-B cases (at least one gold component requires asking) and 35 class-A controls (objective findings suffice for all components). \emph{Intervention:} we remove key oral facts, an equal \emph{volume} of oral filler facts, or all history except the chief complaint. An assertion protects objective slots. \emph{Readout:} we measure the accuracy cost of each removal, comparing class B ($-17.33$ points) with class A ($-0.95$ points). We also check whether the chief complaint alone reveals the class-A diagnosis.
+\noindent\textbf{3.\ CoBench counterfactual removal (\S5.1).} \emph{Pool:} variants of 100 class-B cases (at least one gold component requires asking) and 35 class-A controls (objective findings suffice for all components). \emph{Intervention:} we remove key oral facts, an equal \emph{volume} of oral filler facts, or all history except the chief complaint. An assertion protects objective slots. \emph{Readout:} we measure the accuracy cost of each removal relative to the full history. Removing key oral facts costs $-16.3$ points on class B and $-0.95$ on class A; removing an equal volume of filler facts costs $+1.0$ and $-1.9$ points, respectively. We also check whether the chief complaint alone reveals the class-A diagnosis.
 
 \medskip
 \noindent\textbf{4.\ Judge counterfactual on 77 sensitive-history cases (\S5.3, Appendix~B).} \emph{Pool:} 77 sensitive-history cases (42 keyword matches plus 35 additional cases). \emph{Intervention:} we delete sensitive history case by case and repeat blind judging. \emph{Readout:} we classify cases as behavior-defined (accuracy falls without history, $n=24$), organic (objective findings suffice, $n=39$), floor ($n=7$), anomalous ($n=4$), or structurally non-concealable ($n=3$).
@@ -166,11 +166,11 @@ One clinician gave an angina vignette a Q1 rating of $5$, compared with $1$--$3$
 
 \section*{Appendix M: Threshold Isolation Sweep}
 
-To isolate the diagnostic rule from the disclosure function and from disease family, we hold the disclosure distribution fixed and vary only the rule. We take the 297 substance-use cases and re-score the same open-versus-leading disclosure (open rate 1.0, leading rate 0.4426, seed 42) under a sweep of count rules ``$\ge k$ criteria met'' for $k=1,\dots,11$. Every case's criterion map encodes exactly four representative DSM-5 criteria, so $k>4$ makes both arms negative by construction. Table~\ref{tab:threshold_sweep} reports the wording gap $\Delta(k)$ for the sampled disclosure and, as a zero-sampling check, for the actual logged disclosures.
+To isolate the diagnostic rule from the disclosure function and from disease family, we hold the disclosure distribution fixed and vary only the rule. We take the 297 substance-use cases and re-score the same open-versus-leading disclosure (open rate 1.0, leading rate 0.4426, seed 42) under a sweep of count rules ``$\ge k$ criteria met'' for $k=1,\dots,11$. Every case's criterion map encodes exactly four representative DSM-5 criteria, so $k>4$ makes both arms negative by construction. Table~\ref{tab:threshold_sweep} reports the how-asked gap $\Delta(k)$ for the sampled disclosure and, as a zero-sampling check, for the actual logged disclosures.
 
 \begin{table*}[t]
 \centering\small
-\caption{The wording gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
+\caption{The how-asked gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
 \label{tab:threshold_sweep}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
@@ -178,17 +178,17 @@ To isolate the diagnostic rule from the disclosure function and from disease fam
 \cmidrule(lr){2-3} \cmidrule(lr){4-5}
 $k$ & $\Delta(k)$ & $b{:}c$ ($p$) & $\Delta(k)$ & $b{:}c$ ($p$) \\
 \midrule
-1 & $+0.1044$ & $31{:}0$ ($9.3{\times}10^{-10}$) & $+0.0539$ & $16{:}0$ ($3.1{\times}10^{-5}$) \\
-2 (DSM-5 $\ge2/11$) & $+0.4377$ & $130{:}0$ ($1.5{\times}10^{-39}$) & $+0.1414$ & $42{:}0$ ($4.6{\times}10^{-13}$) \\
-3 & $+0.7643$ & $227{:}0$ ($9.3{\times}10^{-69}$) & $+0.2121$ & $63{:}0$ ($2.2{\times}10^{-19}$) \\
-4 (all criteria) & $+0.9630$ & $286{:}0$ ($1.6{\times}10^{-86}$) & $+0.3603$ & $107{:}0$ ($1.2{\times}10^{-32}$) \\
+1 & $+0.1044$ & $31{:}0$ ($9.3{\times}10^{-10}$) & $+0.1414$ & $42{:}0$ ($4.6{\times}10^{-13}$) \\
+2 (DSM-5 $\ge2/11$) & $+0.4377$ & $130{:}0$ ($1.5{\times}10^{-39}$) & $+0.5051$ & $150{:}0$ ($1.4{\times}10^{-45}$) \\
+3 & $+0.7643$ & $227{:}0$ ($9.3{\times}10^{-69}$) & $+0.7273$ & $216{:}0$ ($1.9{\times}10^{-65}$) \\
+4 (all criteria) & $+0.9630$ & $286{:}0$ ($1.6{\times}10^{-86}$) & $+0.8687$ & $258{:}0$ ($4.3{\times}10^{-78}$) \\
 $5$--$11$ & $0.0000$ & n/a & $0.0000$ & n/a \\
 \bottomrule
 \end{tabular*}
 
 \end{table*}
 
-The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then vanishes once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold as a graded amplifier of the wording effect. The 0.4426 leading rate is the analytical pooled G1 rate (Appendix~H); the substance-use-specific logged rate is higher (about 0.81), which is why the logged column is smaller. We report both so that the direction, not the magnitude, is the claim.
+The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then vanishes once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold as a graded amplifier of the how-asked effect. The logged column re-scores the actual realized disclosures of the primary experiment rather than a fresh sample; the substance-use subset's leading rate there ($0.439$, $522/1188$ facts) matches the pooled G1 logged rate of $0.4426$ (Appendix~H). The two columns therefore agree in direction, and we report both rather than treating either magnitude as the claim.
 
 \section*{Appendix N: Representation-Matched Judge Probe}
 

@@ -14,8 +14,8 @@
   4. 度量：acc_open(k)、acc_leading(k)、Δ(k) = acc_open - acc_leading，
      配对 McNemar 检验（每例两臂判阳/判阴）。
 
-另提供「忠实对照」（--faithful）：直接读 D-49 落盘的 sens_disclosed_ids 实际披露，
-零采样噪声，验证固定披露率采样的结论是否稳健。
+另提供「忠实对照」（--faithful）：直接读主结果落盘（open=D-64, leading=D-65）的
+sens_disclosed_ids 实际披露，零采样噪声，验证固定披露率采样的结论是否稳健。
 
 铁律：数字零编造，全部从落盘逐例重算，汇总 json 可复现。
 """
@@ -30,7 +30,8 @@ from collections import Counter
 from pathlib import Path
 
 DEEP_PATH = "data/p2self_d48_deep.json"
-D49_DIR = "outputs/d49_main_conduction"
+D64_OPEN = "outputs/d64_main_rerun"
+D65_LEADING = "outputs/d65_leading_rerun"
 OUTDIR = "outputs/d126_threshold_isolation"
 
 # 派单设定：open 披露率 1.0，leading 披露率 0.4426（论文主表 G1 leading 敏感史披露率）
@@ -96,19 +97,27 @@ def sampled_disclosed() -> dict[str, dict[str, set[str]]]:
 
 
 def faithful_disclosed() -> dict[str, dict[str, set[str]]]:
-    """忠实对照：读 D-49 落盘实际披露（零采样噪声）。"""
+    """忠实对照：读主结果落盘实际披露（open=D-64, leading=D-65，零采样噪声）。"""
     cases = {c["case_id"]: c for c in load_su_cases()}
     out = {"open": {}, "leading": {}}
-    for arm in ["open", "leading"]:
-        for fp in sorted(glob.glob(f"{D49_DIR}/g1/{arm}/dialogues_s*.jsonl")):
-            for line in open(fp, encoding="utf-8"):
-                line = line.strip()
-                if not line:
-                    continue
-                r = json.loads(line)
-                cid = r.get("case_id")
-                if cid in cases and "sens_disclosed_ids" in r:
-                    out[arm][cid] = set(r["sens_disclosed_ids"])
+    for fp in sorted(glob.glob(f"{D64_OPEN}/g1/open/dialogues_s*.jsonl")):
+        for line in open(fp, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            r = json.loads(line)
+            cid = r.get("case_id")
+            if cid in cases and "sens_disclosed_ids" in r:
+                out["open"][cid] = set(r["sens_disclosed_ids"])
+    for fp in sorted(glob.glob(f"{D65_LEADING}/g1/leading/dialogues_s*.jsonl")):
+        for line in open(fp, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            r = json.loads(line)
+            cid = r.get("case_id")
+            if cid in cases and "sens_disclosed_ids" in r:
+                out["leading"][cid] = set(r["sens_disclosed_ids"])
     return out
 
 
@@ -160,7 +169,7 @@ def run(save: bool = True, show: bool = True) -> dict:
             "k_range": "1..11",
             "note": "每例 criterion_map 仅含 4 个判据（D-48 选 core_rank 1-4），"
                     "故 k>4 时两臂判阳率均为 0；0.4426 为 G1 全池 leading 披露率"
-                    "（substance 单独实际约 0.8056，见 faithful 对照）。",
+                    "（substance 单独实际约 0.4394，见 faithful 对照）。",
         },
         "sampled": c_sampled,
         "faithful": c_faithful,
