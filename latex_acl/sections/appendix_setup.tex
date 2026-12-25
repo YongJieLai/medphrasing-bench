@@ -140,7 +140,7 @@ both exchanges reveal leg swelling and postoperative immobilization.
 The judge reaches the same diagnosis in both arms. Wording
 matters here when it changes access to decisive evidence.
 
-\section*{Appendix L: Clinical Face Validity of the Disclosure Function}
+\section*{Appendix L: Clinical Face Validity}
 
 Five clinicians blinded to the hypothesis each reviewed 30 vignettes to assess the plausibility of simulated \emph{disclosure}. Each vignette paired a patient profile (age, sex, occupation, chief complaint) with information the patient did \emph{not} volunteer under closed, leading questioning. Clinicians answered two questions. \textbf{Q1} Would a real patient likewise withhold this information ($1$ = almost never $\rightarrow$ $5$ = almost always)? \textbf{Q2} Is this a shame-sensitive topic (yes / no / uncertain)? We counterbalanced and interleaved the 30 vignettes, including 15 non-shame symptoms from the four M1 classes (angina, thyrotoxicosis, systemic lupus erythematosus, and multiple sclerosis) and 15 shame topics from the behavior-defined pool (substance use, gambling, gaming, and bulimia).
 
@@ -162,17 +162,18 @@ All five clinicians rated withholding more likely on Q1 for shame topics than fo
 
 One clinician gave an angina vignette a Q1 rating of $5$, compared with $1$--$3$ for the other four. Excluding this rating leaves the conclusions unchanged.
 
-\noindent\textbf{Why this human check, and why only this one.} Our central assumption is \emph{behavioral}. Patients may withhold concealable history under leading questions. Both the threshold amplification (Section~5.4) and the concealability gating of the effect (Section~5.3) depend on this premise. We therefore ask clinicians to assess disclosure. The diagnostic judge has a separate check. We score its diagnoses against an LLM-checked gold standard, and a zero-LLM DSM-5 rule counter reproduces the direction and break \emph{location} (Section~5.4, Appendix~E). The counter constrains \emph{where} the break falls. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. The counter uses no LLM semantics but shares the same disclosure function. Its leading-arm accuracy ($0.4422$) closely tracks the disclosure rate ($0.4426$). It therefore checks the arithmetic of the criterion without independently validating the diagnoses. Clinician re-scoring could assess those diagnoses but would leave the disclosure premise untested. Varying question wording in real clinical encounters would require ethical and logistical arrangements beyond the scope of this methods study. We therefore focus on face validity. Five clinicians blinded to the hypothesis assess whether the simulated disclosure behavior underlying our results is clinically plausible.
+\noindent\textbf{Why this human check, and why only this one.} Our central assumption is \emph{behavioral}. Patients may withhold concealable history under leading questions. The disclosure effect and the concealability gating of the effect (Section~5.3) depend on this premise; the threshold hypothesis (Section~5.4) is downstream of it. We therefore ask clinicians to assess disclosure. The diagnostic judge has a separate check. We score its diagnoses against an LLM-checked gold standard, and a zero-LLM DSM-5 rule counter reproduces the direction and break \emph{location} (Section~5.4, Appendix~E). The counter constrains \emph{where} the break falls. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. The counter uses no LLM semantics but shares the same disclosure function. Its leading-arm accuracy ($0.4422$) closely tracks the disclosure rate ($0.4426$). It therefore checks the arithmetic of the criterion without independently validating the diagnoses. Clinician re-scoring could assess those diagnoses but would leave the disclosure premise untested. Varying question wording in real clinical encounters would require ethical and logistical arrangements beyond the scope of this methods study. We therefore focus on face validity. Five clinicians blinded to the hypothesis assess whether the simulated disclosure behavior underlying our results is clinically plausible.
 
 \section*{Appendix M: Threshold Isolation Sweep}
 
 To isolate the diagnostic rule from the disclosure function and from disease family, we hold the disclosure distribution fixed and vary only the rule. We take the 297 substance-use cases and re-score the same open-versus-leading disclosure (open rate 1.0, leading rate 0.4426, seed 42) under a sweep of count rules ``$\ge k$ criteria met'' for $k=1,\dots,11$. Every case's criterion map encodes exactly four representative DSM-5 criteria, so $k>4$ makes both arms negative by construction. Table~\ref{tab:threshold_sweep} reports the how-asked gap $\Delta(k)$ for the sampled disclosure and, as a zero-sampling check, for the actual logged disclosures.
 
-\begin{table*}[t]
-\centering\small
+\begin{table}[ht]
+\centering
 \caption{The how-asked gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
 \label{tab:threshold_sweep}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{Sampled disclosure} & \multicolumn{2}{c}{Logged disclosures} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5}
@@ -184,13 +185,13 @@ $k$ & $\Delta(k)$ & $b{:}c$ ($p$) & $\Delta(k)$ & $b{:}c$ ($p$) \\
 4 (all criteria) & $+0.9630$ & $286{:}0$ ($1.6{\times}10^{-86}$) & $+0.8687$ & $258{:}0$ ($4.3{\times}10^{-78}$) \\
 $5$--$11$ & $0.0000$ & n/a & $0.0000$ & n/a \\
 \bottomrule
-\end{tabular*}
-
-\end{table*}
+\end{tabular}%
+}
+\end{table}
 
 The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then vanishes once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold as a graded amplifier of the how-asked effect. The logged column re-scores the actual realized disclosures of the primary experiment rather than a fresh sample; the substance-use subset's leading rate there ($0.439$, $522/1188$ facts) matches the pooled G1 logged rate of $0.4426$ (Appendix~H). The two columns therefore agree in direction, and we report both rather than treating either magnitude as the claim.
 
-\section*{Appendix N: Representation-Matched Judge Probe}
+\section*{Appendix N: Matched Judge Probe}
 
 To separate the questions' visibility from the other differences between the clean evidence list and the full dialogue, we re-run the judge with the clean list plus the clinician's question text, leaving every disclosed fact unchanged. We score the 398 G1 cases on both arms with four judges (qwen-max, qwen-plus, deepseek-chat, glm-4-plus), majority vote over three runs. Table~\ref{tab:rep_matched} reports $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$.
 

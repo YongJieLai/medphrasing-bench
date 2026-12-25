@@ -29,7 +29,7 @@
   \par\vspace{4pt}%
 }
 
-\title{When How You Ask Flips the Diagnosis: \\ Threshold Amplification of Concealable Evidence}
+\title{When How You Ask Flips the Diagnosis: \\ Disclosure Policies and Representation Artifacts in LLM Medical Interviews}
 
 \author{Anonymous}
 
@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-In existing LLM-based medical interviews, no simulator we review lets how the question is asked govern what is disclosed; in clinical encounters, wording shapes disclosure. We introduce PhrSim, to our knowledge the first patient simulator to incorporate \emph{how the question is asked} into the disclosure function as an explicit, experimentally controlled input, and an interactive questioning evaluation (IQE) task in which a blind judge sees only disclosed evidence. Under a specified disclosure policy, open questioning flips a diagnosis relative to leading questioning, and we advance a falsifiable hypothesis that this sensitivity concentrates where the key evidence is \emph{concealable} and gated by a count or conjunctive threshold, shrinking or reversing away from it. On a directed synthetic pool of 398 behavior-defined cases, open questioning raises diagnostic accuracy over leading questioning by a configuration-dependent $+35.93$ percentage points, versus $+1.46$ points (equivalence not established) on a 137-case organic control.
+In existing LLM-based medical interviews, no simulator we review lets how the question is asked govern what is disclosed; in clinical encounters, wording shapes disclosure. We introduce PhrSim, to our knowledge the first patient simulator to incorporate \emph{how the question is asked} into the disclosure function as an explicit, experimentally controlled input, and an interactive questioning evaluation (IQE) task in which a blind judge sees only disclosed evidence. Under a specified disclosure policy, open questioning improves diagnostic accuracy over leading questioning by a configuration-dependent $+35.93$ percentage points on a 398-case behavior-defined pool, versus $+1.46$ points (equivalence not established) on a 137-case organic control. Blind judging further exposes a representation artifact: replacing full dialogues with clean evidence lists collapses $\sim$91\% of the effect, so endpoint-only scoring conflates information acquisition with downstream interpretation. We additionally advance a falsifiable hypothesis that this sensitivity concentrates where the key evidence is \emph{concealable} and gated by a count or conjunctive threshold, shrinking or reversing away from it.
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -61,7 +61,7 @@ This work uses only synthetic cases: no real patient data or protected health in
 
 \clearpage
 
-\section*{Appendix A: Main Results Table (Full Specification)}
+\section*{Appendix A: Main Results Table}
 
 We detail the three evaluation pools summarized in Table~\ref{tab:main} (Section~5.3).
 

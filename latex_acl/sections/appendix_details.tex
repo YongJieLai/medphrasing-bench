@@ -1,4 +1,4 @@
-\section*{Appendix B: Judge Counterfactual Classification}
+\section*{Appendix B: Judge Counterfactuals}
 
 The blind counterfactual screen divides the 77 sensitive-history cases into five groups.
 
@@ -21,7 +21,7 @@ Structurally non-concealable & 3 & 4\% & no concealable history fact (deletion v
 \end{tabular*}
 \end{table*}
 
-\section*{Appendix C: Breadth-Pool Robustness (Full Breakdown)}
+\section*{Appendix C: Breadth-Pool Robustness}
 
 The effect replicates in direction on the unfiltered breadth pool. In a 1{,}000-case sample from the 5{,}049-case pool (seed 42), disease-level accuracy falls from $0.9670$ under open questioning to $0.5770$ under leading questioning. The $+39.00$-point gap (McNemar 398:8, $p = 2.1\times10^{-106}$) is close to the depth-pool result of $+35.93$. Seeds 123 and 2024 yield $+17.10$ (180:9, $p = 1.9\times10^{-42}$) and $+11.20$ (118:6, $p = 4.4\times10^{-28}$), respectively. All three estimates are positive, but their size varies, so we report a range ($+11.2$ to $+39.0$). The depth-pool filter excludes organic, floor, anomalous, and structurally non-concealable cases (Appendix~B). Without this filter, the sample composition (and hence the magnitude) can vary across draws.
 
@@ -47,7 +47,7 @@ The gpt-4o clinician's leading arm collapses for a different reason than stronge
 \noindent\textbf{The primary qwen-flash clinician shows no such coverage asymmetry.} In the main setting, leading wording does not make the clinician ask less. qwen-flash averages $15.5$ turns under leading versus $12.9$ under open questioning, and names the sensitive slot in a \emph{larger} share of its turns under leading ($49.0\%$ vs.\ $40.3\%$). Consequently $83.7\%$ of leading-arm cases still disclose at least one sensitive fact (versus $100\%$ open), and the disclosure gap ($0.998$ vs.\ $0.443$) reflects the patient's response to leading wording rather than a coverage shortfall. The $+35.93$-point gap is thus not attributable to the leading arm asking less.
 
 
-\section*{Appendix E: Deterministic Rule Counter, Disclosure-Rate Sensitivity, and Deletion-Order Robustness}
+\section*{Appendix E: Counter and Sensitivities}
 
 Deterministic DSM-5 rule counter (M3). To isolate criterion arithmetic from LLM semantics, we map disclosed facts to criterion counts using our operationalization of DSM-5. Our counter requires $\ge2$ of 11 criteria for substance use, $\ge3$ for behavioral addictions, and both binge eating \emph{and} compensatory behaviors for bulimia. On the 398 behavior-defined cases, it reproduces the direction and criterion line but overstates the gap ($+55.78$ vs.\ $+35.93$, a $1.55\times$ difference, Section~5.4, Table~\ref{tab:rule_counter}). Agreement with the LLM judge reaches 0.9950 (396/398) under open questioning and 0.7613 (303/398) under leading questioning. Rule accuracy follows $0.000 \rightarrow 0.000 \rightarrow 0.746 \rightarrow 1.000 \rightarrow 1.000$ for $k = 0 \rightarrow 4$ retained facts. The $+0.746$ step at $k = 1 \rightarrow 2$ matches the substance-use criterion ($\ge2/11$), locating the criterion line by arithmetic, independently of LLM semantics.
 
@@ -125,7 +125,7 @@ bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies bi
 
 Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because the most decisive facts remain. For bulimia, retaining the compensatory behavior until last can suffice for the judge to infer the diagnosis. This shifts the apparent break depth. The conjunctive DSM-5 rule has no count threshold, so the ``no'' for bulimia reflects a rule the judge satisfies by inference from partial evidence rather than by strict conjunction; it still amplifies the diagnosis, just through a different route. For the largest class, both orders locate the break at the same arithmetic criterion line.
 
-\section*{Appendix F: Four Information-Collection Outlets}
+\section*{Appendix F: Four Collection Outlets}
 
 Of four outlets, only disclosure affects diagnosis (Section~5.1). We report rates for each manipulated arm with open in parentheses. The agreement row also gives the closed rate.
 
@@ -147,7 +147,7 @@ Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (ad
 \end{tabular*}
 \end{table*}
 
-\section*{Appendix G: Patient Simulators and the Absent ``How-Asked'' Effect}
+\section*{Appendix G: The ``How-Asked'' Effect}
 
 We compare whether LLM patient simulators let how the question is asked govern disclosure.
 
@@ -218,8 +218,8 @@ leading & 0.3965 & 0.4426 & 22\% \\
 \begin{enumerate}
 \item Directed synthetic pool. We observe $+35.93$ where sensitive history alone distinguishes diagnoses (98.8\% counterfactual-filter pass rate). This design isolates question wording. The magnitude does not extrapolate to real mixed-case pools. The 50/50 mix illustrates how the gap varies with composition and does not estimate clinical prevalence (Section~5.3).
 \item Prospective replication inherits the $\Delta$-table. The observational analysis sets deletion priority, so the test is not \emph{fully} independent. Reversing the order (least discriminative first, Appendix~E) preserves the break for the largest class (substance use, $\ge2/11$). In bulimia, retaining compensatory behavior until last can suffice for diagnosis, shifting the \emph{apparent} depth of the break. The threshold criterion, whether a count or a conjunctive rule, stays fixed.
-\item Literature-anchored disclosure. PhrSim is hand-parameterized. Simulated dialogue supplies the joint structure, while surveys and recorded interviews inform the rates and directions. The direction is anchored, but calibration accuracy remains open. Our conclusions concern the direction and the threshold amplification of the effect (Section~4.1).
+\item Literature-anchored disclosure. PhrSim is hand-parameterized. Simulated dialogue supplies the joint structure, while surveys and recorded interviews inform the rates and directions. The direction is anchored, but calibration accuracy remains open. Our conclusions concern the direction of the disclosure effect (Section~4.1); the threshold amplification is an open hypothesis (Appendix~I).
 \item The ``uniform suppression'' claim is directional. We find no evidence of preferential suppression ($p = 0.906$). The threshold mechanism does not require perfect uniformity.
 \item Replication across vendors. We use one primary judge (qwen-max) and one patient/clinician model (qwen-flash). The direction replicates across four replacement judges, four clinician backbones, and four patient backbones spanning four vendors (Section~5.6).
-\item LLM-judged diagnosis and inferred threshold. LLMs make every diagnostic judgment in the main pipeline. We infer the threshold from the dose curve and DSM-5 criteria without measuring a cognitive mechanism. Cross-judge replication reduces dependence on any one model but cannot exclude shared biases. Clinicians assess the \emph{disclosure} premise. The \emph{diagnostic} judgment has only a partial check. A zero-LLM rule counter reproduces the break \emph{location} through criterion arithmetic. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. Our central claim concerns the threshold amplification (which diagnoses are most vulnerable to wording), and the magnitude is configuration-dependent. All downstream results depend on the disclosure premise (Appendix~L). Each of the five clinicians blinded to the hypothesis rated withholding more likely for shame topics than for non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$). Their ratings across 30 vignettes assess simulator plausibility. Human validation of the diagnostic judgment remains open.
+\item LLM-judged diagnosis and inferred threshold. LLMs make every diagnostic judgment in the main pipeline. We infer the threshold from the dose curve and DSM-5 criteria without measuring a cognitive mechanism. Cross-judge replication reduces dependence on any one model but cannot exclude shared biases. Clinicians assess the \emph{disclosure} premise. The \emph{diagnostic} judgment has only a partial check. A zero-LLM rule counter reproduces the break \emph{location} through criterion arithmetic. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. Our demonstrated claims are the controlled, policy-indexed disclosure effect and the judge-representation artifact; the threshold amplification (which diagnoses are most vulnerable to wording) is a falsifiable hypothesis with mixed evidence, not a demonstrated mechanism, and the magnitude is configuration-dependent. All downstream results depend on the disclosure premise (Appendix~L). Each of the five clinicians blinded to the hypothesis rated withholding more likely for shame topics than for non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$). Their ratings across 30 vignettes assess simulator plausibility. Human validation of the diagnostic judgment remains open.
 \end{enumerate}
