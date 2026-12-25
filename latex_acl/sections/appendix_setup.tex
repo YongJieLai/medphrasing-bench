@@ -163,3 +163,50 @@ All five clinicians rated withholding more likely on Q1 for shame topics than fo
 One clinician gave an angina vignette a Q1 rating of $5$, compared with $1$--$3$ for the other four. Excluding this rating leaves the conclusions unchanged.
 
 \noindent\textbf{Why this human check, and why only this one.} Our central assumption is \emph{behavioral}. Patients may withhold concealable history under leading questions. Both the threshold amplification (Section~5.4) and the concealability gating of the effect (Section~5.3) depend on this premise. We therefore ask clinicians to assess disclosure. The diagnostic judge has a separate check. We score its diagnoses against an LLM-checked gold standard, and a zero-LLM DSM-5 rule counter reproduces the direction and break \emph{location} (Section~5.4, Appendix~E). The counter constrains \emph{where} the break falls. The \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor. The counter uses no LLM semantics but shares the same disclosure function. Its leading-arm accuracy ($0.4422$) closely tracks the disclosure rate ($0.4426$). It therefore checks the arithmetic of the criterion without independently validating the diagnoses. Clinician re-scoring could assess those diagnoses but would leave the disclosure premise untested. Varying question wording in real clinical encounters would require ethical and logistical arrangements beyond the scope of this methods study. We therefore focus on face validity. Five clinicians blinded to the hypothesis assess whether the simulated disclosure behavior underlying our results is clinically plausible.
+
+\section*{Appendix M: Threshold Isolation Sweep}
+
+To isolate the diagnostic rule from the disclosure function and from disease family, we hold the disclosure distribution fixed and vary only the rule. We take the 297 substance-use cases and re-score the same open-versus-leading disclosure (open rate 1.0, leading rate 0.4426, seed 42) under a sweep of count rules ``$\ge k$ criteria met'' for $k=1,\dots,11$. Every case's criterion map encodes exactly four representative DSM-5 criteria, so $k>4$ makes both arms negative by construction. Table~\ref{tab:threshold_sweep} reports the wording gap $\Delta(k)$ for the sampled disclosure and, as a zero-sampling check, for the actual logged disclosures.
+
+\begin{table*}[t]
+\centering\small
+\caption{The wording gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
+\label{tab:threshold_sweep}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sampled disclosure} & \multicolumn{2}{c}{Logged disclosures} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+$k$ & $\Delta(k)$ & $b{:}c$ ($p$) & $\Delta(k)$ & $b{:}c$ ($p$) \\
+\midrule
+1 & $+0.1044$ & $31{:}0$ ($9.3{\times}10^{-10}$) & $+0.0539$ & $16{:}0$ ($3.1{\times}10^{-5}$) \\
+2 (DSM-5 $\ge2/11$) & $+0.4377$ & $130{:}0$ ($1.5{\times}10^{-39}$) & $+0.1414$ & $42{:}0$ ($4.6{\times}10^{-13}$) \\
+3 & $+0.7643$ & $227{:}0$ ($9.3{\times}10^{-69}$) & $+0.2121$ & $63{:}0$ ($2.2{\times}10^{-19}$) \\
+4 (all criteria) & $+0.9630$ & $286{:}0$ ($1.6{\times}10^{-86}$) & $+0.3603$ & $107{:}0$ ($1.2{\times}10^{-32}$) \\
+$5$--$11$ & $0.0000$ & n/a & $0.0000$ & n/a \\
+\bottomrule
+\end{tabular*}
+
+\end{table*}
+
+The sweep is arithmetic, not a new LLM estimate: with open disclosure near saturation, the gap is largest at the strictest surviving rule, then collapses once both arms are negative. Its value is that it isolates the rule from the disclosure function and from disease family, so the monotone rise of $\Delta(k)$ shows the threshold as a graded amplifier of the wording effect. The 0.4426 leading rate is the pooled G1 rate; the substance-use-specific logged rate is higher (about 0.81), which is why the logged column is smaller. We report both so that the direction, not the magnitude, is the claim.
+
+\section*{Appendix N: Representation-Matched Judge Probe}
+
+To separate the questions' visibility from the other differences between the clean evidence list and the full dialogue, we re-run the judge with the clean list plus the clinician's question text, leaving every disclosed fact unchanged. We score the 398 G1 cases on both arms with four judges (qwen-max, qwen-plus, deepseek-chat, glm-4-plus), majority vote over three runs. Table~\ref{tab:rep_matched} reports $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Appending the clinician's question text to the clean list lowers accuracy on the leading arm in all four judges; the open arm shows no consistent sign. $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$, discordant pairs ($b{:}c$) in parentheses. McNemar $p$ values, left to right, are $2.5{\times}10^{-6}$, $2.5{\times}10^{-7}$, $0.081$, and $0.089$ on the leading arm, and $0.049$, $1.6{\times}10^{-6}$, $0.33$, and $0.79$ on the open arm.}
+\label{tab:rep_matched}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Arm & qwen-max & qwen-plus & deepseek-chat & glm-4-plus \\
+\midrule
+leading & $-0.1256$ ($81{:}31$) & $-0.1407$ ($87{:}31$) & $-0.0477$ ($63{:}44$) & $-0.0452$ ($59{:}41$) \\
+open & $-0.0226$ ($13{:}4$) & $-0.0578$ ($24{:}1$) & $+0.0126$ ($6{:}11$) & $+0.0050$ ($6{:}8$) \\
+\bottomrule
+\end{tabular*}
+
+\end{table*}
+
+All four judges move in the same direction on the leading arm, so the leading questions' text alone, stripped of the patient's hedging, denials, and off-topic content, is enough to bias the judge. Only the same-vendor judges (qwen-max, qwen-plus) reach significance, however, and the open arm is sign-inconsistent. We therefore read this as an input-representation sensitivity: question visibility is one component of the $\sim$91\% unblinded gap, and its cross-vendor strength remains to be established.
