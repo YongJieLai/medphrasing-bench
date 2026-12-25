@@ -6,7 +6,7 @@ The blind counterfactual screen divides the 77 sensitive-history cases into five
 \caption{Judge counterfactual on 77 sensitive-history cases: the sensitive history is disease evidence only for behavior-defined disorders.}
 \label{tab:counterfactual_app}
 \centering\footnotesize
-\begin{tabular}{@{}p{3.6cm}ccp{7.4cm}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{3.6cm}cc>{\raggedright\arraybackslash}p{7.4cm}@{}}
 \toprule
 \textbf{Category} & \textbf{n} & \textbf{\%} & \textbf{Interpretation} \\
 \midrule
@@ -18,7 +18,7 @@ Structurally non-concealable & 3 & 4\% & no concealable history fact (deletion v
 \midrule
 \textbf{Total} & \textbf{77} & \textbf{100\%} & \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 \section*{Appendix C: Breadth-Pool Robustness (Full Breakdown)}
@@ -33,7 +33,7 @@ The main effect replicates across judges and vendors. We regenerate evidence lis
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{figs/fig_replication.pdf}
+\includegraphics[width=\textwidth]{figs/fig_replication.pdf}
 \caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting. (a) A 3-role $\times$ 4-vendor matrix on the behavior-defined pool reproduces the primary $+35.93$ (144:1) in direction; the gpt-4o clinician is an outlier at $+80.90$. (b) Three breadth-pool seeds stay positive but the magnitude is seed-sensitive ($+11.20$--$+39.00$); a non-blind judge inflates the gap to $+47.24$. (c) The organic control remains near null under every patient backbone (all within the $\pm3$pp equivalence band).}
 \label{fig:replication}
 \end{figure*}
@@ -53,7 +53,7 @@ Deterministic DSM-5 rule counter (M3). To isolate criterion arithmetic from LLM 
 \caption{Deterministic DSM-5 rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+55.78$ (222:0, $p = 2.97\times10^{-67}$) versus the judge's $+35.93$ (144:1, $p = 6.55\times10^{-42}$).}
 \label{tab:rule_counter}
 \centering\footnotesize
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
 \textbf{Arm} & \textbf{Rule} & \textbf{LLM} \\
 \midrule
@@ -62,14 +62,14 @@ leading & 0.4422 & 0.6357 \\
 \midrule
 $\Delta$ (open $-$ leading) & \textbf{$+55.78$} & \textbf{$+35.93$} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \begin{table}[H]
 \caption{Dose decomposition: case counts and marginal diagnostic drop at each number of concealed behavior facts. The curve is sharply non-linear: a single lost fact is nearly redundant, but losing 3--4 facts breaks the diagnosis.}
 \label{tab:dose}
 \centering\small
-\begin{tabular}{@{}ccc@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccc@{}}
 \toprule
 \textbf{$k$ concealed} & \textbf{Cases} & \textbf{Marginal drop} \\
 \midrule
@@ -79,7 +79,7 @@ $\Delta$ (open $-$ leading) & \textbf{$+55.78$} & \textbf{$+35.93$} \\
 3 & 142 & 0.507 \\
 4 & 47 & 1.000 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 Disclosure-rate sensitivity (M4). Varying only the closed arm leaves the open-versus-leading gap ($+35.93$ points) unchanged. The open $-$ closed gap follows a U-shaped profile across settings. It is smallest and non-significant at the 0.578 anchor ($+1.26$pp, $p=0.125$) and significant at both extremes ($+8.04$pp, $p=4.7\times10^{-10}$ and $+7.54$pp, $p=1.5\times10^{-8}$) and the 0.400 midpoint ($+2.01$pp, $p=0.022$).
@@ -88,7 +88,7 @@ Disclosure-rate sensitivity (M4). Varying only the closed arm leaves the open-ve
 \caption{Closed-arm disclosure-rate perturbation: three-arm paired difference (open $-$ closed). The headline open $-$ leading $+35.93$ is invariant across all four configurations.}
 \label{tab:m4_sensitivity}
 \centering\footnotesize
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
 \textbf{Configuration} & \textbf{1-turn} & \textbf{Cum.} & \textbf{Closed} & \textbf{o$-$c} & \textbf{$p$} \\
 \midrule
@@ -97,7 +97,7 @@ closed\_anchor\_058 & 0.5845 & 0.9606 & 0.9824 & $+1.26$ (6:1)  & $0.125$ \\
 closed\_mid\_040    & 0.4066 & 0.9625 & 0.9749 & $+2.01$ (9:1)  & $2.2\times10^{-2}$ \\
 closed\_low\_022    & 0.2157 & 0.7781 & 0.9196 & $+7.54$ (31:1) & $1.5\times10^{-8}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 The closed $-$ leading gap remains significant across all four settings ($+27.89$ to $+34.67$ points), preserving the order open $>$ closed $>$ leading. We lower the single-turn margin by decreasing hide$=0$ and increasing hide$=1$ together. This change need not translate monotonically into the cumulative disclosure rate that drives accuracy.
@@ -110,7 +110,7 @@ Deletion-order robustness. Removing the most discriminative facts first can stee
 \caption{Deletion-order sensitivity of the threshold break (150-case sample). Criterion gap $=$ accuracy at the DSM-5 criterion count minus one fact below it, under most- vs.\ least-discriminative-first deletion; the break is held when a clear positive gap persists under both orders.}
 \label{tab:deletion_order}
 \centering\footnotesize
-\begin{tabular}{@{}lcccl@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccl@{}}
 \toprule
 \textbf{Class (criterion)} & \textbf{Most-first} & \textbf{Least-first} & \textbf{Held} & \textbf{Cause} \\
 \midrule
@@ -118,7 +118,7 @@ substance-use ($\ge2/11$) & $+0.311$ & $+0.328$ & yes & criteria spread across 1
 behavioral ($\ge3$) & $+0.228$ & $+0.167$ & yes & criteria spread across $\ge6$ facts \\
 bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies binge \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because the most decisive facts remain. For bulimia, retaining the compensatory behavior until last can suffice for the judge to infer the diagnosis. This shifts the apparent break depth. The conjunctive criterion has no count threshold, so the ``no'' for bulimia reflects a conjunctive threshold without a countable break; it still amplifies the diagnosis, just through a different rule. For the largest class, both orders locate the break at the same arithmetic criterion line.
@@ -131,7 +131,7 @@ Of four outlets, only disclosure affects diagnosis (Section~5.1). We report rate
 \caption{Four information-collection outlets and whether each reaches the diagnosis.}
 \label{tab:outlets}
 \centering\footnotesize
-\begin{tabular}{@{}llrrl@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrl@{}}
 \toprule
 \textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diag.} \\
 \midrule
@@ -142,7 +142,7 @@ Completeness & multi-barreled & 0.9002 (0.9214) & 0.9017 (0.9172) & No ($<$1 pt)
 Spillover & back-chunking & 0.3037 (0.0219) & 0.3983 (0.0966) & No ($<$1 pt) \\
 Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (adds no information) \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 \section*{Appendix G: Patient Simulators and the Absent ``How-Asked'' Effect}
@@ -154,7 +154,7 @@ We compare how LLM patient simulators use question wording to govern disclosure.
 \label{tab:simulators}
 \centering
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Simulator} & \textbf{How the patient decides what to say} & \textbf{Role of the question's phrasing} \\
 \midrule
@@ -170,7 +170,7 @@ DIPSY \cite{dipsy} & Profile-grounded simulator; selective disclosure of diagnos
 ClinVerse \cite{clinverse} & 150k EHR-derived cases; rule-based trajectory scoring & Absent (information gated by whether the unit was queried) \\
 US Triage Bench \cite{ustriagebench} & Deciding facts withheld until asked; physician-adjudicated triage & Absent (facts gated behind asking the right question) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
 \section*{Appendix H: Calibration Tables}
@@ -182,7 +182,7 @@ We report the three distributions governing disclosure (Section~4.1) and compare
 \caption{The three conditional distributions that drive PhrSim's disclosure.}
 \label{tab:distributions}
 \small
-\begin{tabular}{@{}p{5.7cm}p{3.0cm}p{6.3cm}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
 \toprule
 \textbf{Distribution} & \textbf{Drives} & \textbf{Value} \\
 \midrule
@@ -190,7 +190,7 @@ $P(\text{relevance} \mid \text{openness})$ & Spillover rate & closed 4.9\% / sem
 $P(\text{definiteness} \mid \text{leadingness})$ & Agreement rate & neutral 14.2\% / mild 36.1\% / strong 51.6\% \\
 $P(\text{completeness} \mid \text{multi-barreled})$ & Missing-answer rate & single 2.8\% / multi 8.0\% \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 \begin{table}[H]
@@ -198,7 +198,7 @@ $P(\text{completeness} \mid \text{multi-barreled})$ & Missing-answer rate & sing
 \caption{Simulator disclosure rate versus the Callon anchors it is parameterized from.}
 \label{tab:calibration}
 \footnotesize
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
 \textbf{Wording} & \textbf{Per-turn analytic} & \textbf{16-turn cum.} & \textbf{Callon} \\
 \midrule
@@ -206,7 +206,7 @@ open & 0.8945 & 1.0000 & 100\% \\
 closed & 0.6170 & 0.7770 & 58\% \\
 leading & 0.3965 & 0.4426 & 22\% \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \section*{Appendix I: Limitations (Full)}
@@ -226,7 +226,7 @@ To isolate the diagnostic rule from the disclosure function and from disease fam
 
 \begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{Sampled disclosure} & \multicolumn{2}{c}{Logged disclosures} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5}
@@ -238,7 +238,7 @@ $k$ & $\Delta(k)$ & $b{:}c$ ($p$) & $\Delta(k)$ & $b{:}c$ ($p$) \\
 4 (all criteria) & $+0.9630$ & $286{:}0$ ($1.6{\times}10^{-86}$) & $+0.3603$ & $107{:}0$ ($1.2{\times}10^{-32}$) \\
 $5$--$11$ & $0.0000$ & n/a & $0.0000$ & n/a \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{The wording gap $\Delta(k)$ under a sweep of count rules, holding disclosure fixed (substance-use, $n=297$). ``Logged disclosures'' replaces the sampled disclosure with the actual logged disclosures. The gap grows monotonically with rule strictness up to the number of criteria and vanishes past it.}
 \label{tab:threshold_sweep}
 \end{table*}
@@ -251,14 +251,14 @@ To separate the questions' visibility from the other differences between the cle
 
 \begin{table*}[t]
 \centering\footnotesize
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
 Arm & qwen-max & qwen-plus & deepseek-chat & glm-4-plus \\
 \midrule
 leading & $-0.1256$ ($81{:}31$) & $-0.1407$ ($87{:}31$) & $-0.0477$ ($63{:}44$) & $-0.0452$ ($59{:}41$) \\
 open & $-0.0226$ ($13{:}4$) & $-0.0578$ ($24{:}1$) & $+0.0126$ ($6{:}11$) & $+0.0050$ ($6{:}8$) \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Appending the clinician's question text to the clean list lowers accuracy on the leading arm in all four judges; the open arm shows no consistent sign. $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$, discordant pairs ($b{:}c$) in parentheses. McNemar $p$ values, left to right, are $2.5{\times}10^{-6}$, $2.5{\times}10^{-7}$, $0.081$, and $0.089$ on the leading arm, and $0.049$, $1.6{\times}10^{-6}$, $0.33$, and $0.79$ on the open arm.}
 \label{tab:rep_matched}
 \end{table*}

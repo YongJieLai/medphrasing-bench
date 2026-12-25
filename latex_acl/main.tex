@@ -14,6 +14,7 @@
 \usepackage{mathtools}
 \usepackage{amsthm}
 \usepackage{float}
+\usepackage{tabularx}
 
 \usepackage[review]{acl}
 
@@ -69,7 +70,7 @@ We detail the three evaluation pools summarized in Table~\ref{tab:main} (Section
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{@{}p{5.0cm}ccccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{5.0cm}ccccc@{}}
 \toprule
 \textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
 \midrule
@@ -88,7 +89,7 @@ Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 \midrule
 \textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Where the $+35.93$-point open-versus-leading gap comes from, per diagnostic template. ``Loss'' counts cases open judges correctly and leading judges wrong; ``net loss'' subtracts the reverse. The total net loss 143/398 reproduces the $+35.93$ gap (McNemar $144:1$ in Table~\ref{tab:main}).}
 \label{tab:per_template_dose}
 \end{table*}
