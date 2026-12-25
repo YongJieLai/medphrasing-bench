@@ -29,7 +29,7 @@ $-$ spillover, conservative disclosure bound & $+0.163$ \\
 \end{tabular*}
 \end{table}
 
-PhrSim has three layers. The statistical layer samples the number, definiteness, and completeness of disclosed items from the calibration tables. The rule layer sets the patient's stance from disclosure-cost and phrasing priors. The selection layer chooses \emph{which} facts to report without access to \texttt{is\_key}, preventing the ``textbook patient'' shortcut of using that flag to volunteer the most diagnostic fact first.
+PhrSim has three layers. The statistical layer samples the number, definiteness, and completeness of disclosed items from the calibration tables, conditioned on the remaining fact budget and the turn index. The rule layer sets the patient's stance from disclosure-cost and phrasing priors. The selection layer chooses \emph{which} facts to report without access to \texttt{is\_key}, preventing the ``textbook patient'' shortcut of using that flag to volunteer the most diagnostic fact first. Each concealable fact is assigned a persistent hide state once, before any question, and a fact sampled to hide is never disclosed; disclosure is thus a sequential draw from a finite, pre-partitioned fact pool, not an independent per-turn retry, so the cumulative rate stays below $1-(1-p)^n$ (Appendix~H).
 
 \subsection{Questioning Style Meter (QSM)}
 
