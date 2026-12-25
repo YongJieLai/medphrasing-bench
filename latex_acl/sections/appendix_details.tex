@@ -44,6 +44,8 @@ The direction persists when we replace the clinician or patient. Holding qwen-ma
 
 The gpt-4o clinician's leading arm collapses for a different reason than stronger wording. Both arms parse the fixed prompt as \texttt{strong} leadingness, so the wording instruction is applied; the collapse is coverage, not phrasing. gpt-4o averages $4.7$ turns versus $15.5$ for qwen-flash, and its questions rarely name the sensitive substance-use slot ($12.6\%$ of cases touch it at least once, versus $84.4\%$; only $3.2\%$ of its turns contain a substance keyword, versus $37.5\%$). It stays on generic mood and somatic screening (anxiety, sleep, appetite, energy, concentration) and stops early, so sensitive-history disclosure is $11.6\%$ ($177/1525$) versus $42.8\%$ ($653/1525$), and $67.8\%$ of cases disclose nothing (versus $20.1\%$). The outlier magnitude is thus driven by poorer coverage, not by stronger leading.
 
+\noindent\textbf{The primary qwen-flash clinician shows no such coverage asymmetry.} In the main setting, leading wording does not make the clinician ask less. qwen-flash averages $15.5$ turns under leading versus $12.9$ under open questioning, and names the sensitive slot in a \emph{larger} share of its turns under leading ($49.0\%$ vs.\ $40.3\%$). Consequently $93.7\%$ of leading-arm cases still disclose at least one sensitive fact (versus $100\%$ open), and the disclosure gap ($0.998$ vs.\ $0.792$) reflects the patient's response to leading wording rather than a coverage shortfall. The $+35.93$-point gap is thus not attributable to the leading arm asking less.
+
 
 \section*{Appendix E: Deterministic Rule Counter, Disclosure-Rate Sensitivity, and Deletion-Order Robustness}
 
