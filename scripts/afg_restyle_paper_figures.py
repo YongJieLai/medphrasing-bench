@@ -48,13 +48,23 @@ MID = "#7B8794"
 NPG = ["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F",
        "#8491B4", "#91D1C2", "#DC0000", "#7E6148", "#B09C85"]
 
-C_CONCEAL_LEAD = NPG[0]   # red   (flips)
-C_CONCEAL_OPEN = NPG[4]   # light red
-C_NONC_LEAD = NPG[3]      # deep blue (stable)
-C_NONC_OPEN = NPG[5]      # light blue
-C_TEAL = NPG[2]           # green
-C_LBLUE = NPG[1]          # light blue
-C_REF = "#AAB3BE"         # reference grey
+# 语义化配色（Nature NPG 官方色板，色盲友好）：
+#   提问方式三臂用「色相」区分，而非同一色相的深浅；效应量用蓝（正向），阈值用红（警示）。
+C_BLUE   = "#3C5488"   # NPG[3] deep blue  — open（开放式提问，正面/冷静）
+C_CYAN   = "#4DBBD5"   # NPG[1] cyan       — closed（封闭式提问，中间态）
+C_RED    = "#E64B35"   # NPG[0] red        — leading（诱导式提问，警示）/ 阈值强调
+C_GREEN  = "#00A087"   # NPG[2] green      — 连续变量（剂量曲线）/ deepseek-chat
+C_ORANGE = "#F39B7F"   # NPG[4] orange     — qwen-plus / non-blind（离群值）
+C_LAV    = "#8491B4"   # NPG[5] light blue — 有机对照 / 弱化
+C_REF    = "#AAB3BE"   # reference grey
+
+# 兼容旧名（避免遗漏引用）
+C_CONCEAL_LEAD = C_RED
+C_CONCEAL_OPEN = C_ORANGE
+C_NONC_LEAD = C_BLUE
+C_NONC_OPEN = C_LAV
+C_TEAL = C_GREEN
+C_LBLUE = C_CYAN
 
 
 def apply_nature_style(figsize: tuple[float, float]) -> None:
@@ -149,8 +159,8 @@ def fig2_boundary() -> None:
     arms = ["Open", "Closed", "Leading"]
     vals = [0.9950, 0.9146, 0.6357]
     x = np.arange(3, dtype=float)
-    ax.bar(x, vals, width=0.62, color=[C_CONCEAL_OPEN, C_CONCEAL_OPEN, C_CONCEAL_LEAD],
-           edgecolor=[C_CONCEAL_LEAD, C_CONCEAL_LEAD, C_CONCEAL_LEAD], linewidth=0.9, alpha=0.92, zorder=2)
+    ax.bar(x, vals, width=0.62, color=[C_BLUE, C_CYAN, C_RED],
+           edgecolor=[C_BLUE, C_CYAN, C_RED], linewidth=0.9, alpha=0.95, zorder=2)
     for xi, v in zip(x, vals):
         ax.text(xi, v + 0.015, f"{v:.4f}".rstrip("0").rstrip("."), ha="center",
                 va="bottom", fontsize=7.6, fontweight="semibold", color=INK)
@@ -170,8 +180,8 @@ def fig2_boundary() -> None:
     ax = fig.add_subplot(gs[0, 1])
     ovals = [0.9416, 0.9270]
     ox = np.arange(2, dtype=float)
-    ax.bar(ox, ovals, width=0.5, color=[C_NONC_OPEN, C_NONC_LEAD],
-           edgecolor=C_NONC_LEAD, linewidth=0.9, alpha=0.92, zorder=2)
+    ax.bar(ox, ovals, width=0.5, color=[C_LAV, C_BLUE],
+           edgecolor=[C_LAV, C_BLUE], linewidth=0.9, alpha=0.95, zorder=2)
     for xi, v in zip(ox, ovals):
         ax.text(xi, v + 0.015, f"{v:.4f}".rstrip("0").rstrip("."), ha="center",
                 va="bottom", fontsize=7.6, fontweight="semibold", color=INK)
@@ -227,7 +237,7 @@ def fig3_threshold() -> None:
     ax = fig.add_subplot(gs[0, 0])
     drop = [0.000, 0.065, 0.239, 0.507, 1.000]
     ns = [59, 62, 88, 142, 47]
-    ax.bar(k, drop, width=0.62, color=C_TEAL, edgecolor=C_TEAL, linewidth=0.8, alpha=0.88, zorder=2)
+    ax.bar(k, drop, width=0.62, color=C_BLUE, edgecolor=C_BLUE, linewidth=0.8, alpha=0.92, zorder=2)
     for xi, v, n in zip(k, drop, ns):
         ax.text(xi, v + 0.03, f"{v:.3f}".rstrip("0").rstrip("."), ha="center",
                 va="bottom", fontsize=7.4, fontweight="semibold", color=INK)
@@ -245,9 +255,9 @@ def fig3_threshold() -> None:
     # (b) prospective fact deletion, three judges
     ax = fig.add_subplot(gs[0, 1])
     curves = {
-        "qwen-max": ("#3C5488", [0.000, 0.400, 0.631, 0.938, 0.967]),
-        "qwen-plus": ("#4DBBD5", [0.000, 0.362, 0.747, 0.956, 0.996]),
-        "deepseek-chat": ("#00A087", [0.007, 0.533, 0.876, 0.953, 0.952]),
+        "qwen-max": (C_BLUE, [0.000, 0.400, 0.631, 0.938, 0.967]),
+        "qwen-plus": (C_ORANGE, [0.000, 0.362, 0.747, 0.956, 0.996]),
+        "deepseek-chat": (C_GREEN, [0.007, 0.533, 0.876, 0.953, 0.952]),
     }
     for name, (color, acc) in curves.items():
         ax.plot(k, acc, color=color, lw=2.0, marker="o", ms=5.0,
@@ -343,13 +353,13 @@ def fig4_replication() -> None:
     # ================= 面板 a：角色 × 厂商矩阵热力图 =================
     ax_mat = fig.add_subplot(gs[0, 0])
     vmin, vmax = 30.0, 85.0
-    im = ax_mat.imshow(delta, cmap="Reds", vmin=vmin, vmax=vmax, aspect="auto")
+    im = ax_mat.imshow(delta, cmap="Blues", vmin=vmin, vmax=vmax, aspect="auto")
     for i in range(3):
         for j in range(4):
             v = delta[i, j]
-            light = v >= 45.0
-            c_main = "white" if light else "#5A3A30"
-            c_sub = "white" if light else "#9A6A55"
+            light = v >= 50.0
+            c_main = "white" if light else "#1F3A5F"
+            c_sub = "white" if light else "#3C5A80"
             ax_mat.text(j, i - 0.15, f"+{v:.2f}", ha="center", va="center",
                         fontsize=7.6, fontweight="bold", color=c_main)
             ax_mat.text(j, i + 0.26, bc[i][j], ha="center", va="center",
@@ -374,7 +384,7 @@ def fig4_replication() -> None:
     o_labels = [b[0] for b in breadth] + [nonblind[0]]
     o_vals = [b[1] for b in breadth] + [nonblind[1]]
     o_bc = [b[2] for b in breadth] + [nonblind[2]]
-    o_colors = [C_TEAL] * 3 + [NPG[7]]
+    o_colors = [C_GREEN] * 3 + [C_ORANGE]
     yb = np.arange(len(o_labels))[::-1]
     ax_other.barh(yb, o_vals, height=0.5, color=o_colors,
                   edgecolor=o_colors, linewidth=0.8, alpha=0.9, zorder=2)
@@ -399,7 +409,7 @@ def fig4_replication() -> None:
     yf = np.arange(len(g2_labels))[::-1]
     ax_flat.axvspan(-3, 3, color=GRID, alpha=0.40, zorder=0)
     ax_flat.axvline(0, color=MID, lw=0.9, zorder=1)
-    g2_colors = ["#3C5488" if g[0] == "Primary" else "#4DBBD5" for g in g2]
+    g2_colors = [C_BLUE if g[0] == "Primary" else C_CYAN for g in g2]
     ax_flat.barh(yf, g2_vals, height=0.5, color=g2_colors,
                  edgecolor=g2_colors, linewidth=0.8, alpha=0.9, zorder=2)
     for yi, (v, d) in zip(yf, zip(g2_vals, [g[2] for g in g2])):
@@ -410,7 +420,7 @@ def fig4_replication() -> None:
                      fontsize=7.2, color=INK,
                      path_effects=[pe.withStroke(linewidth=2.2, foreground="white")])
     for zi in [i for i, v in enumerate(g2_vals) if v == 0.0]:
-        ax_flat.scatter(0, yf[zi], s=40, color="#3C5488", zorder=3,
+        ax_flat.scatter(0, yf[zi], s=40, color=C_BLUE, zorder=3,
                         edgecolor="white", linewidth=1.2)
     ax_flat.set_yticks(yf)
     ax_flat.set_yticklabels(g2_labels, fontsize=7.2)
