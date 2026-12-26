@@ -56,18 +56,18 @@ non-blind judge & \multicolumn{4}{c}{$+47.24$ (blind $+35.93$)} \\
 
 \subsection{The Chain Must Be Read Blind}
 
-\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence, and on the 398-case pool unblinding lifts it from $+35.93$ to $+47.24$; the input-representation change (clean list vs.\ full dialogue) explains $\sim$91\% of the apparent effect. \emph{The blind protocol is a hard requirement, not a nicety.}
+\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence, and on the 398-case pool unblinding lifts it from $+35.93$ to $+47.24$; the input-representation change (clean list vs.\ full dialogue) explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$24\% on the behavior-defined pool---a near-constant absolute drop of about 11 points in both. \emph{The blind protocol is a hard requirement, not a nicety.}
 
 \noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers leading-arm accuracy in all four judges, though only same-vendor judges reach significance (Appendix~N).
 
 \subsection{Where the Effect Is Largest}
 
-\noindent\textbf{The effect is largest where the key evidence is concealable, not merely by disease type.} We test both sides of the concealability contrast (Table~\ref{tab:main}, Figure~\ref{fig:boundary}). On the 398-case behavior-defined pool (G1), open questioning improves accuracy over leading by $+35.93$ points (144:1 discordance, cluster-bootstrap 95\% CI $[+27.8,+44.0]$ across 12 templates; the three disease families range from $+30.98$ to $+54.55$, Appendix~A). On the 137-case organic control (G2), where objective findings suffice, the gap is $+1.46$ points; the TOST 90\% CI $[-0.94,+3.87]$ extends beyond the prespecified $\pm3$pp margin, so equivalence is not established. An unfiltered 1{,}000-case breadth sample (G3) reproduces the direction ($+39.00$, 398:8), though the magnitude varies across seeds ($+17.10$, $+11.20$; Appendix~C). The gap widens overall as the share of behavior-defined cases rises (Figure~\ref{fig:boundary}c), consistent with a role for \emph{concealability}. A two-sample test on the paired open-minus-leading differences shows the G1 effect exceeds the G2 effect by $+34.47$ points ($z = 12.2$, one-sided $p < 10^{-33}$, Appendix~A).
+\noindent\textbf{The effect is largest where the key evidence is concealable, not merely by disease type.} We test both sides of the concealability contrast (Table~\ref{tab:main}, Figure~\ref{fig:boundary}). On the 398-case behavior-defined pool (G1), open questioning improves accuracy over leading by $+35.93$ points (144:1 discordance, cluster-bootstrap 95\% CI $[+27.8,+44.0]$ across 12 templates; the three disease families range from $+30.98$ to $+54.55$, Appendix~A). On the 137-case organic control (G2), where objective findings suffice, the gap is $+1.46$ points; the TOST 90\% CI $[-0.94,+3.87]$ extends beyond the prespecified $\pm3$pp margin, so equivalence is not established. An unfiltered 1{,}000-case breadth sample (G3) reproduces the direction ($+39.00$, 398:8), though the magnitude varies across seeds ($+17.10$, $+11.20$; Appendix~C). The gap widens overall as the share of behavior-defined cases rises (Figure~\ref{fig:boundary}c), consistent with a role for \emph{concealability} ---though this contrast co-varies concealability with diagnostic dependence on the sensitive history, locating where the effect concentrates rather than isolating concealability. A two-sample test on the paired open-minus-leading differences shows the G1 effect exceeds the G2 effect by $+34.47$ points ($z = 12.2$, one-sided $p < 10^{-33}$, Appendix~A).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{figs/fig_boundary.pdf}
-\caption{The effect is gated by concealability, not disease type: (a) an ordered open $>$ closed $>$ leading gradient on behavior-defined cases; (b) a near-null organic control ($+1.46$pp, with equivalence not established); (c) a dose curve where the gap rises overall with the share of behavior-defined cases ($+1.46\to+35.93$pp).}
+\includegraphics[width=0.80\textwidth]{figs/fig_boundary.pdf}
+\caption{The effect tracks concealability, not disease type: (a) an ordered open $>$ closed $>$ leading gradient on behavior-defined cases; (b) a near-null organic control ($+1.46$pp, with equivalence not established); (c) a dose curve where the gap rises overall with the share of behavior-defined cases ($+1.46\to+35.93$pp).}
 \label{fig:boundary}
 \end{figure*}
 
@@ -81,8 +81,8 @@ To separate the threshold from mere history dependence, we test four history-dep
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{figs/fig_threshold.pdf}
-\caption{The diagnostic drop is sharply nonlinear rather than gradual: (a) the marginal diagnostic drop is sharply non-linear in the number of concealed facts ($k$); (b) direct fact deletion across three judges, where accuracy drops steeply past the DSM-5 criterion line ($\ge2$); (c) a zero-LLM rule counter reproduces the same step by criterion arithmetic ($+0.746$ jump at $k=1\to2$).}
+\includegraphics[width=0.80\textwidth]{figs/fig_threshold.pdf}
+\caption{The diagnostic drop is nonlinear rather than gradual: (a) the marginal diagnostic drop is non-linear in the number of concealed facts ($k$); (b) direct fact deletion across three judges, where accuracy rises with retained facts and sharpens near the DSM-5 criterion line ($\ge2$) for some judges (the pooled curves peak at the first retained fact); (c) a zero-LLM rule counter reproduces the same step by criterion arithmetic ($+0.746$ jump at $k=1\to2$).}
 \label{fig:threshold}
 \end{figure*}
 
@@ -96,8 +96,8 @@ To separate the threshold from mere history dependence, we test four history-dep
 
 \subsection{Robustness}
 
-The effect persists across all three roles: four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and magnitude (Table~\ref{tab:main}b); the gpt-4o clinician is an outlier at $+80.90$ without reversing direction, its shorter interviews rarely reaching sensitive history (Appendix~D). Under patient substitution, organic gaps stay small (all $p \ge 0.5$); unblinding inflates the gap ($+47.24$, Section~5.2).
+The effect persists across roles: four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and magnitude (Table~\ref{tab:main}b); the gpt-4o clinician is an outlier at $+80.90$, its shorter interviews rarely reaching sensitive history (Appendix~D). Under patient substitution organic gaps stay small (all $p \ge 0.5$); unblinding inflates the gap ($+47.24$).
 
 \subsection{Summary}
 
-The effect persists across models, pools, and roles: a configuration-dependent $+35.93$ points where the evidence is concealable and far smaller ($+1.46$) where it is not, consistent with the threshold hypothesis.
+The effect persists across models, pools, and roles: $+35.93$ points where the evidence is concealable versus $+1.46$ where it is not.
