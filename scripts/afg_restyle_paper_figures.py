@@ -238,12 +238,11 @@ def fig3_threshold() -> None:
     drop = [0.000, 0.065, 0.239, 0.507, 1.000]
     ns = [59, 62, 88, 142, 47]
     ax.bar(k, drop, width=0.62, color=C_BLUE, edgecolor=C_BLUE, linewidth=0.8, alpha=0.92, zorder=2)
-    for xi, v, n in zip(k, drop, ns):
+    for xi, v in zip(k, drop):
         ax.text(xi, v + 0.03, f"{v:.3f}".rstrip("0").rstrip("."), ha="center",
                 va="bottom", fontsize=7.4, fontweight="semibold", color=INK)
-        ax.text(xi, -0.10, f"n={n}", ha="center", va="top", fontsize=7.2, color=MID)
     ax.set_xticks(k)
-    ax.set_xticklabels(["0", "1", "2", "3", "4"])
+    ax.set_xticklabels([f"{int(xi)}\n(n={n})" for xi, n in zip(k, ns)], fontsize=7.0)
     ax.set_xlabel("Behavior facts concealed (k)")
     ax.set_ylabel("Marginal diagnostic drop")
     ax.set_ylim(0, 1.16)
@@ -266,7 +265,7 @@ def fig3_threshold() -> None:
         rows += [{"panel": "b", "judge": name, "k": int(xi), "diagnostic_accuracy": v}
                  for xi, v in zip(k, acc)]
     ax.axvline(1.5, color=GRID, ls="--", lw=1.0, zorder=1)
-    ax.text(1.56, 0.90, "DSM-5 criterion (≥2)", fontsize=7.2, color=MID, rotation=90, va="top")
+    ax.text(1.58, 0.02, "DSM-5 criterion (≥2)", fontsize=6.4, color=MID, rotation=90, va="bottom")
     ax.set_xticks(k)
     ax.set_xticklabels(["0", "1", "2", "3", "4"])
     ax.set_xlabel("Sensitive-history facts retained (k)")
