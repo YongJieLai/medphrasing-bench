@@ -1,0 +1,59 @@
+\section{Pilot Study}
+
+Our pilot study asks how question wording shapes disclosure and whether this link depends on the patient's ability to withhold evidence.
+
+\subsection{Question Form and Patient Responses}
+
+\noindent\textbf{Different question forms are associated with distinct patterns of patient responses.} We annotated 5{,}325 pairs of physician questions and patient answers from 1{,}501 clinician-authored conversations in MTS-Dialog. We coded each question for openness, leadingness, multi-barreledness, and follow-up depth, and each answer for information content, relevance, definiteness, and completeness (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H). Wording predicts all five response patterns (Table~\ref{tab:h1h5}). Open questions are associated with more information than closed ones ($1.32 \to 2.48$ units) and more frequent spillover ($4.9\% \to 13.2\%$). Leading questions are associated with more bare agreement ($14.2\% \to 51.6\%$), multi-barreled questions leave more parts unanswered ($2.8\% \to 8.0\%$), and deeper follow-up yields more exact answers ($23.2\% \to 74.6\%$). All five contrasts remain significant in a mixed-effects model accounting for within-dialogue correlation.
+
+\begin{table}[H]
+\caption{Question wording changes what patients disclose: five phrasing-to-response effects, each significant, measured on 5{,}325 clinician-authored question--answer pairs.}
+\label{tab:h1h5}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{2.9cm}cc@{}}
+\toprule
+\textbf{Phrasing effect} & \textbf{Size} & \textbf{$p$} \\
+\midrule
+Openness $\to$ info units & $1.32\to2.48$ & $4.9\times10^{-123}$ \\
+Openness $\to$ spillover & $4.9\%\to13.2\%$ & $3.6\times10^{-16}$ \\
+Leading $\to$ agreement & $14.2\%\to51.6\%$ & $5.4\times10^{-43}$ \\
+Multi-barr $\to$ missing & $2.8\%\to8.0\%$ & $3.7\times10^{-6}$ \\
+Follow-up $\to$ exact & $23.2\%\to74.6\%$ & $4.2\times10^{-76}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\takeaway{1}{In clinician-authored dialogue, question wording predicts several dimensions of patient disclosure.}
+
+These associations establish that phrasing shapes disclosure, but they do not yet show that the difference reaches a diagnosis. We therefore turn to whether phrasing-induced disclosure changes the diagnostic outcome, and where it does. 
+
+\subsection{Concealability Gates the Effect}
+
+\noindent\textbf{The effect travels through evidence a patient can withhold rather than through language in general.} Patients can withhold ask-only evidence, whereas lab results and images are available independently. PhrSim sets concealment rates of 0.37 for substance use and 0.24 for sexual history (Section~4.1). Across 30 vignettes, all five clinicians blinded to the hypothesis rated withholding more likely for shame topics than for non-shame symptoms (paired $t(4) = 9.05$, $p = 0.0008$, Appendix~L). They also rated some topics as concealable without labeling them shame-sensitive.
+
+Callon's recorded interviews show how the direction of the effect varies by topic. Open and normalizing questions elicited more disclosure of substance use than leading questions. For antiretroviral non-adherence, negatively framed questions elicited accurate disclosure $3.8\times$ as often as other question types (Section~4.1). Both comparisons concern evidence patients can withhold.
+
+Benchmarks can easily miss this effect. When objective findings suffice, ignoring wording has far smaller cost. When a diagnosis depends on what only a patient can report, the same omission can change the outcome.
+
+\takeaway{2}{Wording can shape a diagnosis by changing what patients disclose when objective findings alone do not suffice.}
+
+\subsection{Research Questions}
+
+These findings expose a gap in evaluation: benchmark built around objective findings can miss the cost of poor wording when evidence is available only by asking. We frame this gap as two research questions.
+\paragraph{RQ1: Evidence Acquisition.}
+Sections 3.1--3.2 establish, observationally, that wording shapes disclosure
+and that concealability gates whether this reaches a diagnosis. RQ1 asks
+whether this link holds causally in a controlled experiment: PhrSim makes
+wording an explicit input, so we can trace whether a question's phrasing
+changes what a patient discloses, and in turn the diagnosis.
+
+\paragraph{RQ2: Evidence Presentation.}
+Even with the same disclosed evidence, the diagnosis can change with how that
+evidence is presented to the judge. RQ2 asks how much of the measured effect
+comes from what the questions elicit and how much from how the evidence is
+presented. A judge who reads the interviewer's wording may be steered by the
+question that produced it, so we evaluate with a blind judge that sees only
+the disclosed evidence, never the wording.
+ 
+
+

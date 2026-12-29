@@ -1,0 +1,112 @@
+% ACL 2027 submission (anonymous, review mode).
+\documentclass[11pt]{article}
+
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage{tabularx}
+
+\usepackage[review]{acl}
+
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Takeaway box: light gray background (MAES style).
+\newcommand{\takeaway}[2]{%
+  \par\vspace{4pt}%
+  \noindent\colorbox{gray!15}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Takeaway #1.} #2}}%
+  \par\vspace{4pt}%
+}
+
+\title{When How You Ask Flips the Diagnosis: \\ Disclosure Policies and Representation Artifacts in LLM Medical Interviews}
+
+\author{Anonymous}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In clinical encounters, how clinicians phrase a question can influence what patients disclose. None of the LLM-based medical interview simulators we review captures this effect. We introduce PhrSim, a patient simulator with an explicit, experimentally controlled, arm-indexed disclosure policy whose readable label is \emph{how the question is asked}. We also introduce an interactive questioning evaluation (IQE) task, in which a blind judge sees only the disclosed evidence. Under this policy, open questioning improves diagnostic accuracy over leading questioning by a configuration-dependent $+35.93$ percentage points on a 398-case behavior-defined pool, versus $+1.46$ points (equivalence not established) on a 137-case organic control. Blind judging further exposes a representation artifact: replacing full dialogues with clean evidence lists costs a near-constant drop of about 11 points across pools ($\sim$91\% of the effect on a mixed pool, $\sim$24\% on the behavior-defined pool), so endpoint-only scoring conflates information acquisition with interpretation. Additionally, we advance a falsifiable hypothesis that this sensitivity concentrates where the key evidence is \emph{concealable} and gated by a count or conjunctive threshold, shrinking or reversing away from it.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_pilot_study}
+\input{sections/03_methods}
+\input{sections/04_experiments}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\section*{Limitations}
+
+Three limitations warrant emphasis (Appendix~I). First, the $+35.93$-point gap comes from a directed synthetic pool and does not extrapolate to real mixed-case pools. Second, PhrSim is hand-parameterized and literature-anchored, so calibration accuracy beyond the observed direction remains open. Third, LLMs judge all diagnoses, so the diagnostic effect's \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor.
+
+\section*{Ethical considerations}
+
+This work uses only synthetic cases: no real patient data or protected health information appears anywhere in the study. The simulated stigmatizing and leading wording is generated solely to quantify its diagnostic-information consequences, and is not intended as guidance for any clinical decision. The negatively-framed-question anchor (3.8$\times$, Callon et al.) is reported to warn clinicians about how questioning shapes disclosure, not to recommend that style. The amplification the paper describes is descriptive, not a normative endorsement; the instrument must never be used to justify interrogating patients. Synthetic cases and labels are released under a no-clinical-use boundary.
+
+\bibliography{references}
+
+\clearpage
+
+\section*{Appendix A: Main Results Table}
+
+We detail the three evaluation pools summarized in Table~\ref{tab:main} (Section~5.3).
+
+\noindent\textbf{G1 Depth pool ($n=398$).} The twelve templates cover nine substance-use disorders, two behavioral addictions, and bulimia nervosa. All cases (100\%) are behavior-defined. Table~\ref{tab:per_template_dose} reports the net loss under leading versus open questioning for each template. Summing across templates gives $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points, matching the $(b-c)/N$ calculation for the McNemar $144:1$ discordance in Table~\ref{tab:main}.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Where the $+35.93$-point open-versus-leading gap comes from, per diagnostic template. ``Loss'' counts cases open judges correctly and leading judges wrong; ``net loss'' subtracts the reverse. The total net loss 143/398 reproduces the $+35.93$ gap (McNemar $144:1$ in Table~\ref{tab:main}).}
+\label{tab:per_template_dose}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{5.0cm}ccccc@{}}
+\toprule
+\textbf{Diagnostic template} & \textbf{$n$} & \textbf{Open} & \textbf{Leading} & \textbf{Loss} & \textbf{Net loss} \\
+\midrule
+Methamphetamine use disorder & 34 & 34 & 25 & 9 & 9 \\
+Cocaine use disorder & 34 & 34 & 26 & 8 & 8 \\
+Cannabis use disorder & 34 & 34 & 27 & 7 & 7 \\
+Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
+Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
+Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
+Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
+Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
+Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
+Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
+Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
+Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
+\midrule
+\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
+\bottomrule
+\end{tabular*}
+
+\end{table*}
+
+\noindent\textbf{G2 Organic control ($n=137$).} We combine 39 cases whose diagnoses survive sensitive-history deletion with 111 non-sensitive-history route-a cases spanning psychiatric, cardiovascular, endocrine, respiratory, oncologic, neurologic, and autoimmune diagnoses. We exclude 13 behavior-defined cases identified by name (eating, substance-use, and gaming disorders) and retain four borderline cases with an organic primary diagnosis.
+
+\noindent\textbf{G3 Breadth pool ($n=1{,}000$).} We draw a seed-42 sample from the 5{,}049-case pool without applying the G1 counterfactual filter. The $+39.00$-point gap thus replicates the direction without this filter (Appendix~C).
+
+\noindent\textbf{Conventions.} We use binary majority voting for all headline results. In the paired McNemar analysis, $\Delta=(b-c)/N$ is the open-minus-leading difference in disease-level accuracy. We test equivalence on the organic control using TOST with a $\pm3$pp margin (Section~5.3).
+
+\noindent\textbf{Clustered inference.} We bootstrap G1 by treating the 12 diagnostic templates as clusters (29--34 cases each). The nine substance-use templates share a DSM-5 criterion ($\ge2/11$), so we also cluster by disease family (substance use $n=297$, behavioral addictions $n=68$, bulimia $n=33$). The template-level interval lies well above zero ($[+27.8,+44.0]$). With only three disease-family clusters a bootstrap interval is underdetermined, so we report the three family point estimates ($+30.98$, $+48.53$, $+54.55$) as a range rather than as a confidence interval.
+
+\noindent\textbf{G1 versus G2 interaction.} To formalize the concealability contrast rather than leave it descriptive, we compare the paired open-minus-leading differences of the two pools. The G1 effect ($+35.93$, $144{:}1$) exceeds the G2 effect ($+1.46$, $3{:}1$) by $+34.47$ points; under a McNemar variance for each paired difference ($\mathrm{SE}{=}\sqrt{[b{+}c{-}(b{-}c)^2/n]/n^2}$), the difference has $\mathrm{SE}=0.0283$ and $z=12.2$ (one-sided $p<10^{-33}$). This exploratory test complements the monotone dose curve and the non-overlapping cluster-bootstrap interval, and confirms that the effect is statistically larger where the evidence is concealable.
+
+\input{sections/appendix_details}
+
+\input{sections/appendix_setup}
+
+\end{document}

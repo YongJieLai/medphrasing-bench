@@ -1,0 +1,48 @@
+\section{Methods}
+
+Three components implement IQE. Our phrasing-calibrated patient simulator (PhrSim) uses question wording to model disclosure. A Questioning Style Meter (QSM) measures \emph{how} clinicians ask. A counterfactual diagnostic benchmark (CoBench) tests whether diagnosis depends on evidence obtainable only by asking. A blind judge closes the chain (Section~4.4).
+
+\subsection{PhrSim}
+
+PhrSim links wording to disclosure by \emph{estimating} response statistics from clinician-authored simulated dialogues. Hand-written rules risk circularity. Gated simulators hardcode the link~\cite{deepmind,maque}, while state-aware and controllable-disclosure simulators parameterize it~\cite{saps,liebig,verisim,meddialbench}.
+
+PhrSim samples disclosure from calibration tables indexed by experimental arm. The lookup key is the question template (open, leading, normalizing, closed, multi-barreled, or back-chunking). QSM scores (Section~4.2) serve only for post hoc attribution and never feed back into sampling.
+
+We use the same 5,325 MTS-Dialog pairs analyzed in Section~3.1, filtered from 5,425 raw pairs (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H).
+
+PhrSim's disclosure function is a hand-parameterized model informed by the literature. We derive its \emph{joint structure} from simulated dialogue, capturing how openness, leadingness, and multi-barreledness combine. For \emph{marginal concealment rates}, we use the Software Advice survey ($n = 3{,}075$) as context for our substance-use (0.37) and medication non-adherence (0.16) settings. SMILE ($n = 2{,}349$) compares alcohol self-reports with medical records. We treat the sexual-history setting (0.24) as an assumption distinct from these survey and medical-record findings~\cite{softwareadvice2014,abidi2018}. We anchor \emph{effect directions} to Callon's recorded interviews. Open and normalizing questions elicited more disclosure of substance use than leading questions~\cite{callon2016jgim}. For antiretroviral non-adherence, negatively framed questions elicited accurate disclosure 3.8$\times$ as often as other question types~\cite{callon2016aids}. Six of the eleven concealable topic slots use 0.37 as a conservative upper bound in the absence of a direct literature anchor.
+
+We test the phrasing--disclosure link under natural questioning by letting the simulated clinician ask freely without a prescribed template. Across 188 cases, openness scored at each turn correlates with information completeness ($\rho = +0.367$, $R^2 \approx 0.13$, $p < 0.0001$, with a 10{,}000-permutation shuffled-label null yielding $p < 10^{-4}$). To assess how much the simulator itself drives this association, we replay the interviews with successive mechanisms disabled. The correlation weakens but stays positive (Table~\ref{tab:pilot_rho}). We treat these associations and the clinician ratings (Appendix~L) as motivation and face validity, not as independent validation of the arm-specific disclosure contrast.
+
+\begin{table}[t]
+\caption{The openness--disclosure link survives ablating each simulator mechanism in turn (188 natural-questioning cases).}
+\label{tab:pilot_rho}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{5.3cm}c@{}}
+\toprule
+\textbf{Condition} & \textbf{Spearman $\rho$} \\
+\midrule
+Natural questioning & $+0.367$ \\
+$-$ patient-initiated spillover & $+0.334$ \\
+$-$ spillover, conservative disclosure bound & $+0.163$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+PhrSim has three layers. The statistical layer samples the number, definiteness, and completeness of disclosed items from the calibration tables, conditioned on the remaining fact budget and the turn index. The rule layer sets the patient's stance from disclosure-cost and phrasing priors. The selection layer chooses \emph{which} facts to report without access to \texttt{is\_key}, preventing the ``textbook patient'' shortcut of using that flag to volunteer the most diagnostic fact first. Each concealable fact is assigned a persistent hide state once, before any question, and a fact sampled to hide is never disclosed; disclosure is thus a sequential draw from a finite, pre-partitioned fact pool, not an independent per-turn retry, so the cumulative rate stays below $1-(1-p)^n$ (Appendix~H).
+
+\subsection{Questioning Style Meter }
+
+The Questioning Style Meter (QSM) scores \emph{how} clinicians ask at each turn. Its written protocol extends the Roter system's coding of open- and closed-ended questions~\cite{rias} to eight dimensions. We manipulate five via templates (\emph{openness, leadingness, normalizing, multi-barreledness, back-chunking}) and observe three (\emph{follow-up, question form, framing}) for attribution under natural questioning (Section~4.1). Openness, leadingness, and normalizing each affect the \emph{disclosure rate} for sensitive history. Multi-barreledness affects response \emph{completeness}, and back-chunking drives conversational \emph{spillover}. We detect no comparably sized accuracy effect through the other outlets (each within 1 point of open; Section~5.3).
+
+\subsection{CoBench}
+
+CoBench removes ask-only evidence to measure its diagnostic cost. Ask-Only Evidence requires questioning. Findings-Only Evidence is available through examination, laboratory tests, or imaging. In class A, the negative control, objective findings identify every gold component. In class B, at least one requires asking. Removing oral evidence should reduce accuracy only in B. A drop in both classes would suggest a more general loss.
+
+CoBench removes key oral facts, an equal volume of filler facts, or all history except the chief complaint. Comparing these variants separates the \emph{value} of withheld information from its \emph{volume}. The criterion map defines the removable set and protects all objective slots.
+
+\subsection{Closing the Chain}
+
+One judge evaluates the disease layer, our primary outcome, while another evaluates etiology. The disease-layer judge receives only a \emph{clean evidence list} of age, sex, occupation, chief complaint, disclosed history, and the objective findings available through examination, laboratory tests, or imaging, entered separately from disclosed history and protected from deletion by CoBench's objective-slot assertion (Section~4.3). When the same judge saw the questions, the change in input representation accounted for $\sim$91\% of the apparent effect on the mixed pool ($\sim$24\% on the behavior-defined pool) (Section~5.2). All headline results in Sections~5.3--5.6 use blind judging to isolate the effect of disclosed evidence.
+
+For prospective fact deletion, we use a primary disease-layer judge and two replication judges, one from the same vendor and one from another. We fix the equality check to qwen-plus (temperature 0) and take a majority vote over three runs of the primary judge at temperature 0.7 (Section~5). Our blind LLM-as-a-judge protocol~\cite{llmasjudge,llmjudgesurvey} uses chain-of-thought reasoning~\cite{cot} and self-consistency across sampled answers~\cite{selfconsistency}. Appendix~K illustrates the pipeline with two dialogue excerpts.
