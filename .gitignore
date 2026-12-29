@@ -38,3 +38,11 @@ latex_acl/*.blg
 latex_acl/*.out
 latex_acl/*.log
 latex_acl/main.pdf
+
+# latex_acl_v2 build artifacts
+latex_acl_v2/*.aux
+latex_acl_v2/*.bbl
+latex_acl_v2/*.blg
+latex_acl_v2/*.out
+latex_acl_v2/*.log
+latex_acl_v2/main.pdf
