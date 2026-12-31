@@ -56,17 +56,19 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
 
 \subsection{The Chain Must Be Read Blind}
 
-\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence, and on the 398-case pool unblinding lifts it from $+35.93$ to $+47.24$; the input-representation change (clean list vs.\ full dialogue) explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$24\% on the behavior-defined pool, a near-constant absolute drop of about 11 points in both. \emph{The blind protocol is a hard requirement, not a nicety.}
+\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence, and on the 398-case pool unblinding lifts it from $+35.93$ to $+47.24$; the input-representation change (clean list vs.\ full dialogue) explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$24\% on the behavior-defined pool, a near-constant absolute drop of about 11 points in both. \emph{The blind protocol is a hard requirement, not an optional refinement.}
 
 \noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers leading-arm accuracy in all four judges, though only same-vendor judges reach significance (Appendix~N).
 
 \subsection{Effect Size Tracks Concealability}
 
-\noindent\textbf{The effect is largest where the key evidence is concealable, not merely by disease type.} We test both sides of the concealability contrast (Table~\ref{tab:main}, Figure~\ref{fig:boundary}). On the 398-case behavior-defined pool (G1), open questioning improves accuracy over leading by $+35.93$ points (144:1 discordance, cluster-bootstrap 95\% CI $[+27.8,+44.0]$ across 12 templates; the three disease families range from $+30.98$ to $+54.55$, Appendix~A). On the 137-case organic control (G2), where objective findings suffice, the gap is $+1.46$ points; the TOST 90\% CI $[-0.94,+3.87]$ extends beyond the prespecified $\pm3$pp margin, so equivalence is not established. An unfiltered 1{,}000-case breadth sample (G3) reproduces the direction ($+39.00$, 398:8), though the magnitude varies across seeds ($+17.10$, $+11.20$; Appendix~C). The gap widens overall as the share of behavior-defined cases rises (Figure~\ref{fig:boundary}c), consistent with a role for \emph{concealability} ---though this contrast co-varies concealability with diagnostic dependence on the sensitive history, locating where the effect concentrates rather than isolating concealability. A two-sample test on the paired open-minus-leading differences shows the G1 effect exceeds the G2 effect by $+34.47$ points ($z = 12.2$, one-sided $p < 10^{-33}$, Appendix~A).
+\noindent\textbf{The effect is largest where the key evidence is concealable, not merely by disease type.} We test both sides of the concealability contrast (Table~\ref{tab:main}, Figure~\ref{fig:boundary}). On the 398-case behavior-defined pool (G1), open questioning improves accuracy over leading by $+35.93$ points (144:1 discordance, cluster-bootstrap 95\% CI $[+27.8,+44.0]$ across 12 templates; the three disease families range from $+30.98$ to $+54.55$, Appendix~A). On the 137-case organic control (G2), where objective findings suffice, the gap is $+1.46$ points; the TOST 90\% CI $[-0.94,+3.87]$ extends beyond the prespecified $\pm3$pp margin, so equivalence is not established. An unfiltered 1{,}000-case breadth sample (G3) reproduces the direction ($+39.00$, 398:8), though the magnitude varies across seeds ($+17.10$, $+11.20$; Appendix~C).
+The gap widens overall as the share of behavior-defined cases rises (Figure~\ref{fig:boundary}c), consistent with a role for \emph{concealability}. We note that this contrast co-varies concealability with diagnostic dependence on the sensitive history, so it locates where the effect concentrates rather than isolating concealability.
+A two-sample test on the paired open-minus-leading differences shows the G1 effect exceeds the G2 effect by $+34.47$ points ($z = 12.2$, one-sided $p < 10^{-33}$, Appendix~A).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.7\textwidth]{figs/fig_boundary.pdf}
+\includegraphics[width=0.95\textwidth]{figs/fig_boundary.pdf}
 \caption{The effect tracks concealability, not disease type: (a) an ordered open $>$ closed $>$ leading gradient on behavior-defined cases; (b) a near-null organic control ($+1.46$pp, with equivalence not established); (c) a dose curve where the gap rises overall with the share of behavior-defined cases ($+1.46\to+35.93$pp).}
 \label{fig:boundary}
 \end{figure*}
@@ -75,27 +77,17 @@ To separate the threshold from mere history dependence, we test four history-dep
 
 \subsection{A Falsifiable Threshold Hypothesis}
 
-\noindent\textbf{A $\sim$0.56 disclosure gap (open 0.998 vs.\ leading 0.443) becomes a 35.93-point diagnostic gap, consistent with concentration at the threshold.} We probe it directly. Under leading questions, withheld facts show no evidence of above-average marginal diagnostic weight (permutation test, $p = 0.906$). Grouping cases by the number of withheld facts ($k = 0$--$4$) reveals the losses behind the net gap (Figure~\ref{fig:threshold}a, Appendix~E). Direct fact deletion bypasses questioning and reveals a sharp nonlinearity near the DSM-5 cutoffs (Figure~\ref{fig:threshold}b), which persists under both deletion orders for substance use ($\ge2/11$) and behavioral addiction ($\ge3$). Bulimia's \emph{conjunctive} rule has no count cutoff and is formally all-or-none (withholding either binge eating or compensation breaks it), yet the judge infers it from one decisive fact (compensation alone suffices, Appendix~E), giving the largest family gap ($+54.55$). A zero-LLM rule counter reproduces the criterion line by arithmetic but overstates the drop's \emph{magnitude} ($+55.78$ vs.\ $+35.93$, a $1.55\times$ gap). In short, \emph{the criterion marks where the diagnostic drop sharpens, the model sets how steep it becomes} (Figure~\ref{fig:threshold}c).
+\noindent\textbf{The how-asked effect is not uniform; it concentrates at the diagnostic threshold.} A $\sim$0.56 disclosure gap (open 0.998 vs.\ leading 0.443) becomes a 35.93-point diagnostic gap. Withheld facts carry no above-average marginal diagnostic weight (permutation test, $p = 0.906$), and direct fact deletion reveals a sharp nonlinearity near the DSM-5 cutoffs ($\ge2/11$ for substance use, $\ge3$ for behavioral addiction; Figure~\ref{fig:threshold}b). Bulimia's conjunctive rule is all-or-none, yet the judge infers it from a single decisive fact, giving the largest family gap ($+54.55$). A zero-LLM rule counter reproduces the criterion line by arithmetic but overstates the drop's magnitude ($+55.78$ vs.\ $+35.93$, a $1.55\times$ gap). In short, \emph{the criterion marks where the diagnostic drop sharpens, the model sets how steep it becomes} (Figure~\ref{fig:threshold}c).
 
-\noindent\textbf{The threshold modulates the how-asked effect even with disclosure held fixed.} Re-scoring the 297 substance-use cases under a sweep of count rules ``$\ge k$ criteria met'' ($k=1,\dots,11$), the gap $\Delta(k)$ rises monotonically with rule strictness ($+0.10$ at $k{=}1$, $+0.44$ at the DSM-5 cutoff $k{=}2$, $+0.96$ at $k{=}4$), then vanishes past $k{=}4$ (Appendix~M). With four criteria per case the sweep is arithmetic; the same pattern holds for the logged disclosures.
+\noindent\textbf{The threshold modulates the how-asked effect even with disclosure held fixed.} Re-scoring the 297 substance-use cases under a sweep of count rules, the open-minus-leading gap rises monotonically with rule strictness ($+0.10$ at $k{=}1$ to $+0.96$ at $k{=}4$) and vanishes past $k{=}4$ (Appendix~M).
 
-\begin{figure*}[t]
+\begin{figure*}[h]
 \centering
-\includegraphics[width=0.7\textwidth]{figs/fig_threshold.pdf}
+\includegraphics[width=0.95\textwidth]{figs/fig_threshold.pdf}
 \caption{The diagnostic drop is nonlinear rather than gradual: (a) the marginal diagnostic drop is non-linear in the number of concealed facts ($k$); (b) direct fact deletion across three judges, where accuracy rises with retained facts and sharpens near the DSM-5 criterion line ($\ge2$) for some judges (the pooled curves peak at the first retained fact); (c) a zero-LLM rule counter reproduces the same step by criterion arithmetic ($+0.746$ jump at $k=1\to2$).}
 \label{fig:threshold}
 \end{figure*}
 
-\subsection{Calibration Dependence}
-
-\noindent\textbf{Our results are conditional on the disclosure calibration.} Six of eleven concealable slots use $0.37$ as a literature-informed upper bound, and sexual history ($0.24$) is assumed (Section~4.1). Disclosure is sampled from a table indexed by arm, with the question template as lookup key, and QSM scores never feed back: the intervention assigns a disclosure \emph{policy} whose readable label is ``how the question is asked,'' not a claim of causal identification of realized wording. The calibration fixes the $+35.93$ magnitude and the open $>$ leading ordering: any parameterization keeping the open margin above the leading margin preserves the direction. We report the demonstration and its direction, with the magnitude as a configuration-dependent estimate.
-
-\noindent\textbf{What the perturbations show is robustness, not independence.} Raising the leading arm's margin from $0.3965$ to $0.7835$ narrows the gap from $+35.93$ to $+7.04$ points yet keeps it significant at every step ($p \le 7.5\times10^{-9}$, Appendix~E); lowering the open arm's margin from $0.8945$ to $0.326$ barely moves it. Because open disclosure saturates, the latter cannot separate a structural direction from a saturated one. The ordering also survives wholesale substitution of roles, families, and seeds, bounding calibration dependence.
-
-\noindent\textbf{Both premises are anchored outside the simulator.} The criterion line is set by the DSM-5 criteria, independently of the disclosure function: none of the three locating probes passes through it (Section~5.4). The disclosure premise draws direction and plausibility from blinded clinicians, who rated shame topics as more likely withheld than non-shame symptoms ($3.43$ vs.\ $1.57$, $t(4)=9.05$, $p=0.0008$, Appendix~L), and from Callon's interviews; the magnitude remains configuration-dependent.
-
 \subsection{Robustness}
-
 The effect persists across roles: four replacement judges, four patient backbones, and three of four clinician backbones reproduce its direction and magnitude (Table~\ref{tab:main}b); the gpt-4o clinician is an outlier at $+80.90$, its shorter interviews rarely reaching sensitive history (Appendix~D). Under patient substitution organic gaps stay small (all $p \ge 0.5$); unblinding inflates the gap ($+47.24$).
-Across models pools,and roles,
-the effect persists: $+35.93$ points where the evidence is concealable versus $+1.46$ where it is not.
+

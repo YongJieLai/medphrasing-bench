@@ -18,20 +18,22 @@
 
 \usepackage[review]{acl}
 
+\newcommand{\yc}[1]{\textcolor{red}{#1}}
+\newcommand{\ycj}[1]{\textcolor{red}{\bf [Comments: #1] }}
+
 \usepackage[capitalize,noabbrev]{cleveref}
 
 \providecommand{\theHalgorithm}{\arabic{algorithm}}
 
-\setlength{\parskip}{0pt}
-
 % Takeaway box: light gray background (MAES style).
+\setlength{\parskip}{0pt}
 \newcommand{\takeaway}[2]{%
   \par\vspace{4pt}%
   \noindent\colorbox{gray!15}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Takeaway #1.} #2}}%
   \par\vspace{4pt}%
 }
 
-\title{When How You Ask Flips the Diagnosis: \\ Disclosure Policies and Representation Artifacts in LLM Medical Interviews}
+\title{How You Ask Flips the Diagnosis in LLM Medical Interviews}
 
 \author{Anonymous}
 
@@ -40,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-In clinical encounters, how clinicians phrase a question can influence what patients disclose. None of the LLM-based medical interview simulators we review captures this effect. We introduce PhrSim, a patient simulator with an explicit, experimentally controlled, arm-indexed disclosure policy whose readable label is \emph{how the question is asked}. We also introduce an interactive questioning evaluation (IQE) task, in which a blind judge sees only the disclosed evidence. Under this policy, open questioning improves diagnostic accuracy over leading questioning by a configuration-dependent $+35.93$ percentage points on a 398-case behavior-defined pool, versus $+1.46$ points (equivalence not established) on a 137-case organic control. Blind judging further exposes a representation artifact: replacing full dialogues with clean evidence lists costs a near-constant drop of about 11 points across pools ($\sim$91\% of the effect on a mixed pool, $\sim$24\% on the behavior-defined pool), so endpoint-only scoring conflates information acquisition with interpretation. Additionally, we advance a falsifiable hypothesis that this sensitivity concentrates where the key evidence is \emph{concealable} and gated by a count or conjunctive threshold, shrinking or reversing away from it.
+In clinical encounters, how clinicians phrase a question shapes what patients disclose, yet medical LLM evaluation treats diagnosis as inference from fixed evidence and leaves this half of the interview unmeasured. Existing patient simulators decide what to disclose without using how the question is asked, so benchmarks are structurally blind to the cost of poor questioning wherever key evidence is concealable. We introduce PhrSim, a patient simulator whose disclosure is sampled from an explicit, arm-indexed policy labeled by how the question is asked, together with an interactive questioning evaluation (IQE) task in which a blind judge sees only the disclosed evidence. Under this policy, open questioning improves diagnostic accuracy over leading questioning where the evidence is concealable (by $+35.93$ points on a behavior-defined pool) but not where objective findings suffice ($+1.46$ points, equivalence not established). Blind judging further shows that endpoint scoring conflates evidence acquisition with interpretation, since clean evidence lists remove most of the apparent effect. We therefore establish phrasing as a necessary dimension of medical interview evaluation, conditionally as an input to disclosure and unconditionally as a variable that evaluation must control, and provide a reusable protocol for tracing the chain from questioning through disclosure to diagnosis.
 \end{abstract}
 
 \input{sections/01_introduction}

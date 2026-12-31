@@ -195,7 +195,7 @@ The sweep is arithmetic, not a new LLM estimate: with open disclosure near satur
 
 To separate the questions' visibility from the other differences between the clean evidence list and the full dialogue, we re-run the judge with the clean list plus the clinician's question text, leaving every disclosed fact unchanged. We score the 398 G1 cases on both arms with four judges (qwen-max, qwen-plus, deepseek-chat, glm-4-plus), majority vote over three runs. Table~\ref{tab:rep_matched} reports $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$, where the blind baseline is the clean-list scoring of this same fresh three-run rerun (not the historical Table~\ref{tab:main} scores, so its open-arm accuracy can differ from $0.9950$). For qwen-max the open-minus-leading gap widens by $0.1256-0.0226=0.1030$ ($10.30$ points) when questions are appended.
 
-\begin{table}[H]
+\begin{table}[t]
 \centering\footnotesize
 \caption{Appending the clinician's question text to the clean list lowers accuracy on the leading arm in all four judges; the open arm shows no consistent sign. $\Delta = \mathrm{acc}(\text{questions visible}) - \mathrm{acc}(\text{blind})$, discordant pairs ($b{:}c$) in parentheses. McNemar $p$ values for qwen-max, qwen-plus, deepseek-chat, glm-4-plus are, respectively, $2.5{\times}10^{-6}$, $2.5{\times}10^{-7}$, $0.081$, $0.089$ on the leading arm, and $0.049$, $1.6{\times}10^{-6}$, $0.33$, $0.79$ on the open arm.}
 \label{tab:rep_matched}
@@ -212,3 +212,12 @@ glm-4-plus & $-0.0452$ ($59{:}41$) & $+0.0050$ ($6{:}8$) \\
 \end{table}
 
 All four judges move in the same direction on the leading arm, so the leading questions' text alone, stripped of the patient's hedging, denials, and off-topic content, is enough to bias the judge. Only the same-vendor judges (qwen-max, qwen-plus) reach significance, however, and the open arm is sign-inconsistent. We therefore read this as an input-representation sensitivity: question visibility is one component of the $\sim$91\% unblinded gap, and its cross-vendor strength remains to be established.
+
+
+\subsection{Appendix O: Calibration Dependence}
+
+\noindent\textbf{Our results are conditional on the disclosure calibration.} Six of eleven concealable slots use $0.37$ as a literature-informed upper bound, and sexual history ($0.24$) is assumed (Section~4.1). Disclosure is sampled from a table indexed by arm, with the question template as lookup key, and QSM scores never feed back: the intervention assigns a disclosure \emph{policy} whose readable label is ``how the question is asked,'' not a claim of causal identification of realized wording. The calibration fixes the $+35.93$ magnitude and the open $>$ leading ordering: any parameterization keeping the open margin above the leading margin preserves the direction. We report the demonstration and its direction, with the magnitude as a configuration-dependent estimate.
+
+\noindent\textbf{What the perturbations show is robustness, not independence.} Raising the leading arm's margin from $0.3965$ to $0.7835$ narrows the gap from $+35.93$ to $+7.04$ points yet keeps it significant at every step ($p \le 7.5\times10^{-9}$, Appendix~E); lowering the open arm's margin from $0.8945$ to $0.326$ barely moves it. Because open disclosure saturates, the latter cannot separate a structural direction from a saturated one. The ordering also survives wholesale substitution of roles, families, and seeds, bounding calibration dependence.
+
+\noindent\textbf{Both premises are anchored outside the simulator.} The criterion line is set by the DSM-5 criteria, independently of the disclosure function: none of the three locating probes passes through it (Section~5.4). The disclosure premise draws direction and plausibility from blinded clinicians, who rated shame topics as more likely withheld than non-shame symptoms ($3.43$ vs.\ $1.57$, $t(4)=9.05$, $p=0.0008$, Appendix~L), and from Callon's interviews; the magnitude remains configuration-dependent.
