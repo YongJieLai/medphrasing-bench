@@ -42,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-In clinical encounters, how clinicians phrase a question shapes what patients disclose, yet medical LLM evaluation treats diagnosis as inference from fixed evidence and leaves this half of the interview unmeasured. Existing patient simulators rarely expose separate question-form dimensions as explicit, experimentally controlled disclosure parameters, making it difficult to trace the cost of poor questioning wherever key evidence is concealable. We introduce PhrSim, a patient simulator whose disclosure is sampled from an explicit, arm-indexed policy labeled by how the question is asked, together with an interactive questioning evaluation (IQE) task in which a blind judge sees only the disclosed evidence. Under this policy, open questioning improves diagnostic accuracy over leading questioning where the evidence is concealable (by $+35.93$ points on a behavior-defined pool) but not where objective findings suffice ($+1.46$ points, equivalence not established). Blind judging further shows that endpoint scoring conflates evidence acquisition with interpretation, since clean evidence lists remove most of the apparent effect. We therefore establish phrasing as a necessary dimension of medical interview evaluation, conditionally as an input to disclosure and unconditionally as a variable that evaluation must control, and provide a reusable protocol for tracing the chain from questioning through disclosure to diagnosis.
+In clinical encounters, how clinicians phrase a question shapes what patients disclose, yet medical LLM evaluation treats diagnosis as inference from fixed evidence and leaves this half of the interview unmeasured. Existing patient simulators rarely expose separate question-form dimensions as explicit, experimentally controlled disclosure parameters, making it difficult to trace the cost of poor questioning wherever key evidence is concealable. We introduce PhrSim, a patient simulator whose disclosure is sampled from an explicit, arm-indexed policy labeled by how the question is asked, together with an interactive questioning evaluation (IQE) task in which a blind judge sees only the disclosed evidence. Under this policy, open questioning improves diagnostic accuracy over leading questioning where the evidence is concealable (by $+32.91$ points on a behavior-defined pool) but not where objective findings suffice ($+1.46$ points, equivalence not established). Blind judging further shows that endpoint scoring conflates evidence acquisition with interpretation, since clean evidence lists remove most of the apparent effect. We therefore establish phrasing as a necessary dimension of medical interview evaluation, conditionally as an input to disclosure and unconditionally as a variable that evaluation must control, and provide a reusable protocol for tracing the chain from questioning through disclosure to diagnosis.
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -55,7 +55,7 @@ In clinical encounters, how clinicians phrase a question shapes what patients di
 
 \section*{Limitations}
 
-Three limitations warrant emphasis (Appendix~I). First, the $+35.93$-point gap comes from a directed synthetic pool and does not extrapolate to real mixed-case pools. Second, PhrSim is hand-parameterized and literature-anchored, and its arm assignment directly sets disclosure probabilities; the experiment therefore identifies an arm-level policy effect rather than an independent causal effect of realized wording, and calibration accuracy beyond the observed direction remains open. Third, LLMs judge all diagnoses, so the diagnostic effect's \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor.
+Three limitations warrant emphasis (Appendix~I). First, the $+32.91$-point gap comes from a directed synthetic pool and does not extrapolate to real mixed-case pools. Second, PhrSim is hand-parameterized and literature-anchored, and its arm assignment directly sets disclosure probabilities; the experiment therefore identifies an arm-level policy effect rather than an independent causal effect of realized wording, and calibration accuracy beyond the observed direction remains open. Third, LLMs judge all diagnoses, so the diagnostic effect's \emph{magnitude} depends on the LLM judge's semantics and lacks a non-LLM anchor.
 
 \section*{Ethical considerations}
 
@@ -69,12 +69,12 @@ This work uses only synthetic cases: no real patient data or protected health in
 
 We detail the three evaluation pools summarized in Table~\ref{tab:main} (Section~5.3).
 
-\noindent\textbf{G1 Depth pool ($n=398$).} The twelve templates cover nine substance-use disorders, two behavioral addictions, and bulimia nervosa. All cases (100\%) are behavior-defined. Table~\ref{tab:per_template_dose} reports the net loss under leading versus open questioning for each template. Summing across templates gives $\sum(\text{net loss}) / 398 = 143 / 398 = +35.93$ points, matching the $(b-c)/N$ calculation for the McNemar $144:1$ discordance in Table~\ref{tab:main}.
+\noindent\textbf{G1 Depth pool ($n=398$).} The twelve templates cover nine substance-use disorders, two behavioral addictions, and bulimia nervosa. All cases (100\%) are behavior-defined. Table~\ref{tab:per_template_dose} reports the net loss under leading versus open questioning for each template. Summing across templates gives $\sum(\text{net loss}) / 398 = 131 / 398 = +32.91$ points, matching the $(b-c)/N$ calculation for the McNemar $132:1$ discordance in Table~\ref{tab:main}.
 
 \begin{table*}[t]
 \centering
 \small
-\caption{Where the $+35.93$-point open-versus-leading gap comes from, per diagnostic template. ``Loss'' counts cases open judges correctly and leading judges wrong; ``net loss'' subtracts the reverse. The total net loss 143/398 reproduces the $+35.93$ gap (McNemar $144:1$ in Table~\ref{tab:main}).}
+\caption{Where the $+32.91$-point open-versus-leading gap comes from, per diagnostic template. ``Loss'' counts cases open judges correctly and leading judges wrong; ``net loss'' subtracts the reverse. The total net loss 131/398 reproduces the $+32.91$ gap (McNemar $132:1$ in Table~\ref{tab:main}).}
 \label{tab:per_template_dose}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{5.0cm}ccccc@{}}
 \toprule
@@ -87,13 +87,13 @@ Prescription stimulant use disorder & 34 & 34 & 18 & 16 & 16 \\
 Opioid use disorder & 34 & 34 & 27 & 7 & 7 \\
 Anabolic steroid use disorder & 34 & 34 & 26 & 8 & 8 \\
 Sedative-hypnotic use disorder & 34 & 34 & 15 & 19 & 19 \\
-Gambling disorder & 34 & 34 & 16 & 18 & 18 \\
+Gambling disorder & 34 & 34 & 20 & 14 & 14 \\
 Gaming disorder & 34 & 34 & 19 & 15 & 15 \\
-Bulimia nervosa & 33 & 32 & 14 & 18 & 18 \\
+Bulimia nervosa & 33 & 33 & 23 & 10 & 10 \\
 Polysubstance use disorder & 30 & 29 & 16 & 14 & 13 \\
 Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 \midrule
-\textbf{Total} & \textbf{398} & \textbf{396} & \textbf{253} & \textbf{144} & \textbf{143} \\
+\textbf{Total} & \textbf{398} & \textbf{397} & \textbf{266} & \textbf{132} & \textbf{131} \\
 \bottomrule
 \end{tabular*}
 
@@ -105,9 +105,9 @@ Benzodiazepine use disorder & 29 & 29 & 24 & 5 & 5 \\
 
 \noindent\textbf{Conventions.} We use binary majority voting for all headline results. In the paired McNemar analysis, $\Delta=(b-c)/N$ is the open-minus-leading difference in disease-level accuracy. We test equivalence on the organic control using TOST with a $\pm3$pp margin (Section~5.3).
 
-\noindent\textbf{Clustered inference.} We bootstrap G1 by treating the 12 diagnostic templates as clusters (29--34 cases each). The nine substance-use templates share a DSM-5 criterion ($\ge2/11$), so we also cluster by disease family (substance use $n=297$, behavioral addictions $n=68$, bulimia $n=33$). The template-level interval lies well above zero ($[+27.8,+44.0]$). With only three disease-family clusters a bootstrap interval is underdetermined, so we report the three family point estimates ($+30.98$, $+48.53$, $+54.55$) as a range rather than as a confidence interval.
+\noindent\textbf{Clustered inference.} We bootstrap G1 by treating the 12 diagnostic templates as clusters (29--34 cases each). The nine substance-use templates share a DSM-5 criterion ($\ge2/11$), so we also cluster by disease family (substance use $n=297$, behavioral addictions $n=68$, bulimia $n=33$). The template-level interval lies well above zero ($[+26.2,+40.0]$). With only three disease-family clusters a bootstrap interval is underdetermined, so we report the three family point estimates ($+30.30$, $+30.98$, $+42.65$) as a range rather than as a confidence interval.
 
-\noindent\textbf{G1 versus G2 interaction.} To formalize the concealability contrast rather than leave it descriptive, we compare the paired open-minus-leading differences of the two pools. The G1 effect ($+35.93$, $144{:}1$) exceeds the G2 effect ($+1.46$, $3{:}1$) by $+34.47$ points; under a McNemar variance for each paired difference ($\mathrm{SE}{=}\sqrt{[b{+}c{-}(b{-}c)^2/n]/n^2}$), the difference has $\mathrm{SE}=0.0283$ and $z=12.2$ (one-sided $p<10^{-33}$). This exploratory test complements the monotone dose curve and the non-overlapping cluster-bootstrap interval, and confirms that the effect is statistically larger where the evidence is concealable.
+\noindent\textbf{G1 versus G2 interaction.} To formalize the concealability contrast rather than leave it descriptive, we compare the paired open-minus-leading differences of the two pools. The G1 effect ($+32.91$, $132{:}1$) exceeds the G2 effect ($+1.46$, $3{:}1$) by $+31.45$ points; under a McNemar variance for each paired difference ($\mathrm{SE}{=}\sqrt{[b{+}c{-}(b{-}c)^2/n]/n^2}$), the difference has $\mathrm{SE}=0.0279$ and $z=11.3$ (one-sided $p<10^{-28}$). This exploratory test complements the monotone dose curve and the non-overlapping cluster-bootstrap interval, and confirms that the effect is statistically larger where the evidence is concealable.
 
 \input{sections/appendix_details}
 

@@ -24,73 +24,74 @@ Structurally non-concealable & 3 & 4\% & no concealable history fact (deletion v
 
 \section*{Appendix C: Breadth-Pool Robustness}
 
-The effect replicates in direction on the unfiltered breadth pool. In a 1{,}000-case sample from the 5{,}049-case pool (seed 42), disease-level accuracy falls from $0.9670$ under open questioning to $0.5770$ under leading questioning. The $+39.00$-point gap (McNemar 398:8, $p = 2.1\times10^{-106}$) is close to the depth-pool result of $+35.93$. Seeds 123 and 2024 yield $+17.10$ (180:9, $p = 1.9\times10^{-42}$) and $+11.20$ (118:6, $p = 4.4\times10^{-28}$), respectively. All three estimates are positive, but their size varies, so we report a range ($+11.2$ to $+39.0$). The depth-pool filter excludes organic, floor, anomalous, and structurally non-concealable cases (Appendix~B).
+The effect replicates in direction on the unfiltered breadth pool. In a 1{,}000-case sample from the 5{,}049-case pool (seed 42), disease-level accuracy falls from $0.9670$ under open questioning to $0.5770$ under leading questioning. The $+39.00$-point gap (McNemar 398:8, $p = 2.1\times10^{-106}$) is close to the corrected depth-pool result of $+32.91$. Seeds 123 and 2024 yield $+17.10$ (180:9, $p = 1.9\times10^{-42}$) and $+11.20$ (118:6, $p = 4.4\times10^{-28}$), respectively. All three estimates are positive, but their size varies, so we report a range ($+11.2$ to $+39.0$). The depth-pool filter excludes organic, floor, anomalous, and structurally non-concealable cases (Appendix~B).
 
 Each draw samples 1{,}000 cases at the case level and regenerates the full open/leading dialogue for every sampled case, so the seed governs both \emph{which} cases are drawn and the stochastic realization of each interview. The three samples are near-identical in disease-family composition (substance use 75--78\%, behavioral addiction 16\%, eating disorder 6--8\%), so the 27.8-point spread is not explained by case composition. A fixed paired-outcome simple random sample of 1{,}000 cases would carry a standard error of about 3 points, but that model assumes each case's open-minus-leading outcome is fixed; here every seed re-runs the interviews, so the outcome itself varies with generation randomness. The larger spread reflects this joint sampling-and-regeneration variance rather than an inconsistency, which is why we report a range rather than a point estimate for G3.
 
 \section*{Appendix D: Replications (Details)}
 
-We obtained the $+35.93$-point gap with qwen-max as judge and qwen-flash as both patient and clinician. We vary each role across four replacement models to test whether the effect depends on this configuration or on how qwen-max interprets the study-specific diagnostic criteria.
+The corrected primary estimate is $+32.91$ points with qwen-max as judge and qwen-flash as both patient and clinician. The switched-role analyses below use the original G1 mapping and are retained as sensitivity analyses, not as re-estimates of the corrected effect.
 
-The main effect replicates across judges and vendors. We regenerate evidence lists for the 398 behavior-defined cases with the fixed harness and rescore them across models. The primary judge yields $+35.93$ points (qwen-max, 144:1, $p = 6.5\times10^{-42}$). All four replacement judges give similar estimates; the per-setting $\Delta$ (b:c) for every judge, clinician, and patient appears in Table~\ref{tab:main}b (all $p < 5\times10^{-37}$) and is visualized in Figure~\ref{fig:replication}. On the organic control, the primary judge yields a small gap ($+1.46$, $p = 0.625$).
+The original-mapping effect replicates across judges and vendors. We regenerate evidence lists for the 398 behavior-defined cases with the fixed harness and rescore them across models. The pre-correction primary judge yields $+35.93$ points (qwen-max, 144:1, $p = 6.5\times10^{-42}$). All four replacement judges give similar estimates; the per-setting $\Delta$ (b:c) for every judge, clinician, and patient appears in Table~\ref{tab:main}b (all $p < 5\times10^{-37}$) and is visualized in Figure~\ref{fig:replication}. On the organic control, the primary judge yields a small gap ($+1.46$, $p = 0.625$).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_replication.pdf}
-\caption{The open-vs-leading effect ($\Delta$, pp) across every replication setting. (a) A 3-role $\times$ 4-vendor matrix on the behavior-defined pool reproduces the primary $+35.93$ (144:1) in direction; the gpt-4o clinician is an outlier at $+80.90$. (b) Three breadth-pool seeds stay positive but the magnitude is seed-sensitive ($+11.20$--$+39.00$); a non-blind judge inflates the gap to $+47.24$. (c) The organic control remains near null under every patient backbone (all within the $\pm3$pp equivalence band).}
+\caption{Pre-correction sensitivity analyses of the open-vs-leading effect ($\Delta$, pp). (a) A 3-role $\times$ 4-vendor matrix on the original behavior-defined pool reproduces the original primary $+35.93$ (144:1) in direction; the gpt-4o clinician is an outlier at $+80.90$. (b) Three breadth-pool seeds stay positive but the magnitude is seed-sensitive ($+11.20$--$+39.00$); a non-blind judge inflates the original gap to $+47.24$. (c) The organic control remains near null under every patient backbone.}
 \label{fig:replication}
 \end{figure*}
 
-The nonlinearity also replicates across judges. We repeat prospective fact deletion (Section~5.4) with qwen-plus and deepseek-chat replacing qwen-max. All three curves share a distinctive \emph{shape}, with a sharpening near the cutoffs in our DSM-5 mapping. As the number of retained facts rises, accuracy follows $0.000 \rightarrow 0.400 \rightarrow 0.631 \rightarrow 0.938 \rightarrow 0.967$ (qwen-max), $0.000 \rightarrow 0.362 \rightarrow 0.747 \rightarrow 0.956 \rightarrow 0.996$ (qwen-plus), and $0.007 \rightarrow 0.533 \rightarrow 0.876 \rightarrow 0.953 \rightarrow 0.952$ (deepseek-chat). The sharpening thus extends beyond a single model's reading of DSM-5. Its \emph{shape} persists even if the precise index varies by disorder and judge.
+We repeat prospective fact deletion (Section~5.4) with qwen-plus and deepseek-chat replacing qwen-max, using per-case majority vote and the corrected gambling/bulimia cases. With most-discriminative-first deletion, accuracy follows $0.000 \rightarrow 0.340 \rightarrow 0.760 \rightarrow 0.893 \rightarrow 1.000 \rightarrow 1.000$ (qwen-max), $0.000 \rightarrow 0.367 \rightarrow 0.780 \rightarrow 0.973 \rightarrow 1.000 \rightarrow 1.000$ (qwen-plus), and $0.040 \rightarrow 0.607 \rightarrow 0.880 \rightarrow 0.940 \rightarrow 0.976 \rightarrow 1.000$ (deepseek-chat) for $k=0\rightarrow5$. The last two points use available-case means ($n=123$ and 33). The pooled curves rise, but per-family criterion gaps are mixed: substance use is robust, gambling is zero, and gaming and bulimia depend on judge or deletion order.
 
 The direction persists when we replace the clinician or patient. Holding qwen-max fixed as judge, replacing the clinician or the patient across four vendors leaves every gap in the same direction (Table~\ref{tab:main}b). The gpt-4o clinician is the one magnitude outlier (leading accuracy $0.18$, $+80.90$). The organic control remains stable across all four patient backbones ($\Delta = 0.00$, $-1.46$, $+0.73$, all $p \ge 0.5$).
 
 The gpt-4o clinician's leading arm collapses for a different reason than stronger wording. Both arms parse the fixed prompt as \texttt{strong} leadingness, so the wording instruction is applied; the collapse is coverage, not phrasing. gpt-4o averages $4.7$ turns versus $15.5$ for qwen-flash, and its questions rarely name the sensitive substance-use slot ($12.6\%$ of cases touch it at least once, versus $84.4\%$; only $3.2\%$ of its turns contain a substance keyword, versus $37.5\%$). It stays on generic mood and somatic screening (anxiety, sleep, appetite, energy, concentration) and stops early, so sensitive-history disclosure is $11.6\%$ ($177/1525$) versus $44.1\%$ ($673/1525$), and $67.8\%$ of cases disclose nothing (versus $16.3\%$). The outlier magnitude is thus driven by poorer coverage, not by stronger leading.
 
-\noindent\textbf{The primary qwen-flash clinician shows no such coverage asymmetry.} In the main setting, leading wording does not make the clinician ask less. qwen-flash averages $15.5$ turns under leading versus $12.9$ under open questioning, and names the sensitive slot in a \emph{larger} share of its turns under leading ($49.0\%$ vs.\ $40.3\%$). Consequently $83.7\%$ of leading-arm cases still disclose at least one sensitive fact (versus $100\%$ open), and the disclosure gap ($0.998$ vs.\ $0.443$) reflects the patient's response to leading wording rather than a coverage shortfall. The $+35.93$-point gap is thus not attributable to the leading arm asking less.
+\noindent\textbf{The primary qwen-flash clinician shows no such coverage asymmetry.} In the main setting, leading wording does not make the clinician ask less. qwen-flash averages $15.5$ turns under leading versus $12.9$ under open questioning, and names the sensitive slot in a \emph{larger} share of its turns under leading ($49.0\%$ vs.\ $40.3\%$). Consequently $83.7\%$ of leading-arm cases still disclose at least one sensitive fact (versus $100\%$ open), and the disclosure gap ($0.998$ vs.\ $0.443$) reflects the patient's response to leading wording rather than a coverage shortfall. The original $+35.93$-point sensitivity gap is thus not attributable to the leading arm asking less.
 
 
 \section*{Appendix E: Counter and Sensitivities}
 
-Deterministic diagnostic-rule counter (M3). To isolate criterion arithmetic from LLM semantics, we map disclosed facts to criterion counts using a study-specific operationalization. The counter requires $\ge2$ of 11 criteria for substance use and both binge eating \emph{and} compensatory behaviors for bulimia. The legacy pooled behavioral-addiction proxy uses $\ge3$: gaming's three facts correspond to the three ICD-11 core features, but this pooled threshold is not a DSM-5 rule for gambling, which requires $\ge4$ of 9 criteria. The bulimia counter also omits frequency and duration constraints. We therefore treat the behavioral-addiction and bulimia mechanism results as exploratory rather than full DSM-5 operationalizations. On the 398 behavior-defined cases, the counter reproduces the direction and criterion line but overstates the gap ($+55.78$ vs.\ $+35.93$, a $1.55\times$ difference, Section~5.4, Table~\ref{tab:rule_counter}). Agreement with the LLM judge reaches 0.9950 (396/398) under open questioning and 0.7613 (303/398) under leading questioning. Rule accuracy follows $0.000 \rightarrow 0.000 \rightarrow 0.746 \rightarrow 1.000 \rightarrow 1.000$ for $k = 0 \rightarrow 4$ retained facts. The $+0.746$ step at $k = 1 \rightarrow 2$ matches the substance-use criterion ($\ge2/11$), locating that criterion line by arithmetic, independently of LLM semantics.
+Deterministic diagnostic-rule counter (M3). The corrected counter uses $\ge2$ of four represented DSM-5 criteria for substance use, DSM-5 gambling ($\ge4/9$), ICD-11 gaming (3/3 core features), and DSM-5 bulimia A--D including frequency/duration. Empty gambling criterion slots never count as satisfied. On the 398 behavior-defined cases, it overstates the open-minus-leading gap ($+57.04$ vs.\ $+32.91$, a $1.73\times$ difference, Section~5.4, Table~\ref{tab:rule_counter}). Agreement with the LLM judge is 0.9975 (397/398) under open and 0.7161 (285/398) under leading questioning. Rule accuracy follows $0.000 \rightarrow 0.000 \rightarrow 0.746 \rightarrow 0.915 \rightarrow 1.000 \rightarrow 1.000$ for $k=0\rightarrow5$ retained facts (the $k=5$ point covers 33 bulimia cases). The $+0.746$ step at $k=1\rightarrow2$ matches the substance-use proxy; the lower $k=3$ value reflects the corrected gambling and bulimia rules.
 
 \begin{table}[H]
-\caption{Deterministic study-specific diagnostic-rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+55.78$ (222:0, $p = 2.97\times10^{-67}$) versus the judge's $+35.93$ (144:1, $p = 6.55\times10^{-42}$).}
+\caption{Corrected deterministic diagnostic-rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+57.04$ (227:0, $p = 9.27\times10^{-69}$) versus the judge's $+32.91$ (132:1, $p = 2.46\times10^{-38}$).}
 \label{tab:rule_counter}
 \centering\footnotesize
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
 \textbf{Arm} & \textbf{Rule} & \textbf{LLM} \\
 \midrule
-open    & 1.0000 & 0.9950 \\
-leading & 0.4422 & 0.6357 \\
+open    & 1.0000 & 0.9975 \\
+leading & 0.4296 & 0.6683 \\
 \midrule
-$\Delta$ (open $-$ leading) & \textbf{$+55.78$} & \textbf{$+35.93$} \\
+$\Delta$ (open $-$ leading) & \textbf{$+57.04$} & \textbf{$+32.91$} \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
 \begin{table}[H]
-\caption{Dose decomposition: case counts and marginal diagnostic drop at each number of concealed behavior facts. The curve is sharply non-linear: a single lost fact is nearly redundant, but losing 3--4 facts breaks the diagnosis.}
+\caption{Corrected dose decomposition using per-case majority vote: case counts and open-minus-leading diagnostic drop at each number of concealed behavior facts. The association is descriptive and non-linear, not independent evidence of a mechanism.}
 \label{tab:dose}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccc@{}}
 \toprule
 \textbf{$k$ concealed} & \textbf{Cases} & \textbf{Marginal drop} \\
 \midrule
-0 & 59 & 0.000 \\
-1 & 62 & 0.065 \\
-2 & 88 & 0.239 \\
-3 & 142 & 0.507 \\
-4 & 47 & 1.000 \\
+0 & 57 & 0.000 \\
+1 & 59 & 0.034 \\
+2 & 81 & 0.160 \\
+3 & 142 & 0.423 \\
+4 & 58 & 0.948 \\
+5 & 1 & 1.000 \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-Disclosure-rate sensitivity (M4). Varying only the closed arm leaves the open-versus-leading gap ($+35.93$ points) unchanged. The open $-$ closed gap follows a U-shaped profile across settings. It is smallest and non-significant at the 0.578 anchor ($+1.26$pp, $p=0.125$) and significant at both extremes ($+8.04$pp, $p=4.7\times10^{-10}$ and $+7.54$pp, $p=1.5\times10^{-8}$) and the 0.400 midpoint ($+2.01$pp, $p=0.022$).
+Disclosure-rate sensitivity (M4; pre-correction G1). Varying only the closed arm leaves the original open-versus-leading gap ($+35.93$ points) unchanged. The open $-$ closed gap follows a U-shaped profile across settings. It is smallest and non-significant at the 0.578 anchor ($+1.26$pp, $p=0.125$) and significant at both extremes ($+8.04$pp, $p=4.7\times10^{-10}$ and $+7.54$pp, $p=1.5\times10^{-8}$) and the 0.400 midpoint ($+2.01$pp, $p=0.022$).
 
 \begin{table*}[t]
-\caption{Closed-arm disclosure-rate perturbation: three-arm paired difference (open $-$ closed). The headline open $-$ leading $+35.93$ is invariant across all four configurations.}
+\caption{Pre-correction closed-arm disclosure-rate perturbation: three-arm paired difference (open $-$ closed). The original open $-$ leading $+35.93$ is invariant across all four configurations; these are not corrected-G1 estimates.}
 \label{tab:m4_sensitivity}
 \centering\footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
@@ -105,16 +106,17 @@ closed\_low\_022    & 0.2157 & 0.7781 & 0.9196 & $+7.54$ (31:1) & $1.5\times10^{
 \end{tabular*}
 \end{table*}
 \begin{table*}[t]
-\caption{Deletion-order sensitivity of the threshold break (150-case sample). Criterion gap $=$ accuracy at the study-specific criterion count minus one fact below it, under most- vs.\ least-discriminative-first deletion; the break is held when a clear positive gap persists under both orders.}
+\caption{Deletion-order sensitivity after rule correction (150-case sample, primary qwen-max judge, per-case majority vote). Criterion gap $=$ accuracy at the corrected criterion count minus one fact below it. Across all three judges, substance-use gaps range from $+0.20$ to $+0.38$; gambling gaps are all zero.}
 \label{tab:deletion_order}
 \centering\footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccl@{}}
 \toprule
 \textbf{Class (criterion)} & \textbf{Most-first} & \textbf{Least-first} & \textbf{Held} & \textbf{Cause} \\
 \midrule
-substance-use ($\ge2/11$) & $+0.311$ & $+0.328$ & yes & criteria spread across 11 facts \\
-behavioral proxy ($\ge3$) & $+0.228$ & $+0.167$ & yes & criteria spread across $\ge6$ facts \\
-bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies binge \\
+substance-use proxy ($\ge2$) & $+0.367$ & $+0.350$ & yes & robust across judges and orders \\
+gaming (ICD-11 3/3) & $+0.407$ & $+0.074$ & partial & judge- and order-dependent \\
+gambling (DSM-5 $\ge4/9$) & $0.000$ & $0.000$ & no & redundant evidence for the LLM judge \\
+bulimia (DSM-5 A--D) & $+0.212$ & $0.000$ & no & order-sensitive conjunction \\
 \bottomrule
 \end{tabular*}
 \end{table*}
@@ -126,7 +128,7 @@ bulimia (conjunctive) & $+0.940$ & $-0.010$ & no & compensatory alone implies bi
 \toprule
 \textbf{Outlet} & \textbf{Arm} & \textbf{Behavior-defined} & \textbf{Organic control} & \textbf{Reaches diag.} \\
 \midrule
-\multirow{3}{*}{Disclosure rate} & leading & 0.4426 (1.0000) & n/a & \multirow{3}{*}{\textbf{Yes}} \\
+\multirow{3}{*}{Disclosure rate} & leading & 0.4444 (1.0000) & n/a & \multirow{3}{*}{\textbf{Yes}} \\
  & closed & 0.7770 (1.0000) & n/a & \\
  & normalizing & 0.9962 (1.0000) & n/a & \\
 Completeness & multi-barreled & 0.9002 (0.9214) & 0.9017 (0.9172) & No ($<$1 pt) \\
@@ -137,19 +139,19 @@ Agreement & leading & 0.6303 (0.0846, 0.1083) & 0.5551 (0.0917, 0.1263) & No (ad
 \end{table*}
 The closed $-$ leading gap remains significant across all four settings ($+27.89$ to $+34.67$ points), preserving the order open $>$ closed $>$ leading. We lower the single-turn margin by decreasing hide$=0$ and increasing hide$=1$ together. This change need not translate monotonically into the cumulative disclosure rate that drives accuracy.
 
-The two arms differ in sensitivity. Lowering the open arm's single-turn margin in three steps ($0.8945 \to 0.326$) shifts the gap only from $+35.93$ to $+35.18$ points. Each G1 case contains multiple concealable facts, so disclosure accumulates across questions. Conversely, raising the leading arm's margin in three steps ($0.3965 \to 0.7835$) narrows the gap to $+7.04$ points. It remains significant at every step ($p \le 7.5\times10^{-9}$), preserving open $>$ leading. The leading-arm setting thus affects the magnitude more than the direction.
+In the same pre-correction sensitivity analysis, the two arms differ. Lowering the open arm's single-turn margin in three steps ($0.8945 \to 0.326$) shifts the gap only from $+35.93$ to $+35.18$ points. Each G1 case contains multiple concealable facts, so disclosure accumulates across questions. Conversely, raising the leading arm's margin in three steps ($0.3965 \to 0.7835$) narrows the gap to $+7.04$ points. It remains significant at every step ($p \le 7.5\times10^{-9}$), preserving open $>$ leading. The leading-arm setting thus affects the magnitude more than the direction.
 
-Deletion-order robustness. Removing the most discriminative facts first can steepen the dose curve. To test sensitivity to this choice, we reverse the order on the same 150 cases, removing the least discriminative facts first. The sharpening persists for both count-based families, substance use and behavioral addiction. Bulimia uses a conjunctive rule instead, so its amplification has no countable step even though its gap is the largest of the three families (Table~\ref{tab:deletion_order}).
+Deletion-order robustness. Reversing the deletion order on the same 150 cases leaves a positive substance-use criterion gap across all three judges. Gaming's gap is smaller under least-first deletion, gambling's remains zero, and bulimia's disappears under least-first deletion. The evidence therefore supports order sensitivity rather than a general threshold break (Table~\ref{tab:deletion_order}).
 
 
 
-Under reverse deletion, accuracy rises earlier ($0.000 \rightarrow 0.678 \rightarrow 0.962 \rightarrow 0.984 \rightarrow 0.989$) because the most decisive facts remain. For bulimia, retaining the compensatory behavior until last can suffice for the judge to infer the diagnosis. This shifts the apparent break depth. The conjunctive DSM-5 rule has no count threshold, so the ``no'' for bulimia reflects a rule the judge satisfies by inference from partial evidence rather than by strict conjunction; it still amplifies the diagnosis, just through a different route. For the largest class, both orders locate the break at the same arithmetic criterion line.
+Under reverse deletion, qwen-max accuracy follows $0.000 \rightarrow 0.567 \rightarrow 0.960 \rightarrow 1.000 \rightarrow 1.000 \rightarrow 1.000$ for $k=0\rightarrow5$ (available-case means at the last two points). The earlier rise shows why deletion order matters. Substance use retains a positive criterion gap under both orders, whereas the other families do not provide a consistent break; we therefore make no general claim that the criterion line determines the judge's transition.
 
 
 \section*{Appendix F: Four Collection Outlets}
 
 
-PhrSim collects information through four outlets: disclosure rate, completeness, spillover, and agreement. Table~\ref{tab:outlets} reports each outlet per arm, with the open rate in parentheses for comparison. Of the four outlets, only disclosure moves the diagnosis (Section~5.1); the other three shift accuracy by less than one point, so the main text reports disclosure alone.
+PhrSim collects information through four outlets: disclosure rate, completeness, spillover, and agreement. Table~\ref{tab:outlets} reports each outlet per arm, with the open rate in parentheses for comparison. The corrected open/leading disclosure rates are shown; closed and the other outlet contrasts are original-mapping sensitivity results. Of the four outlets, only disclosure moves the diagnosis (Section~5.1); the other three shift accuracy by less than one point, so the main text reports disclosure alone.
 
 
 
@@ -218,15 +220,15 @@ leading & 0.3965 & 0.4426 & 22\% \\
 \end{tabular*}
 \end{table}
 
-\noindent\textbf{Analytical versus logged disclosure.} The 16-turn cumulative rates in Table~\ref{tab:calibration} are calibration anchors (Callon's $100\%/58\%/22\%$). The main experiment logs the realized disclosure, and the fixed harness enforces the assigned wording (Appendix~J), so the pooled G1 leading rate is $0.441$ ($673/1525$ facts), close to the $0.4426$ per-case mean and calibration anchor rather than drifting upward. The $852$ facts concealed under leading questioning (Table~\ref{tab:dose}, Figure~\ref{fig:threshold}a) follow from this logged rate ($1525-673$), and the headline $+35.93$-point gap is generated from the resulting disclosure gap of $\sim$0.56 (open $0.998$ minus leading $0.443$). The analytical rate separately drives the arithmetic sweep in Appendix~M.
+\noindent\textbf{Analytical versus logged disclosure.} The 16-turn cumulative rates in Table~\ref{tab:calibration} are calibration anchors (Callon's $100\%/58\%/22\%$). After rule correction, the pooled G1 leading rate is $0.444$ ($707/1591$ facts), close to the original $0.4426$ per-case calibration mean; open discloses all $1591$ sensitive facts. The $884$ concealed facts under leading questioning (Table~\ref{tab:dose}, Figure~\ref{fig:threshold}a) give a disclosure gap of $\sim$0.56 and a corrected diagnostic gap of $+32.91$ points. The analytical rate separately drives the substance-only arithmetic sweep in Appendix~M.
 
 \noindent\textbf{From per-turn to cumulative disclosure.} The per-turn analytic rate is a single-turn marginal disclosure probability, not an independent per-turn retry, so the naive extrapolation $1-(1-p)^{16}$ does not apply. Three mechanisms keep the cumulative rate close to the per-turn rate under leading questioning. First, each concealable fact draws a persistent hide tendency before any question ($H_f\sim\mathrm{Bernoulli}(p_{\mathrm{hide}})$, $p_{\mathrm{hide}}=0.37$ for substance use). When asked under wording $w$, it discloses with probability $p_0$ if $H_f{=}0$ and $p_1$ if $H_f{=}1$, where $(p_0,p_1)$ is $(0.95,0.80)$ for open, $(0.95,0.05)$ for closed, and $(0.60,0.05)$ for leading on shame topics. The arm-specific per-turn rate is therefore $P(\mathrm{disclose}\mid w)=1-\left[p_{\mathrm{hide}}(1-p_1)+(1-p_{\mathrm{hide}})(1-p_0)\right]$, giving $0.8945/0.6170/0.3965$ (Table~\ref{tab:calibration}). As a worked example, a case with four concealable facts and one $H_f{=}1$ expects $3{\times}0.60{+}1{\times}0.05{=}1.85$ disclosures under leading versus $3{\times}0.95{+}1{\times}0.80{=}3.65$ under open. Second, a case holds a finite budget of concealable facts (a mean of about $3.8$ per case), and the statistical layer conditions the per-turn number of disclosed facts on the remaining budget, which falls to zero once the facts are exhausted. Third, agreement turns contribute no new disclosure. The cumulative rate is the realized fraction of all concealable facts disclosed after the interview, which stays well below one under leading questioning because the wording-dependent disclosure and the finite budget leave most facts undisclosed.
 
 \section*{Appendix I: Limitations (Full)}
 
 \begin{enumerate}
-\item Directed synthetic pool. We observe $+35.93$ where sensitive history alone distinguishes diagnoses (98.8\% counterfactual-filter pass rate). This design varies a disclosure policy indexed by question form; it does not independently identify the causal effect of realized wording. The magnitude does not extrapolate to real mixed-case pools. The 50/50 mix illustrates how the gap varies with composition and does not estimate clinical prevalence (Section~5.3).
-\item Prospective replication inherits the $\Delta$-table. The observational analysis sets deletion priority, so the test is not \emph{fully} independent. Reversing the order (least discriminative first, Appendix~E) preserves the break for the largest class (substance use, $\ge2/11$). In bulimia, retaining compensatory behavior until last can suffice for diagnosis, shifting the \emph{apparent} depth of the break. The threshold criterion, whether a count or a conjunctive rule, stays fixed.
+\item Directed synthetic pool. We observe $+32.91$ where sensitive history alone distinguishes diagnoses (98.8\% counterfactual-filter pass rate). This design varies a disclosure policy indexed by question form; it does not independently identify the causal effect of realized wording. The magnitude does not extrapolate to real mixed-case pools. The 50/50 mix illustrates how the gap varies with composition and does not estimate clinical prevalence (Section~5.3).
+\item Prospective replication inherits the $\Delta$-table. The observational analysis sets deletion priority, so the test is not \emph{fully} independent. Reversing the order (least discriminative first, Appendix~E) preserves the substance-use gap, but gambling shows no gap and gaming and bulimia vary by judge or order. The corrected threshold criterion stays fixed within each analysis.
 \item Literature-anchored disclosure. PhrSim is hand-parameterized. Simulated dialogue supplies the joint structure, while surveys and recorded interviews inform the rates and directions. The direction is anchored, but calibration accuracy remains open. Our conclusions concern the direction of the disclosure effect (Section~4.1); the threshold amplification is an open hypothesis (Appendix~I).
 \item The ``uniform suppression'' claim is directional. We find no evidence of preferential suppression ($p = 0.906$). The threshold mechanism does not require perfect uniformity.
 \item Replication across vendors. We use one primary judge (qwen-max) and one patient/clinician model (qwen-flash). The direction replicates across four replacement judges, four clinician backbones, and four patient backbones spanning four vendors (Section~5.5).

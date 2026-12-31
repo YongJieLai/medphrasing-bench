@@ -20,8 +20,9 @@ Style source: AgentFigureGallery examples/plot_type_examples/render_plot_type_ex
 
 Honesty note: the paper's numbers are deterministic ledger values (no
 per-replicate samples), so no jittered data points or error bars are invented.
-Panel (c) uses the archived D-73 threshold_curve_rule values (0/0/0.746/1/1).
-Other panels remain at their current ledger values pending D-127/D-128.
+D-129 updates all three panels from the D-127/D-128 per-case archives.
+The closed arm is omitted from Figure 2a because D-128 did not rerun it.
+Figure 3b/c uses available-case means at k=4/5 after bulimia gains a fifth fact.
 """
 from __future__ import annotations
 
@@ -154,25 +155,23 @@ def fig2_boundary() -> None:
     gs = GridSpec(1, 3, figure=fig, wspace=0.55, left=0.06, right=0.98, top=0.82, bottom=0.16)
     rows: list[dict[str, object]] = []
 
-    # (a) three-arm ordered gradient (behavior-defined)
+    # (a) corrected open/leading contrast; closed was not rerun by D-128.
     ax = fig.add_subplot(gs[0, 0])
-    arms = ["Open", "Closed", "Leading"]
-    vals = [0.9950, 0.9146, 0.6357]
-    x = np.arange(3, dtype=float)
-    ax.bar(x, vals, width=0.62, color=[C_BLUE, C_CYAN, C_RED],
-           edgecolor=[C_BLUE, C_CYAN, C_RED], linewidth=0.9, alpha=0.95, zorder=2)
+    arms = ["Open", "Leading"]
+    vals = [0.9975, 0.6683]
+    x = np.arange(2, dtype=float)
+    ax.bar(x, vals, width=0.5, color=[C_BLUE, C_RED],
+           edgecolor=[C_BLUE, C_RED], linewidth=0.9, alpha=0.95, zorder=2)
     for xi, v in zip(x, vals):
         ax.text(xi, v + 0.015, f"{v:.4f}".rstrip("0").rstrip("."), ha="center",
                 va="bottom", fontsize=7.6, fontweight="semibold", color=INK)
-    add_sig(ax, 0, 1, 1.10, "+8.04***")
-    add_sig(ax, 1, 2, 1.22, "+27.89***")
-    add_sig(ax, 0, 2, 1.36, "+35.93***")
+    add_sig(ax, 0, 1, 1.10, "+32.91***")
     ax.set_xticks(x)
     ax.set_xticklabels(arms)
     ax.set_ylabel("Diagnostic accuracy")
-    ax.set_ylim(0, 1.56)
+    ax.set_ylim(0, 1.28)
     bare_ax(ax)
-    ax.set_title("Behavior-defined pool\n(open > closed > leading)", loc="left", pad=6, fontsize=9.5)
+    ax.set_title("Behavior-defined pool\n(corrected G1)", loc="left", pad=6, fontsize=9.5)
     add_panel_label(ax, "a")
     rows += [{"panel": "a", "arm": a, "diagnostic_accuracy": v} for a, v in zip(arms, vals)]
 
@@ -200,13 +199,13 @@ def fig2_boundary() -> None:
     # (c) continuous dose curve
     ax = fig.add_subplot(gs[0, 2])
     share = [0.0, 0.13, 0.5, 1.0]
-    effect = [1.46, 1.1, 6.17, 35.93]
+    effect = [1.46, 1.1, 21.50, 32.91]
     ax.plot(share, effect, color=C_TEAL, lw=2.0, marker="o", ms=5.5,
             markerfacecolor="white", markeredgecolor=C_TEAL, markeredgewidth=1.6, zorder=3)
-    ax.scatter([0.0, 1.0], [1.46, 35.93], s=90, facecolors="none",
+    ax.scatter([0.0, 1.0], [1.46, 32.91], s=90, facecolors="none",
                edgecolors=C_TEAL, linewidths=1.2, zorder=4)
     label_specs = [(0.0, 1.46, 2.0, "left"), (0.13, 1.1, 4.6, "left"),
-                   (0.5, 6.17, 2.0, "center"), (1.0, 35.93, 2.0, "center")]
+                   (0.5, 21.50, 2.0, "center"), (1.0, 32.91, 2.0, "center")]
     for sx, e, dy, ha in label_specs:
         ax.text(sx, e + dy, f"+{e:g}", ha=ha, va="bottom", fontsize=7.4, color=INK)
     ax.set_xlabel("Behavior-defined share (%)")
@@ -231,12 +230,12 @@ def fig3_threshold() -> None:
     fig = plt.figure()
     gs = GridSpec(1, 3, figure=fig, wspace=0.55, left=0.06, right=0.98, top=0.82, bottom=0.16)
     rows: list[dict[str, object]] = []
-    k = np.arange(5, dtype=float)
+    k = np.arange(6, dtype=float)
 
-    # (a) observational dose decomposition
+    # (a) observational dose decomposition (D-129 majority vote)
     ax = fig.add_subplot(gs[0, 0])
-    drop = [0.000, 0.065, 0.239, 0.507, 1.000]
-    ns = [59, 62, 88, 142, 47]
+    drop = [0.000, 0.034, 0.160, 0.423, 0.948, 1.000]
+    ns = [57, 59, 81, 142, 58, 1]
     ax.bar(k, drop, width=0.62, color=C_BLUE, edgecolor=C_BLUE, linewidth=0.8, alpha=0.92, zorder=2)
     for xi, v in zip(k, drop):
         ax.text(xi, v + 0.03, f"{v:.3f}".rstrip("0").rstrip("."), ha="center",
@@ -254,20 +253,21 @@ def fig3_threshold() -> None:
     # (b) prospective fact deletion, three judges
     ax = fig.add_subplot(gs[0, 1])
     curves = {
-        "qwen-max": (C_BLUE, [0.000, 0.400, 0.631, 0.938, 0.967]),
-        "qwen-plus": (C_ORANGE, [0.000, 0.362, 0.747, 0.956, 0.996]),
-        "deepseek-chat": (C_GREEN, [0.007, 0.533, 0.876, 0.953, 0.952]),
+        "qwen-max": (C_BLUE, [0.000, 0.340, 0.760, 0.893, 1.000, 1.000]),
+        "qwen-plus": (C_ORANGE, [0.000, 0.367, 0.780, 0.973, 1.000, 1.000]),
+        "deepseek-chat": (C_GREEN, [0.040, 0.607, 0.880, 0.940, 0.976, 1.000]),
     }
     for name, (color, acc) in curves.items():
         ax.plot(k, acc, color=color, lw=2.0, marker="o", ms=5.0,
                 markerfacecolor="white", markeredgecolor=color, markeredgewidth=1.5,
                 label=name, zorder=3)
-        rows += [{"panel": "b", "judge": name, "k": int(xi), "diagnostic_accuracy": v}
+        rows += [{"panel": "b", "judge": name, "k": int(xi), "diagnostic_accuracy": v,
+                  "n_cases": [150, 150, 150, 150, 123, 33][int(xi)]}
                  for xi, v in zip(k, acc)]
     ax.axvline(1.5, color=GRID, ls="--", lw=1.0, zorder=1)
-    ax.text(1.58, 0.02, "DSM-5 criterion (≥2)", fontsize=6.4, color=MID, rotation=90, va="bottom")
+    ax.text(1.58, 0.02, "SUD criterion (≥2)", fontsize=6.4, color=MID, rotation=90, va="bottom")
     ax.set_xticks(k)
-    ax.set_xticklabels(["0", "1", "2", "3", "4"])
+    ax.set_xticklabels(["0", "1", "2", "3", "4\n(n=123)", "5\n(n=33)"], fontsize=7.0)
     ax.set_xlabel("Sensitive-history facts retained (k)")
     ax.set_ylabel("Disease-level accuracy")
     ax.set_ylim(0, 1.12)
@@ -276,18 +276,18 @@ def fig3_threshold() -> None:
     ax.set_title("Prospective fact deletion\n(3 judges)", loc="left", pad=6, fontsize=9.5)
     add_panel_label(ax, "b")
 
-    # (c) deterministic study-specific diagnostic-rule counter (D-73)
+    # (c) corrected deterministic diagnostic-rule counter (D-129)
     ax = fig.add_subplot(gs[0, 2])
-    rule = [0.0, 0.0, 0.746, 1.0, 1.0]  # D-73 threshold_curve_rule
+    rule = [0.0, 0.0, 0.746, 0.915, 1.0, 1.0]  # D-129 threshold_curve_rule
     ax.step(k, rule, where="mid", color=C_CONCEAL_LEAD, lw=2.2, zorder=3)
     ax.scatter(k, rule, s=26, color=C_CONCEAL_LEAD, zorder=4)
     ax.annotate("+0.746 jump\n(k = 1 → 2)", xy=(1.5, 0.5), xytext=(2.0, 0.60),
                 fontsize=7.4, color=INK, ha="left",
                 arrowprops=dict(arrowstyle="->", lw=0.8, color=INK))
     ax.axvline(1.5, color=GRID, ls="--", lw=1.0, zorder=1)
-    ax.text(1.56, 0.06, "DSM-5 line (≥2)", fontsize=7.2, color=MID, rotation=90, va="bottom")
+    ax.text(1.56, 0.06, "SUD criterion (≥2)", fontsize=7.2, color=MID, rotation=90, va="bottom")
     ax.set_xticks(k)
-    ax.set_xticklabels(["0", "1", "2", "3", "4"])
+    ax.set_xticklabels(["0", "1", "2", "3", "4", "5\n(n=33)"], fontsize=7.0)
     ax.set_xlabel("Sensitive-history facts retained (k)")
     ax.set_ylabel("Rule accuracy")
     ax.set_ylim(0, 1.0)
@@ -295,7 +295,8 @@ def fig3_threshold() -> None:
     bare_ax(ax)
     ax.set_title("Deterministic diagnostic-rule\ncounter (zero-LLM)", loc="left", pad=6, fontsize=9.5)
     add_panel_label(ax, "c")
-    rows += [{"panel": "c", "k": int(xi), "rule_accuracy": v} for xi, v in zip(k, rule)]
+    rows += [{"panel": "c", "k": int(xi), "rule_accuracy": v,
+              "n_cases": [398, 398, 398, 398, 398, 33][int(xi)]} for xi, v in zip(k, rule)]
 
     fig.suptitle("Evidence-chain thresholding", x=0.06, y=0.98, ha="left", fontsize=13, fontweight="bold", color=INK)
     save_figure(fig, "fig3_threshold", rows)
