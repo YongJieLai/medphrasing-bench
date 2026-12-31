@@ -3,10 +3,10 @@ Our pilot study asks how question wording shapes disclosure and whether this lin
 
 \subsection{Question Form and Patient Responses}
 
-\noindent\textbf{Different question forms are associated with distinct patterns of patient responses.} We annotated 5{,}325 pairs of physician questions and patient answers from 1{,}501 clinician-authored conversations in MTS-Dialog. We coded each question for openness, leadingness, multi-barreledness, and follow-up depth, and each answer for information content, relevance, definiteness, and completeness (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H). Wording predicts all five response patterns (Table~\ref{tab:h1h5}). Open questions are associated with more information than closed ones ($1.32 \to 2.48$ units) and more frequent spillover ($4.9\% \to 13.2\%$). Leading questions are associated with more bare agreement ($14.2\% \to 51.6\%$), multi-barreled questions leave more parts unanswered ($2.8\% \to 8.0\%$), and deeper follow-up yields more exact answers ($23.2\% \to 74.6\%$). All five contrasts remain significant in a mixed-effects model accounting for within-dialogue correlation.
+\noindent\textbf{Different question forms are associated with distinct patterns of patient responses.} We annotated 5{,}325 pairs of physician questions and patient answers from 1{,}501 clinician-authored conversations in MTS-Dialog~\cite{mtsdialog}. These are the 1{,}201 training, 100 validation, and 200 test conversations supplied to our parser; the separate second official test set is not part of this calibration corpus. We coded each question for openness, leadingness, multi-barreledness, and follow-up depth, and each answer for information content, relevance, definiteness, and completeness (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H). Wording predicts all five response patterns (Table~\ref{tab:h1h5}). Open questions are associated with more information than closed ones ($1.32 \to 2.48$ units) and more frequent spillover ($4.9\% \to 13.2\%$). Leading questions are associated with more bare agreement ($14.2\% \to 51.6\%$), multi-barreled questions leave more parts unanswered ($2.8\% \to 8.0\%$), and deeper follow-up yields more exact answers ($23.2\% \to 74.6\%$). All five contrasts remain significant in a mixed-effects model accounting for within-dialogue correlation.
 
 \begin{table}[t]
-\caption{Question wording changes what patients disclose: five phrasing-to-response effects, each significant, measured on 5{,}325 clinician-authored question--answer pairs.}
+\caption{Question wording is associated with patient responses: five phrasing-to-response associations, each significant, measured on 5{,}325 clinician-authored question--answer pairs.}
 \label{tab:h1h5}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{2.9cm}cc@{}}
@@ -24,7 +24,7 @@ Follow-up $\to$ exact & $23.2\%\to74.6\%$ & $4.2\times10^{-76}$ \\
 
 \takeaway{1}{In clinician-authored dialogue, question wording predicts several dimensions of patient disclosure.}
 
-These associations establish that phrasing shapes disclosure, but they do not yet show that the difference reaches a diagnosis. We therefore turn to whether phrasing-induced disclosure changes the diagnostic outcome, and where it does. 
+These associations show that phrasing is associated with disclosure, but they do not yet show that the difference reaches a diagnosis. We therefore turn to whether a disclosure policy indexed by phrasing changes the diagnostic outcome, and where it does.
 
 \subsection{Concealability Gates the Effect}
 
@@ -40,8 +40,8 @@ Benchmarks can easily miss this effect. When objective findings suffice, ignorin
 
 These findings sharpen the gap raised in the introduction: a benchmark built around objective findings can miss the cost of poor wording when evidence is available only by asking. We frame this gap as two research questions, matching the two senses in which phrasing is necessary.
 
-\noindent\textbf{RQ1: Does phrasing change disclosure?} Sections 3.1--3.2 establish, observationally, that wording shapes disclosure and that concealability gates whether this reaches a diagnosis. RQ1 asks whether this link holds causally in a controlled experiment: PhrSim makes how the question is asked an explicit input, so we can trace whether phrasing changes what a patient discloses, and in turn the diagnosis.
+\noindent\textbf{RQ1: Does phrasing change disclosure?} Sections 3.1--3.2 establish, observationally, that wording is associated with disclosure and that concealability gates whether this reaches a diagnosis. RQ1 asks how a controlled disclosure policy indexed by question form changes what the simulated patient discloses, and in turn the diagnosis. This identifies an arm-level policy effect, not an independent causal effect of realized wording.
 
-\noindent\textbf{RQ2: Does presentation change diagnosis?.} Even with the same disclosed evidence, the diagnosis can change with how that evidence is presented to the judge. RQ2 asks how much of the measured effect comes from what the questions elicit and how much from how the evidence is presented. A judge who reads the interviewer's wording may be steered by it, so we evaluate with a blind judge that sees only the disclosed evidence, never the wording.
+\noindent\textbf{RQ2: Does presentation change diagnosis?} Even with the same disclosed evidence, the diagnosis can change with how that evidence is presented to the judge. RQ2 asks how much of the measured effect comes from what the questions elicit and how much from how the evidence is presented. A judge who reads the interviewer's wording may be steered by it, so we evaluate with a blind judge that sees only the disclosed evidence, never the wording.
 
 

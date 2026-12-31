@@ -1,10 +1,10 @@
 \section{Methods}
 
-Three components implement IQE. Our phrasing-calibrated patient simulator (PhrSim) uses question wording to model disclosure. A Questioning Style Meter (QSM) measures \emph{how} clinicians ask. A counterfactual diagnostic benchmark (CoBench) tests whether diagnosis depends on evidence obtainable only by asking. A blind judge closes the chain (Section~4.4).
+Three components implement IQE. Our phrasing-calibrated patient simulator (PhrSim) indexes disclosure policies by question form. A Questioning Style Meter (QSM) measures \emph{how} clinicians ask. A counterfactual diagnostic benchmark (CoBench) tests whether diagnosis depends on evidence obtainable only by asking. A blind judge closes the chain (Section~4.4).
 
 \subsection{PhrSim}
 
-PhrSim links wording to disclosure by \emph{estimating} response statistics from clinician-authored simulated dialogues. Hand-written rules risk circularity. Gated simulators hardcode the link~\cite{deepmind,maque}, while state-aware and controllable-disclosure simulators parameterize it~\cite{saps,liebig,verisim,meddialbench}.
+PhrSim links wording to disclosure by \emph{estimating} response statistics from clinician-authored simulated dialogues. Hand-written rules risk circularity. Gated simulators hardcode aspects of the link~\cite{deepmind,maque}, while state-aware and controllable-disclosure simulators parameterize it~\cite{saps,liebig,verisim,meddialbench}.
 
 PhrSim samples disclosure from calibration tables indexed by experimental arm. The lookup key is the question template (open, leading, normalizing, closed, multi-barreled, or back-chunking). QSM scores (Section~4.2) serve only for post hoc attribution and never feed back into sampling.
 
@@ -29,7 +29,7 @@ $-$ spillover, conservative disclosure bound & $+0.163$ \\
 \end{tabular*}
 \end{table}
 
-PhrSim has three layers. The statistical layer samples the number, definiteness, and completeness of disclosed items from the calibration tables, conditioned on the remaining fact budget and the turn index. The rule layer sets the patient's stance from disclosure-cost and phrasing priors. The selection layer chooses \emph{which} facts to report without access to \texttt{is\_key}, preventing the ``textbook patient'' shortcut of using that flag to volunteer the most diagnostic fact first. Each concealable fact is assigned a persistent hide state once, before any question, and a fact sampled to hide is never disclosed; disclosure is thus a sequential draw from a finite, pre-partitioned fact pool, not an independent per-turn retry, so the cumulative rate stays below $1-(1-p)^n$ (Appendix~H).
+PhrSim has three layers. The statistical layer samples the number, definiteness, and completeness of disclosed items from the calibration tables, conditioned on the remaining fact budget and the turn index. The rule layer sets the patient's stance from disclosure-cost and phrasing priors. The selection layer chooses \emph{which} facts to report without access to \texttt{is\_key}, preventing the ``textbook patient'' shortcut of using that flag to volunteer the most diagnostic fact first. Each concealable fact is assigned a persistent concealment propensity once, before any question. This propensity does not make disclosure impossible: when the fact is asked, disclosure is sampled conditional on that propensity and the assigned wording arm (for shame topics, $P(\mathrm{disclose}\mid H_f{=}1)$ is $0.80$ for open/normalizing and $0.05$ for closed/leading). Disclosure is thus a sequential draw from a finite, pre-partitioned fact pool, not an independent per-turn retry, so the cumulative rate stays below $1-(1-p)^n$ (Appendix~H).
 
 \subsection{Questioning Style Meter}
 
@@ -43,6 +43,6 @@ CoBench removes key oral facts, an equal volume of filler facts, or all history 
 
 \subsection{Closing the Chain}
 
-One judge evaluates the disease layer, our primary outcome, while another evaluates etiology. The disease-layer judge receives only a \emph{clean evidence list} of age, sex, occupation, chief complaint, disclosed history, and the objective findings available through examination, laboratory tests, or imaging, entered separately from disclosed history and protected from deletion by CoBench's objective-slot assertion (Section~4.3). When the same judge saw the questions, the change in input representation accounted for $\sim$91\% of the apparent effect on the mixed pool ($\sim$24\% on the behavior-defined pool) (Section~5.2). All headline results in Sections~5.3--5.6 use blind judging to isolate the effect of disclosed evidence.
+One judge evaluates the disease layer, our primary outcome, while another evaluates etiology. The disease-layer judge receives only a \emph{clean evidence list} of age, sex, occupation, chief complaint, disclosed history, and the objective findings available through examination, laboratory tests, or imaging, entered separately from disclosed history and protected from deletion by CoBench's objective-slot assertion (Section~4.3). When the same judge saw the questions, the change in input representation accounted for $\sim$91\% of the apparent effect on the mixed pool ($\sim$24\% on the behavior-defined pool) (Section~5.2). All headline results in Sections~5.3--5.5 use blind judging to isolate the effect of disclosed evidence.
 
 For prospective fact deletion, we use a primary disease-layer judge and two replication judges, one from the same vendor and one from another. We fix the equality check to qwen-plus (temperature 0) and take a majority vote over three runs of the primary judge at temperature 0.7 (Section~5). Our blind LLM-as-a-judge protocol~\cite{llmasjudge,llmjudgesurvey} uses chain-of-thought reasoning~\cite{cot} and self-consistency across sampled answers~\cite{selfconsistency}. Appendix~K illustrates the pipeline with two dialogue excerpts.

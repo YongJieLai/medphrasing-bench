@@ -20,8 +20,8 @@ Style source: AgentFigureGallery examples/plot_type_examples/render_plot_type_ex
 
 Honesty note: the paper's numbers are deterministic ledger values (no
 per-replicate samples), so no jittered data points or error bars are invented.
-All numbers are copied verbatim from latex_acl/sections/04_experiments.tex and
-latex_acl/sections/appendix_details.tex (numerical red line: zero changes).
+Panel (c) uses the archived D-73 threshold_curve_rule values (0/0/0.746/1/1).
+Other panels remain at their current ledger values pending D-127/D-128.
 """
 from __future__ import annotations
 
@@ -276,9 +276,9 @@ def fig3_threshold() -> None:
     ax.set_title("Prospective fact deletion\n(3 judges)", loc="left", pad=6, fontsize=9.5)
     add_panel_label(ax, "b")
 
-    # (c) deterministic DSM-5 rule counter (schematic step)
+    # (c) deterministic study-specific diagnostic-rule counter (D-73)
     ax = fig.add_subplot(gs[0, 2])
-    rule = [0.0, 0.0, 0.746, 0.746, 0.746]
+    rule = [0.0, 0.0, 0.746, 1.0, 1.0]  # D-73 threshold_curve_rule
     ax.step(k, rule, where="mid", color=C_CONCEAL_LEAD, lw=2.2, zorder=3)
     ax.scatter(k, rule, s=26, color=C_CONCEAL_LEAD, zorder=4)
     ax.annotate("+0.746 jump\n(k = 1 → 2)", xy=(1.5, 0.5), xytext=(2.0, 0.60),
@@ -293,7 +293,7 @@ def fig3_threshold() -> None:
     ax.set_ylim(0, 1.0)
     ax.set_yticks([0, 0.25, 0.5, 0.746, 1.0])
     bare_ax(ax)
-    ax.set_title("Deterministic DSM-5\nrule counter (zero-LLM)", loc="left", pad=6, fontsize=9.5)
+    ax.set_title("Deterministic diagnostic-rule\ncounter (zero-LLM)", loc="left", pad=6, fontsize=9.5)
     add_panel_label(ax, "c")
     rows += [{"panel": "c", "k": int(xi), "rule_accuracy": v} for xi, v in zip(k, rule)]
 
