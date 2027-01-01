@@ -8,7 +8,7 @@ PhrSim links wording to disclosure by \emph{estimating} response statistics from
 
 PhrSim samples disclosure from calibration tables indexed by experimental arm. The lookup key is the question template (open, leading, normalizing, closed, multi-barreled, or back-chunking). QSM scores (Section~4.2) serve only for post hoc attribution and never feed back into sampling.
 
-We use the same 5,325 MTS-Dialog pairs analyzed in Section~3.1, filtered from 5,425 raw pairs (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~H).
+We use the same 5,325 MTS-Dialog pairs analyzed in Section~3.1, filtered from 5,425 raw pairs (encoder agreement $\mathrm{AC1} \ge 0.77$, Appendix~J).
 
 PhrSim's disclosure function is a hand-parameterized model informed by the literature. We derive its \emph{joint structure} from simulated dialogue, capturing how openness, leadingness, and multi-barreledness combine. For \emph{marginal concealment rates}, we use the Software Advice survey ($n = 3{,}075$) as context for our substance-use (0.37) and medication non-adherence (0.16) settings. SMILE ($n = 2{,}349$) compares alcohol self-reports with medical records. We treat the sexual-history setting (0.24) as an assumption distinct from these survey and medical-record findings~\cite{softwareadvice2014,abidi2018}. We anchor \emph{effect directions} to Callon's recorded interviews. Open and normalizing questions elicited more disclosure of substance use than leading questions~\cite{callon2016jgim}. For antiretroviral non-adherence, negatively framed questions elicited accurate disclosure 3.8$\times$ as often as other question types~\cite{callon2016aids}. Six of the eleven concealable topic slots use 0.37 as a conservative upper bound in the absence of a direct literature anchor.
 

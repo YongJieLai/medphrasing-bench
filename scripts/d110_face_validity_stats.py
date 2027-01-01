@@ -56,11 +56,19 @@ d_mean = diffs.mean()
 d_sd = diffs.std(ddof=1)
 t = d_mean / (d_sd / math.sqrt(n))
 df = n - 1
-# Cohen's d (paired): mean diff / sd of diffs
-cohen_d = d_mean / d_sd
+# Cohen's d_z (paired): mean diff / sd of diffs（与配对 t 对应，df=4 的医生单元）
+cohen_d_z = d_mean / d_sd
+# Cohen's d (pooled): mean diff / pooled SD of the raw 1--5 ratings（论文报告口径，每组 n=75）
+all_ns = np.array([responses[d]["Q1"][i - 1] for d in doctors for i in non_shame_ids], dtype=float)
+all_sh = np.array([responses[d]["Q1"][i - 1] for d in doctors for i in shame_ids], dtype=float)
+sd_ns = all_ns.std(ddof=1)
+sd_sh = all_sh.std(ddof=1)
+pooled_sd = math.sqrt((sd_ns ** 2 + sd_sh ** 2) / 2)
+cohen_d_pooled = (all_sh.mean() - all_ns.mean()) / pooled_sd
 print()
 print("配对 t 检验（医生为随机单元）：t=%.4f, df=%d" % (t, df))
-print("Cohen's d (paired) = %.4f" % cohen_d)
+print("Cohen's d_z (paired, 差值 SD) = %.4f" % cohen_d_z)
+print("Cohen's d (pooled, 原始评分合并 SD, 论文口径) = %.4f" % cohen_d_pooled)
 
 # Mann-Whitney U per doctor (15 vs 15)
 print()

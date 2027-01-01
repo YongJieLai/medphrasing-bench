@@ -38,6 +38,9 @@
 \medskip
 \noindent\textbf{11.\ M4: disclosure-rate sensitivity (\S5.4, Appendix~E; pre-correction G1).} \emph{Intervention:} we vary the closed arm's single-turn margin across four settings (0.617 baseline, 0.578 literature anchor, 0.400 midpoint, 0.219 low) by adjusting hide$=0$ and hide$=1$ together. The open and leading arms stay fixed. \emph{Readout:} we compare all pairs (open $-$ leading, open $-$ closed, closed $-$ leading). The open $-$ leading gap stays fixed, while the second contrast follows a U-shaped profile. \emph{Open/leading extension (T3):} lowering the open margin in three steps ($0.8945 \to 0.326$) barely changes the gap ($+35.93\to+35.18$). Raising the leading margin in three steps ($0.3965 \to 0.7835$) narrows it to $+7.04$, still significant at every step ($p \le 7.5\times10^{-9}$).
 
+\medskip
+\noindent\textbf{12.\ Pilot-study annotation agreement (\S3.1).} Two encoders (\texttt{qwen-flash} primary, \texttt{qwen-plus} check) independently coded 200 question--answer pairs across eight dimensions. Gwet's AC1, robust to the class imbalance that deflates Cohen's $\kappa$, ranges from $0.768$ (relevance) to $0.990$ (is-question), all $\ge 0.77$; raw agreement ranges from $82.5\%$ to $99.0\%$. We report AC1 rather than $\kappa$ because several dimensions show extreme class imbalance (the $\kappa$ paradox).
+
 \section*{Appendix K: Simulated Dialogue Examples}
 
 Two dialogue excerpts illustrate Section~4. We use the fixed
