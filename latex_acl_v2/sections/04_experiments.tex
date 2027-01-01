@@ -1,6 +1,6 @@
 \section{Experiments}
 \begin{table*}[t]
-\caption{Main results under the arm-indexed disclosure policy. (a) Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with its McNemar $p$-value. Corrected G1 gives $+32.91$ points versus $+1.46$ on the organic control. The G1 closed arm is omitted where D-128 changed the cases; closed and switched-role results on the original mapping are retained only as sensitivity analyses. The G1 magnitude remains configuration-dependent (Appendix~I). (b) Pre-correction G1 sensitivity results with only the named role switched; each cell gives $\Delta$ (b:c), every $p < 5\times10^{-37}$.}
+\caption{Main results under the arm-indexed disclosure policy. (a) Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with its McNemar $p$-value. Corrected G1 gives $+32.91$ points versus $+1.46$ on the organic control. The G1 closed arm is omitted where D-128 changed the cases; the remaining closed arm and the other outlet contrasts are retained as original-mapping sensitivity analyses. The G1 magnitude remains configuration-dependent (Appendix~I). (b) Corrected switched-role sensitivity: each cell gives $\Delta$ (b:c) with only the named role replaced, every $p < 10^{-33}$; the non-blind judge inflates the corrected gap to $+45.73$.}
 \label{tab:main}
 \centering\small
 \textbf{(a) Primary comparison}\\[2pt]
@@ -26,18 +26,18 @@ M1 Hist.-dep. & four history-dependent classes & 160 & 1.000 & 0.8562 & 0.7125 &
 
 \vspace{6pt}
 
-\textbf{(b) Switched role}\\[2pt]
+\textbf{(b) Switched-role and judge-representation sensitivity}\\[2pt]
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{3.2cm}cccc@{}}
 \toprule
  & \multicolumn{4}{c}{$\boldsymbol{\Delta}$ (pp) = open $-$ leading} \\
 \cmidrule(lr){2-5}
 \textbf{Replaced role} & \textbf{qwen-plus} & \textbf{deepseek-chat} & \textbf{glm-4-plus} & \textbf{gpt-4o} \\
 \midrule
-judge & $+34.92$ (141:2) & $+32.91$ (133:2) & $+37.19$ (149:1) & $+35.93$ (143:0) \\
-clinician & $+40.95$ (165:2) & $+46.48$ (188:3) & $+34.92$ (139:0) & $+80.90$ (322:0) \\
-patient & $+37.19$ (148:0) & $+34.92$ (141:2) & $+39.45$ (160:3) & $+36.43$ (147:2) \\
+judge & $+33.17$ (134:2) & $+30.15$ (122:2) & $+34.17$ (137:1) & $+31.41$ (125:0) \\
+clinician & $+37.69$ (152:2) & $+45.98$ (186:3) & $+32.41$ (129:0) & $+78.89$ (315:1) \\
+patient & $+35.93$ (143:0) & $+33.92$ (137:2) & $+36.18$ (147:3) & $+34.17$ (138:2) \\
 \midrule
-non-blind judge & \multicolumn{4}{c}{$+47.24$ (blind $+35.93$)} \\
+non-blind judge & \multicolumn{4}{c}{$+45.73$ (184:2; blind $+32.91$)} \\
 \bottomrule
 \end{tabular*}
 
@@ -56,9 +56,9 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
 
 \subsection{The Chain Must Be Read Blind}
 
-\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence. In the pre-correction 398-case sensitivity logs, unblinding lifts it from $+35.93$ to $+47.24$; the input-representation change explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$24\% on that original behavior-defined pool. \emph{The blind protocol is a hard requirement, not an optional refinement.}
+\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence. In the corrected 398-case pool, unblinding lifts the gap from $+32.91$ to $+45.73$, a $+12.81$-point representation difference; the input-representation change explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$28\% of the non-blind gap on the corrected behavior-defined pool. \emph{The blind protocol is a hard requirement, not an optional refinement.}
 
-\noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers leading-arm accuracy in all four judges, though only same-vendor judges reach significance (Appendix~N).
+\noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers accuracy on both arms in all four judges, and the decline is larger under leading questioning for every judge, widening the open-minus-leading gap by $+2.26$ to $+6.03$ points descriptively. qwen-max and qwen-plus are significant on both arms, and deepseek-chat on the leading arm only (Appendix~N).
 
 \subsection{Effect Size Tracks Concealability}
 
@@ -89,5 +89,5 @@ To separate the threshold from mere history dependence, we test four history-dep
 \end{figure*}
 
 \subsection{Robustness}
-On the original G1 mapping, four replacement judges, four patient backbones, and three of four clinician backbones reproduce the effect's direction (Table~\ref{tab:main}b); the gpt-4o clinician is an outlier at $+80.90$, its shorter interviews rarely reaching sensitive history (Appendix~D). These are pre-correction sensitivity analyses rather than re-estimates of the corrected $+32.91$ effect. Under patient substitution organic gaps stay small (all $p \ge 0.5$); unblinding inflates the original gap ($+47.24$).
+On the corrected G1 mapping, four replacement judges, four patient backbones, and all four clinician backbones reproduce the effect's direction (Table~\ref{tab:main}b); the gpt-4o clinician is a magnitude outlier at $+78.89$ points, with substantially shorter leading-arm interviews and sharply reduced sensitive-history disclosure (Appendix~D). Under patient substitution organic gaps stay small (all $p \ge 0.5$); unblinding inflates the corrected gap to $+45.73$.
 
