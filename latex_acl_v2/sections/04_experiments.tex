@@ -58,7 +58,7 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
 
 \noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence. In the corrected 398-case pool, unblinding lifts the gap from $+32.91$ to $+45.73$, a $+12.81$-point representation difference; the input-representation change explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$28\% of the non-blind gap on the corrected behavior-defined pool. \emph{The blind protocol is a hard requirement, not an optional refinement.}
 
-\noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers accuracy on both arms in all four judges, and the decline is larger under leading questioning for every judge, widening the open-minus-leading gap by $+2.26$ to $+6.03$ points descriptively. qwen-max and qwen-plus are significant on both arms, and deepseek-chat on the leading arm only (Appendix~N).
+\noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers accuracy on both arms in all four judges, widening the open-minus-leading gap by $+2.26$ to $+6.03$ points (Appendix~N).
 
 \subsection{Effect Size Tracks Concealability}
 
@@ -73,13 +73,11 @@ A two-sample test on the paired open-minus-leading differences shows the G1 effe
 \label{fig:boundary}
 \end{figure*}
 
-To separate the threshold from mere history dependence, we test four history-dependent classes outside the threshold families (160 cases, Appendix~J). Deleting key history flips 100\% of diagnoses. Most of the $+28.75$-point gap arises because non-shame symptoms inherit the shame concealment prior. Removing it leaves $+3.75$ points (6:0, $p = 0.031$), a small but statistically nonzero effect that the TOST test does not establish as equivalent to zero. Treating the same symptoms as non-shame topics \emph{reverses} the effect in favor of negative framing ($+14.38$, 23:0, $p = 2.4\times10^{-7}$). The concealability prior thus \emph{amplifies} a how-asked effect rather than creating it.
+To separate the threshold from mere history dependence, we test four history-dependent classes outside the threshold families (160 cases, Appendix~J). Most of the $+28.75$-point gap arises because non-shame symptoms inherit the shame concealment prior; removing it leaves $+3.75$ points ($p = 0.031$), and treating the same symptoms as non-shame topics \emph{reverses} the effect ($+14.38$, $p = 2.4\times10^{-7}$). The concealability prior thus \emph{amplifies} a how-asked effect rather than creating it.
 
 \subsection{A Falsifiable Threshold Hypothesis}
 
 \noindent\textbf{The how-asked effect is not uniform; it may concentrate at diagnostic thresholds.} A $\sim$0.56 disclosure gap (open 1.000 vs.\ leading 0.444) becomes a 32.91-point diagnostic gap. Withheld facts carry no above-average marginal diagnostic weight (permutation test, $p = 0.906$). Direct deletion uses the corrected mapping: a four-criterion substance-use proxy, DSM-5 gambling ($\ge4/9$), ICD-11 gaming (3/3), and DSM-5 bulimia A--D. The substance-use criterion gap is positive across three judges and both deletion orders ($+0.20$ to $+0.38$), but gambling's is zero throughout and gaming's and bulimia's vary by judge or order (Appendix~E). A zero-LLM rule counter overstates the pooled drop ($+57.04$ vs.\ $+32.91$, a $1.73\times$ gap). We therefore retain threshold concentration only as a falsifiable hypothesis with mixed evidence (Figure~\ref{fig:threshold}).
-
-\noindent\textbf{An arithmetic check illustrates threshold modulation with disclosure held fixed.} Re-scoring the 297 substance-use cases under a sweep of count rules, the open-minus-leading gap rises monotonically with rule strictness ($+0.10$ at $k{=}1$ to $+0.96$ at $k{=}4$) and vanishes past $k{=}4$. Because open disclosure is near saturation and each case encodes four criteria, this pattern is expected by construction and is not independent evidence for a threshold mechanism (Appendix~M).
 
 \begin{figure*}[!t]
 \centering
@@ -89,5 +87,5 @@ To separate the threshold from mere history dependence, we test four history-dep
 \end{figure*}
 
 \subsection{Robustness}
-On the corrected G1 mapping, four replacement judges, four patient backbones, and all four clinician backbones reproduce the effect's direction (Table~\ref{tab:main}b); the gpt-4o clinician is a magnitude outlier at $+78.89$ points, with substantially shorter leading-arm interviews and sharply reduced sensitive-history disclosure (Appendix~D). Under patient substitution organic gaps stay small (all $p \ge 0.5$); unblinding inflates the corrected gap to $+45.73$.
+On the corrected G1 mapping, four replacement judges, four patient backbones, and all four clinician backbones reproduce the effect's direction; the gpt-4o clinician is a magnitude outlier at $+78.89$ points, and unblinding inflates the corrected gap to $+45.73$ (Table~\ref{tab:main}b, Appendix~D).
 

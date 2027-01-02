@@ -54,7 +54,7 @@ The gpt-4o clinician's leading arm collapses for a different reason than stronge
 
 Deterministic diagnostic-rule counter (M3). The corrected counter uses $\ge2$ of four represented DSM-5 criteria for substance use, DSM-5 gambling ($\ge4/9$), ICD-11 gaming (3/3 core features), and DSM-5 bulimia A--D including frequency/duration. Empty gambling criterion slots never count as satisfied. On the 398 behavior-defined cases, it overstates the open-minus-leading gap ($+57.04$ vs.\ $+32.91$, a $1.73\times$ difference, Section~5.4, Table~\ref{tab:rule_counter}). Agreement with the LLM judge is 0.9975 (397/398) under open and 0.7161 (285/398) under leading questioning. Rule accuracy follows $0.000 \rightarrow 0.000 \rightarrow 0.746 \rightarrow 0.915 \rightarrow 1.000 \rightarrow 1.000$ for $k=0\rightarrow5$ retained facts (the $k=5$ point covers 33 bulimia cases). The $+0.746$ step at $k=1\rightarrow2$ matches the substance-use proxy; the lower $k=3$ value reflects the corrected gambling and bulimia rules.
 
-\begin{table}[H]
+\begin{table}[t]
 \caption{Corrected deterministic diagnostic-rule counter versus the LLM judge (398-case behavior-defined pool). The rule overstates the open-minus-leading gap: $+57.04$ (227:0, $p = 9.27\times10^{-69}$) versus the judge's $+32.91$ (132:1, $p = 2.46\times10^{-38}$).}
 \label{tab:rule_counter}
 \centering\footnotesize
@@ -70,7 +70,7 @@ $\Delta$ (open $-$ leading) & \textbf{$+57.04$} & \textbf{$+32.91$} \\
 \end{tabular*}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[t]
 \caption{Corrected dose decomposition using per-case majority vote: case counts and open-minus-leading diagnostic drop at each number of concealed behavior facts. The association is descriptive and non-linear, not independent evidence of a mechanism.}
 \label{tab:dose}
 \centering\small
