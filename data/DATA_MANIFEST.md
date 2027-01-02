@@ -7,12 +7,12 @@
 
 | 文件名 | D 编号 · 内容 | 论文引用 |
 |---|---|---|
-| `p2self_d48_deep.json` | D-48 · G1 深度池（398 例行为定义，12 诊断模板） | ✅ G1 主效应 +35.93 |
-| `p2self_d48_broad.json` | D-48 · G3 广度池（5049 例，抽 1000 跑） | ✅ G3 广度池 +39.00 |
-| `d63_decisive_experiments.tar.gz` | D-63 · 三项决定性实验逐例（M1 病史依赖 / M3 规则化 DSM） | ✅ M1 +22.50 / M3 +19.35 |
+| `p2self_d48_deep.json` | D-48 · G1 深度池（398 例行为定义，12 诊断模板） | ✅ G1 主效应 +32.91 |
+| `p2self_d48_broad.json` | D-48 · G3 广度池（5049 例，抽 1000 跑） | ✅ G3 广度池 +37.80 |
+| `d63_decisive_experiments.tar.gz` | D-63 · 三项决定性实验逐例（M1 病史依赖 / M3 规则化 DSM） | ✅ M1 +28.75 / M3 +57.04 |
 | `d63r_rework.tar.gz` | D-63R · 决定性实验 rework（口径修正） | ✅ 决定性实验 |
 | `d64_main_rerun.tar.gz` | D-64 · 主实验重跑逐例（response_rng 修复后；含 M4 敏感性） | ✅ 主效应 / G3 / M4 |
-| `d65_leading_rerun.tar.gz` | D-65 · leading 臂 force_wording 重跑逐例 | ✅ G1 +35.93 |
+| `d65_leading_rerun.tar.gz` | D-65 · leading 臂 force_wording 重跑逐例 | ✅ G1 +32.91 |
 | `d67_g2_audit.tar.gz` | D-67 · G2 器质池构成核查（150 例逐例标注） | ✅ G2 池核查 |
 | `d68_replication_rerun.tar.gz` | D-68 · 四组复现逐例（非盲 / 多种子 / 多判官 / backbone） | ✅ 复现四组 |
 | `d69_g2_cleaned.tar.gz` | D-69 · G2 清洗后 137 例逐例（剔 13 例行为定义） | ✅ G2 +1.46（137 例） |

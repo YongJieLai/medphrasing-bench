@@ -18,6 +18,7 @@ import ast
 import json
 import random
 import re
+import os
 import sys
 from pathlib import Path
 
@@ -27,7 +28,7 @@ import pandas as pd
 
 from src.llm import chat
 
-DDX = Path("/root/.codebuddy/artifact/ddxplus")
+DDX = Path(os.environ.get("DDXPLUS_DIR", "data/ddxplus"))
 REPO = Path(__file__).resolve().parent.parent
 
 N_INFO_POINTS = 6

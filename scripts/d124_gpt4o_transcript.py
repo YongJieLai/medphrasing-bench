@@ -4,7 +4,7 @@
   - 判官 qwen-max + 判等 qwen-plus 不变；force_wording/hide_mode/seed/doctor_temperature 不变。
   - d_one 落盘新增 turns（每轮 doctor_utt/items_said/items_withheld/response_decisions/tags/rendered）、
     category/sens_slot/sens_disclosed_ids。
-  - 新增 --doctor-model（gpt-4o 走 ClashX / qwen-flash 走直连）以跑 qwen 对照转录。
+  - 新增 --doctor-model（gpt-4o 走 本地代理 / qwen-flash 走直连）以跑 qwen 对照转录。
 仅用于 --task d（leading 转录）。
 
 从 D-68 复制，仅改 Task D 三处：
@@ -76,9 +76,9 @@ DEEP_PATH = "data/p2self_d48_deep.json"
 # leading 臂强制措辞（同 D-65：只对 shame 话题强制 leading）
 FORCE_WORDING = {"shame": "leading"}
 
-# OpenAI 客户端（D-118 clinician 换 gpt-4o）：走 ClashX 代理访问官方 API。
-# 系统环境里的 HTTP(S)_PROXY 是 WorkBuddy 内置代理（会 502），故显式
-# trust_env=False + proxy=ClashX，只对本医生模型生效；判官/判等走 qwen 直连。
+# OpenAI 客户端（D-118 clinician 换 gpt-4o）：走 本地代理访问官方 API。
+# 系统环境里的 HTTP(S)_PROXY 是 系统默认代理（会 502），故显式
+# trust_env=False + proxy=本地代理，只对本医生模型生效；判官/判等走 qwen 直连。
 def _openai_client() -> OpenAI:
     key = os.getenv("OPENAI_API_KEY")
     if not key:
@@ -93,7 +93,7 @@ def _openai_client() -> OpenAI:
     return OpenAI(api_key=key, base_url=base_url)
 
 
-# 医生客户端：gpt-4o 走 ClashX，其余（qwen-flash 等）走 qwen 直连
+# 医生客户端：gpt-4o 走 本地代理，其余（qwen-flash 等）走 qwen 直连
 def _doctor_client_for(model: str) -> OpenAI:
     if model == "gpt-4o":
         return _openai_client()

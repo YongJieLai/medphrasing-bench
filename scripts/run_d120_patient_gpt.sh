@@ -1,6 +1,6 @@
 #!/bin/bash
 # D-120：patient backbone → gpt-4o（判官 qwen-max / 判等 qwen-plus）
-# 电脑端 + VPN（OpenAI 走 ClashX 7890 代理，脚本内显式代理客户端）
+# 电脑端 + VPN（OpenAI 走 本地代理 7890 代理，脚本内显式代理客户端）
 # G1 398 例 8 片 + G2 137 例 4 片，open/leading 两臂 = 24 任务，并发 3
 set -u
 cd /workspace/medphrasing-bench

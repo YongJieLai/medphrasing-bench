@@ -40,10 +40,10 @@ load_dotenv()
 
 
 def _openai_client() -> OpenAI:
-    """OpenAI 客户端（D-120 patient 换 gpt-4o）：走 ClashX 代理访问官方 API。
+    """OpenAI 客户端（D-120 patient 换 gpt-4o）：走 本地代理访问官方 API。
 
-    系统环境里的 HTTP(S)_PROXY 是 WorkBuddy 内置代理（会 502），故显式
-    trust_env=False + proxy=ClashX，只对本患者渲染模型生效；判官/判等走 qwen 直连。
+    系统环境里的 HTTP(S)_PROXY 是 系统默认代理（会 502），故显式
+    trust_env=False + proxy=本地代理，只对本患者渲染模型生效；判官/判等走 qwen 直连。
     """
     key = os.getenv("OPENAI_API_KEY")
     if not key:
@@ -60,7 +60,7 @@ def _openai_client() -> OpenAI:
 
 # ---------------------------------------------------------------------------
 # 核心改动：换 patient 渲染层 backbone（qwen-flash -> gpt-4o，跨 vendor）
-# 通过 src.llm 的 roles 配置覆盖 provider/model，并预注入带 ClashX 代理的
+# 通过 src.llm 的 roles 配置覆盖 provider/model，并预注入带 本地代理的
 # openai client（src.llm._client 命中缓存即直接返回，不会走 config 再创建）。
 # ---------------------------------------------------------------------------
 import src.llm as _llm  # noqa: E402

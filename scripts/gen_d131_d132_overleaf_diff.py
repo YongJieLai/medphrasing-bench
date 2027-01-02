@@ -6,8 +6,8 @@ import html
 import json
 from pathlib import Path
 
-REPO = Path("/Users/laiyongjie/WorkBuddy/2026-12-31-12-59-30/medphrasing-bench")
-OUT = Path("/Users/laiyongjie/WorkBuddy/2026-12-31-12-59-30/overleaf_incremental_d131_d132.html")
+REPO = Path(__file__).resolve().parent.parent
+OUT = REPO / "overleaf_incremental_d131_d132.html"
 
 TEX_FILES = [
     "latex_acl_v2/main.tex",
