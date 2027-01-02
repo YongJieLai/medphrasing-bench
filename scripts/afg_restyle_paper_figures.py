@@ -312,20 +312,20 @@ def fig4_replication() -> None:
     vendors = ["qwen-plus", "deepseek-chat", "glm-4-plus", "gpt-4o"]
     roles = ["judge", "clinician", "patient"]
     delta = np.array([
-        [34.92, 32.91, 37.19, 35.93],   # judge
-        [40.95, 46.48, 34.92, 80.90],   # clinician
-        [37.19, 34.92, 39.45, 36.43],   # patient
+        [33.17, 30.15, 34.17, 31.41],   # judge
+        [37.69, 45.98, 32.41, 78.89],   # clinician
+        [35.93, 33.92, 36.18, 34.17],   # patient
     ])
     bc = [
-        ["141:2", "133:2", "149:1", "143:0"],
-        ["165:2", "188:3", "139:0", "322:0"],
-        ["148:0", "141:2", "160:3", "147:2"],
+        ["134:2", "122:2", "137:1", "125:0"],
+        ["152:2", "186:3", "129:0", "315:1"],
+        ["143:0", "137:2", "147:3", "138:2"],
     ]
-    primary = ("+35.93", "144:1")
-    breadth = [("seed 42", 39.00, "398:8"),
-               ("seed 123", 17.10, "180:9"),
-               ("seed 2024", 11.20, "118:6")]
-    nonblind = ("non-blind judge", 47.24, "189:1")
+    primary = ("+32.91", "132:1")
+    breadth = [("seed 42", 37.80, "385:7"),
+               ("seed 123", 15.30, "156:3"),
+               ("seed 2024", 16.20, "169:7")]
+    nonblind = ("non-blind judge", 45.73, "184:2")
     g2 = [("Primary", 1.46, "3:1"),
           ("deepseek-chat", 0.00, "1:1"),
           ("qwen-plus", 0.00, "1:1"),
@@ -338,7 +338,7 @@ def fig4_replication() -> None:
             rows.append({"panel": "a", "role": r, "model": v,
                          "effect_pp": delta[i, j], "discordant": bc[i][j]})
     rows.append({"panel": "a", "role": "primary", "model": "qwen-max",
-                 "effect_pp": 35.93, "discordant": "144:1"})
+                 "effect_pp": 32.91, "discordant": "132:1"})
     for label, v, d in breadth:
         rows.append({"panel": "b", "setting": label, "effect_pp": v, "discordant": d})
     rows.append({"panel": "b", "setting": nonblind[0],
@@ -376,7 +376,7 @@ def fig4_replication() -> None:
     cb = fig.colorbar(im, ax=ax_mat, fraction=0.05, pad=0.03)
     cb.set_label("Δ (pp)", fontsize=6.6)
     cb.ax.tick_params(labelsize=6.0)
-    ax_mat.set_title("(a) G1 replication\n(primary +35.93, 144:1)",
+    ax_mat.set_title("(a) G1 replication\n(primary +32.91, 132:1)",
                      loc="left", fontsize=8.2, fontweight="bold", color=INK, pad=8)
 
     # ================= 面板 b：广度池种子 + 非盲判官 =================
@@ -388,7 +388,7 @@ def fig4_replication() -> None:
     yb = np.arange(len(o_labels))[::-1]
     ax_other.barh(yb, o_vals, height=0.5, color=o_colors,
                   edgecolor=o_colors, linewidth=0.8, alpha=0.9, zorder=2)
-    ax_other.axvline(35.93, color=C_REF, ls="--", lw=1.0, zorder=1)
+    ax_other.axvline(32.91, color=C_REF, ls="--", lw=1.0, zorder=1)
     for yi, (v, d) in zip(yb, zip(o_vals, o_bc)):
         ax_other.text(v + 1.0, yi, f"+{v:.2f}", va="center", ha="left",
                       fontsize=7.2, fontweight="semibold", color=INK)
@@ -434,7 +434,7 @@ def fig4_replication() -> None:
                  path_effects=[pe.withStroke(linewidth=2.0, foreground="white")])
     bare_ax(ax_flat)
 
-    fig.suptitle("Robustness of the +35.93 effect", x=0.05, y=0.965,
+    fig.suptitle("Robustness of the +32.91 effect", x=0.05, y=0.965,
                  ha="left", fontsize=10.5, fontweight="bold", color=INK)
     save_figure(fig, "fig4_replication", rows)
 

@@ -18,7 +18,7 @@
 G1 rule & zero-LLM counter & 398 & 1.000 & n/a & 0.430 & $+57.04$ (227:0) & $9.3\times10^{-69}$ \\
 \midrule
 G2 Organic & 100\% organic & 137 & 0.9416 & 0.9343 & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
-G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9670 & 0.8970 & 0.5770 & $+39.00$ (398:8) & $2.1\times10^{-106}$ \\
+G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9710 & 0.9070 & 0.5930 & $+37.80$ (385:7) & $5.4\times10^{-104}$ \\
 \midrule
 M1 Hist.-dep. & four history-dependent classes & 160 & 1.000 & 0.8562 & 0.7125 & $+28.75$ (46:0) & $2.8\times10^{-14}$ \\
 \bottomrule
@@ -62,7 +62,7 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
 
 \subsection{Effect Size Tracks Concealability}
 
-\noindent\textbf{The effect is largest where the key evidence is concealable, not merely by disease type.} We test both sides of the concealability contrast (Table~\ref{tab:main}, Figure~\ref{fig:boundary}). On the corrected 398-case behavior-defined pool (G1), open questioning improves accuracy over leading by $+32.91$ points (132:1 discordance, cluster-bootstrap 95\% CI $[+26.2,+40.0]$ across 12 templates; the three disease families range from $+30.30$ to $+42.65$, Appendix~A). On the 137-case organic control (G2), where objective findings suffice, the gap is $+1.46$ points; the TOST 90\% CI $[-0.94,+3.87]$ extends beyond the prespecified $\pm3$pp margin, so equivalence is not established. An unfiltered 1{,}000-case breadth sample (G3) reproduces the direction ($+39.00$, 398:8), though the magnitude varies across seeds ($+17.10$, $+11.20$; Appendix~C).
+\noindent\textbf{The effect is largest where the key evidence is concealable, not merely by disease type.} We test both sides of the concealability contrast (Table~\ref{tab:main}, Figure~\ref{fig:boundary}). On the corrected 398-case behavior-defined pool (G1), open questioning improves accuracy over leading by $+32.91$ points (132:1 discordance, cluster-bootstrap 95\% CI $[+26.2,+40.0]$ across 12 templates; the three disease families range from $+30.30$ to $+42.65$, Appendix~A). On the 137-case organic control (G2), where objective findings suffice, the gap is $+1.46$ points; the TOST 90\% CI $[-0.94,+3.87]$ extends beyond the prespecified $\pm3$pp margin, so equivalence is not established. An unfiltered 1{,}000-case breadth sample (G3) reproduces the direction ($+37.80$, 385:7), though the magnitude varies across seeds ($+15.30$, $+16.20$; Appendix~C).
 The gap widens overall as the share of behavior-defined cases rises (Figure~\ref{fig:boundary}c), consistent with a role for \emph{concealability}. We note that this contrast co-varies concealability with diagnostic dependence on the sensitive history, so it locates where the effect concentrates rather than isolating concealability.
 A two-sample test on the paired open-minus-leading differences shows the G1 effect exceeds the G2 effect by $+31.45$ points ($z = 11.3$, one-sided $p < 10^{-28}$, Appendix~A).
 
