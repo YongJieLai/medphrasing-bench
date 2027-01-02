@@ -86,9 +86,12 @@ data/           pools, per-case results, DATA_MANIFEST.md
 
 ## Notes
 
-- All results use synthetic cases only; no real patient data. Released for
-  research reproduction, not for clinical use.
-- MTS-Dialog-derived annotation files remain subject to the source dataset's
-  terms; confirm its redistribution conditions before public release.
+- Experimental evaluation cases are synthetic. MTS-Dialog-derived files contain
+  synthetic dialogues and annotations derived from de-identified public clinical
+  notes, not private doctor-patient conversations. Released for research
+  reproduction, not for clinical use.
+- MTS-Dialog (Ben Abacha et al., 2023) is used under **CC BY 4.0**. Its source,
+  citation, license link, and our modifications are documented in
+  `data/DATA_MANIFEST.md`; the full license is in `data/MTS_DIALOG_LICENSE.txt`.
 - Numbered scripts (`d*`, `m*`) correspond to internal study milestones; the
   reproduction commands above are the supported entry points.

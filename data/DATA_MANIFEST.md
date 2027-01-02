@@ -78,8 +78,26 @@ in `scripts/d49_main_conduction.py`.
 | `d32_review_form.csv`, `d32_review_samples.csv`, `d32_review_instructions.md` | Clinical review samples, form, and instructions |
 | `rulefix_mapping_audit.json`, `broad_rulefix_mapping_audit.json` | Mapping-correction audit records |
 
-MTS-Dialog-derived files remain subject to the source dataset's terms. Confirm
-its redistribution and de-identification conditions before public release.
+### MTS-Dialog attribution, license, and modifications
+
+`mtsdialog_parsed.json`, both `aiu_truthset_*.json` files, and the derived
+simulator-probability tables are based on **MTS-Dialog**, created by Asma Ben
+Abacha, Wen-wai Yim, Yadan Fan, and Thomas Lin for the EACL 2023 paper
+[*An Empirical Study of Clinical Note Generation from Doctor-Patient Encounters*](https://aclanthology.org/2023.eacl-main.168/).
+
+- Official source: <https://github.com/abachaa/MTS-Dialog>
+- License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+  The full license and warranty disclaimer are included in `MTS_DIALOG_LICENSE.txt`.
+- Modifications: we parsed and reformatted the source dialogues, extracted and
+  filtered doctor-question/patient-answer pairs, added model-generated AIU
+  annotations, and computed conditional-probability tables. These modifications
+  are not endorsed by the source dataset's creators.
+- Privacy description: the source paper describes **de-identified public clinical
+  notes paired with synthetic doctor-patient conversations**, created to avoid
+  releasing private doctor-patient conversations. We therefore do not describe
+  these files as containing no real clinical source material or as having an
+  independent zero-PHI certification.
+
 Names and institutions occurring inside source conversations are corpus content,
 not author or clinician-reviewer identities.
 
