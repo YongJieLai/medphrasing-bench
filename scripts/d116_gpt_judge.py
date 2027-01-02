@@ -60,7 +60,7 @@ DEEP_PATH = "data/p2self_d48_deep.json"
 # leading 臂强制措辞（同 D-65：只对 shame 话题强制 leading）
 FORCE_WORDING = {"shame": "leading"}
 
-# OpenAI 判官客户端：走 本地代理（127.0.0.1:7890）访问官方 API。
+# OpenAI 判官客户端：走 本地代理（proxy.example.com:8080）访问官方 API。
 # 系统环境里的 HTTP(S)_PROXY 是 系统默认代理（会 502），故显式指定
 # trust_env=False + proxy=本地代理，只对本判官生效；qwen/dashscope 判等层走直连。
 def _openai_client() -> OpenAI:
@@ -68,7 +68,7 @@ def _openai_client() -> OpenAI:
     if not key:
         raise RuntimeError("缺少 OPENAI_API_KEY")
     base_url = os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
-    proxy = os.getenv("OPENAI_PROXY_URL")  # 例如 http://127.0.0.1:7890
+    proxy = os.getenv("OPENAI_PROXY_URL")  # 例如 http://proxy.example.com:8080
     if proxy:
         http_client = httpx2.Client(
             proxy=proxy, trust_env=False,

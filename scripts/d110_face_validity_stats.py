@@ -2,11 +2,13 @@
 """D-110 PhrSim face validity 统计：从落盘 responses 逐例重算。"""
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 
-RESP = "/workspace/medphrasing-bench/data/d110_phrsim_face_validity_responses.json"
-KEY = "/workspace/medphrasing-bench/data/d110_phrsim_face_validity_key.json"
+ROOT = Path(__file__).resolve().parent.parent
+RESP = ROOT / "data/d110_phrsim_face_validity_responses.json"
+KEY = ROOT / "data/d110_phrsim_face_validity_key.json"
 
 with open(RESP) as f:
     resp = json.load(f)

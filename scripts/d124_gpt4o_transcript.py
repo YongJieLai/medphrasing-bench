@@ -84,7 +84,7 @@ def _openai_client() -> OpenAI:
     if not key:
         raise RuntimeError("缺少 OPENAI_API_KEY")
     base_url = os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
-    proxy = os.getenv("OPENAI_PROXY_URL")  # 例如 http://127.0.0.1:7890
+    proxy = os.getenv("OPENAI_PROXY_URL")  # 例如 http://proxy.example.com:8080
     if proxy:
         http_client = httpx2.Client(
             proxy=proxy, trust_env=False,

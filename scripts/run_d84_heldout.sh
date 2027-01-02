@@ -2,7 +2,7 @@
 # D-84 held-out 独立验证：open vs leading 传导（300 例 × 2 臂 = 600 对话）
 # 8 片并行（每片 ~38 例），2 臂 = 16 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d84_logs
 JOBS=$(mktemp)

@@ -1,6 +1,6 @@
 """D-125：Behavioral Addiction 家族扩数据（坐实第二个计数判据家族）。
 
-背景（v7 审稿 Major 1）：ECT 机制的强证据（order-robust break）主要来自单一
+背景：ECT 机制的强证据（order-robust break）主要来自单一
 判据家族 substance-use（≥2/11），behavioral（≥3）的 deletion-order 断崖只 marginal
 （forward +0.205 / reverse +0.029），根因是 criteria 数量少（3-4 条）+ 单决定性 fact。
 

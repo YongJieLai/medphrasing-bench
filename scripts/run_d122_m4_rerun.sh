@@ -2,7 +2,7 @@
 # D-122：M4 披露率敏感性重跑（3 个扰动配置，closed_baseline 复用 D-121），判官 qwen-max
 # 每配置 398 例 × 8 片 = 24 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d122_logs
 JOBS=$(mktemp)

@@ -3,7 +3,7 @@
 # closed_p1_005 复用 D-63R closed_baseline；新跑 closed_p1_003/001/000 三档
 # 3 档 × 4 片 = 12 任务，并发 4（与任务一共存，避免 API 过载）
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d64m4_logs
 JOBS=$(mktemp)

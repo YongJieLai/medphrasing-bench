@@ -2,7 +2,7 @@
 # D-113：clinician backbone → deepseek-chat（判官 qwen-max）
 # G1 深度池 398 例，open/leading 两臂，8 片 = 16 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d113_logs
 JOBS=$(mktemp)

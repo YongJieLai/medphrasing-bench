@@ -1,6 +1,6 @@
 """D-58 多判官复现 + 换 backbone 复核（执行侧）。
 
-回应审稿人 B 的 M3（Judge 即真理）与 M4（单一 backbone 依赖不明）两个 Major：
+目的：检验结果对判官选择与单一 backbone 的依赖：
   Task A  换诊断判官复现主效应边界（G1 open vs leading + G2 器质对照），跨厂商。
   Task B  换诊断判官复现阈值曲线（D-53 R1 前瞻剂量曲线，k=0..4 删 fact 档）。
   Task C  换医生 backbone 复核主结果（qwen-flash → qwen-plus 医生，复用原判官）。

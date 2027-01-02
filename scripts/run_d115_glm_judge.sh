@@ -2,7 +2,7 @@
 # D-115：judge → glm-4-plus（判等层 qwen-plus，复用 D-64/D-65 evidence_text）
 # G1 398 例，open/leading 两臂，8 片 = 16 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d115_logs
 JOBS=$(mktemp)

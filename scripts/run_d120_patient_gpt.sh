@@ -1,9 +1,9 @@
 #!/bin/bash
 # D-120：patient backbone → gpt-4o（判官 qwen-max / 判等 qwen-plus）
-# 电脑端 + VPN（OpenAI 走 本地代理 7890 代理，脚本内显式代理客户端）
+# 如网络环境需要代理，请通过 OPENAI_PROXY_URL 配置。
 # G1 398 例 8 片 + G2 137 例 4 片，open/leading 两臂 = 24 任务，并发 3
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 JOBS=$(mktemp)
 for a in open leading; do

@@ -2,7 +2,7 @@
 
 证明什么：用确定性规则（给定证据清单，按 DSM-5 判据计数）复现 headline 阈值
 曲线，证明「问法→诊断」结论不依赖 LLM judge 的语义/随机性，排除「阈值读法是
-qwen-max 机械执行 DSM-5」这一层质疑（呼应审稿人 B 的 W2「类同源」最低成本部分）。
+qwen-max 机械执行 DSM-5」这一替代解释。
 
 做法（零 LLM 成本，全部复用 D-49 已落盘数据 + 病例 criterion_map）：
   1. 读 G1 主池 398 例的 gold.criterion_map（判据→fact id 映射 + DSM source）。

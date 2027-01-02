@@ -2,7 +2,7 @@
 # D-78 任务一：三臂（open/closed/leading）保留 turns 重跑，全量分片
 # G1 8 片 + G2 4 片，3 臂 = 36 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d78_logs
 JOBS=$(mktemp)

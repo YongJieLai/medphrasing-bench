@@ -2,7 +2,7 @@
 # D-73 任务一：M1 病史依赖非行为定义对照，D-65 leading 修复口径重跑（160 例 × 2 臂）
 # open/leading 各 4 片 = 8 任务，并发 4
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d73_m1_logs
 JOBS=$(mktemp)

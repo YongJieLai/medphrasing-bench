@@ -1,6 +1,6 @@
 """D-111 C5 反向删除顺序对照（前瞻阈值破断的顺序无关性）。
 
-内部 review v2 Minor 意见 C5：§4.5 前瞻阈值实验的删除优先级继承自观察性剂量分解
+方法学注意事项：§4.5 前瞻阈值实验的删除优先级继承自观察性剂量分解
 （Appendix K #6 "prioritizing the most discriminative facts first"），优先删最有判别力
 的 fact 正是让曲线最陡的顺序，故 "prospectively reproduce" 高估了独立性。
 

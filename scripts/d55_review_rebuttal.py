@@ -1,6 +1,6 @@
-"""D-55 审稿返修（执行侧）：Callon held-out 复现 + 实验设置清单 + 统计稳健性。
+"""D-55 稳健性分析：Callon held-out 复现 + 实验设置清单 + 统计稳健性。
 
-三大 Task（对应审稿 v9 的 W1/W3/W5）：
+三项分析任务：
   Task A（P0）：Callon 锚数字 held-out 定量复现（shame 100/58/22、non-shame 3.8×）
                 + 零模拟下界（shuffle phrasing labels 重算 openness→披露 rho）。
   Task B（P0）：实验设置清单 docs/experiment_setup_ledger.md（纯整理）。

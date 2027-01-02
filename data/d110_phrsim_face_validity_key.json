@@ -1,8 +1,8 @@
 {
- "_说明": "PhrSim face validity 评审内部 key（勿与问卷一起发给医生）。记录每个样例真实分组与来源。face validity 无标准答案，医生判断本身即 ground truth。",
+ "_说明": "PhrSim face validity key: records each sample's group and source. There is no gold answer; clinician judgments are the labels.",
  "抽样口径": "被抑制症状 = 同一病例 open 臂 evidence_text 有、leading 臂 evidence_text 无 的条目",
  "分组定义": {
-  "non_shame": "非羞耻客观症状组(M1四类非行为疾病,review Major 2核心质疑对象)",
+  "non_shame": "非羞耻客观症状组(M1四类非行为疾病)",
   "shame": "羞耻/敏感主题组(主池行为定义疾病,文章核心假设)"
  },
  "样本数": {
@@ -193,7 +193,7 @@
   }
  ],
  "统计目标": {
-  "primary": "对比 non_shame 组与 shame 组的 Q1(会不会隐瞒)评分:若 non_shame 组显著低于 shame 组,则印证 PhrSim 在 M1 非羞耻主题上的 leading 抑制不符合临床真实(回扣 review Major 2,与 D-109 T1 呼应)",
+  "primary": "对比 non_shame 组与 shame 组的 Q1(会不会隐瞒)评分，检验非羞耻主题与羞耻主题的临床隐瞒倾向是否存在差异",
   "secondary": "Q2(是否敏感主题)作为机制标注:non_shame 组预期'否',shame 组预期'是'"
  }
 }

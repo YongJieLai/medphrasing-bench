@@ -3,7 +3,7 @@
 背景：D-83 矩阵被判循环论证（判据＝池划分依据）。本单用「独立判据（金标准
 是否依赖决定性客观检查 backstop）」在未参与 G1/M1/G2 构造的新疾病上盲标
 「翻/平」，再跑 open vs leading 对照（见 docs/d84_heldout_registration.md，
-已冻结，commit 26c4eb3）。
+已在实验执行前冻结）。
 
 病例结构约定（冻结清单 §五，判据独立性的落地）：
   - 「平」8 疾病：关键诊断证据（is_key=True）落在客观 slot（lab_result / imaging /

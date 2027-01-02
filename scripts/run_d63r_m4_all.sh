@@ -1,7 +1,7 @@
 #!/bin/bash
 # D-63R M4 正确机制重做：全量分片跑（4 配置 × 4 片 = 16 任务，并发 8）
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 CONFIGS="closed_baseline closed_anchor_058 closed_mid_040 closed_low_022"
 N_SHARDS=4

@@ -24,8 +24,10 @@ via `*_BASE_URL`. Some OpenAI calls support an optional local proxy via
 
 ## Data
 
-`data/` contains the evaluation pools and per-case results. See
-`data/DATA_MANIFEST.md` for the full inventory. Core pools:
+Extract both the software and data archives into the same directory so that
+`data/` sits alongside `src/` and `scripts/`. The `data/` directory contains the
+evaluation pools and per-case results. See `data/DATA_MANIFEST.md` for the full
+inventory. Core pools:
 
 - `p2self_d48_deep.json` — G1 depth pool, 398 behavior-defined cases (12 diagnostic templates).
 - `p2self_d48_broad.json` — G3 breadth pool (5,049 cases; 1,000-case seed-42 sample evaluated).
@@ -38,9 +40,16 @@ topic sensitivity), used for the ratings reported in the appendix.
 ## Reproduce
 
 ```bash
-# Main experiment: 398-case depth pool, three arms (open / closed / leading), blind judge
+# Prepare the archived counterfactual results used to construct the G2 pool.
+# This extracts to outputs/d46_judge_counterfactual/ and yields 137 G2 cases
+# after the prespecified exclusions in scripts/d49_main_conduction.py.
+mkdir -p outputs
+tar -xzf data/d46_judge_counterfactual.tar.gz -C outputs
+
+# Main experiment: open / leading runs with the blind judge.
 bash scripts/run_d64_main_rerun.sh
 bash scripts/run_d65_leading_rerun.sh     # leading arm, force_wording rerun
+bash scripts/run_d121_closed_full.sh      # closed-arm baseline for G1/G2/G3/M1
 # Replication: non-blind judge / multiple seeds / multiple judges / backbones
 bash scripts/run_d68_replication_rerun.sh
 ```
@@ -79,5 +88,7 @@ data/           pools, per-case results, DATA_MANIFEST.md
 
 - All results use synthetic cases only; no real patient data. Released for
   research reproduction, not for clinical use.
+- MTS-Dialog-derived annotation files remain subject to the source dataset's
+  terms; confirm its redistribution conditions before public release.
 - Numbered scripts (`d*`, `m*`) correspond to internal study milestones; the
   reproduction commands above are the supported entry points.

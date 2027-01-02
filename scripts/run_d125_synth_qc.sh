@@ -1,7 +1,7 @@
 #!/bin/bash
 # D-125 阶段1：合成 + 质检
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d125_logs
 JOBS=$(mktemp)

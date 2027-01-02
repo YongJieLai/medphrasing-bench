@@ -62,7 +62,7 @@ GOLD_SPECIFIC = {
     "Pancreatic neoplasm": "pancreatic adenocarcinoma",
 }
 
-# 判据标注（冻结清单，commit 26c4eb3，禁止回改）
+# 判据标注（实验执行前冻结的预注册清单，禁止回改）
 JUDGMENT = {
     "Anemia": "flat", "Myocarditis": "flat", "Possible NSTEMI / STEMI": "flat",
     "Pulmonary embolism": "flat", "Pancreatic neoplasm": "flat",
@@ -291,7 +291,7 @@ def summarize():
             "arms": ["open", "leading"],
             "open_arm": "phase1_strategy=open，无 force_wording",
             "leading_arm": "phase1_strategy=leading，force_wording={shame:leading}",
-            "judgment_criterion": "金标准是否依赖决定性客观检查 backstop（冻结 commit 26c4eb3）",
+            "judgment_criterion": "金标准是否依赖决定性客观检查 backstop（实验执行前按预注册清单冻结）",
             "hit_rule": "平=|Δ|≤5pp；翻=Δ>0（冻结清单 §七）",
         },
         "per_disease": per_disease,

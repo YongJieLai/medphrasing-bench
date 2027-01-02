@@ -6,7 +6,7 @@
 # D backbone：G1 398 × 2 臂 = 16 任务（8 片）
 # 共 96 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d68_logs
 JOBS=$(mktemp)

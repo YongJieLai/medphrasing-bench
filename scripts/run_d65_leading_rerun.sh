@@ -2,7 +2,7 @@
 # D-65 任务一：leading 臂 force_wording={'shame':'leading'} 重跑，全量分片
 # G1 8 片 + G2 4 片 + G3 8 片 = 20 任务，并发 8（open 臂复用 D-64 不重跑）
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d65_logs
 JOBS=$(mktemp)

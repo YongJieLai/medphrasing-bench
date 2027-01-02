@@ -2,7 +2,7 @@
 # D-121：closed 臂全池补跑（G1/G2/G3/M1），判官 qwen-max
 # G1 8 片 + G2 4 片 + G3 16 片 + M1 4 片 = 32 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d121_logs
 JOBS=$(mktemp)

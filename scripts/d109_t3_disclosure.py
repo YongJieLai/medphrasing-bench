@@ -1,4 +1,4 @@
-"""D-109 T3：披露率锚定扰动扩展到 open/leading 臂（review NTH-4 稳健性）。
+"""D-109 T3：披露率锚定扰动扩展到 open/leading 臂的稳健性检验。
 
 把 headline Δ（open vs leading = +35.93，b:c 144:1）对「披露率锚定」的稳健性
 做扰动检验：

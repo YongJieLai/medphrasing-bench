@@ -2,7 +2,7 @@
 # D-114：patient backbone → qwen-plus（判官 qwen-max）
 # G1(398) 8 片 + G2(137) 4 片，open/leading 两臂 = 24 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d114_logs
 JOBS=$(mktemp)

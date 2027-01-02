@@ -2,7 +2,7 @@
 """D-131 任务 2 —— gpt-4o 三个替换单元格全量重跑 398 例。
 
 judge / clinician / patient × gpt-4o × open/leading，共 3 单元格。
-gpt-4o 无有效旧逐例结果（D-130 沙箱缺 OPENAI_API_KEY，67 例全部 fatal_error），
+gpt-4o 无有效旧逐例结果（先前运行环境缺少 OPENAI_API_KEY，67 例全部 fatal_error），
 故全量重跑 398 例，不得复用任何非 gpt-4o 逐例结果。
 
 口径与 D-130 一致：N_REPS=3、诊断 temperature=0.7、seed=42；判等层固定 qwen-plus

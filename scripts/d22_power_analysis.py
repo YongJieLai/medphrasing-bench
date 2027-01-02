@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D-20261204-22 动作 1：功效分析（纯计算，读 D-20 discord 对）。
 
-回应审稿 W1（致命）：「诊断准确率太粗 vs 样本量太小」在数据上无法区分。
+目的：区分「诊断准确率差异不足」与「样本量太小」这两种解释。
 本脚本用精确 McNemar + bootstrap 功效曲线，把「效应真实但功效不足」与「无效应」
 区分开：
 
@@ -205,7 +205,7 @@ def main():
     report["P1"] = {
         "power_at_n98_openness": openness["power_at_current_discord"],
         "power_lt_80pct": bool(p1_ok),
-        "conclusion": ("成立：n=98 对 9.2pp 的功效 <80%，坐实审稿 W1 的「功效不足」半边"
+        "conclusion": ("成立：n=98 对 9.2pp 的功效 <80%，支持功效不足的解释"
                        if p1_ok else "不成立"),
     }
     print(f"\n【P1 判据】n=98 对说多少 9.2pp 功效 = {openness['power_at_current_discord']:.3f} "

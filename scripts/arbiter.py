@@ -3,6 +3,12 @@
 import json, os, sys, time
 import concurrent.futures as cf
 import urllib.request, urllib.error
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DISAGREEMENTS = Path(os.environ.get("DISAGREEMENTS_JSON", ROOT / "rejudge_full_ds.json"))
+RESULTS = Path(os.environ.get("RESULTS_JSONL", ROOT / "outputs/20261202_m3_1d/results.jsonl"))
+OUTPUT = Path(os.environ.get("ARBITRATION_OUTPUT_JSON", ROOT / "arbitration_glm.json"))
 
 BASE = "https://open.bigmodel.cn/api/paas/v4"
 KEY = os.environ.get("GLM_API_KEY", "")
@@ -38,8 +44,10 @@ def call(sysp, prompt, retries=4):
 
 
 def main():
-    dis = json.load(open("/workspace/rejudge_full_ds.json"))["disagreements"]
-    rows = [json.loads(l) for l in open("/root/medphrasing-bench/outputs/20261202_m3_1d/results.jsonl", encoding="utf-8")]
+    with open(DISAGREEMENTS, encoding="utf-8") as f:
+        dis = json.load(f)["disagreements"]
+    with open(RESULTS, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
     idx = {}
     for r in rows:
         idx.setdefault(r["case_id"], {})[(r["model"], None)] = r
@@ -75,7 +83,8 @@ def main():
         maj = sum(1 for r in sub if (r["lab1"] + r["lab2"] + r["lab3"]) >= 2)
         print(f"{g:9s} n={len(sub):3d}  judge1 与 glm 同 {j1} ({j1/len(sub):.0%})  "
               f"judge2 与 glm 同 {j2} ({j2/len(sub):.0%})  多数票=YES {maj}")
-    json.dump(res, open("/workspace/arbitration_glm.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(OUTPUT, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 # D-64 任务一：主实验 open vs leading 重跑（修复后 harness），全量分片
 # G1 8 片 × 2 臂 + G2 4 片 × 2 臂 + G3 8 片 × 2 臂 = 40 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d64_logs
 JOBS=$(mktemp)

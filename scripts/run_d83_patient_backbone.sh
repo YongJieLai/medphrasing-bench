@@ -3,7 +3,7 @@
 # 最小复现集：G1(398) + G2(137) 的 open + leading 两臂
 # G1 8 片 + G2 4 片，2 臂 = 24 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d83_logs
 JOBS=$(mktemp)

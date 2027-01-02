@@ -2,7 +2,7 @@
 # D-117：clinician backbone → glm-4-plus（判官 qwen-max）
 # G1 深度池 398 例，open/leading 两臂，8 片 = 16 任务，并发 8
 set -u
-cd /workspace/medphrasing-bench
+cd "$(dirname "$0")/.."
 
 mkdir -p /tmp/d117_logs
 JOBS=$(mktemp)
