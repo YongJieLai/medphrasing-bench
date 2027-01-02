@@ -1,6 +1,6 @@
 \section{Experiments}
 \begin{table*}[t]
-\caption{Main results under the arm-indexed disclosure policy. (a) Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with its McNemar $p$-value. Corrected G1 gives $+32.91$ points versus $+1.46$ on the organic control. The G1 closed arm is omitted where D-128 changed the cases; the remaining closed arm and the other outlet contrasts are retained as original-mapping sensitivity analyses. The G1 magnitude remains configuration-dependent (Appendix~I). (b) Corrected switched-role sensitivity: each cell gives $\Delta$ (b:c) with only the named role replaced, every $p < 10^{-33}$; the non-blind judge inflates the corrected gap to $+45.73$.}
+\caption{Main results under the arm-indexed disclosure policy. (a) Accuracy is majority-vote; $\Delta$ (b:c) is the open-minus-leading difference with its McNemar $p$-value. Corrected G1 gives $+32.91$ points versus $+1.46$ on the organic control. The G1 closed arm is omitted for the regenerated gambling and bulimia cases; we retain the unchanged substance-use closed-arm result as an auxiliary estimate, with the other outlet contrasts reported as original-mapping sensitivities (Appendix~F). The G1 magnitude remains configuration-dependent (Appendix~I). (b) Corrected switched-role sensitivity: each cell gives $\Delta$ (b:c) with only the named role replaced, every $p < 10^{-33}$; the non-blind judge inflates the corrected gap to $+45.73$.}
 \label{tab:main}
 \centering\small
 \textbf{(a) Primary comparison}\\[2pt]
@@ -18,7 +18,7 @@
 G1 rule & zero-LLM counter & 398 & 1.000 & n/a & 0.430 & $+57.04$ (227:0) & $9.3\times10^{-69}$ \\
 \midrule
 G2 Organic & 100\% organic & 137 & 0.9416 & 0.9343 & 0.9270 & $+1.46$ (3:1) & $0.625$ \\
-G3 Breadth & 5{,}049-pool sample & 1{,}000 & 0.9710 & 0.9070 & 0.5930 & $+37.80$ (385:7) & $5.4\times10^{-104}$ \\
+G3 Breadth & 5{,}049-pool sample (seed 42) & 1{,}000 & 0.9710 & 0.9070 & 0.5930 & $+37.80$ (385:7) & $5.4\times10^{-104}$ \\
 \midrule
 M1 Hist.-dep. & four history-dependent classes & 160 & 1.000 & 0.8562 & 0.7125 & $+28.75$ (46:0) & $2.8\times10^{-14}$ \\
 \bottomrule
@@ -56,9 +56,9 @@ In the primary setup, qwen-flash plays both patient and clinician, a separate di
 
 \subsection{The Chain Must Be Read Blind}
 
-\noindent\textbf{The judge must not see the clinician's wording.} Showing the judge the questions inflates the open-versus-leading gap: on 188 mixed cases it falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence. In the corrected 398-case pool, unblinding lifts the gap from $+32.91$ to $+45.73$, a $+12.81$-point representation difference; the input-representation change explains $\sim$91\% of the apparent effect on the mixed pool and $\sim$28\% of the non-blind gap on the corrected behavior-defined pool. \emph{The blind protocol is a hard requirement, not an optional refinement.}
+\noindent\textbf{The judge must not see the full interview when measuring evidence acquisition.} Replacing the clean evidence list with the full conversation increases the corrected G1 gap from $+32.91$ to $+45.73$ points, a $+12.81$-point representation difference (computed from unrounded paired estimates). A separate matched-input probe isolates question visibility as one contributor to this difference (Appendix~N). On 188 mixed cases the gap falls from $+11.7$ to $+1.1$ once the judge sees only disclosed evidence; the input-representation change corresponds to $\sim$91\% of the apparent effect on the mixed pool and $\sim$28\% of the non-blind gap on the corrected behavior-defined pool. \emph{The blind protocol is a hard requirement, not an optional refinement.}
 
-\noindent\textbf{The questions' text alone biases the judge.} Appending the question text to the clean list lowers accuracy on both arms in all four judges, widening the open-minus-leading gap by $+2.26$ to $+6.03$ points (Appendix~N).
+\noindent\textbf{Question visibility alone shifts judge accuracy.} Appending the clinician's question text to the same clean evidence list yields lower accuracy point estimates on both arms for all four judges, descriptively widening the open-minus-leading gap by $+2.26$ to $+6.03$ points (Appendix~N).
 
 \subsection{Effect Size Tracks Concealability}
 
@@ -73,7 +73,7 @@ A two-sample test on the paired open-minus-leading differences shows the G1 effe
 \label{fig:boundary}
 \end{figure*}
 
-To separate the threshold from mere history dependence, we test four history-dependent classes outside the threshold families (160 cases, Appendix~J). Most of the $+28.75$-point gap arises because non-shame symptoms inherit the shame concealment prior; removing it leaves $+3.75$ points ($p = 0.031$), and treating the same symptoms as non-shame topics \emph{reverses} the effect ($+14.38$, $p = 2.4\times10^{-7}$). The concealability prior thus \emph{amplifies} a how-asked effect rather than creating it.
+To separate the threshold from mere history dependence, we test four history-dependent classes outside the threshold families (160 cases, Appendix~J). Most of the $+28.75$-point gap arises because non-shame symptoms inherit the shame concealment prior; removing it leaves $+3.75$ points ($p = 0.031$), and treating the same symptoms as non-shame topics \emph{reverses} the framing contrast (negative minus positive framing: $+14.38$ points, $p = 2.4\times10^{-7}$). The concealability prior thus \emph{amplifies} a how-asked effect rather than creating it.
 
 \subsection{A Falsifiable Threshold Hypothesis}
 
